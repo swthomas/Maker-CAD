@@ -1,0 +1,358 @@
+{
+  "format": "maker-cad.import",
+  "formatVersion": "1.0",
+  "units": "mm",
+  "axes": "x-right,y-up,z-front",
+  "piece": {
+    "id": "qa-oak-sofa-v1",
+    "title": "White oak (plain sawn) sofa · Art Deco",
+    "category": "other",
+    "source": {
+      "app": "tcf-design-studio",
+      "url": "http://localhost:3000/exports/cad/qa-oak-sofa.json",
+      "sessionId": "qa-oak-sofa",
+      "version": "v1",
+      "exportedAt": "2026-10-12T05:00:00.000Z"
+    },
+    "brief": "Material-mode: multi-media · Wood: white oak (plain sawn) · Wood-finish: hardwax oil · Leg-molding: molding copper · Frame-metal: metal none · Accent-metal: metal bronze · Leather: tan · Hardware: copper pins · Electrical: electrical none · Piece: sofa / couch · Style: Art Deco · Silhouette: trestle · Setting: statement · Room: great room · Scale: standard · Size: sofa 3 · Material mode: multi-media — hardwood primary with secondary paneling · Wood finish: hardwax oil, natural (matte–satin) · Hardware finish: hand-rubbed · Cushion thickness: medium cushion 3–4\" · Cushion core: foam core + down wrap · Cover: leather · Leather grade: full-grain aniline leather · Leather color: cognac · Special construction: none · Stain: clear, no stain · Fume: no ammonia fuming · Secondary: HN Deco Metal decorative sheet · Hardware metal: blackened steel · Form: straight lines / rectilinear · Metal family: factory-aged copper patina (may be lacquer-locked) · Metal color: gradient brown to green · Metal texture: brushed hairline · Material: wood with an accent material · Metal finish: copper gradient · Accent level: accent · Seat: leather",
+    "imageUrls": [
+      "http://localhost:3000/uploads/studio/lineup/live-c-lounge-sculptural-walnut-3.jpg"
+    ],
+    "estimated": true,
+    "notes": [
+      "HN Deco Metal decorative sheet accent: legs (solid metal legs / base).",
+      "Estimated from the interview answers and size option, not measured from the render. Check every dimension before cutting.",
+      "Exported by TCF Design Studio (tcf-cad-neutral-0.1 → maker-cad.import 1.0)."
+    ]
+  },
+  "overall": {
+    "width": 2210,
+    "height": 813,
+    "depth": 965
+  },
+  "materials": [
+    {
+      "id": "metal-copper-gradient",
+      "name": "Copper gradient",
+      "kind": "metal",
+      "color": "#a8643a"
+    },
+    {
+      "id": "wood-white-oak",
+      "name": "White oak (plain sawn)",
+      "kind": "wood",
+      "species": "White oak (Quercus alba)",
+      "finish": "Hardwax oil, natural (matte–satin)",
+      "color": "#b08d5e"
+    },
+    {
+      "id": "upholstery-cognac",
+      "name": "Cognac leather",
+      "kind": "upholstery",
+      "finish": "Leather",
+      "color": "#9a4f24"
+    }
+  ],
+  "parameters": {
+    "width": {
+      "value": 2210,
+      "unit": "mm",
+      "label": "Overall width",
+      "description": "Estimated from the size option"
+    },
+    "depth": {
+      "value": 965,
+      "unit": "mm",
+      "label": "Overall depth"
+    },
+    "height": {
+      "value": 813,
+      "unit": "mm",
+      "label": "Overall height"
+    },
+    "seatHeight": {
+      "value": 457,
+      "unit": "mm",
+      "label": "Seat height",
+      "description": "Floor to the top of the seat"
+    },
+    "legSection": {
+      "value": 51,
+      "unit": "mm",
+      "label": "Leg section",
+      "description": "Square side or round diameter"
+    },
+    "cushionThickness": {
+      "value": 75,
+      "unit": "mm",
+      "label": "Cushion thickness"
+    }
+  },
+  "parts": [
+    {
+      "id": "leg-fl",
+      "name": "Front left leg",
+      "group": "Legs",
+      "kind": "box",
+      "dimensions": {
+        "width": 51,
+        "height": 102,
+        "depth": 51
+      },
+      "transform": {
+        "position": {
+          "x": -1054.5,
+          "y": 51,
+          "z": 432
+        }
+      },
+      "materialId": "metal-copper-gradient",
+      "bind": {
+        "dimensions.width": "legSection",
+        "dimensions.depth": "legSection"
+      },
+      "estimated": true,
+      "editable": [
+        "dimensions.width"
+      ]
+    },
+    {
+      "id": "leg-fr",
+      "name": "Front right leg",
+      "group": "Legs",
+      "kind": "box",
+      "dimensions": {
+        "width": 51,
+        "height": 102,
+        "depth": 51
+      },
+      "transform": {
+        "position": {
+          "x": 1054.5,
+          "y": 51,
+          "z": 432
+        }
+      },
+      "materialId": "metal-copper-gradient",
+      "bind": {
+        "dimensions.width": "legSection",
+        "dimensions.depth": "legSection"
+      },
+      "estimated": true,
+      "editable": [
+        "dimensions.width"
+      ]
+    },
+    {
+      "id": "leg-rl",
+      "name": "Rear left leg",
+      "group": "Legs",
+      "kind": "box",
+      "dimensions": {
+        "width": 51,
+        "height": 102,
+        "depth": 51
+      },
+      "transform": {
+        "position": {
+          "x": -1054.5,
+          "y": 51,
+          "z": -432
+        }
+      },
+      "materialId": "metal-copper-gradient",
+      "bind": {
+        "dimensions.width": "legSection",
+        "dimensions.depth": "legSection"
+      },
+      "estimated": true,
+      "editable": [
+        "dimensions.width"
+      ]
+    },
+    {
+      "id": "leg-rr",
+      "name": "Rear right leg",
+      "group": "Legs",
+      "kind": "box",
+      "dimensions": {
+        "width": 51,
+        "height": 102,
+        "depth": 51
+      },
+      "transform": {
+        "position": {
+          "x": 1054.5,
+          "y": 51,
+          "z": -432
+        }
+      },
+      "materialId": "metal-copper-gradient",
+      "bind": {
+        "dimensions.width": "legSection",
+        "dimensions.depth": "legSection"
+      },
+      "estimated": true,
+      "editable": [
+        "dimensions.width"
+      ]
+    },
+    {
+      "id": "frame-deck",
+      "name": "Seat deck frame",
+      "group": "Frame",
+      "kind": "box",
+      "dimensions": {
+        "width": 1906,
+        "height": 280,
+        "depth": 965
+      },
+      "transform": {
+        "position": {
+          "x": 0,
+          "y": 242,
+          "z": 0
+        }
+      },
+      "materialId": "wood-white-oak",
+      "grain": "x",
+      "estimated": true
+    },
+    {
+      "id": "arm",
+      "name": "Left arm",
+      "group": "Arms",
+      "kind": "box",
+      "dimensions": {
+        "width": 152,
+        "height": 558,
+        "depth": 965
+      },
+      "transform": {
+        "position": {
+          "x": -1029,
+          "y": 381,
+          "z": 0
+        }
+      },
+      "materialId": "upholstery-cognac",
+      "estimated": true
+    },
+    {
+      "id": "arm-2",
+      "name": "Right arm",
+      "group": "Arms",
+      "kind": "box",
+      "dimensions": {
+        "width": 152,
+        "height": 558,
+        "depth": 965
+      },
+      "transform": {
+        "position": {
+          "x": 1029,
+          "y": 381,
+          "z": 0
+        }
+      },
+      "materialId": "upholstery-cognac",
+      "estimated": true
+    },
+    {
+      "id": "back",
+      "name": "Back",
+      "group": "Back",
+      "kind": "box",
+      "dimensions": {
+        "width": 1906,
+        "height": 431,
+        "depth": 229
+      },
+      "transform": {
+        "position": {
+          "x": 0,
+          "y": 597.5,
+          "z": -368
+        }
+      },
+      "materialId": "upholstery-cognac",
+      "estimated": true
+    },
+    {
+      "id": "seat-cushion",
+      "name": "Seat cushion 1",
+      "group": "Seat",
+      "kind": "box",
+      "dimensions": {
+        "width": 635.3,
+        "height": 75,
+        "depth": 736
+      },
+      "transform": {
+        "position": {
+          "x": -635.3,
+          "y": 419.5,
+          "z": 114.5
+        }
+      },
+      "materialId": "upholstery-cognac",
+      "bind": {
+        "dimensions.height": "cushionThickness",
+        "transform.position.y": "seatHeight - cushionThickness / 2"
+      },
+      "estimated": true
+    },
+    {
+      "id": "seat-cushion-2",
+      "name": "Seat cushion 2",
+      "group": "Seat",
+      "kind": "box",
+      "dimensions": {
+        "width": 635.3,
+        "height": 75,
+        "depth": 736
+      },
+      "transform": {
+        "position": {
+          "x": 0,
+          "y": 419.5,
+          "z": 114.5
+        }
+      },
+      "materialId": "upholstery-cognac",
+      "estimated": true
+    },
+    {
+      "id": "seat-cushion-3",
+      "name": "Seat cushion 3",
+      "group": "Seat",
+      "kind": "box",
+      "dimensions": {
+        "width": 635.3,
+        "height": 75,
+        "depth": 736
+      },
+      "transform": {
+        "position": {
+          "x": 635.3,
+          "y": 419.5,
+          "z": 114.5
+        }
+      },
+      "materialId": "upholstery-cognac",
+      "estimated": true
+    }
+  ],
+  "constraints": [
+    {
+      "type": "symmetric",
+      "parts": [
+        "leg-fl",
+        "leg-fr",
+        "leg-rl",
+        "leg-rr"
+      ],
+      "text": "Legs are symmetric about the centre lines (x = 0, z = 0)."
+    }
+  ]
+}

@@ -1,0 +1,134 @@
+# Maker CAD
+
+A browser CAD tool: a sketch + extrude editor, a viewer and editor for furniture pieces handed over as parametric parts
+(the `maker-cad.import` format), and a fabrication exporter (STEP, STL, DXF, and one zip for a laser-cutting shop such as
+SendCutSend). Vite + TypeScript + three.js, with manifold-3d for booleans and replicad / OpenCascade for the optional B-rep
+kernel. Everything runs in the browser; there is no server component beyond the Vite dev server. Not affiliated with any
+furniture brand.
+
+## Run
+
+```bash
+npm install
+npm run dev        # http://localhost:5173
+npm run build      # tsc + vite build into dist/
+```
+
+`npm install` also installs the dev-only test dependencies (headless-gl, jsdom, occt-import-js ...). Developed on Node 20 (the version this was last run with).
+
+## Folder map
+
+| Path | What is in it |
+|---|---|
+| `src/` | the app. `main.ts` boots it; `extrudeView.ts` is the three.js viewport; `sketch*`, `bodies.ts`, `csg*.ts` are the sketcher and booleans; `importFormat/` reads `maker-cad.import`; `fab/` is the fabrication export; `render/` is materials and the realistic / photoreal paths; `kernel/` is the OpenCascade worker; `recliner*.ts`, `mechanism.ts`, `linkage.ts` are the Mission recliner |
+| `docs/` | `import-format.md` (the file contract), `ARCHITECTURE.md`, `CHANGELOG.md`, roadmap and audits, `hashes/` (protected-file lists) |
+| `scripts/` | tests (`test-*`, `ui-*`), exporters (`export-fab.ts`, `export-samples.ts`), `snap.mts`, `check-protected.sh`, `audit-upload.sh`, `make-upload-branch.sh`; `scripts/lib/` the headless-gl and jsdom harness; `scripts/fixtures/` test inputs (including `design-json/`) |
+| `public/` | served as is: `examples/` (importable pieces), `hdri/` (image-based lighting) |
+| `media/` | the recliner's published outputs (fab packages, STL, DXF, stills); hash-locked, see below |
+| `tools/` | offline generators (design notes, renders, Blender photoreal script in `tools/blender/`) |
+| `spikes/brep/` | the OpenCascade kernel spike |
+
+## Sketcher and exports
+
+
+- Line / Rectangle / Circle. Drag, or click then type: **line** = length ⇥ angle, **rect** = W ⇥ H, **circle** = Ø ⇥ r. Enter commits, Esc cancels. Lines chain until Esc. Fields accept `120`, `2in`, `3/4"`, `5cm`, `300/2`.
+- Snap to an adaptive grid (scale bar bottom-right) and to endpoints. Middle/right/Alt-drag pans, the wheel zooms, **Fit** (F) frames the sketch.
+- Properties panel for the selection: line X1/Y1/X2/Y2/Length/Angle, rect X/Y/W/H, circle centre/Ø, plus extrude depth. Every edit is one undo step.
+- Line constraints: **H**, **V**, **Lock length**.
+- **Depth** box + **Extrude** (closed rect → box, circle → cylinder). Edit depth afterwards in the panel.
+- **Units** mm / in (display and entry only; geometry is stored in mm).
+- **Export STL**: binary, mm, Z up. Covers the extruded solids, plus the recliner at its current pose when shown.
+- **Export DXF**: R12 (LINE / CIRCLE / closed POLYLINE) or R2000 (LWPOLYLINE), mm, `$INSUNITS 4`.
+- **Sample** adds a 300 × 200 board sketch.
+- **Holes and cuts** (manifold-3d CSG): closed rects/circles fully inside an extruded profile become through-holes. The **New body / Cut** choice next to Extrude makes a Cut prism (typed depth, from the top face) that subtracts from every body it overlaps. STL, STEP and fab exports all use the boolean result.
+- **New / Open / Save**: projects save as versioned `*.makercad.json` (shapes, constraints, solids with op/depth/material, units, depth box, op choice, recliner on/off and lever). Open is one undo step. The document autosaves to localStorage and is restored on reload.
+- **Export STEP**: AP214 ASCII, faceted B-rep (one `MANIFOLD_SOLID_BREP` per connected shell, coplanar triangles merged into polygonal planar faces). Opens in FreeCAD/Fusion/SolidWorks as solids, but curved faces are facets (cylinders are 48-gons), not true analytic surfaces.
+- **Fabrication export**: one zip with `metal/` (DXF + STEP + STL per flat part, filename `name_material_T.Tmm_qtyN.dxf`, single closed outline + hole circles on layer CUT, R12, mm), `wood/` (largest-face DXF + STEP + STL), `hardware/`, `upholstery/`, `manifest.csv` and `README.txt`. Identical parts are grouped (rigid motion + mirror). Works on any sketch; includes the recliner when shown. Set each solid's material in the properties panel.
+
+## Import a piece from Thomas Custom Furniture
+
+Open `http://127.0.0.1:5173/?import=<absolute url>` (files on :3000 at `/exports/cad/*.json`), use **Import**, drop a `.json` on the window, or `postMessage({type:'maker-cad.import', payload})` from the site. Spec: [`docs/import-format.md`](docs/import-format.md). The site's interim `tcf-cad-neutral-0.x` format is accepted through a built-in adapter.
+
+## The `maker-cad.import` format and Bench's `tcf.design`
+
+A piece arrives as JSON: millimetres, +Y up, +Z to the front, each part positioned by its centre, with materials, parameters,
+joinery and (from 1.1) parametric profile shapes. The full contract is [`docs/import-format.md`](docs/import-format.md), with
+a JSON Schema in `docs/import-format.schema.json`. Ways in: `http://127.0.0.1:5173/?import=<absolute url>` (direct fetch, then
+the dev server's loopback proxy `/__import`), the **Import** button, dropping a `.json` on the window, or
+`postMessage({type:'maker-cad.import', payload})` from an allowlisted opener. The older `tcf-cad-neutral-0.x` interim format is
+read through a built-in adapter (`src/importFormat/bench.ts`).
+
+Bench (the furniture site) writes `tcf.design` 2.x, a strict superset of the import format: extra blocks (cut list, BOM, accents,
+precision, suppliers, per-part tags such as `tenonEndOf`) sit under a `tcf` extension that 1.x readers ignore. All wire names for
+those blocks live in `src/importFormat/extensions.ts` (reader) and `tcfWrite.ts` (what Maker CAD writes back after an edit: a new
+revision, updated cut list and dimensions). See "Extension blocks" in the format doc.
+
+## STEP, DXF and the SendCutSend flow
+
+- **STEP** (`src/step.ts`): AP214 ASCII, one faceted `MANIFOLD_SOLID_BREP` per body, coplanar triangles merged into planar faces.
+- **DXF**: the sketch (`src/dxf.ts`, R12 or R2000) and flat parts (`src/fab/dxf.ts`).
+- **Fabrication zip** (`src/fab/`, the Fabrication export button, or `scripts/export-fab.ts`): one DXF per flat metal part, sized to
+  the stock thickness it was designed for (the sheet-metal presets in `src/sheetmetal/rules.ts` carry SendCutSend's A36 .250" / .313"
+  and other stock), plus STEP and STL per part; wood, hardware and upholstery folders; `manifest.csv` (the parts list: material,
+  thickness, quantity, notes, supplier / stock for metal); the cut list for imported pieces (cut lengths follow parameter edits,
+  `cutListOf`); a shop README; all in one zip. Identical parts are grouped. `media/sendcutsend/` and `media/fab/` are the recliner's
+  published package. No prices are quoted: the SendCutSend uploader gives the instant quote.
+
+## How the renderer works
+
+The viewport is a three.js scene (`src/extrudeView.ts`, `src/parts3d.ts`). Each imported part becomes a mesh with the material of its
+JSON slot, chosen by `src/render/importLooks.ts` (the part's own hint, then keyword rules over catalog id, species, finish) from the
+shared appearance library (`src/render/materials.ts`, built into three.js physical materials by `threeMaterials.ts`; the same table
+feeds the Blender script for photoreal renders). The camera's near and far clip planes follow the scene on every render
+(`src/clipPlanes.ts`, `src/sceneClip.ts`, called from `ExtrudeView.syncClip`), so thin parts do not z-fight and close-ups are not cut.
+Parts let flush into a bigger part (inlays) are drawn with a polygon offset (`flushInlays`, `src/importFormat/shape.ts`); parts buried
+inside another solid (leg end blocks in a copper sleeve) draw only their exposed faces (`src/innerParts.ts`, `src/buriedEdges.ts`).
+Details are in [`docs/ARCHITECTURE.md`](docs/ARCHITECTURE.md).
+
+The tests draw the real view in node: `scripts/lib/glView.ts` runs `ExtrudeView` under jsdom with a headless-gl (`gl` package, ANGLE)
+context, renders ID-colour passes into a 24-bit depth target and compares them with an exact reference. `GL_BACKEND=swiftshader` uses
+SwiftShader's CPU rasteriser taken from an installed Chrome / Chromium (as a library, no browser is started).
+
+## Tests
+
+```bash
+npm test                # the whole suite: unit, import, export, jsdom UI and headless-gl view tests (about 4 minutes)
+npx tsc --noEmit        # type check
+npm run check:protected # the hash lock below
+sh scripts/audit-upload.sh   # what would go to GitHub: size, secrets, session ids
+npm run snap -- --import <file> --view iso --name foo   # the snap loop
+```
+
+**The snap loop**: with `npm run dev` running, open `http://127.0.0.1:5173/?snap=1` in a browser. `npm run snap` then asks that tab for a
+real-GPU snapshot of an imported file at a view / focus / zoom / orbit and saves it in `media-dev/snaps/` (git-ignored; loopback only).
+
+**Protected files**: the Rev 7 recliner sources, `media/` and the fab zips are hash-locked (`docs/hashes/rev7-protected.sha256`,
+343 files; `npm run check:protected`). Two of them, `media/import-sample.json` and `media/import-live-table.json`, had a real customer
+session id in a `source` path. The public copy on the `upload-clean` branch carries them with that id replaced by `qa-sofa`;
+`docs/hashes/rev7-scrubbed.sha256` pins those two scrubbed files, and `scripts/check-protected.sh` accepts exactly the locked or the
+scrubbed hash for them and nothing else (and refuses a scrubbed copy that still holds a UUID). Every other file must match its lock.
+
+## Scripts
+
+- `npm run export:fab` regenerates the recliner fab package under `media/` (a hash-locked folder: do not run it casually).
+  `npx tsx scripts/fab-preview.ts` plots every recliner flat DXF (parsed back) to `media/fab-preview.png`.
+- `npx tsx scripts/render-import.mts` writes a still of an imported piece to `media/import-sample.png`.
+- `npm run dim:audit` compares the drawn geometry with the JSON dimensions.
+- `npm run check`, `export:samples` and `render*` regenerate `media/`; run them only when you mean to.
+- `sh scripts/make-upload-branch.sh` builds the single-commit `upload-clean` branch (never pushes).
+
+## Mission recliner (parked)
+
+This is the original demo model and is parked: no new work, its sources and published files are hash-locked. The 3D view opens on a Mission / Morris chair. **Back** buttons put the rod in one of the 4 notches (15/24/33/42°, ←/→). The **Footrest** slider goes from stowed to level (↑/↓). **Recliner** shows or hides it, and that also controls whether it goes into the STL. The geometry lives in `src/recliner.ts`. Design notes, cut list and hardware list are in `media/`.
+
+```bash
+npm run check           # recliner kinematics + all-pairs clearance, export:samples, npm test
+npm run export:samples  # media/sample-sketch.dxf, media/recliner.stl, recliner CSVs
+npm test                # sketch unit tests, STL/DXF validation (dxf-parser), jsdom UI smoke test
+npm run render          # headless-gl stills/orbit video + DXF plot (needs `gl` in /tmp/render-deps)
+```
+
+## License
+
+Copyright (c) Seth Thomas. All rights reserved. No licence is granted to use, copy, modify or distribute this code or its media
+without written permission.

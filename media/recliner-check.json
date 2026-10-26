@@ -1,0 +1,416 @@
+{
+  "generatedBy": "scripts/check-recliner.ts",
+  "steps": 200,
+  "poses": 201,
+  "pairTests": 20148642,
+  "allowedContacts": 919,
+  "allowedUsed": 919,
+  "allowedByReason": {
+    "one piece (back-arm-r)": 9,
+    "one piece (back-arm-l)": 9,
+    "one piece (back-pivot-plate-r)": 2,
+    "one piece (back-pivot-plate-l)": 2,
+    "one piece (torque-tube)": 2,
+    "one piece (lever)": 2,
+    "one piece (lock-sector)": 150,
+    "one piece (lock-pawl)": 2,
+    "one piece (lock-bracket)": 5,
+    "one piece (lock-shield)": 64,
+    "one piece (gas-arm)": 2,
+    "one piece (gas-anchor)": 2,
+    "one piece (gas-body)": 2,
+    "one piece (gas-rod)": 1,
+    "one piece (crank-r)": 6,
+    "one piece (crank-l)": 6,
+    "one piece (drive-r)": 2,
+    "one piece (drive-l)": 2,
+    "one piece (swing-s-r)": 21,
+    "one piece (swing-s-l)": 21,
+    "one piece (swing-r-r)": 2,
+    "one piece (swing-r-l)": 2,
+    "one piece (coupler-r)": 9,
+    "one piece (coupler-l)": 9,
+    "one piece (fold-r)": 2,
+    "one piece (fold-l)": 2,
+    "one piece (board-bracket-r)": 11,
+    "one piece (board-bracket-l)": 11,
+    "one piece (back-link-r)": 2,
+    "one piece (back-link-l)": 2,
+    "one piece (pin-g1-r)": 1,
+    "one piece (pin-g1-l)": 1,
+    "one piece (pin-g2-r)": 1,
+    "one piece (pin-g2-l)": 1,
+    "one piece (pin-n-r)": 1,
+    "one piece (pin-n-l)": 1,
+    "one piece (pin-v-r)": 1,
+    "one piece (pin-v-l)": 1,
+    "one piece (pin-q-r)": 1,
+    "one piece (pin-q-l)": 1,
+    "one piece (pin-k-r)": 2,
+    "one piece (pin-k-l)": 2,
+    "one piece (pin-p-r)": 3,
+    "one piece (pin-p-l)": 3,
+    "through-tenon in post mortise": 12,
+    "peg at end rail": 4,
+    "side rail tenon into post": 4,
+    "stretcher tenon into post": 4,
+    "arm seated on post tenon": 4,
+    "end rail tenon into post": 4,
+    "end stretcher tenon": 4,
+    "cleat glued + screwed to side rail inner face": 2,
+    "oak spacer block glued + through-bolted to the deep side rail": 2,
+    "side plate through-bolted to the oak spacer block (load path into the rail)": 2,
+    "cross-shaft passes through a clearance bore in the spacer block": 2,
+    "seat cleat butts the rear end of the spacer block (glued)": 2,
+    "seat board screwed down onto the spacer block top": 2,
+    "G1 bolt head recessed in a counterbore in the spacer block behind the plate": 2,
+    "G2 bolt head recessed in a counterbore in the spacer block behind the plate": 2,
+    "seat board rests on cleat": 2,
+    "back pivot shoulder bolt end in a bronze bushing in the stile": 2,
+    "back pivot shoulder bolt through the steel back-bracket eye": 6,
+    "thrust washer between back bracket and pivot plate": 8,
+    "steel back bracket bolted to the stile outer face (3 × M8 countersunk)": 8,
+    "back pivot shoulder bolt clamped in the fixed pivot plate": 2,
+    "bolt head bears on the pivot plate": 2,
+    "stand-offs bear on / through-bolted to the rear post": 4,
+    "nut + washer on the rear post outer face": 4,
+    "one bolt": 2,
+    "washer on the shoulder bolt": 2,
+    "back mortise & tenon": 4,
+    "corbel glued under arm": 2,
+    "corbel glued/screwed to rear post": 4,
+    "stepped corbel laminations glued": 2,
+    "crank welded to torque tube": 6,
+    "shaft runs in bronze bushing in side plate": 2,
+    "footrest bracket bolted to board edge": 10,
+    "shaft through flanged bushing in right side rail": 1,
+    "lever keyed + nutted on shaft": 2,
+    "oak knob on lever tip stud": 2,
+    "sector welded to the lever hub": 26,
+    "sector keyed on the shaft": 13,
+    "pawl tip rides on / seats in the ratchet teeth": 65,
+    "pawl turns on its Ø10 shoulder bolt": 2,
+    "torsion spring leg bears on the pawl": 2,
+    "follower pin pressed into the pawl": 2,
+    "shield turns on a bronze bush on the shaft end": 1,
+    "shaft shoulder 0.5 mm proud of the shield face (nut clamps the shaft, shield turns free)": 1,
+    "thrust washer under the shaft nut": 1,
+    "drive pin runs in the shield slot and drags it at each slot end": 22,
+    "follower pin rides on the shield cam when held off": 4,
+    "pawl bracket: welded plate, bolted on two stand-offs, holds the pawl pivot": 21,
+    "into a threaded insert / onto the rail outer face": 5,
+    "bolt through its stand-off tube": 2,
+    "bolt head": 3,
+    "torsion spring coiled on the pivot bolt": 1,
+    "drive pin pressed into the lever bar": 1,
+    "shaft end nut": 1,
+    "turned M16 end of the cross-shaft": 1,
+    "drawbore peg through the post": 8,
+    "housing tube welded into the right side plate": 1,
+    "housing passes through a Ø36 bore": 2,
+    "shaft runs in two bronze bushings inside the housing": 1,
+    "spring arm welded to the torque tube": 2,
+    "pin A through the arm clevis": 4,
+    "pin A through the rod eye": 1,
+    "anchor base plate screwed to the apron rear face": 1,
+    "pin B through the anchor clevis": 2,
+    "pin B through the body eye": 1,
+    "gas spring rod telescopes in its body": 1,
+    "pivot G1: bolt/sleeve bears in its eye (washer stack)": 20,
+    "pivot G2: bolt/sleeve bears in its eye (washer stack)": 12,
+    "pivot N: bolt/sleeve bears in its eye (washer stack)": 16,
+    "pivot J: bolt/sleeve bears in its eye (washer stack)": 10,
+    "pivot E1: bolt/sleeve bears in its eye (washer stack)": 14,
+    "pivot V: bolt/sleeve bears in its eye (washer stack)": 24,
+    "pivot F: bolt/sleeve bears in its eye (washer stack)": 10,
+    "pivot Q: bolt/sleeve bears in its eye (washer stack)": 28,
+    "pivot W: bolt/sleeve bears in its eye (washer stack)": 10,
+    "pivot K: bolt/sleeve bears in its eye (washer stack)": 20,
+    "pivot P: bolt/sleeve bears in its eye (washer stack)": 24,
+    "cushion rests on seat board": 1,
+    "seat board rests on apron": 1,
+    "shaft passes through the crank hub inside the tube": 6,
+    "slat tenon into bottom rail": 5,
+    "slat tenon into top rail": 5,
+    "back cushion against rail": 1,
+    "pad on footrest board": 1
+  },
+  "minClearanceMm": 3,
+  "minPair": "back-arm-r ↔ back-pivot-plate-r @ lever 0.00°",
+  "pairsAtMin": 138,
+  "minInPlaneMovingMm": 3.05,
+  "minInPlanePair": "lock-sector-tooth-21 ↔ lock-pawl @ lever 49.91°",
+  "lock": {
+    "kind": "auto-ratchet (pawl + lost-motion shield)",
+    "state": {
+      "outEngagedTo": 52.75,
+      "heldOffBackTo": 4.3964,
+      "blockedAt": 23.9982
+    },
+    "stations": [
+      0,
+      12,
+      24,
+      36,
+      48
+    ],
+    "service": {
+      "T": 262.99,
+      "F": 2191.59
+    },
+    "abuse": {
+      "T": 657.48,
+      "F": 5478.97
+    },
+    "fosService": {
+      "toothBearing": 6.35,
+      "toothShear": 12.78,
+      "toothBend": 11.15,
+      "pawlCompression": 14.51,
+      "pinShear": 36.13,
+      "pinBend": 7.86,
+      "pinBearing": 9.07,
+      "tipHertz": 3.74,
+      "railEmbed": 5.05
+    },
+    "fosAbuse": {
+      "toothBearing": 2.54,
+      "toothShear": 5.11,
+      "toothBend": 4.46,
+      "pawlCompression": 5.8,
+      "pinShear": 14.45,
+      "pinBend": 3.14,
+      "pinBearing": 3.63,
+      "tipHertz": 2.37,
+      "railEmbed": 2.02
+    }
+  },
+  "pins": [
+    {
+      "joint": "G1",
+      "d": 12,
+      "gap": 12.36,
+      "bendA": 374.02,
+      "bearA": 44.5,
+      "ok": true
+    },
+    {
+      "joint": "G2",
+      "d": 10,
+      "gap": 12.36,
+      "bendA": 242.07,
+      "bearA": 20,
+      "ok": true
+    },
+    {
+      "joint": "N",
+      "d": 16,
+      "gap": 12.37,
+      "bendA": 201.14,
+      "bearA": 42.53,
+      "ok": true
+    },
+    {
+      "joint": "J",
+      "d": 10,
+      "gap": 3.01,
+      "bendA": 411.93,
+      "bearA": 68.04,
+      "ok": true
+    },
+    {
+      "joint": "E1",
+      "d": 12,
+      "gap": 3.01,
+      "bendA": 378.87,
+      "bearA": 90.12,
+      "ok": true
+    },
+    {
+      "joint": "V",
+      "d": 16,
+      "gap": 12.37,
+      "bendA": 308.67,
+      "bearA": 65.26,
+      "ok": true
+    },
+    {
+      "joint": "F",
+      "d": 10,
+      "gap": 3.01,
+      "bendA": 121.1,
+      "bearA": 20,
+      "ok": true
+    },
+    {
+      "joint": "Q",
+      "d": 16,
+      "gap": 12.37,
+      "bendA": 329.31,
+      "bearA": 69.62,
+      "ok": true
+    },
+    {
+      "joint": "W",
+      "d": 12,
+      "gap": 3.01,
+      "bendA": 365.83,
+      "bearA": 87.01,
+      "ok": true
+    },
+    {
+      "joint": "K",
+      "d": 10,
+      "gap": 3.01,
+      "bendA": 136.96,
+      "bearA": 22.62,
+      "ok": true
+    },
+    {
+      "joint": "P",
+      "d": 12,
+      "gap": 0,
+      "bendA": 53.77,
+      "bearA": 18.85,
+      "ok": true
+    }
+  ],
+  "spring": {
+    "F1": 450,
+    "minReturnNm": 10.27,
+    "at": 0,
+    "Lmin": 128.58,
+    "Lmax": 194.57
+  },
+  "lever": {
+    "anyMm": 3.5,
+    "anyPair": "lever ↔ lock-shield-hub @ lever 0.00°",
+    "oakMm": 11,
+    "oakPair": "lever ↔ seat-rail-side-r @ lever 0.00°",
+    "knobMm": 35,
+    "knobPair": "lever-knob ↔ arm-r @ lever 14.95°",
+    "leverLen": 230,
+    "rules": {
+      "any": 3,
+      "oak": 10,
+      "knob": 30
+    }
+  },
+  "legs": {
+    "front-post-r": {
+      "min3d": 29.75,
+      "min3dPart": "plate-r",
+      "min3dAt": "lever 0.00°",
+      "xGap": 38.82,
+      "xGapPart": "drive-eye-j-r",
+      "xGapAt": "lever 42.30°",
+      "nearestInboard": 12,
+      "nearestInboardPart": "pin-back-head-r"
+    },
+    "front-post-l": {
+      "min3d": 29.75,
+      "min3dPart": "plate-l",
+      "min3dAt": "lever 0.00°",
+      "xGap": 38.82,
+      "xGapPart": "drive-eye-j-l",
+      "xGapAt": "lever 42.30°",
+      "nearestInboard": 12,
+      "nearestInboardPart": "pin-back-head-l"
+    },
+    "rear-post-r": {
+      "min3d": 12,
+      "min3dPart": "pin-back-head-r",
+      "min3dAt": "lever 0.00°",
+      "xGap": 12,
+      "xGapPart": "pin-back-head-r",
+      "xGapAt": "lever 0.00°",
+      "nearestInboard": 12,
+      "nearestInboardPart": "pin-back-head-r"
+    },
+    "rear-post-l": {
+      "min3d": 12,
+      "min3dPart": "pin-back-head-l",
+      "min3dAt": "lever 0.00°",
+      "xGap": 12,
+      "xGapPart": "pin-back-head-l",
+      "xGapAt": "lever 0.00°",
+      "nearestInboard": 12,
+      "nearestInboardPart": "pin-back-head-l"
+    }
+  },
+  "legExempt": {
+    "back-standoff-0-r|rear-post-r": "fixed stand-off of the back pivot plate, through-bolted to the rear post (designed joint, does not move)",
+    "back-standoff-nut-0-r|rear-post-r": "M10 nut + washer of the stand-off bolt on the rear post outer face (designed joint, does not move)",
+    "back-standoff-1-r|rear-post-r": "fixed stand-off of the back pivot plate, through-bolted to the rear post (designed joint, does not move)",
+    "back-standoff-nut-1-r|rear-post-r": "M10 nut + washer of the stand-off bolt on the rear post outer face (designed joint, does not move)",
+    "back-standoff-0-l|rear-post-l": "fixed stand-off of the back pivot plate, through-bolted to the rear post (designed joint, does not move)",
+    "back-standoff-nut-0-l|rear-post-l": "M10 nut + washer of the stand-off bolt on the rear post outer face (designed joint, does not move)",
+    "back-standoff-1-l|rear-post-l": "fixed stand-off of the back pivot plate, through-bolted to the rear post (designed joint, does not move)",
+    "back-standoff-nut-1-l|rear-post-l": "M10 nut + washer of the stand-off bolt on the rear post outer face (designed joint, does not move)"
+  },
+  "upright": {
+    "leverDeg": 0,
+    "backDeg": 15.01,
+    "footDeg": 90
+  },
+  "mid": {
+    "leverDeg": 28.2,
+    "backDeg": 27.9,
+    "footDeg": 52.07
+  },
+  "full": {
+    "leverDeg": 56.4,
+    "backDeg": 42.49,
+    "footDeg": 0
+  },
+  "badVariants": [
+    {
+      "name": "footrest pivots moved 40 mm along the board (stowed board 40 mm higher)",
+      "violations": 434,
+      "clearanceViolations": 432,
+      "error": ""
+    },
+    {
+      "name": "footrest ground pivot G1 raised 40 mm",
+      "violations": 0,
+      "clearanceViolations": 0,
+      "error": "footrest ground pivot G1 raised 40 mm: mechanism did not assemble at φ = 0"
+    },
+    {
+      "name": "rev 5 steel X layout (L1 4 mm inboard of the front posts)",
+      "violations": 2240,
+      "clearanceViolations": 632,
+      "error": ""
+    },
+    {
+      "name": "rev 5.1 lever length 260 mm (knob 5 mm under the arm)",
+      "violations": 291,
+      "clearanceViolations": 291,
+      "error": ""
+    },
+    {
+      "name": "all pivot pins Ø10 (rev 5.1 pin sizes)",
+      "violations": 200,
+      "clearanceViolations": 200,
+      "error": ""
+    },
+    {
+      "name": "gas spring 200 N instead of 450 N",
+      "violations": 1,
+      "clearanceViolations": 1,
+      "error": ""
+    },
+    {
+      "name": "lock shield lost motion 3° instead of 8° (cam never gets under the pawl)",
+      "violations": 3,
+      "clearanceViolations": 3,
+      "error": ""
+    },
+    {
+      "name": "ratchet teeth 2 mm deep (rim 118 instead of 124)",
+      "violations": 6,
+      "clearanceViolations": 2,
+      "error": ""
+    }
+  ]
+}

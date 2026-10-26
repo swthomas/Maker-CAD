@@ -1,0 +1,350 @@
+{
+  "format": "maker-cad.import",
+  "formatVersion": "1.0",
+  "units": "mm",
+  "axes": "x-right,y-up,z-front",
+  "piece": {
+    "id": "qa-sofa-v1",
+    "title": "Hickory bed · Mid-century modern",
+    "category": "bed",
+    "source": {
+      "app": "tcf-design-studio",
+      "url": "http://localhost:3000/exports/cad/qa-sofa.json",
+      "sessionId": "qa-sofa",
+      "version": "v1",
+      "exportedAt": "2026-10-12T05:00:00.000Z"
+    },
+    "brief": "Piece: bed · Form: straight lines / rectilinear · Style: mid-century modern · Material mode: multi-media — hardwood primary with secondary paneling · Wood: hickory · Fume: no ammonia fuming · Stain: clear, no stain · Wood finish: hardwax oil, natural (matte–satin) · Secondary: ThinSlabz thin natural stone (~8 mm) · Stone family: quartzite · Stone: dark quartzite · Stone finish: honed · Bookmatch: none · Backlight: no backlight · Hardware finish: hand-rubbed · Material: wood with an accent material · Size: king 76x80 · Special construction: none · Accent level: accent",
+    "imageUrls": [
+      "http://localhost:3000/concepts/c-table-oak-stone.jpg"
+    ],
+    "estimated": true,
+    "notes": [
+      "ThinSlabz thin natural stone (~8 mm) accent: headboard center panel (inset panel framed by deep rails). Rails framing stone are 4 in deep.",
+      "Estimated from the interview answers and size option, not measured from the render. Check every dimension before cutting.",
+      "Exported by TCF Design Studio (tcf-cad-neutral-0.1 → maker-cad.import 1.0)."
+    ]
+  },
+  "overall": {
+    "width": 2044,
+    "height": 1270,
+    "depth": 2184
+  },
+  "materials": [
+    {
+      "id": "wood-hickory",
+      "name": "Hickory",
+      "kind": "wood",
+      "species": "Hickory (Carya spp.)",
+      "finish": "Hardwax oil, natural (matte–satin)",
+      "color": "#b9905f"
+    },
+    {
+      "id": "stone-quartzite-dark",
+      "name": "Dark quartzite",
+      "kind": "stone",
+      "color": "#4a4846"
+    }
+  ],
+  "parameters": {
+    "width": {
+      "value": 2044,
+      "unit": "mm",
+      "label": "Overall width",
+      "description": "Estimated from the size option"
+    },
+    "depth": {
+      "value": 2184,
+      "unit": "mm",
+      "label": "Overall depth"
+    },
+    "height": {
+      "value": 1270,
+      "unit": "mm",
+      "label": "Overall height"
+    },
+    "seatHeight": {
+      "value": 356,
+      "unit": "mm",
+      "label": "Rail top height",
+      "description": "Floor to the top of the side rails"
+    },
+    "legSection": {
+      "value": 76,
+      "unit": "mm",
+      "label": "Leg section",
+      "description": "Square side or round diameter"
+    }
+  },
+  "parts": [
+    {
+      "id": "leg-fl",
+      "name": "Foot left post",
+      "group": "Legs",
+      "kind": "cylinder",
+      "dimensions": {
+        "diameter": 76,
+        "length": 406,
+        "axis": "y"
+      },
+      "transform": {
+        "position": {
+          "x": -984,
+          "y": 203,
+          "z": 1054
+        }
+      },
+      "materialId": "wood-hickory",
+      "grain": "y",
+      "bind": {
+        "dimensions.diameter": "legSection"
+      },
+      "estimated": true,
+      "editable": [
+        "dimensions.diameter"
+      ]
+    },
+    {
+      "id": "leg-fr",
+      "name": "Foot right post",
+      "group": "Legs",
+      "kind": "cylinder",
+      "dimensions": {
+        "diameter": 76,
+        "length": 406,
+        "axis": "y"
+      },
+      "transform": {
+        "position": {
+          "x": 984,
+          "y": 203,
+          "z": 1054
+        }
+      },
+      "materialId": "wood-hickory",
+      "grain": "y",
+      "bind": {
+        "dimensions.diameter": "legSection"
+      },
+      "estimated": true,
+      "editable": [
+        "dimensions.diameter"
+      ]
+    },
+    {
+      "id": "leg-rl",
+      "name": "Head left post",
+      "group": "Legs",
+      "kind": "cylinder",
+      "dimensions": {
+        "diameter": 76,
+        "length": 1270,
+        "axis": "y"
+      },
+      "transform": {
+        "position": {
+          "x": -984,
+          "y": 635,
+          "z": -1054
+        }
+      },
+      "materialId": "wood-hickory",
+      "grain": "y",
+      "bind": {
+        "dimensions.diameter": "legSection"
+      },
+      "estimated": true,
+      "editable": [
+        "dimensions.diameter"
+      ]
+    },
+    {
+      "id": "leg-rr",
+      "name": "Head right post",
+      "group": "Legs",
+      "kind": "cylinder",
+      "dimensions": {
+        "diameter": 76,
+        "length": 1270,
+        "axis": "y"
+      },
+      "transform": {
+        "position": {
+          "x": 984,
+          "y": 635,
+          "z": -1054
+        }
+      },
+      "materialId": "wood-hickory",
+      "grain": "y",
+      "bind": {
+        "dimensions.diameter": "legSection"
+      },
+      "estimated": true,
+      "editable": [
+        "dimensions.diameter"
+      ]
+    },
+    {
+      "id": "headboard-rail-bottom",
+      "name": "Headboard bottom rail",
+      "group": "Headboard",
+      "kind": "box",
+      "dimensions": {
+        "width": 1892,
+        "height": 102,
+        "depth": 38
+      },
+      "transform": {
+        "position": {
+          "x": 0,
+          "y": 254,
+          "z": -1054
+        }
+      },
+      "materialId": "wood-hickory",
+      "grain": "x",
+      "estimated": true
+    },
+    {
+      "id": "headboard-rail-top",
+      "name": "Headboard top rail",
+      "group": "Headboard",
+      "kind": "box",
+      "dimensions": {
+        "width": 1892,
+        "height": 102,
+        "depth": 38
+      },
+      "transform": {
+        "position": {
+          "x": 0,
+          "y": 1168,
+          "z": -1054
+        }
+      },
+      "materialId": "wood-hickory",
+      "grain": "x",
+      "estimated": true
+    },
+    {
+      "id": "headboard",
+      "name": "Headboard center panel",
+      "group": "Headboard",
+      "kind": "box",
+      "dimensions": {
+        "width": 1892,
+        "height": 812,
+        "depth": 25
+      },
+      "transform": {
+        "position": {
+          "x": 0,
+          "y": 711,
+          "z": -1054
+        }
+      },
+      "materialId": "wood-hickory",
+      "grain": "x",
+      "estimated": true,
+      "notes": [
+        "Accent: Dark quartzite (inset panel framed by deep rails)"
+      ]
+    },
+    {
+      "id": "footboard",
+      "name": "Footboard panel",
+      "group": "Footboard",
+      "kind": "box",
+      "dimensions": {
+        "width": 1892,
+        "height": 178,
+        "depth": 25
+      },
+      "transform": {
+        "position": {
+          "x": 0,
+          "y": 292,
+          "z": 1054
+        }
+      },
+      "materialId": "wood-hickory",
+      "grain": "x",
+      "estimated": true
+    },
+    {
+      "id": "rail",
+      "name": "Left side rail",
+      "group": "Rails",
+      "kind": "box",
+      "dimensions": {
+        "width": 38,
+        "height": 152,
+        "depth": 2032
+      },
+      "transform": {
+        "position": {
+          "x": -984,
+          "y": 279,
+          "z": 0
+        }
+      },
+      "materialId": "wood-hickory",
+      "grain": "z",
+      "estimated": true
+    },
+    {
+      "id": "rail-2",
+      "name": "Right side rail",
+      "group": "Rails",
+      "kind": "box",
+      "dimensions": {
+        "width": 38,
+        "height": 152,
+        "depth": 2032
+      },
+      "transform": {
+        "position": {
+          "x": 984,
+          "y": 279,
+          "z": 0
+        }
+      },
+      "materialId": "wood-hickory",
+      "grain": "z",
+      "estimated": true
+    },
+    {
+      "id": "frame-deck",
+      "name": "Slat deck",
+      "group": "Frame",
+      "kind": "box",
+      "dimensions": {
+        "width": 1930,
+        "height": 25,
+        "depth": 2032
+      },
+      "transform": {
+        "position": {
+          "x": 0,
+          "y": 342.5,
+          "z": 0
+        }
+      },
+      "materialId": "wood-hickory",
+      "estimated": true
+    }
+  ],
+  "constraints": [
+    {
+      "type": "symmetric",
+      "parts": [
+        "leg-fl",
+        "leg-fr",
+        "leg-rl",
+        "leg-rr"
+      ],
+      "text": "Legs are symmetric about the centre lines (x = 0, z = 0)."
+    }
+  ]
+}

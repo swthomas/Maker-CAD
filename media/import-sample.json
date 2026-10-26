@@ -1,0 +1,18 @@
+{
+  "source": "docs/samples/qa-sofa-v1.json",
+  "title": "Mountain Curved Hickory Chair",
+  "parts": 19,
+  "bbox": {
+    "min": [
+      -279.5,
+      0,
+      -305
+    ],
+    "max": [
+      279.5,
+      762,
+      305
+    ]
+  },
+  "adaptedFrom": "tcf-cad-neutral-0.1"
+}

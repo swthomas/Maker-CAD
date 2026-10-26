@@ -1,0 +1,3198 @@
+{
+ "format": "maker-cad.import",
+ "formatVersion": "1.0",
+ "units": "mm",
+ "axes": "x-right,y-up,z-front",
+ "piece": {
+  "id": "tcf-lineup-lineup-0",
+  "title": "Lounge chair, 38 in wide — wide flat arms · straight · seat 2 in linen sand fabric",
+  "category": "chair",
+  "source": {
+   "app": "tcf-design-studio",
+   "sessionId": "lineup",
+   "version": "lineup-0-v1",
+   "exportedAt": "2026-10-17T23:30:00-06:00"
+  },
+  "brief": "Piece: lounge · Style: modern · Form: straight · Material: wood accent · Wood: white oak · Secondary: metal · Accent level: accent · Material mode: multi · Fume: no fume · Stain: clear only · Wood finish: hardwax natural · Metal texture: brushed hairline · Hardware finish: hand rubbed",
+  "imageUrls": [],
+  "estimated": true,
+  "notes": [
+   "Estimated from the interview answers and size option, not measured from the render. Check every dimension before cutting.",
+   "Exported by TCF Design Studio (tcf-design-exporter-1b, tcf.design 2.0.0)."
+  ]
+ },
+ "overall": {
+  "width": 965,
+  "height": 864,
+  "depth": 914
+ },
+ "materials": [
+  {
+   "id": "wood-primary",
+   "name": "White oak (plain-sawn)",
+   "kind": "wood",
+   "species": "Quercus alba",
+   "finish": "hardwax-oil, satin",
+   "color": "#b08d5e"
+  },
+  {
+   "id": "plywood",
+   "name": "Baltic birch plywood 18 mm",
+   "kind": "wood",
+   "species": "Betula pendula",
+   "finish": "unfinished",
+   "color": "#d8c39a"
+  },
+  {
+   "id": "upholstery",
+   "name": "Linen sand",
+   "kind": "upholstery",
+   "finish": "Fabric",
+   "color": "#cbbd9f"
+  },
+  {
+   "id": "metal-solid",
+   "name": "Copper (solid)",
+   "kind": "metal",
+   "finish": "copper_bright",
+   "color": "#c97a40"
+  }
+ ],
+ "parameters": {
+  "width": {
+   "value": 965,
+   "unit": "mm",
+   "min": 700,
+   "max": 1250,
+   "label": "Width"
+  },
+  "depth": {
+   "value": 914,
+   "unit": "mm",
+   "min": 760,
+   "max": 1200,
+   "label": "Depth"
+  },
+  "height": {
+   "value": 864,
+   "unit": "mm",
+   "min": 650,
+   "max": 1100,
+   "label": "Height"
+  },
+  "seatHeight": {
+   "value": 432,
+   "unit": "mm",
+   "min": 380,
+   "max": 520,
+   "label": "Seat height"
+  },
+  "legSection": {
+   "value": 32,
+   "unit": "mm",
+   "min": 28,
+   "max": 90,
+   "label": "Leg section"
+  },
+  "railHeight": {
+   "value": 100,
+   "unit": "mm",
+   "min": 75,
+   "max": 150,
+   "label": "Seat frame rail height"
+  },
+  "railThickness": {
+   "value": 32,
+   "unit": "mm",
+   "min": 25,
+   "max": 45,
+   "label": "Seat frame rail thickness"
+  },
+  "armWidth": {
+   "value": 150,
+   "unit": "mm",
+   "min": 80,
+   "max": 260,
+   "label": "Arm width"
+  },
+  "armHeight": {
+   "value": 620,
+   "unit": "mm",
+   "min": 480,
+   "max": 760,
+   "label": "Arm height"
+  },
+  "backThickness": {
+   "value": 180,
+   "unit": "mm",
+   "min": 100,
+   "max": 300,
+   "label": "Back thickness"
+  },
+  "cushionThickness": {
+   "value": 40,
+   "unit": "mm",
+   "min": 40,
+   "max": 180,
+   "label": "Seat cushion thickness"
+  },
+  "deckThickness": {
+   "value": 18,
+   "unit": "mm",
+   "min": 12,
+   "max": 25,
+   "label": "Seat deck thickness"
+  },
+  "legHeight": {
+   "expression": "seatHeight - cushionThickness - deckThickness - railHeight",
+   "unit": "mm",
+   "label": "Leg height"
+  },
+  "backFrameThickness": {
+   "value": 22,
+   "unit": "mm",
+   "min": 19,
+   "max": 38,
+   "label": "Outside back frame thickness"
+  },
+  "backFrameRail": {
+   "value": 64,
+   "unit": "mm",
+   "min": 45,
+   "max": 110,
+   "label": "Outside back frame rail"
+  },
+  "backPanelThickness": {
+   "value": 16,
+   "unit": "mm",
+   "min": 12,
+   "max": 25,
+   "label": "Outside back panel thickness"
+  }
+ },
+ "parts": [
+  {
+   "id": "leg-fl",
+   "name": "Leg front left",
+   "group": "Legs",
+   "kind": "box",
+   "dimensions": {
+    "width": 32,
+    "height": 274,
+    "depth": 32
+   },
+   "transform": {
+    "position": {
+     "x": -466.5,
+     "y": 137,
+     "z": 441
+    },
+    "rotation": {
+     "x": 0,
+     "y": 0,
+     "z": 0
+    }
+   },
+   "materialId": "metal-solid",
+   "edges": [
+    {
+     "type": "chamfer",
+     "size": 3,
+     "edges": "bottom"
+    },
+    {
+     "type": "roundover",
+     "radius": 2,
+     "edges": [
+      "front-left",
+      "front-right",
+      "back-left",
+      "back-right"
+     ]
+    }
+   ],
+   "bind": {
+    "dimensions.width": "legSection",
+    "dimensions.height": "legHeight",
+    "dimensions.depth": "legSection",
+    "transform.position.x": "-(width / 2 - legSection / 2)",
+    "transform.position.y": "0 + (legHeight) / 2",
+    "transform.position.z": "depth / 2 - legSection / 2"
+   },
+   "joinery": [
+    {
+     "type": "dowel",
+     "with": "frame-front",
+     "role": "male",
+     "params": {
+      "tenonLengthMm": 19,
+      "tenonThicknessMm": 11,
+      "tenonWidthMm": 20,
+      "shoulderMm": 6,
+      "diameterMm": 12,
+      "count": 2
+     },
+     "notes": "tcf joint j-leg-fl-frame-front"
+    }
+   ],
+   "estimated": true
+  },
+  {
+   "id": "leg-fr",
+   "name": "Leg front right",
+   "group": "Legs",
+   "kind": "box",
+   "dimensions": {
+    "width": 32,
+    "height": 274,
+    "depth": 32
+   },
+   "transform": {
+    "position": {
+     "x": 466.5,
+     "y": 137,
+     "z": 441
+    },
+    "rotation": {
+     "x": 0,
+     "y": 0,
+     "z": 0
+    }
+   },
+   "materialId": "metal-solid",
+   "edges": [
+    {
+     "type": "chamfer",
+     "size": 3,
+     "edges": "bottom"
+    },
+    {
+     "type": "roundover",
+     "radius": 2,
+     "edges": [
+      "front-left",
+      "front-right",
+      "back-left",
+      "back-right"
+     ]
+    }
+   ],
+   "bind": {
+    "dimensions.width": "legSection",
+    "dimensions.height": "legHeight",
+    "dimensions.depth": "legSection",
+    "transform.position.x": "width / 2 - legSection / 2",
+    "transform.position.y": "0 + (legHeight) / 2",
+    "transform.position.z": "depth / 2 - legSection / 2"
+   },
+   "joinery": [
+    {
+     "type": "dowel",
+     "with": "frame-front",
+     "role": "male",
+     "params": {
+      "tenonLengthMm": 19,
+      "tenonThicknessMm": 11,
+      "tenonWidthMm": 20,
+      "shoulderMm": 6,
+      "diameterMm": 12,
+      "count": 2
+     },
+     "notes": "tcf joint j-leg-fr-frame-front"
+    }
+   ],
+   "estimated": true
+  },
+  {
+   "id": "leg-bl",
+   "name": "Leg back left",
+   "group": "Legs",
+   "kind": "box",
+   "dimensions": {
+    "width": 32,
+    "height": 274,
+    "depth": 32
+   },
+   "transform": {
+    "position": {
+     "x": -466.5,
+     "y": 137,
+     "z": -441
+    },
+    "rotation": {
+     "x": 0,
+     "y": 0,
+     "z": 0
+    }
+   },
+   "materialId": "metal-solid",
+   "edges": [
+    {
+     "type": "chamfer",
+     "size": 3,
+     "edges": "bottom"
+    },
+    {
+     "type": "roundover",
+     "radius": 2,
+     "edges": [
+      "front-left",
+      "front-right",
+      "back-left",
+      "back-right"
+     ]
+    }
+   ],
+   "bind": {
+    "dimensions.width": "legSection",
+    "dimensions.height": "legHeight",
+    "dimensions.depth": "legSection",
+    "transform.position.x": "-(width / 2 - legSection / 2)",
+    "transform.position.y": "0 + (legHeight) / 2",
+    "transform.position.z": "-(depth / 2 - legSection / 2)"
+   },
+   "joinery": [
+    {
+     "type": "dowel",
+     "with": "frame-back",
+     "role": "male",
+     "params": {
+      "tenonLengthMm": 19,
+      "tenonThicknessMm": 11,
+      "tenonWidthMm": 20,
+      "shoulderMm": 6,
+      "diameterMm": 12,
+      "count": 2
+     },
+     "notes": "tcf joint j-leg-bl-frame-back"
+    }
+   ],
+   "estimated": true
+  },
+  {
+   "id": "leg-br",
+   "name": "Leg back right",
+   "group": "Legs",
+   "kind": "box",
+   "dimensions": {
+    "width": 32,
+    "height": 274,
+    "depth": 32
+   },
+   "transform": {
+    "position": {
+     "x": 466.5,
+     "y": 137,
+     "z": -441
+    },
+    "rotation": {
+     "x": 0,
+     "y": 0,
+     "z": 0
+    }
+   },
+   "materialId": "metal-solid",
+   "edges": [
+    {
+     "type": "chamfer",
+     "size": 3,
+     "edges": "bottom"
+    },
+    {
+     "type": "roundover",
+     "radius": 2,
+     "edges": [
+      "front-left",
+      "front-right",
+      "back-left",
+      "back-right"
+     ]
+    }
+   ],
+   "bind": {
+    "dimensions.width": "legSection",
+    "dimensions.height": "legHeight",
+    "dimensions.depth": "legSection",
+    "transform.position.x": "width / 2 - legSection / 2",
+    "transform.position.y": "0 + (legHeight) / 2",
+    "transform.position.z": "-(depth / 2 - legSection / 2)"
+   },
+   "joinery": [
+    {
+     "type": "dowel",
+     "with": "frame-back",
+     "role": "male",
+     "params": {
+      "tenonLengthMm": 19,
+      "tenonThicknessMm": 11,
+      "tenonWidthMm": 20,
+      "shoulderMm": 6,
+      "diameterMm": 12,
+      "count": 2
+     },
+     "notes": "tcf joint j-leg-br-frame-back"
+    }
+   ],
+   "estimated": true
+  },
+  {
+   "id": "frame-front",
+   "name": "Front rail",
+   "group": "Frame",
+   "kind": "box",
+   "dimensions": {
+    "width": 965,
+    "height": 100,
+    "depth": 32
+   },
+   "transform": {
+    "position": {
+     "x": 0,
+     "y": 324,
+     "z": 441
+    },
+    "rotation": {
+     "x": 0,
+     "y": 0,
+     "z": 0
+    }
+   },
+   "materialId": "wood-primary",
+   "grain": "x",
+   "edges": [
+    {
+     "type": "roundover",
+     "radius": 6,
+     "edges": [
+      "top-front",
+      "bottom-front"
+     ]
+    }
+   ],
+   "bind": {
+    "dimensions.width": "width",
+    "dimensions.height": "railHeight",
+    "dimensions.depth": "railThickness",
+    "transform.position.y": "legHeight + railHeight / 2",
+    "transform.position.z": "depth / 2 - railThickness / 2"
+   },
+   "joinery": [
+    {
+     "type": "dowel",
+     "with": "leg-fl",
+     "role": "female",
+     "params": {
+      "tenonLengthMm": 19,
+      "tenonThicknessMm": 11,
+      "tenonWidthMm": 20,
+      "shoulderMm": 6,
+      "diameterMm": 12,
+      "count": 2
+     },
+     "notes": "tcf joint j-leg-fl-frame-front"
+    },
+    {
+     "type": "dowel",
+     "with": "leg-fr",
+     "role": "female",
+     "params": {
+      "tenonLengthMm": 19,
+      "tenonThicknessMm": 11,
+      "tenonWidthMm": 20,
+      "shoulderMm": 6,
+      "diameterMm": 12,
+      "count": 2
+     },
+     "notes": "tcf joint j-leg-fr-frame-front"
+    },
+    {
+     "type": "mortise-tenon",
+     "with": "frame-left",
+     "role": "female",
+     "params": {
+      "tenonLengthMm": 19,
+      "tenonThicknessMm": 11,
+      "tenonWidthMm": 88,
+      "shoulderMm": 6
+     },
+     "notes": "tcf joint j-frame-left-frame-front"
+    },
+    {
+     "type": "mortise-tenon",
+     "with": "frame-right",
+     "role": "female",
+     "params": {
+      "tenonLengthMm": 19,
+      "tenonThicknessMm": 11,
+      "tenonWidthMm": 88,
+      "shoulderMm": 6
+     },
+     "notes": "tcf joint j-frame-right-frame-front"
+    },
+    {
+     "type": "screw",
+     "with": "seat-deck",
+     "role": "female",
+     "notes": "tcf joint j-seat-deck-frame-front"
+    },
+    {
+     "type": "bolt",
+     "with": "arm-left",
+     "role": "female",
+     "notes": "tcf joint j-arm-left-frame-front"
+    },
+    {
+     "type": "bolt",
+     "with": "arm-right",
+     "role": "female",
+     "notes": "tcf joint j-arm-right-frame-front"
+    }
+   ],
+   "estimated": true
+  },
+  {
+   "id": "frame-back",
+   "name": "Back rail",
+   "group": "Frame",
+   "kind": "box",
+   "dimensions": {
+    "width": 965,
+    "height": 100,
+    "depth": 32
+   },
+   "transform": {
+    "position": {
+     "x": 0,
+     "y": 324,
+     "z": -441
+    },
+    "rotation": {
+     "x": 0,
+     "y": 0,
+     "z": 0
+    }
+   },
+   "materialId": "wood-primary",
+   "grain": "x",
+   "bind": {
+    "dimensions.width": "width",
+    "dimensions.height": "railHeight",
+    "dimensions.depth": "railThickness",
+    "transform.position.y": "legHeight + railHeight / 2",
+    "transform.position.z": "-(depth / 2 - railThickness / 2)"
+   },
+   "joinery": [
+    {
+     "type": "dowel",
+     "with": "leg-bl",
+     "role": "female",
+     "params": {
+      "tenonLengthMm": 19,
+      "tenonThicknessMm": 11,
+      "tenonWidthMm": 20,
+      "shoulderMm": 6,
+      "diameterMm": 12,
+      "count": 2
+     },
+     "notes": "tcf joint j-leg-bl-frame-back"
+    },
+    {
+     "type": "dowel",
+     "with": "leg-br",
+     "role": "female",
+     "params": {
+      "tenonLengthMm": 19,
+      "tenonThicknessMm": 11,
+      "tenonWidthMm": 20,
+      "shoulderMm": 6,
+      "diameterMm": 12,
+      "count": 2
+     },
+     "notes": "tcf joint j-leg-br-frame-back"
+    },
+    {
+     "type": "mortise-tenon",
+     "with": "frame-left",
+     "role": "female",
+     "params": {
+      "tenonLengthMm": 19,
+      "tenonThicknessMm": 11,
+      "tenonWidthMm": 88,
+      "shoulderMm": 6
+     },
+     "notes": "tcf joint j-frame-left-frame-back"
+    },
+    {
+     "type": "mortise-tenon",
+     "with": "frame-right",
+     "role": "female",
+     "params": {
+      "tenonLengthMm": 19,
+      "tenonThicknessMm": 11,
+      "tenonWidthMm": 88,
+      "shoulderMm": 6
+     },
+     "notes": "tcf joint j-frame-right-frame-back"
+    },
+    {
+     "type": "bolt",
+     "with": "arm-left",
+     "role": "female",
+     "notes": "tcf joint j-arm-left-frame-back"
+    },
+    {
+     "type": "bolt",
+     "with": "arm-right",
+     "role": "female",
+     "notes": "tcf joint j-arm-right-frame-back"
+    },
+    {
+     "type": "rabbet",
+     "with": "back",
+     "role": "female",
+     "params": {
+      "rabbetMm": 12
+     },
+     "notes": "tcf joint j-back-frame-back"
+    }
+   ],
+   "estimated": true
+  },
+  {
+   "id": "frame-left",
+   "name": "Side rail left",
+   "group": "Frame",
+   "kind": "box",
+   "dimensions": {
+    "width": 32,
+    "height": 100,
+    "depth": 850
+   },
+   "transform": {
+    "position": {
+     "x": -466.5,
+     "y": 324,
+     "z": 0
+    },
+    "rotation": {
+     "x": 0,
+     "y": 0,
+     "z": 0
+    }
+   },
+   "materialId": "wood-primary",
+   "grain": "z",
+   "bind": {
+    "dimensions.width": "railThickness",
+    "dimensions.height": "railHeight",
+    "dimensions.depth": "depth - 2 * railThickness",
+    "transform.position.x": "-1 * (width / 2 - railThickness / 2)",
+    "transform.position.y": "legHeight + railHeight / 2"
+   },
+   "joinery": [
+    {
+     "type": "mortise-tenon",
+     "with": "frame-front",
+     "role": "male",
+     "params": {
+      "tenonLengthMm": 19,
+      "tenonThicknessMm": 11,
+      "tenonWidthMm": 88,
+      "shoulderMm": 6
+     },
+     "notes": "tcf joint j-frame-left-frame-front"
+    },
+    {
+     "type": "mortise-tenon",
+     "with": "frame-back",
+     "role": "male",
+     "params": {
+      "tenonLengthMm": 19,
+      "tenonThicknessMm": 11,
+      "tenonWidthMm": 88,
+      "shoulderMm": 6
+     },
+     "notes": "tcf joint j-frame-left-frame-back"
+    },
+    {
+     "type": "bolt",
+     "with": "arm-left",
+     "role": "female",
+     "notes": "tcf joint j-arm-left-frame-left"
+    }
+   ],
+   "estimated": true
+  },
+  {
+   "id": "frame-right",
+   "name": "Side rail right",
+   "group": "Frame",
+   "kind": "box",
+   "dimensions": {
+    "width": 32,
+    "height": 100,
+    "depth": 850
+   },
+   "transform": {
+    "position": {
+     "x": 466.5,
+     "y": 324,
+     "z": 0
+    },
+    "rotation": {
+     "x": 0,
+     "y": 0,
+     "z": 0
+    }
+   },
+   "materialId": "wood-primary",
+   "grain": "z",
+   "bind": {
+    "dimensions.width": "railThickness",
+    "dimensions.height": "railHeight",
+    "dimensions.depth": "depth - 2 * railThickness",
+    "transform.position.x": "1 * (width / 2 - railThickness / 2)",
+    "transform.position.y": "legHeight + railHeight / 2"
+   },
+   "joinery": [
+    {
+     "type": "mortise-tenon",
+     "with": "frame-front",
+     "role": "male",
+     "params": {
+      "tenonLengthMm": 19,
+      "tenonThicknessMm": 11,
+      "tenonWidthMm": 88,
+      "shoulderMm": 6
+     },
+     "notes": "tcf joint j-frame-right-frame-front"
+    },
+    {
+     "type": "mortise-tenon",
+     "with": "frame-back",
+     "role": "male",
+     "params": {
+      "tenonLengthMm": 19,
+      "tenonThicknessMm": 11,
+      "tenonWidthMm": 88,
+      "shoulderMm": 6
+     },
+     "notes": "tcf joint j-frame-right-frame-back"
+    },
+    {
+     "type": "bolt",
+     "with": "arm-right",
+     "role": "female",
+     "notes": "tcf joint j-arm-right-frame-right"
+    }
+   ],
+   "estimated": true
+  },
+  {
+   "id": "seat-deck",
+   "name": "Seat deck",
+   "group": "Seat",
+   "kind": "box",
+   "dimensions": {
+    "width": 665,
+    "height": 18,
+    "depth": 734
+   },
+   "transform": {
+    "position": {
+     "x": 0,
+     "y": 383,
+     "z": 90
+    },
+    "rotation": {
+     "x": 0,
+     "y": 0,
+     "z": 0
+    }
+   },
+   "materialId": "plywood",
+   "bind": {
+    "dimensions.width": "width - 2 * armWidth",
+    "dimensions.height": "deckThickness",
+    "dimensions.depth": "depth - backThickness - 0",
+    "transform.position.y": "legHeight + railHeight + deckThickness / 2",
+    "transform.position.z": "(backThickness + 0) / 2"
+   },
+   "joinery": [
+    {
+     "type": "screw",
+     "with": "frame-front",
+     "role": "male",
+     "notes": "tcf joint j-seat-deck-frame-front"
+    }
+   ],
+   "estimated": true
+  },
+  {
+   "id": "seat-cushion",
+   "name": "Seat cushion",
+   "group": "Seat",
+   "kind": "box",
+   "dimensions": {
+    "width": 665,
+    "height": 40,
+    "depth": 734
+   },
+   "transform": {
+    "position": {
+     "x": 0,
+     "y": 412,
+     "z": 90
+    },
+    "rotation": {
+     "x": 0,
+     "y": 0,
+     "z": 0
+    }
+   },
+   "materialId": "upholstery",
+   "bind": {
+    "dimensions.width": "(width - 2 * armWidth) / 1",
+    "dimensions.height": "cushionThickness",
+    "dimensions.depth": "depth - backThickness - 0",
+    "transform.position.x": "-(width - 2 * armWidth) / 2 + (width - 2 * armWidth) / 1 * 0.5",
+    "transform.position.y": "legHeight + railHeight + deckThickness + cushionThickness / 2",
+    "transform.position.z": "(backThickness + 0) / 2"
+   },
+   "estimated": true
+  },
+  {
+   "id": "arm-left",
+   "name": "Arm left",
+   "group": "Arms",
+   "kind": "box",
+   "dimensions": {
+    "width": 150,
+    "height": 221,
+    "depth": 914
+   },
+   "transform": {
+    "position": {
+     "x": -407.5,
+     "y": 484.5,
+     "z": 0
+    },
+    "rotation": {
+     "x": 0,
+     "y": 0,
+     "z": 0
+    }
+   },
+   "materialId": "upholstery",
+   "bind": {
+    "dimensions.width": "armWidth",
+    "dimensions.height": "armHeight - (legHeight + railHeight) - 25",
+    "dimensions.depth": "depth",
+    "transform.position.x": "-1 * (width / 2 - armWidth / 2)",
+    "transform.position.y": "legHeight + railHeight + (armHeight - (legHeight + railHeight) - 25) / 2"
+   },
+   "joinery": [
+    {
+     "type": "bolt",
+     "with": "frame-front",
+     "role": "male",
+     "notes": "tcf joint j-arm-left-frame-front"
+    },
+    {
+     "type": "bolt",
+     "with": "frame-back",
+     "role": "male",
+     "notes": "tcf joint j-arm-left-frame-back"
+    },
+    {
+     "type": "bolt",
+     "with": "frame-left",
+     "role": "male",
+     "notes": "tcf joint j-arm-left-frame-left"
+    },
+    {
+     "type": "bolt",
+     "with": "arm-cap-left",
+     "role": "male",
+     "notes": "tcf joint j-arm-left-arm-cap-left"
+    },
+    {
+     "type": "rabbet",
+     "with": "back",
+     "role": "female",
+     "params": {
+      "rabbetMm": 12
+     },
+     "notes": "tcf joint j-back-arm-left"
+    }
+   ],
+   "estimated": true
+  },
+  {
+   "id": "arm-cap-left",
+   "name": "Arm cap left",
+   "group": "Arms",
+   "kind": "box",
+   "dimensions": {
+    "width": 150,
+    "height": 25,
+    "depth": 914
+   },
+   "transform": {
+    "position": {
+     "x": -407.5,
+     "y": 607.5,
+     "z": 0
+    },
+    "rotation": {
+     "x": 0,
+     "y": 0,
+     "z": 0
+    }
+   },
+   "materialId": "wood-primary",
+   "grain": "z",
+   "edges": [
+    {
+     "type": "roundover",
+     "radius": 6,
+     "edges": "top"
+    }
+   ],
+   "bind": {
+    "dimensions.width": "armWidth",
+    "dimensions.depth": "depth",
+    "transform.position.x": "-1 * (width / 2 - armWidth / 2)",
+    "transform.position.y": "armHeight - 12.5"
+   },
+   "joinery": [
+    {
+     "type": "bolt",
+     "with": "arm-left",
+     "role": "female",
+     "notes": "tcf joint j-arm-left-arm-cap-left"
+    },
+    {
+     "type": "rabbet",
+     "with": "back",
+     "role": "female",
+     "params": {
+      "rabbetMm": 12
+     },
+     "notes": "tcf joint j-back-arm-cap-left"
+    }
+   ],
+   "estimated": true
+  },
+  {
+   "id": "arm-right",
+   "name": "Arm right",
+   "group": "Arms",
+   "kind": "box",
+   "dimensions": {
+    "width": 150,
+    "height": 221,
+    "depth": 914
+   },
+   "transform": {
+    "position": {
+     "x": 407.5,
+     "y": 484.5,
+     "z": 0
+    },
+    "rotation": {
+     "x": 0,
+     "y": 0,
+     "z": 0
+    }
+   },
+   "materialId": "upholstery",
+   "bind": {
+    "dimensions.width": "armWidth",
+    "dimensions.height": "armHeight - (legHeight + railHeight) - 25",
+    "dimensions.depth": "depth",
+    "transform.position.x": "1 * (width / 2 - armWidth / 2)",
+    "transform.position.y": "legHeight + railHeight + (armHeight - (legHeight + railHeight) - 25) / 2"
+   },
+   "joinery": [
+    {
+     "type": "bolt",
+     "with": "frame-front",
+     "role": "male",
+     "notes": "tcf joint j-arm-right-frame-front"
+    },
+    {
+     "type": "bolt",
+     "with": "frame-back",
+     "role": "male",
+     "notes": "tcf joint j-arm-right-frame-back"
+    },
+    {
+     "type": "bolt",
+     "with": "frame-right",
+     "role": "male",
+     "notes": "tcf joint j-arm-right-frame-right"
+    },
+    {
+     "type": "bolt",
+     "with": "arm-cap-right",
+     "role": "male",
+     "notes": "tcf joint j-arm-right-arm-cap-right"
+    },
+    {
+     "type": "rabbet",
+     "with": "back",
+     "role": "female",
+     "params": {
+      "rabbetMm": 12
+     },
+     "notes": "tcf joint j-back-arm-right"
+    }
+   ],
+   "estimated": true
+  },
+  {
+   "id": "arm-cap-right",
+   "name": "Arm cap right",
+   "group": "Arms",
+   "kind": "box",
+   "dimensions": {
+    "width": 150,
+    "height": 25,
+    "depth": 914
+   },
+   "transform": {
+    "position": {
+     "x": 407.5,
+     "y": 607.5,
+     "z": 0
+    },
+    "rotation": {
+     "x": 0,
+     "y": 0,
+     "z": 0
+    }
+   },
+   "materialId": "wood-primary",
+   "grain": "z",
+   "edges": [
+    {
+     "type": "roundover",
+     "radius": 6,
+     "edges": "top"
+    }
+   ],
+   "bind": {
+    "dimensions.width": "armWidth",
+    "dimensions.depth": "depth",
+    "transform.position.x": "1 * (width / 2 - armWidth / 2)",
+    "transform.position.y": "armHeight - 12.5"
+   },
+   "joinery": [
+    {
+     "type": "bolt",
+     "with": "arm-right",
+     "role": "female",
+     "notes": "tcf joint j-arm-right-arm-cap-right"
+    },
+    {
+     "type": "rabbet",
+     "with": "back",
+     "role": "female",
+     "params": {
+      "rabbetMm": 12
+     },
+     "notes": "tcf joint j-back-arm-cap-right"
+    }
+   ],
+   "estimated": true
+  },
+  {
+   "id": "back",
+   "name": "Back",
+   "group": "Back",
+   "kind": "box",
+   "dimensions": {
+    "width": 665,
+    "height": 490,
+    "depth": 180
+   },
+   "transform": {
+    "position": {
+     "x": 0,
+     "y": 619,
+     "z": -367
+    },
+    "rotation": {
+     "x": 0,
+     "y": 0,
+     "z": 0
+    }
+   },
+   "materialId": "upholstery",
+   "bind": {
+    "dimensions.width": "width - 2 * armWidth",
+    "dimensions.height": "height - (legHeight + railHeight)",
+    "dimensions.depth": "backThickness",
+    "transform.position.y": "legHeight + railHeight + (height - (legHeight + railHeight)) / 2",
+    "transform.position.z": "-(depth / 2) + 0 + backThickness / 2"
+   },
+   "joinery": [
+    {
+     "type": "rabbet",
+     "with": "frame-back",
+     "role": "male",
+     "params": {
+      "rabbetMm": 12
+     },
+     "notes": "tcf joint j-back-frame-back"
+    },
+    {
+     "type": "rabbet",
+     "with": "arm-left",
+     "role": "male",
+     "params": {
+      "rabbetMm": 12
+     },
+     "notes": "tcf joint j-back-arm-left"
+    },
+    {
+     "type": "rabbet",
+     "with": "arm-cap-left",
+     "role": "male",
+     "params": {
+      "rabbetMm": 12
+     },
+     "notes": "tcf joint j-back-arm-cap-left"
+    },
+    {
+     "type": "rabbet",
+     "with": "arm-right",
+     "role": "male",
+     "params": {
+      "rabbetMm": 12
+     },
+     "notes": "tcf joint j-back-arm-right"
+    },
+    {
+     "type": "rabbet",
+     "with": "arm-cap-right",
+     "role": "male",
+     "params": {
+      "rabbetMm": 12
+     },
+     "notes": "tcf joint j-back-arm-cap-right"
+    }
+   ],
+   "estimated": true
+  }
+ ],
+ "constraints": [
+  {
+   "type": "symmetric",
+   "parts": [
+    "leg-fl",
+    "leg-fr",
+    "leg-bl",
+    "leg-br",
+    "frame-front",
+    "frame-back",
+    "frame-left",
+    "frame-right",
+    "seat-deck",
+    "seat-cushion",
+    "arm-left",
+    "arm-cap-left",
+    "arm-right",
+    "arm-cap-right",
+    "back"
+   ],
+   "text": "symmetric (r-sym-x)"
+  },
+  {
+   "type": "symmetric",
+   "parts": [
+    "leg-fl",
+    "leg-fr",
+    "leg-bl",
+    "leg-br",
+    "frame-front",
+    "frame-back",
+    "frame-left",
+    "frame-right",
+    "arm-left",
+    "arm-cap-left",
+    "arm-right",
+    "arm-cap-right"
+   ],
+   "text": "symmetric (r-sym-z)"
+  },
+  {
+   "type": "symmetric",
+   "parts": [
+    "leg-fl",
+    "leg-fr"
+   ],
+   "text": "mirror (r-mirror-leg-fl)"
+  },
+  {
+   "type": "symmetric",
+   "parts": [
+    "leg-bl",
+    "leg-br"
+   ],
+   "text": "mirror (r-mirror-leg-bl)"
+  },
+  {
+   "type": "symmetric",
+   "parts": [
+    "frame-left",
+    "frame-right"
+   ],
+   "text": "mirror (r-mirror-frame-left)"
+  },
+  {
+   "type": "symmetric",
+   "parts": [
+    "arm-left",
+    "arm-right"
+   ],
+   "text": "mirror (r-mirror-arm-left)"
+  },
+  {
+   "type": "symmetric",
+   "parts": [
+    "arm-cap-left",
+    "arm-cap-right"
+   ],
+   "text": "mirror (r-mirror-arm-cap-left)"
+  },
+  {
+   "type": "on-top-of",
+   "parts": [
+    "seat-deck",
+    "frame-front"
+   ],
+   "text": "rests-on (r-rests-seat-deck)"
+  }
+ ],
+ "tcf": {
+  "format": "tcf.design",
+  "formatVersion": "2.0.0",
+  "units": "mm",
+  "precision": "estimated",
+  "design": {
+   "id": "tcf-lineup-lineup-0",
+   "status": "proposed",
+   "piece": "lounge",
+   "construction": {
+    "variant": "lounge-flat-arms",
+    "label": "wide flat arms",
+    "silhouette": "arms: wide flat arms with wood caps; four square legs; one long loose seat cushion",
+    "detail": "seat rails doweled to the legs",
+    "form": "straight",
+    "sizeText": "38 in wide",
+    "camera": "three-quarter view",
+    "traits": {},
+    "built": []
+   },
+   "answerMap": [
+    {
+     "answer": "piece",
+     "value": "lounge",
+     "use": "geometry",
+     "effect": "template"
+    },
+    {
+     "answer": "style",
+     "value": "modern",
+     "use": "geometry",
+     "effect": "style proportions (leg section, top thickness, slat count, stretchers) from style-mods"
+    },
+    {
+     "answer": "form",
+     "value": "straight",
+     "use": "geometry",
+     "effect": "straight members"
+    },
+    {
+     "answer": "material",
+     "value": "wood_accent",
+     "use": "material",
+     "effect": "frame material mode (wood / metal / other / wood + accent)"
+    },
+    {
+     "answer": "wood",
+     "value": "white_oak",
+     "use": "material",
+     "effect": "wood-primary slot (species)"
+    },
+    {
+     "answer": "secondary",
+     "value": "metal",
+     "use": "accent",
+     "effect": "metal accent features / slots"
+    },
+    {
+     "answer": "accent_level",
+     "value": "accent",
+     "use": "accent",
+     "effect": "accent plan level accent: legs"
+    },
+    {
+     "answer": "material_mode",
+     "value": "multi",
+     "use": "material",
+     "effect": "single vs multi material (merged into material)"
+    },
+    {
+     "answer": "fume",
+     "value": "no_fume",
+     "use": "finish",
+     "effect": "wood catalog fume"
+    },
+    {
+     "answer": "stain",
+     "value": "clear_only",
+     "use": "finish",
+     "effect": "wood catalog stain"
+    },
+    {
+     "answer": "wood_finish",
+     "value": "hardwax_natural",
+     "use": "finish",
+     "effect": "wood catalog finish system"
+    },
+    {
+     "answer": "metal_texture",
+     "value": "brushed_hairline",
+     "use": "finish",
+     "effect": "metal sheet texture"
+    },
+    {
+     "answer": "hardware_finish",
+     "value": "hand_rubbed",
+     "use": "finish",
+     "effect": "hardware catalog finish"
+    }
+   ],
+   "revision": {
+    "id": "lineup-0-v1",
+    "parent": null,
+    "createdAt": "2026-10-17T23:30:00-06:00",
+    "author": {
+     "kind": "system",
+     "name": "tcf design studio"
+    },
+    "summary": "Lineup card 1: wide flat arms"
+   },
+   "history": [],
+   "origin": {
+    "app": "tcf-design-studio",
+    "sessionId": "lineup",
+    "conceptId": "lineup-0",
+    "versionId": "v1",
+    "answers": {
+     "piece": "lounge",
+     "style": "modern",
+     "form": "straight",
+     "material": "wood_accent",
+     "wood": "white_oak",
+     "secondary": "metal",
+     "accent_level": "accent",
+     "material_mode": "multi",
+     "fume": "no_fume",
+     "stain": "clear_only",
+     "wood_finish": "hardwax_natural",
+     "metal_texture": "brushed_hairline",
+     "hardware_finish": "hand_rubbed"
+    },
+    "lineup": {
+     "index": 0,
+     "variant": "lounge-flat-arms",
+     "figure": "plain-sawn cathedral grain",
+     "seat": "fabric:linen_sand:40",
+     "camera": "three-quarter view",
+     "species": "white_oak"
+    },
+    "exporter": {
+     "version": "tcf-design-exporter-1b",
+     "emitProfileShape": true
+    }
+   }
+  },
+  "migration": {
+   "from": "none",
+   "tool": "tcf-design-exporter-1b",
+   "at": "2026-10-17T23:30:00-06:00"
+  },
+  "notes": [
+   "Built by tcf-design-exporter-1b from the interview answers; variant lounge-flat-arms."
+  ],
+  "provenance": {
+   "defaults": {
+    "precision": "derived",
+    "source": "rule"
+   },
+   "entries": {
+    "overall": {
+     "precision": "estimated",
+     "source": "size-table",
+     "ref": "PIECE_DEFAULT_IN.lounge"
+    },
+    "parameters.width": {
+     "precision": "estimated",
+     "source": "size-table",
+     "ref": "PIECE_DEFAULT_IN.lounge.w"
+    },
+    "parameters.depth": {
+     "precision": "estimated",
+     "source": "size-table",
+     "ref": "PIECE_DEFAULT_IN.lounge.d"
+    },
+    "parameters.height": {
+     "precision": "estimated",
+     "source": "size-table",
+     "ref": "PIECE_DEFAULT_IN.lounge.h"
+    },
+    "parameters.seatHeight": {
+     "precision": "estimated",
+     "source": "size-table",
+     "ref": "PIECE_DEFAULT_IN.lounge.seat"
+    },
+    "parameters.legSection": {
+     "precision": "derived",
+     "source": "rule",
+     "ref": "STYLE_MODS.modern.leg"
+    },
+    "parameters.railHeight": {
+     "precision": "derived",
+     "source": "rule",
+     "ref": "template.lounge.seatFrame"
+    },
+    "parameters.railThickness": {
+     "precision": "derived",
+     "source": "rule",
+     "ref": "template.lounge.seatFrame"
+    },
+    "parameters.armWidth": {
+     "precision": "derived",
+     "source": "rule",
+     "ref": "template.lounge.arms.flat-capped"
+    },
+    "parameters.armHeight": {
+     "precision": "derived",
+     "source": "rule",
+     "ref": "template.lounge.arms.flat-capped"
+    },
+    "parameters.backThickness": {
+     "precision": "derived",
+     "source": "rule",
+     "ref": "template.lounge.back"
+    },
+    "parameters.cushionThickness": {
+     "precision": "estimated",
+     "source": "brief",
+     "ref": "cushion_thickness"
+    },
+    "parameters.deckThickness": {
+     "precision": "derived",
+     "source": "rule",
+     "ref": "template.lounge.deck"
+    },
+    "parameters.legHeight": {
+     "precision": "derived",
+     "source": "rule",
+     "ref": "template.lounge.legs (seatHeight - cushion - deck - rail)"
+    },
+    "parameters.backFrameThickness": {
+     "precision": "derived",
+     "source": "rule",
+     "ref": "template.lounge.outsideBack"
+    },
+    "parameters.backFrameRail": {
+     "precision": "derived",
+     "source": "rule",
+     "ref": "template.lounge.outsideBack"
+    },
+    "parameters.backPanelThickness": {
+     "precision": "derived",
+     "source": "rule",
+     "ref": "template.lounge.outsideBack"
+    }
+   }
+  },
+  "catalog": {
+   "wood:white-oak.flat": {
+    "kind": "wood",
+    "name": "White oak",
+    "speciesId": "white_oak",
+    "species": "Quercus alba",
+    "grade": "FAS",
+    "cut": "flat",
+    "finish": {
+     "system": "hardwax-oil",
+     "sheen": "satin",
+     "productId": "hardwax_natural"
+    },
+    "fume": "none",
+    "stain": null,
+    "color": "#b08d5e",
+    "figure": "plain-sawn cathedral grain",
+    "notes": [
+     "plain-sawn cathedral grain"
+    ]
+   },
+   "wood:baltic-birch-18": {
+    "kind": "wood",
+    "name": "Baltic birch plywood 18 mm",
+    "speciesId": "baltic-birch",
+    "species": "Betula pendula",
+    "grade": "plywood",
+    "cut": "any",
+    "finish": {
+     "system": "none"
+    },
+    "sheetGood": true,
+    "color": "#d8c39a"
+   },
+   "fabric:linen-sand.performance": {
+    "kind": "fabric",
+    "name": "Linen sand",
+    "vendor": "unspecified",
+    "productId": "linen_sand",
+    "color": "linen_sand",
+    "colorHex": "#cbbd9f",
+    "grade": "performance",
+    "foam": {
+     "type": "HR foam",
+     "thickMm": 40
+    }
+   },
+   "metal:shop.copper-bar.copper-bright": {
+    "kind": "metal",
+    "name": "Copper",
+    "vendor": "shop",
+    "productId": "copper-bar",
+    "alloy": "copper",
+    "finish": "copper_bright",
+    "form": "bar",
+    "sealed": true,
+    "color": "#c97a40",
+    "notes": [
+     "solid bar / tube, shop-fabricated, finish matched to the panel sheet"
+    ]
+   }
+  },
+  "slots": {
+   "wood-primary": {
+    "catalogId": "wood:white-oak.flat",
+    "label": "Primary wood",
+    "usage": "frame, legs, top, panels",
+    "customerSelectable": true
+   },
+   "plywood": {
+    "catalogId": "wood:baltic-birch-18",
+    "label": "Baltic birch plywood",
+    "usage": "drawer boxes, backs, decks, substrates (hidden)",
+    "customerSelectable": false
+   },
+   "upholstery": {
+    "catalogId": "fabric:linen-sand.performance",
+    "label": "Seat fabric",
+    "usage": "cushions, upholstered arms and back",
+    "customerSelectable": true
+   },
+   "metal-solid": {
+    "catalogId": "metal:shop.copper-bar.copper-bright",
+    "label": "Solid accent metal",
+    "usage": "metal legs, sabots, bands, inlay strips",
+    "customerSelectable": false
+   }
+  },
+  "hardware": {
+   "screws": {
+    "name": "Shop screws",
+    "vendor": "shop",
+    "items": [
+     {
+      "name": "#10 × 1-1/2\" screw",
+      "qty": 4
+     }
+    ],
+    "parts": [
+     "seat-deck"
+    ]
+   },
+   "frame-bolts": {
+    "name": "Frame bolts",
+    "vendor": "hardware-vendor",
+    "items": [
+     {
+      "name": "M8 × 90 hex bolt + T-nut",
+      "qty": 1
+     }
+    ],
+    "parts": [
+     "arm-left",
+     "arm-right"
+    ]
+   }
+  },
+  "profiles": {},
+  "assemblies": [
+   {
+    "id": "lounge",
+    "name": "Lounge chair",
+    "parent": null
+   },
+   {
+    "id": "seat-frame",
+    "name": "Seat frame + legs",
+    "parent": "lounge",
+    "glueUp": 1
+   },
+   {
+    "id": "arms",
+    "name": "Arms",
+    "parent": "lounge",
+    "glueUp": 2
+   },
+   {
+    "id": "back-asm",
+    "name": "Back",
+    "parent": "lounge",
+    "glueUp": 2
+   },
+   {
+    "id": "seat",
+    "name": "Seat deck + cushions",
+    "parent": "lounge",
+    "glueUp": 3
+   }
+  ],
+  "parts": {
+   "leg-fl": {
+    "role": "leg",
+    "assembly": "seat-frame",
+    "slot": "metal-solid",
+    "featureOwned": "metal-legs-metal-legs",
+    "precision": "estimated"
+   },
+   "leg-fr": {
+    "role": "leg",
+    "assembly": "seat-frame",
+    "slot": "metal-solid",
+    "mirrorOf": "leg-fl",
+    "featureOwned": "metal-legs-metal-legs",
+    "precision": "estimated"
+   },
+   "leg-bl": {
+    "role": "leg",
+    "assembly": "seat-frame",
+    "slot": "metal-solid",
+    "featureOwned": "metal-legs-metal-legs",
+    "precision": "estimated"
+   },
+   "leg-br": {
+    "role": "leg",
+    "assembly": "seat-frame",
+    "slot": "metal-solid",
+    "mirrorOf": "leg-bl",
+    "featureOwned": "metal-legs-metal-legs",
+    "precision": "estimated"
+   },
+   "frame-front": {
+    "role": "rail",
+    "assembly": "seat-frame",
+    "slot": "wood-primary",
+    "precision": "estimated",
+    "grain": {
+     "axis": "x",
+     "figure": "plain-sawn cathedral grain"
+    }
+   },
+   "frame-back": {
+    "role": "rail",
+    "assembly": "seat-frame",
+    "slot": "wood-primary",
+    "precision": "estimated",
+    "grain": {
+     "axis": "x",
+     "figure": "plain-sawn cathedral grain"
+    }
+   },
+   "frame-left": {
+    "role": "rail",
+    "assembly": "seat-frame",
+    "slot": "wood-primary",
+    "precision": "estimated",
+    "grain": {
+     "axis": "z",
+     "figure": "plain-sawn cathedral grain"
+    }
+   },
+   "frame-right": {
+    "role": "rail",
+    "assembly": "seat-frame",
+    "slot": "wood-primary",
+    "mirrorOf": "frame-left",
+    "precision": "estimated",
+    "grain": {
+     "axis": "z",
+     "figure": "plain-sawn cathedral grain"
+    }
+   },
+   "seat-deck": {
+    "role": "seat-board",
+    "assembly": "seat",
+    "slot": "plywood",
+    "precision": "estimated"
+   },
+   "seat-cushion": {
+    "role": "cushion",
+    "assembly": "seat",
+    "slot": "upholstery",
+    "precision": "estimated"
+   },
+   "arm-left": {
+    "role": "frame",
+    "assembly": "arms",
+    "slot": "upholstery",
+    "precision": "estimated"
+   },
+   "arm-cap-left": {
+    "role": "rail",
+    "assembly": "arms",
+    "slot": "wood-primary",
+    "precision": "estimated",
+    "grain": {
+     "axis": "z",
+     "figure": "plain-sawn cathedral grain"
+    }
+   },
+   "arm-right": {
+    "role": "frame",
+    "assembly": "arms",
+    "slot": "upholstery",
+    "mirrorOf": "arm-left",
+    "precision": "estimated"
+   },
+   "arm-cap-right": {
+    "role": "rail",
+    "assembly": "arms",
+    "slot": "wood-primary",
+    "mirrorOf": "arm-cap-left",
+    "precision": "estimated",
+    "grain": {
+     "axis": "z",
+     "figure": "plain-sawn cathedral grain"
+    }
+   },
+   "back": {
+    "role": "back",
+    "assembly": "back-asm",
+    "slot": "upholstery",
+    "precision": "estimated"
+   }
+  },
+  "parameters": {
+   "width": {
+    "default": 965,
+    "step": 5,
+    "group": "Overall",
+    "editableBy": [
+     "customer",
+     "designer",
+     "maker"
+    ]
+   },
+   "depth": {
+    "default": 914,
+    "step": 5,
+    "group": "Overall",
+    "editableBy": [
+     "customer",
+     "designer",
+     "maker"
+    ]
+   },
+   "height": {
+    "default": 864,
+    "step": 5,
+    "group": "Overall",
+    "editableBy": [
+     "designer",
+     "maker"
+    ]
+   },
+   "seatHeight": {
+    "default": 432,
+    "step": 5,
+    "group": "Overall",
+    "editableBy": [
+     "customer",
+     "designer",
+     "maker"
+    ]
+   },
+   "legSection": {
+    "default": 32,
+    "step": 1,
+    "group": "Frame",
+    "editableBy": [
+     "designer",
+     "maker"
+    ],
+    "ownedBy": "feature:metal-legs-metal-legs"
+   },
+   "railHeight": {
+    "default": 100,
+    "step": 1,
+    "group": "Frame",
+    "editableBy": [
+     "maker"
+    ]
+   },
+   "railThickness": {
+    "default": 32,
+    "step": 1,
+    "group": "Frame",
+    "editableBy": [
+     "maker"
+    ]
+   },
+   "armWidth": {
+    "default": 150,
+    "step": 5,
+    "group": "Arms",
+    "editableBy": [
+     "customer",
+     "designer",
+     "maker"
+    ]
+   },
+   "armHeight": {
+    "default": 620,
+    "step": 5,
+    "group": "Arms",
+    "editableBy": [
+     "designer",
+     "maker"
+    ]
+   },
+   "backThickness": {
+    "default": 180,
+    "step": 5,
+    "group": "Back",
+    "editableBy": [
+     "designer",
+     "maker"
+    ]
+   },
+   "cushionThickness": {
+    "default": 40,
+    "step": 5,
+    "group": "Seat",
+    "editableBy": [
+     "customer",
+     "designer",
+     "maker"
+    ]
+   },
+   "deckThickness": {
+    "default": 18,
+    "step": 1,
+    "group": "Seat",
+    "editableBy": [
+     "maker"
+    ]
+   },
+   "legHeight": {
+    "group": "Frame",
+    "editableBy": [
+     "designer",
+     "maker"
+    ]
+   },
+   "backFrameThickness": {
+    "default": 22,
+    "step": 1,
+    "group": "Back",
+    "editableBy": [
+     "maker"
+    ]
+   },
+   "backFrameRail": {
+    "default": 64,
+    "step": 1,
+    "group": "Back",
+    "editableBy": [
+     "designer",
+     "maker"
+    ]
+   },
+   "backPanelThickness": {
+    "default": 16,
+    "step": 1,
+    "group": "Back",
+    "editableBy": [
+     "maker"
+    ]
+   }
+  },
+  "relations": [
+   {
+    "id": "r-sym-x",
+    "type": "symmetric",
+    "plane": "yz",
+    "parts": [
+     "leg-fl",
+     "leg-fr",
+     "leg-bl",
+     "leg-br",
+     "frame-front",
+     "frame-back",
+     "frame-left",
+     "frame-right",
+     "seat-deck",
+     "seat-cushion",
+     "arm-left",
+     "arm-cap-left",
+     "arm-right",
+     "arm-cap-right",
+     "back"
+    ]
+   },
+   {
+    "id": "r-sym-z",
+    "type": "symmetric",
+    "plane": "xy",
+    "parts": [
+     "leg-fl",
+     "leg-fr",
+     "leg-bl",
+     "leg-br",
+     "frame-front",
+     "frame-back",
+     "frame-left",
+     "frame-right",
+     "arm-left",
+     "arm-cap-left",
+     "arm-right",
+     "arm-cap-right"
+    ]
+   },
+   {
+    "id": "r-mirror-leg-fl",
+    "type": "mirror",
+    "plane": "yz",
+    "parts": [
+     "leg-fl",
+     "leg-fr"
+    ]
+   },
+   {
+    "id": "r-mirror-leg-bl",
+    "type": "mirror",
+    "plane": "yz",
+    "parts": [
+     "leg-bl",
+     "leg-br"
+    ]
+   },
+   {
+    "id": "r-mirror-frame-left",
+    "type": "mirror",
+    "plane": "yz",
+    "parts": [
+     "frame-left",
+     "frame-right"
+    ]
+   },
+   {
+    "id": "r-mirror-arm-left",
+    "type": "mirror",
+    "plane": "yz",
+    "parts": [
+     "arm-left",
+     "arm-right"
+    ]
+   },
+   {
+    "id": "r-mirror-arm-cap-left",
+    "type": "mirror",
+    "plane": "yz",
+    "parts": [
+     "arm-cap-left",
+     "arm-cap-right"
+    ]
+   },
+   {
+    "id": "r-rests-seat-deck",
+    "type": "rests-on",
+    "parts": [
+     "seat-deck",
+     "frame-front"
+    ]
+   }
+  ],
+  "features": [
+   {
+    "id": "metal-legs-metal-legs",
+    "type": "metal-legs",
+    "label": "Metal metal legs: legs (accent)",
+    "enabled": true,
+    "accent": {
+     "kind": "metal",
+     "level": "accent",
+     "treatment": "metal_legs",
+     "surface": "legs",
+     "where": "the legs",
+     "rulesRef": "ACCENT_RULES.lounge.metal.accent:legs"
+    },
+    "slot": "metal-solid",
+    "parts": [
+     "leg-fl",
+     "leg-fr",
+     "leg-bl",
+     "leg-br"
+    ],
+    "creates": [],
+    "drives": {
+     "legSection": {
+      "value": 32,
+      "offValue": 38,
+      "reason": "accent-rules.metal_legs: solid metal legs are 32 mm (1.25 in) square bar, never larger than the wood leg they replace"
+     }
+    },
+    "owns": [
+     "legSection"
+    ],
+    "rules": [
+     {
+      "ref": "accent-rules.metal_legs",
+      "requires": "legSection = 32",
+      "satisfied": true
+     }
+    ],
+    "excludes": [
+     "arms",
+     "the seat",
+     "cushions",
+     "the outside back panel",
+     "the post feet",
+     "the back panels flanking the center slats"
+    ],
+    "slotSwap": {
+     "parts": [
+      "leg-fl",
+      "leg-fr",
+      "leg-bl",
+      "leg-br"
+     ],
+     "slot": "metal-solid",
+     "offSlot": "wood-primary",
+     "rule": "parts = every part present both with the feature on and off whose materialId differs (slot when on, offSlot when off)"
+    },
+    "offState": {
+     "parts": [
+      {
+       "id": "leg-fl",
+       "name": "Leg front left",
+       "group": "Legs",
+       "kind": "box",
+       "dimensions": {
+        "width": 38,
+        "height": 274,
+        "depth": 38
+       },
+       "transform": {
+        "position": {
+         "x": -463.5,
+         "y": 137,
+         "z": 438
+        },
+        "rotation": {
+         "x": 0,
+         "y": 0,
+         "z": 0
+        }
+       },
+       "materialId": "wood-primary",
+       "grain": "y",
+       "edges": [
+        {
+         "type": "chamfer",
+         "size": 3,
+         "edges": "bottom"
+        },
+        {
+         "type": "roundover",
+         "radius": 2,
+         "edges": [
+          "front-left",
+          "front-right",
+          "back-left",
+          "back-right"
+         ]
+        }
+       ],
+       "bind": {
+        "dimensions.width": "legSection",
+        "dimensions.height": "legHeight",
+        "dimensions.depth": "legSection",
+        "transform.position.x": "-(width / 2 - legSection / 2)",
+        "transform.position.y": "0 + (legHeight) / 2",
+        "transform.position.z": "depth / 2 - legSection / 2"
+       },
+       "joinery": [
+        {
+         "type": "dowel",
+         "with": "frame-front",
+         "role": "male",
+         "params": {
+          "tenonLengthMm": 19,
+          "tenonThicknessMm": 13,
+          "tenonWidthMm": 26,
+          "shoulderMm": 6,
+          "diameterMm": 12,
+          "count": 2
+         },
+         "notes": "tcf joint j-leg-fl-frame-front"
+        },
+        {
+         "type": "dowel",
+         "with": "frame-left",
+         "role": "male",
+         "params": {
+          "tenonLengthMm": 19,
+          "tenonThicknessMm": 13,
+          "tenonWidthMm": 26,
+          "shoulderMm": 6,
+          "diameterMm": 12,
+          "count": 2
+         },
+         "notes": "tcf joint j-leg-fl-frame-left"
+        }
+       ],
+       "estimated": true
+      },
+      {
+       "id": "leg-fr",
+       "name": "Leg front right",
+       "group": "Legs",
+       "kind": "box",
+       "dimensions": {
+        "width": 38,
+        "height": 274,
+        "depth": 38
+       },
+       "transform": {
+        "position": {
+         "x": 463.5,
+         "y": 137,
+         "z": 438
+        },
+        "rotation": {
+         "x": 0,
+         "y": 0,
+         "z": 0
+        }
+       },
+       "materialId": "wood-primary",
+       "grain": "y",
+       "edges": [
+        {
+         "type": "chamfer",
+         "size": 3,
+         "edges": "bottom"
+        },
+        {
+         "type": "roundover",
+         "radius": 2,
+         "edges": [
+          "front-left",
+          "front-right",
+          "back-left",
+          "back-right"
+         ]
+        }
+       ],
+       "bind": {
+        "dimensions.width": "legSection",
+        "dimensions.height": "legHeight",
+        "dimensions.depth": "legSection",
+        "transform.position.x": "width / 2 - legSection / 2",
+        "transform.position.y": "0 + (legHeight) / 2",
+        "transform.position.z": "depth / 2 - legSection / 2"
+       },
+       "joinery": [
+        {
+         "type": "dowel",
+         "with": "frame-front",
+         "role": "male",
+         "params": {
+          "tenonLengthMm": 19,
+          "tenonThicknessMm": 13,
+          "tenonWidthMm": 26,
+          "shoulderMm": 6,
+          "diameterMm": 12,
+          "count": 2
+         },
+         "notes": "tcf joint j-leg-fr-frame-front"
+        },
+        {
+         "type": "dowel",
+         "with": "frame-right",
+         "role": "male",
+         "params": {
+          "tenonLengthMm": 19,
+          "tenonThicknessMm": 13,
+          "tenonWidthMm": 26,
+          "shoulderMm": 6,
+          "diameterMm": 12,
+          "count": 2
+         },
+         "notes": "tcf joint j-leg-fr-frame-right"
+        }
+       ],
+       "estimated": true
+      },
+      {
+       "id": "leg-bl",
+       "name": "Leg back left",
+       "group": "Legs",
+       "kind": "box",
+       "dimensions": {
+        "width": 38,
+        "height": 274,
+        "depth": 38
+       },
+       "transform": {
+        "position": {
+         "x": -463.5,
+         "y": 137,
+         "z": -438
+        },
+        "rotation": {
+         "x": 0,
+         "y": 0,
+         "z": 0
+        }
+       },
+       "materialId": "wood-primary",
+       "grain": "y",
+       "edges": [
+        {
+         "type": "chamfer",
+         "size": 3,
+         "edges": "bottom"
+        },
+        {
+         "type": "roundover",
+         "radius": 2,
+         "edges": [
+          "front-left",
+          "front-right",
+          "back-left",
+          "back-right"
+         ]
+        }
+       ],
+       "bind": {
+        "dimensions.width": "legSection",
+        "dimensions.height": "legHeight",
+        "dimensions.depth": "legSection",
+        "transform.position.x": "-(width / 2 - legSection / 2)",
+        "transform.position.y": "0 + (legHeight) / 2",
+        "transform.position.z": "-(depth / 2 - legSection / 2)"
+       },
+       "joinery": [
+        {
+         "type": "dowel",
+         "with": "frame-back",
+         "role": "male",
+         "params": {
+          "tenonLengthMm": 19,
+          "tenonThicknessMm": 13,
+          "tenonWidthMm": 26,
+          "shoulderMm": 6,
+          "diameterMm": 12,
+          "count": 2
+         },
+         "notes": "tcf joint j-leg-bl-frame-back"
+        },
+        {
+         "type": "dowel",
+         "with": "frame-left",
+         "role": "male",
+         "params": {
+          "tenonLengthMm": 19,
+          "tenonThicknessMm": 13,
+          "tenonWidthMm": 26,
+          "shoulderMm": 6,
+          "diameterMm": 12,
+          "count": 2
+         },
+         "notes": "tcf joint j-leg-bl-frame-left"
+        }
+       ],
+       "estimated": true
+      },
+      {
+       "id": "leg-br",
+       "name": "Leg back right",
+       "group": "Legs",
+       "kind": "box",
+       "dimensions": {
+        "width": 38,
+        "height": 274,
+        "depth": 38
+       },
+       "transform": {
+        "position": {
+         "x": 463.5,
+         "y": 137,
+         "z": -438
+        },
+        "rotation": {
+         "x": 0,
+         "y": 0,
+         "z": 0
+        }
+       },
+       "materialId": "wood-primary",
+       "grain": "y",
+       "edges": [
+        {
+         "type": "chamfer",
+         "size": 3,
+         "edges": "bottom"
+        },
+        {
+         "type": "roundover",
+         "radius": 2,
+         "edges": [
+          "front-left",
+          "front-right",
+          "back-left",
+          "back-right"
+         ]
+        }
+       ],
+       "bind": {
+        "dimensions.width": "legSection",
+        "dimensions.height": "legHeight",
+        "dimensions.depth": "legSection",
+        "transform.position.x": "width / 2 - legSection / 2",
+        "transform.position.y": "0 + (legHeight) / 2",
+        "transform.position.z": "-(depth / 2 - legSection / 2)"
+       },
+       "joinery": [
+        {
+         "type": "dowel",
+         "with": "frame-back",
+         "role": "male",
+         "params": {
+          "tenonLengthMm": 19,
+          "tenonThicknessMm": 13,
+          "tenonWidthMm": 26,
+          "shoulderMm": 6,
+          "diameterMm": 12,
+          "count": 2
+         },
+         "notes": "tcf joint j-leg-br-frame-back"
+        },
+        {
+         "type": "dowel",
+         "with": "frame-right",
+         "role": "male",
+         "params": {
+          "tenonLengthMm": 19,
+          "tenonThicknessMm": 13,
+          "tenonWidthMm": 26,
+          "shoulderMm": 6,
+          "diameterMm": 12,
+          "count": 2
+         },
+         "notes": "tcf joint j-leg-br-frame-right"
+        }
+       ],
+       "estimated": true
+      }
+     ],
+     "removes": []
+    }
+   }
+  ],
+  "manufacturing": {
+   "allowances": {
+    "lengthMm": 25,
+    "widthMm": 6,
+    "thicknessRule": "next nominal quarter with ≥ 4.8 mm to mill"
+   },
+   "joints": [
+    {
+     "id": "j-leg-fl-frame-front",
+     "type": "dowel",
+     "parts": [
+      {
+       "part": "leg-fl",
+       "role": "male"
+      },
+      {
+       "part": "frame-front",
+       "role": "female"
+      }
+     ],
+     "params": {
+      "tenonLengthMm": 19,
+      "tenonThicknessMm": 11,
+      "tenonWidthMm": 20,
+      "shoulderMm": 6,
+      "diameterMm": 12,
+      "count": 2
+     },
+     "glue": "pva",
+     "notes": [
+      "lineup variant lounge-flat-arms: seat rails doweled to the legs"
+     ],
+     "makerCadType": "dowel"
+    },
+    {
+     "id": "j-leg-fr-frame-front",
+     "type": "dowel",
+     "parts": [
+      {
+       "part": "leg-fr",
+       "role": "male"
+      },
+      {
+       "part": "frame-front",
+       "role": "female"
+      }
+     ],
+     "params": {
+      "tenonLengthMm": 19,
+      "tenonThicknessMm": 11,
+      "tenonWidthMm": 20,
+      "shoulderMm": 6,
+      "diameterMm": 12,
+      "count": 2
+     },
+     "glue": "pva",
+     "notes": [
+      "lineup variant lounge-flat-arms: seat rails doweled to the legs"
+     ],
+     "makerCadType": "dowel"
+    },
+    {
+     "id": "j-leg-bl-frame-back",
+     "type": "dowel",
+     "parts": [
+      {
+       "part": "leg-bl",
+       "role": "male"
+      },
+      {
+       "part": "frame-back",
+       "role": "female"
+      }
+     ],
+     "params": {
+      "tenonLengthMm": 19,
+      "tenonThicknessMm": 11,
+      "tenonWidthMm": 20,
+      "shoulderMm": 6,
+      "diameterMm": 12,
+      "count": 2
+     },
+     "glue": "pva",
+     "notes": [
+      "lineup variant lounge-flat-arms: seat rails doweled to the legs"
+     ],
+     "makerCadType": "dowel"
+    },
+    {
+     "id": "j-leg-br-frame-back",
+     "type": "dowel",
+     "parts": [
+      {
+       "part": "leg-br",
+       "role": "male"
+      },
+      {
+       "part": "frame-back",
+       "role": "female"
+      }
+     ],
+     "params": {
+      "tenonLengthMm": 19,
+      "tenonThicknessMm": 11,
+      "tenonWidthMm": 20,
+      "shoulderMm": 6,
+      "diameterMm": 12,
+      "count": 2
+     },
+     "glue": "pva",
+     "notes": [
+      "lineup variant lounge-flat-arms: seat rails doweled to the legs"
+     ],
+     "makerCadType": "dowel"
+    },
+    {
+     "id": "j-frame-left-frame-front",
+     "type": "mortise-tenon",
+     "parts": [
+      {
+       "part": "frame-left",
+       "role": "male"
+      },
+      {
+       "part": "frame-front",
+       "role": "female"
+      }
+     ],
+     "params": {
+      "tenonLengthMm": 19,
+      "tenonThicknessMm": 11,
+      "tenonWidthMm": 88,
+      "shoulderMm": 6
+     },
+     "glue": "pva",
+     "makerCadType": "mortise-tenon"
+    },
+    {
+     "id": "j-frame-right-frame-front",
+     "type": "mortise-tenon",
+     "parts": [
+      {
+       "part": "frame-right",
+       "role": "male"
+      },
+      {
+       "part": "frame-front",
+       "role": "female"
+      }
+     ],
+     "params": {
+      "tenonLengthMm": 19,
+      "tenonThicknessMm": 11,
+      "tenonWidthMm": 88,
+      "shoulderMm": 6
+     },
+     "glue": "pva",
+     "makerCadType": "mortise-tenon"
+    },
+    {
+     "id": "j-seat-deck-frame-front",
+     "type": "metal-fastener",
+     "parts": [
+      {
+       "part": "seat-deck",
+       "role": "male"
+      },
+      {
+       "part": "frame-front",
+       "role": "female"
+      }
+     ],
+     "fastener": {
+      "kitId": "screws",
+      "spec": "screwed up through the rails / corner blocks",
+      "qty": 2
+     },
+     "glue": "none",
+     "makerCadType": "screw"
+    },
+    {
+     "id": "j-arm-left-frame-front",
+     "type": "metal-fastener",
+     "parts": [
+      {
+       "part": "arm-left",
+       "role": "male"
+      },
+      {
+       "part": "frame-front",
+       "role": "female"
+      }
+     ],
+     "fastener": {
+      "kitId": "frame-bolts",
+      "spec": "bolted through the seat frame",
+      "qty": 2
+     },
+     "glue": "none",
+     "makerCadType": "bolt"
+    },
+    {
+     "id": "j-arm-right-frame-front",
+     "type": "metal-fastener",
+     "parts": [
+      {
+       "part": "arm-right",
+       "role": "male"
+      },
+      {
+       "part": "frame-front",
+       "role": "female"
+      }
+     ],
+     "fastener": {
+      "kitId": "frame-bolts",
+      "spec": "bolted through the seat frame",
+      "qty": 2
+     },
+     "glue": "none",
+     "makerCadType": "bolt"
+    },
+    {
+     "id": "j-frame-left-frame-back",
+     "type": "mortise-tenon",
+     "parts": [
+      {
+       "part": "frame-left",
+       "role": "male"
+      },
+      {
+       "part": "frame-back",
+       "role": "female"
+      }
+     ],
+     "params": {
+      "tenonLengthMm": 19,
+      "tenonThicknessMm": 11,
+      "tenonWidthMm": 88,
+      "shoulderMm": 6
+     },
+     "glue": "pva",
+     "makerCadType": "mortise-tenon"
+    },
+    {
+     "id": "j-frame-right-frame-back",
+     "type": "mortise-tenon",
+     "parts": [
+      {
+       "part": "frame-right",
+       "role": "male"
+      },
+      {
+       "part": "frame-back",
+       "role": "female"
+      }
+     ],
+     "params": {
+      "tenonLengthMm": 19,
+      "tenonThicknessMm": 11,
+      "tenonWidthMm": 88,
+      "shoulderMm": 6
+     },
+     "glue": "pva",
+     "makerCadType": "mortise-tenon"
+    },
+    {
+     "id": "j-arm-left-frame-back",
+     "type": "metal-fastener",
+     "parts": [
+      {
+       "part": "arm-left",
+       "role": "male"
+      },
+      {
+       "part": "frame-back",
+       "role": "female"
+      }
+     ],
+     "fastener": {
+      "kitId": "frame-bolts",
+      "spec": "bolted through the seat frame",
+      "qty": 2
+     },
+     "glue": "none",
+     "makerCadType": "bolt"
+    },
+    {
+     "id": "j-arm-right-frame-back",
+     "type": "metal-fastener",
+     "parts": [
+      {
+       "part": "arm-right",
+       "role": "male"
+      },
+      {
+       "part": "frame-back",
+       "role": "female"
+      }
+     ],
+     "fastener": {
+      "kitId": "frame-bolts",
+      "spec": "bolted through the seat frame",
+      "qty": 2
+     },
+     "glue": "none",
+     "makerCadType": "bolt"
+    },
+    {
+     "id": "j-back-frame-back",
+     "type": "rabbet",
+     "parts": [
+      {
+       "part": "back",
+       "role": "male"
+      },
+      {
+       "part": "frame-back",
+       "role": "female"
+      }
+     ],
+     "params": {
+      "rabbetMm": 12
+     },
+     "glue": "pva",
+     "makerCadType": "rabbet"
+    },
+    {
+     "id": "j-arm-left-frame-left",
+     "type": "metal-fastener",
+     "parts": [
+      {
+       "part": "arm-left",
+       "role": "male"
+      },
+      {
+       "part": "frame-left",
+       "role": "female"
+      }
+     ],
+     "fastener": {
+      "kitId": "frame-bolts",
+      "spec": "bolted through the seat frame",
+      "qty": 2
+     },
+     "glue": "none",
+     "makerCadType": "bolt"
+    },
+    {
+     "id": "j-arm-right-frame-right",
+     "type": "metal-fastener",
+     "parts": [
+      {
+       "part": "arm-right",
+       "role": "male"
+      },
+      {
+       "part": "frame-right",
+       "role": "female"
+      }
+     ],
+     "fastener": {
+      "kitId": "frame-bolts",
+      "spec": "bolted through the seat frame",
+      "qty": 2
+     },
+     "glue": "none",
+     "makerCadType": "bolt"
+    },
+    {
+     "id": "j-arm-left-arm-cap-left",
+     "type": "metal-fastener",
+     "parts": [
+      {
+       "part": "arm-left",
+       "role": "male"
+      },
+      {
+       "part": "arm-cap-left",
+       "role": "female"
+      }
+     ],
+     "fastener": {
+      "kitId": "frame-bolts",
+      "spec": "bolted through the seat frame",
+      "qty": 2
+     },
+     "glue": "none",
+     "makerCadType": "bolt"
+    },
+    {
+     "id": "j-back-arm-left",
+     "type": "rabbet",
+     "parts": [
+      {
+       "part": "back",
+       "role": "male"
+      },
+      {
+       "part": "arm-left",
+       "role": "female"
+      }
+     ],
+     "params": {
+      "rabbetMm": 12
+     },
+     "glue": "pva",
+     "makerCadType": "rabbet"
+    },
+    {
+     "id": "j-back-arm-cap-left",
+     "type": "rabbet",
+     "parts": [
+      {
+       "part": "back",
+       "role": "male"
+      },
+      {
+       "part": "arm-cap-left",
+       "role": "female"
+      }
+     ],
+     "params": {
+      "rabbetMm": 12
+     },
+     "glue": "pva",
+     "makerCadType": "rabbet"
+    },
+    {
+     "id": "j-arm-right-arm-cap-right",
+     "type": "metal-fastener",
+     "parts": [
+      {
+       "part": "arm-right",
+       "role": "male"
+      },
+      {
+       "part": "arm-cap-right",
+       "role": "female"
+      }
+     ],
+     "fastener": {
+      "kitId": "frame-bolts",
+      "spec": "bolted through the seat frame",
+      "qty": 2
+     },
+     "glue": "none",
+     "makerCadType": "bolt"
+    },
+    {
+     "id": "j-back-arm-right",
+     "type": "rabbet",
+     "parts": [
+      {
+       "part": "back",
+       "role": "male"
+      },
+      {
+       "part": "arm-right",
+       "role": "female"
+      }
+     ],
+     "params": {
+      "rabbetMm": 12
+     },
+     "glue": "pva",
+     "makerCadType": "rabbet"
+    },
+    {
+     "id": "j-back-arm-cap-right",
+     "type": "rabbet",
+     "parts": [
+      {
+       "part": "back",
+       "role": "male"
+      },
+      {
+       "part": "arm-cap-right",
+       "role": "female"
+      }
+     ],
+     "params": {
+      "rabbetMm": 12
+     },
+     "glue": "pva",
+     "makerCadType": "rabbet"
+    }
+   ],
+   "cutList": [
+    {
+     "id": "cl-leg",
+     "parts": [
+      "leg-fl",
+      "leg-fr",
+      "leg-bl",
+      "leg-br"
+     ],
+     "qty": 4,
+     "name": "Leg ×4",
+     "slot": "metal-solid",
+     "stock": "metal-bar",
+     "grain": "none",
+     "finished": {
+      "lengthMm": 274,
+      "widthMm": 32,
+      "thicknessMm": 32
+     },
+     "precision": "derived"
+    },
+    {
+     "id": "cl-frame",
+     "parts": [
+      "frame-front",
+      "frame-back"
+     ],
+     "qty": 2,
+     "name": "Front rail ×2",
+     "slot": "wood-primary",
+     "stock": "lumber",
+     "grain": "length",
+     "finished": {
+      "lengthMm": 965,
+      "widthMm": 100,
+      "thicknessMm": 32
+     },
+     "precision": "derived",
+     "rough": {
+      "lengthMm": 990,
+      "widthMm": 106,
+      "thicknessMm": 38.1,
+      "nominal": "6/4"
+     },
+     "boardFeet": 3.39
+    },
+    {
+     "id": "cl-frame-2",
+     "parts": [
+      "frame-left",
+      "frame-right"
+     ],
+     "qty": 2,
+     "name": "Side rail ×2",
+     "slot": "wood-primary",
+     "stock": "lumber",
+     "grain": "length",
+     "finished": {
+      "lengthMm": 888,
+      "widthMm": 100,
+      "thicknessMm": 32
+     },
+     "precision": "derived",
+     "rough": {
+      "lengthMm": 913,
+      "widthMm": 106,
+      "thicknessMm": 38.1,
+      "nominal": "6/4"
+     },
+     "boardFeet": 3.13,
+     "notes": "length includes 38 mm of tenons"
+    },
+    {
+     "id": "cl-seat-deck",
+     "parts": [
+      "seat-deck"
+     ],
+     "qty": 1,
+     "name": "Seat deck",
+     "slot": "plywood",
+     "stock": "sheet",
+     "grain": "none",
+     "finished": {
+      "lengthMm": 734,
+      "widthMm": 665,
+      "thicknessMm": 18
+     },
+     "precision": "derived",
+     "sheetAreaM2": 0.488
+    },
+    {
+     "id": "cl-seat-cushion",
+     "parts": [
+      "seat-cushion"
+     ],
+     "qty": 1,
+     "name": "Seat cushion",
+     "slot": "upholstery",
+     "stock": "upholstery",
+     "grain": "none",
+     "finished": {
+      "lengthMm": 734,
+      "widthMm": 665,
+      "thicknessMm": 40
+     },
+     "precision": "derived"
+    },
+    {
+     "id": "cl-arm",
+     "parts": [
+      "arm-left",
+      "arm-right"
+     ],
+     "qty": 2,
+     "name": "Arm ×2",
+     "slot": "upholstery",
+     "stock": "upholstery",
+     "grain": "none",
+     "finished": {
+      "lengthMm": 914,
+      "widthMm": 221,
+      "thicknessMm": 150
+     },
+     "precision": "derived"
+    },
+    {
+     "id": "cl-arm-cap",
+     "parts": [
+      "arm-cap-left",
+      "arm-cap-right"
+     ],
+     "qty": 2,
+     "name": "Arm cap ×2",
+     "slot": "wood-primary",
+     "stock": "lumber",
+     "grain": "length",
+     "finished": {
+      "lengthMm": 914,
+      "widthMm": 150,
+      "thicknessMm": 25
+     },
+     "precision": "derived",
+     "rough": {
+      "lengthMm": 939,
+      "widthMm": 156,
+      "thicknessMm": 31.75,
+      "nominal": "5/4"
+     },
+     "boardFeet": 3.94
+    },
+    {
+     "id": "cl-back",
+     "parts": [
+      "back"
+     ],
+     "qty": 1,
+     "name": "Back",
+     "slot": "upholstery",
+     "stock": "upholstery",
+     "grain": "none",
+     "finished": {
+      "lengthMm": 665,
+      "widthMm": 490,
+      "thicknessMm": 180
+     },
+     "precision": "derived"
+    }
+   ],
+   "bom": [
+    {
+     "id": "bom-metal-solid",
+     "kind": "metal",
+     "slot": "metal-solid",
+     "catalogId": "metal:shop.copper-bar.copper-bright",
+     "description": "Copper, bar stock (net 1.1 m + 10 %)",
+     "quantity": 1.21,
+     "unit": "m",
+     "wastePct": 10,
+     "fromCutList": [
+      "cl-leg"
+     ]
+    },
+    {
+     "id": "bom-wood-primary",
+     "kind": "lumber",
+     "slot": "wood-primary",
+     "catalogId": "wood:white-oak.flat",
+     "description": "White oak FAS, 5/4 + 6/4 (net 10.46 bf + 30 %)",
+     "quantity": 13.6,
+     "unit": "bf",
+     "wastePct": 30,
+     "fromCutList": [
+      "cl-frame",
+      "cl-frame-2",
+      "cl-arm-cap"
+     ]
+    },
+    {
+     "id": "bom-plywood-sheet",
+     "kind": "sheet",
+     "slot": "plywood",
+     "catalogId": "wood:baltic-birch-18",
+     "description": "Baltic birch plywood 18 mm (net 0.488 m² + 15 %)",
+     "quantity": 0.561,
+     "unit": "m2",
+     "wastePct": 15,
+     "fromCutList": [
+      "cl-seat-deck"
+     ]
+    },
+    {
+     "id": "bom-upholstery",
+     "kind": "upholstery",
+     "slot": "upholstery",
+     "catalogId": "fabric:linen-sand.performance",
+     "description": "Linen sand (cover area 3.64 m² + 25 %)",
+     "quantity": 4.56,
+     "unit": "m2",
+     "wastePct": 25,
+     "fromCutList": [
+      "cl-seat-cushion",
+      "cl-arm",
+      "cl-back"
+     ],
+     "notes": [
+      "cover area from the part boxes; foam and wrap per the catalog entry"
+     ]
+    },
+    {
+     "id": "bom-kit-screws",
+     "kind": "hardware",
+     "kitId": "screws",
+     "description": "Shop screws",
+     "quantity": 1,
+     "unit": "kit"
+    },
+    {
+     "id": "bom-kit-frame-bolts",
+     "kind": "hardware",
+     "kitId": "frame-bolts",
+     "description": "Frame bolts",
+     "quantity": 1,
+     "unit": "kit"
+    },
+    {
+     "id": "bom-finish",
+     "kind": "finish",
+     "description": "hardwax-oil, 3 coats over 1.66 m² (≈ 10 m²/l per coat)",
+     "quantity": 0.5,
+     "unit": "l",
+     "notes": [
+      "all wood surfaces incl. hidden faces (balanced finish)"
+     ]
+    },
+    {
+     "id": "bom-epoxy",
+     "kind": "consumable",
+     "description": "Flexible two-part epoxy (stone / metal bonding)",
+     "quantity": 0.5,
+     "unit": "kg"
+    }
+   ],
+   "derivedFrom": "lineup-0-v1",
+   "status": "current"
+  },
+  "renders": [],
+  "promptContract": {
+   "version": "tcf-prompt-1",
+   "canonicalization": "tcf-canonical-json-1",
+   "hash": "sha256",
+   "inputs": [
+    "piece.category",
+    "piece.title (carries variant, form, seat, special construction)",
+    "overall (rounded to 10 mm)",
+    "@tcf.slots → @tcf.catalog (kind,name,cut,finish,fume,color,colorHex,grade)",
+    "@tcf.features (type, accent.kind/level/treatment/surface, slot)",
+    "@tcf.design.origin.answers.style"
+   ],
+   "template": "src/lib/prompts.ts renderPrompt(promptInputs(file), view): the text is rendered from the design (construction, features, excludes, rails, seat, pulls); the hash covers the tcf-prompt-1 projection"
+  }
+ }
+}

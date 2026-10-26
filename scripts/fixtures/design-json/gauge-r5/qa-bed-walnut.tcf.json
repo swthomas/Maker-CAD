@@ -1,0 +1,5304 @@
+{
+  "format": "maker-cad.import",
+  "formatVersion": "1.0",
+  "units": "mm",
+  "axes": "x-right,y-up,z-front",
+  "piece": {
+    "id": "tcf-qa-bed-walnut-live-c-bed-mission-walnut-6-mv8x9yry",
+    "title": "Bed, 81 in wide, 87 in deep, 52 in high — built from the selected render",
+    "category": "bed",
+    "source": {
+      "app": "tcf-design-studio",
+      "url": "http://localhost:3000/exports/cad/qa-bed-walnut-v3-20261019T064738830Z-c710.tcf.json",
+      "sessionId": "qa-bed-walnut",
+      "version": "live-c-bed-mission-walnut-6-mv8x9yry-v3-i2c",
+      "exportedAt": "2026-10-19T06:47:38.830Z"
+    },
+    "brief": "Piece: bed · Form: straight · Style: mcm · Material mode: multi · Wood: hickory · Fume: no fume · Stain: clear only · Wood finish: hardwax natural · Secondary: stone · Stone family: quartzite · Stone: quartzite dark · Stone finish: honed · Bookmatch: none · Backlight: no light · Hardware finish: hand rubbed · Material: wood accent · Size: king 76x80 · Special construction: none · Accent level: throughout",
+    "imageUrls": [
+      "http://localhost:3000/uploads/studio/lineup/bench-edit-mvaf4thp.jpg"
+    ],
+    "estimated": true,
+    "notes": [
+      "Wood tone: the render is darker (#9b6a3f) than briefed Hickory (#b9905f); CAD shows the render tone, BOM keeps Hickory — confirm a toned finish or a species change.",
+      "Image fit: Hand-measured on a 768 px grid. The render puts stone on the footboard and both side rails; the accent rules (accent mode = one spot) are applied by the exporter, not here: this list records what the image shows.",
+      "Not modeled (Leg (front)): splayed + tapered in the render; drawn as a plumb blank",
+      "Rule accent-rules.LIMITS.stoneRailMm: foot-rail-low frames stone foot-stone: section set to 102 × 38 mm (default; the image did not measure it)",
+      "Rule accent-rules.LIMITS.stoneRailMm: foot-rail-top frames stone foot-stone: section set to 102 × 38 mm (default; the image did not measure it)",
+      "Rule accent-rules.LIMITS.stoneRailMm: side-rail-low frames stone side-stone: section set to 102 × 38 mm (default; the image did not measure it)",
+      "Rule accent-rules.LIMITS.stoneRailMm: side-rail-top frames stone side-stone: section set to 102 × 38 mm (default; the image did not measure it)",
+      "Rule accent-rules.LIMITS.stoneRailMm: head-crest frames stone head-stone: section set to 102 × 38 mm (default; the image did not measure it)",
+      "Rule accent-rules.LIMITS.stoneRailMm: head-rail-mid frames stone head-stone: section set to 102 × 38 mm (default; the image did not measure it)",
+      "Rule accent-rules.STONE_SHEET_MM: foot-stone: the image shows a 20 mm stone panel; built as ThinSlabz 8 mm stone on a 12 mm plywood backer",
+      "Rule accent-rules.STONE_SHEET_MM: side-stone: the image shows a 20 mm stone panel; built as ThinSlabz 8 mm stone on a 12 mm plywood backer",
+      "Rule accent-rules.STONE_SHEET_MM: head-stone: the image shows a 20 mm stone panel; built as ThinSlabz 8 mm stone on a 12 mm plywood backer",
+      "Geometry measured from the selected render (image-to-cad, fit score 0.681); check every dimension before cutting. A starting point for working out the build, not a customer guarantee.",
+      "Dark quartzite is not in the ThinSlabz launch library yet. The closest launch stone is Nero Marquina. We'll confirm dark quartzite availability, or the swap, with you before quoting."
+    ]
+  },
+  "overall": {
+    "width": 2055,
+    "height": 1308.96,
+    "depth": 2200
+  },
+  "materials": [
+    {
+      "id": "wood-primary",
+      "name": "Hickory (rift-sawn)",
+      "kind": "wood",
+      "species": "Carya spp.",
+      "finish": "hardwax-oil, satin",
+      "color": "#9b6a3f"
+    },
+    {
+      "id": "stone",
+      "name": "Dark quartzite (ThinSlabz 8 mm)",
+      "kind": "stone",
+      "finish": "honed",
+      "color": "#3b3c3f"
+    },
+    {
+      "id": "wood-substrate",
+      "name": "Hickory (toned finish)",
+      "kind": "wood",
+      "color": "#d8c39a"
+    }
+  ],
+  "parameters": {
+    "width": {
+      "value": 2055,
+      "unit": "mm",
+      "min": 1438.5,
+      "max": 2671.5,
+      "label": "Overall width",
+      "description": "known dimension (SIZE_OPTION_IN.king_76x80.w (76 in mattress) + 25 mm clearance, between the side rails)"
+    },
+    "depth": {
+      "value": 2200,
+      "unit": "mm",
+      "min": 1540,
+      "max": 2860,
+      "label": "Overall depth",
+      "description": "measured from the image, scaled by the known dimension"
+    },
+    "height": {
+      "value": 1308.96,
+      "unit": "mm",
+      "min": 916.272,
+      "max": 1701.648,
+      "label": "Overall height",
+      "description": "measured from the image, scaled by the known dimension"
+    }
+  },
+  "parts": [
+    {
+      "id": "leg-l",
+      "name": "Leg (front) (left)",
+      "group": "Posts and legs",
+      "kind": "box",
+      "dimensions": {
+        "width": 60,
+        "height": 272.7,
+        "depth": 60
+      },
+      "transform": {
+        "position": {
+          "x": -990,
+          "y": 136.35,
+          "z": 1060
+        },
+        "rotation": {
+          "x": 0,
+          "y": 0,
+          "z": 0
+        }
+      },
+      "materialId": "wood-primary",
+      "grain": "y",
+      "bind": {
+        "transform.position.x": "37.5 - width / 2",
+        "transform.position.z": "depth / 2 - 40"
+      },
+      "estimated": true,
+      "joinery": [
+        {
+          "type": "dowel",
+          "with": "foot-stile-l",
+          "role": "female",
+          "notes": "tcf joint j-foot-stile-l-leg-l"
+        }
+      ]
+    },
+    {
+      "id": "leg-r",
+      "name": "Leg (front) (right)",
+      "group": "Posts and legs",
+      "kind": "box",
+      "dimensions": {
+        "width": 60,
+        "height": 272.7,
+        "depth": 60
+      },
+      "transform": {
+        "position": {
+          "x": 990,
+          "y": 136.35,
+          "z": 1060
+        },
+        "rotation": {
+          "x": 0,
+          "y": 0,
+          "z": 0
+        }
+      },
+      "materialId": "wood-primary",
+      "grain": "y",
+      "bind": {
+        "transform.position.x": "-(37.5 - width / 2)",
+        "transform.position.z": "depth / 2 - 40"
+      },
+      "estimated": true,
+      "joinery": [
+        {
+          "type": "dowel",
+          "with": "foot-stile-r",
+          "role": "female",
+          "notes": "tcf joint j-foot-stile-r-leg-r"
+        }
+      ]
+    },
+    {
+      "id": "leg-back-l",
+      "name": "Leg (head end) (left)",
+      "group": "Posts and legs",
+      "kind": "box",
+      "dimensions": {
+        "width": 60,
+        "height": 272.7,
+        "depth": 60
+      },
+      "transform": {
+        "position": {
+          "x": -990,
+          "y": 136.35,
+          "z": -1070
+        },
+        "rotation": {
+          "x": 0,
+          "y": 0,
+          "z": 0
+        }
+      },
+      "materialId": "wood-primary",
+      "grain": "y",
+      "bind": {
+        "transform.position.x": "37.5 - width / 2",
+        "transform.position.z": "30 - depth / 2"
+      },
+      "estimated": true,
+      "joinery": [
+        {
+          "type": "dowel",
+          "with": "head-post-l",
+          "role": "female",
+          "notes": "tcf joint j-head-post-l-leg-back-l"
+        }
+      ]
+    },
+    {
+      "id": "leg-back-r",
+      "name": "Leg (head end) (right)",
+      "group": "Posts and legs",
+      "kind": "box",
+      "dimensions": {
+        "width": 60,
+        "height": 272.7,
+        "depth": 60
+      },
+      "transform": {
+        "position": {
+          "x": 990,
+          "y": 136.35,
+          "z": -1070
+        },
+        "rotation": {
+          "x": 0,
+          "y": 0,
+          "z": 0
+        }
+      },
+      "materialId": "wood-primary",
+      "grain": "y",
+      "bind": {
+        "transform.position.x": "-(37.5 - width / 2)",
+        "transform.position.z": "30 - depth / 2"
+      },
+      "estimated": true,
+      "joinery": [
+        {
+          "type": "dowel",
+          "with": "head-post-r",
+          "role": "female",
+          "notes": "tcf joint j-head-post-r-leg-back-r"
+        }
+      ]
+    },
+    {
+      "id": "foot-stile-l",
+      "name": "Footboard end stile (left)",
+      "group": "Posts and legs",
+      "kind": "box",
+      "dimensions": {
+        "width": 72.5,
+        "height": 503.95,
+        "depth": 50
+      },
+      "transform": {
+        "position": {
+          "x": -991.25,
+          "y": 524.675,
+          "z": 1075
+        },
+        "rotation": {
+          "x": 0,
+          "y": 0,
+          "z": 0
+        }
+      },
+      "materialId": "wood-primary",
+      "grain": "y",
+      "bind": {
+        "transform.position.x": "36.25 - width / 2",
+        "transform.position.z": "depth / 2 - 25"
+      },
+      "estimated": true,
+      "joinery": [
+        {
+          "type": "dowel",
+          "with": "leg-l",
+          "role": "male",
+          "notes": "tcf joint j-foot-stile-l-leg-l"
+        },
+        {
+          "type": "mortise-tenon",
+          "with": "foot-rail-low",
+          "role": "female",
+          "params": {
+            "tenonLengthMm": 38,
+            "tenonThicknessMm": 12.667,
+            "tenonWidthMm": 90,
+            "shoulderMm": 6
+          },
+          "notes": "tcf joint j-foot-rail-low-foot-stile-l"
+        },
+        {
+          "type": "mortise-tenon",
+          "with": "foot-rail-top",
+          "role": "female",
+          "params": {
+            "tenonLengthMm": 38,
+            "tenonThicknessMm": 12.667,
+            "tenonWidthMm": 90,
+            "shoulderMm": 6
+          },
+          "notes": "tcf joint j-foot-rail-top-foot-stile-l"
+        },
+        {
+          "type": "glue",
+          "with": "foot-stone",
+          "role": "female",
+          "notes": "tcf joint j-foot-stone-foot-stile-l"
+        },
+        {
+          "type": "mortise-tenon",
+          "with": "side-rail-low-l",
+          "role": "female",
+          "params": {
+            "tenonLengthMm": 38,
+            "tenonThicknessMm": 12.667,
+            "tenonWidthMm": 90,
+            "shoulderMm": 6
+          },
+          "notes": "tcf joint j-side-rail-low-l-foot-stile-l"
+        },
+        {
+          "type": "mortise-tenon",
+          "with": "side-rail-top-l",
+          "role": "female",
+          "params": {
+            "tenonLengthMm": 38,
+            "tenonThicknessMm": 12.667,
+            "tenonWidthMm": 90,
+            "shoulderMm": 6
+          },
+          "notes": "tcf joint j-side-rail-top-l-foot-stile-l"
+        },
+        {
+          "type": "glue",
+          "with": "side-stone-l",
+          "role": "female",
+          "notes": "tcf joint j-side-stone-l-foot-stile-l"
+        },
+        {
+          "type": "mortise-tenon",
+          "with": "deck",
+          "role": "female",
+          "params": {
+            "tenonLengthMm": 38,
+            "tenonThicknessMm": 6.667,
+            "tenonWidthMm": 1943,
+            "shoulderMm": 6
+          },
+          "notes": "tcf joint j-deck-foot-stile-l"
+        },
+        {
+          "type": "dado",
+          "with": "foot-stone-backer",
+          "role": "female",
+          "notes": "tcf joint j-foot-stone-backer-foot-stile-l"
+        },
+        {
+          "type": "dado",
+          "with": "side-stone-backer-l",
+          "role": "female",
+          "notes": "tcf joint j-side-stone-backer-l-foot-stile-l"
+        }
+      ]
+    },
+    {
+      "id": "foot-stile-r",
+      "name": "Footboard end stile (right)",
+      "group": "Posts and legs",
+      "kind": "box",
+      "dimensions": {
+        "width": 72.5,
+        "height": 503.95,
+        "depth": 50
+      },
+      "transform": {
+        "position": {
+          "x": 991.25,
+          "y": 524.675,
+          "z": 1075
+        },
+        "rotation": {
+          "x": 0,
+          "y": 0,
+          "z": 0
+        }
+      },
+      "materialId": "wood-primary",
+      "grain": "y",
+      "bind": {
+        "transform.position.x": "-(36.25 - width / 2)",
+        "transform.position.z": "depth / 2 - 25"
+      },
+      "estimated": true,
+      "joinery": [
+        {
+          "type": "dowel",
+          "with": "leg-r",
+          "role": "male",
+          "notes": "tcf joint j-foot-stile-r-leg-r"
+        },
+        {
+          "type": "mortise-tenon",
+          "with": "foot-rail-low",
+          "role": "female",
+          "params": {
+            "tenonLengthMm": 38,
+            "tenonThicknessMm": 12.667,
+            "tenonWidthMm": 90,
+            "shoulderMm": 6
+          },
+          "notes": "tcf joint j-foot-rail-low-foot-stile-r"
+        },
+        {
+          "type": "mortise-tenon",
+          "with": "foot-rail-top",
+          "role": "female",
+          "params": {
+            "tenonLengthMm": 38,
+            "tenonThicknessMm": 12.667,
+            "tenonWidthMm": 90,
+            "shoulderMm": 6
+          },
+          "notes": "tcf joint j-foot-rail-top-foot-stile-r"
+        },
+        {
+          "type": "glue",
+          "with": "foot-stone",
+          "role": "female",
+          "notes": "tcf joint j-foot-stone-foot-stile-r"
+        },
+        {
+          "type": "mortise-tenon",
+          "with": "side-rail-low-r",
+          "role": "female",
+          "params": {
+            "tenonLengthMm": 38,
+            "tenonThicknessMm": 12.667,
+            "tenonWidthMm": 90,
+            "shoulderMm": 6
+          },
+          "notes": "tcf joint j-side-rail-low-r-foot-stile-r"
+        },
+        {
+          "type": "mortise-tenon",
+          "with": "side-rail-top-r",
+          "role": "female",
+          "params": {
+            "tenonLengthMm": 38,
+            "tenonThicknessMm": 12.667,
+            "tenonWidthMm": 90,
+            "shoulderMm": 6
+          },
+          "notes": "tcf joint j-side-rail-top-r-foot-stile-r"
+        },
+        {
+          "type": "glue",
+          "with": "side-stone-r",
+          "role": "female",
+          "notes": "tcf joint j-side-stone-r-foot-stile-r"
+        },
+        {
+          "type": "mortise-tenon",
+          "with": "deck",
+          "role": "female",
+          "params": {
+            "tenonLengthMm": 38,
+            "tenonThicknessMm": 6.667,
+            "tenonWidthMm": 1943,
+            "shoulderMm": 6
+          },
+          "notes": "tcf joint j-deck-foot-stile-r"
+        },
+        {
+          "type": "dado",
+          "with": "foot-stone-backer",
+          "role": "female",
+          "notes": "tcf joint j-foot-stone-backer-foot-stile-r"
+        },
+        {
+          "type": "dado",
+          "with": "side-stone-backer-r",
+          "role": "female",
+          "notes": "tcf joint j-side-stone-backer-r-foot-stile-r"
+        }
+      ]
+    },
+    {
+      "id": "foot-rail-low",
+      "name": "Footboard bottom rail",
+      "group": "Rails",
+      "kind": "box",
+      "dimensions": {
+        "width": 1910,
+        "height": 102,
+        "depth": 38
+      },
+      "transform": {
+        "position": {
+          "x": 0,
+          "y": 328.331,
+          "z": 1075
+        },
+        "rotation": {
+          "x": 0,
+          "y": 0,
+          "z": 0
+        }
+      },
+      "materialId": "wood-primary",
+      "grain": "x",
+      "bind": {
+        "dimensions.width": "width - 145",
+        "transform.position.x": "0",
+        "transform.position.z": "depth / 2 - 25"
+      },
+      "estimated": true,
+      "joinery": [
+        {
+          "type": "mortise-tenon",
+          "with": "foot-stile-l",
+          "role": "male",
+          "params": {
+            "tenonLengthMm": 38,
+            "tenonThicknessMm": 12.667,
+            "tenonWidthMm": 90,
+            "shoulderMm": 6
+          },
+          "notes": "tcf joint j-foot-rail-low-foot-stile-l"
+        },
+        {
+          "type": "mortise-tenon",
+          "with": "foot-stile-r",
+          "role": "male",
+          "params": {
+            "tenonLengthMm": 38,
+            "tenonThicknessMm": 12.667,
+            "tenonWidthMm": 90,
+            "shoulderMm": 6
+          },
+          "notes": "tcf joint j-foot-rail-low-foot-stile-r"
+        },
+        {
+          "type": "glue",
+          "with": "foot-stone",
+          "role": "female",
+          "notes": "tcf joint j-foot-stone-foot-rail-low"
+        },
+        {
+          "type": "dado",
+          "with": "foot-stone-backer",
+          "role": "female",
+          "notes": "tcf joint j-foot-stone-backer-foot-rail-low"
+        }
+      ]
+    },
+    {
+      "id": "foot-rail-top",
+      "name": "Footboard top rail",
+      "group": "Rails",
+      "kind": "box",
+      "dimensions": {
+        "width": 1910,
+        "height": 102,
+        "depth": 38
+      },
+      "transform": {
+        "position": {
+          "x": 0,
+          "y": 721.019,
+          "z": 1075
+        },
+        "rotation": {
+          "x": 0,
+          "y": 0,
+          "z": 0
+        }
+      },
+      "materialId": "wood-primary",
+      "grain": "x",
+      "bind": {
+        "dimensions.width": "width - 145",
+        "transform.position.x": "0",
+        "transform.position.y": "height - 587.941",
+        "transform.position.z": "depth / 2 - 25"
+      },
+      "estimated": true,
+      "joinery": [
+        {
+          "type": "mortise-tenon",
+          "with": "foot-stile-l",
+          "role": "male",
+          "params": {
+            "tenonLengthMm": 38,
+            "tenonThicknessMm": 12.667,
+            "tenonWidthMm": 90,
+            "shoulderMm": 6
+          },
+          "notes": "tcf joint j-foot-rail-top-foot-stile-l"
+        },
+        {
+          "type": "mortise-tenon",
+          "with": "foot-stile-r",
+          "role": "male",
+          "params": {
+            "tenonLengthMm": 38,
+            "tenonThicknessMm": 12.667,
+            "tenonWidthMm": 90,
+            "shoulderMm": 6
+          },
+          "notes": "tcf joint j-foot-rail-top-foot-stile-r"
+        },
+        {
+          "type": "glue",
+          "with": "foot-stone",
+          "role": "female",
+          "notes": "tcf joint j-foot-stone-foot-rail-top"
+        },
+        {
+          "type": "dado",
+          "with": "foot-stone-backer",
+          "role": "female",
+          "notes": "tcf joint j-foot-stone-backer-foot-rail-top"
+        }
+      ]
+    },
+    {
+      "id": "foot-stone",
+      "name": "Footboard stone panel",
+      "group": "Panels",
+      "kind": "box",
+      "dimensions": {
+        "width": 1910,
+        "height": 290.688,
+        "depth": 8
+      },
+      "transform": {
+        "position": {
+          "x": 0,
+          "y": 524.675,
+          "z": 1081
+        },
+        "rotation": {
+          "x": 0,
+          "y": 0,
+          "z": 0
+        }
+      },
+      "materialId": "stone",
+      "bind": {
+        "dimensions.width": "width - 145",
+        "transform.position.x": "0",
+        "transform.position.z": "depth / 2 - 19"
+      },
+      "estimated": true,
+      "joinery": [
+        {
+          "type": "glue",
+          "with": "foot-stile-l",
+          "role": "male",
+          "notes": "tcf joint j-foot-stone-foot-stile-l"
+        },
+        {
+          "type": "glue",
+          "with": "foot-stile-r",
+          "role": "male",
+          "notes": "tcf joint j-foot-stone-foot-stile-r"
+        },
+        {
+          "type": "glue",
+          "with": "foot-rail-low",
+          "role": "male",
+          "notes": "tcf joint j-foot-stone-foot-rail-low"
+        },
+        {
+          "type": "glue",
+          "with": "foot-rail-top",
+          "role": "male",
+          "notes": "tcf joint j-foot-stone-foot-rail-top"
+        },
+        {
+          "type": "glue",
+          "with": "foot-stone-backer",
+          "role": "female",
+          "notes": "tcf joint j-foot-stone-backer-foot-stone"
+        }
+      ]
+    },
+    {
+      "id": "side-rail-low-l",
+      "name": "Side bottom rail (left)",
+      "group": "Rails",
+      "kind": "box",
+      "dimensions": {
+        "width": 38,
+        "height": 102,
+        "depth": 2060
+      },
+      "transform": {
+        "position": {
+          "x": -996.5,
+          "y": 328.331,
+          "z": 20
+        },
+        "rotation": {
+          "x": 0,
+          "y": 0,
+          "z": 0
+        }
+      },
+      "materialId": "wood-primary",
+      "grain": "z",
+      "bind": {
+        "dimensions.depth": "depth - 140",
+        "transform.position.x": "31 - width / 2"
+      },
+      "estimated": true,
+      "joinery": [
+        {
+          "type": "mortise-tenon",
+          "with": "foot-stile-l",
+          "role": "male",
+          "params": {
+            "tenonLengthMm": 38,
+            "tenonThicknessMm": 12.667,
+            "tenonWidthMm": 90,
+            "shoulderMm": 6
+          },
+          "notes": "tcf joint j-side-rail-low-l-foot-stile-l"
+        },
+        {
+          "type": "glue",
+          "with": "side-stone-l",
+          "role": "female",
+          "notes": "tcf joint j-side-stone-l-side-rail-low-l"
+        },
+        {
+          "type": "mortise-tenon",
+          "with": "deck",
+          "role": "male",
+          "params": {
+            "tenonLengthMm": 38,
+            "tenonThicknessMm": 12.667,
+            "tenonWidthMm": 90,
+            "shoulderMm": 6
+          },
+          "notes": "tcf joint j-side-rail-low-l-deck"
+        },
+        {
+          "type": "mortise-tenon",
+          "with": "head-post-l",
+          "role": "male",
+          "params": {
+            "tenonLengthMm": 38,
+            "tenonThicknessMm": 12.667,
+            "tenonWidthMm": 90,
+            "shoulderMm": 6
+          },
+          "notes": "tcf joint j-side-rail-low-l-head-post-l"
+        },
+        {
+          "type": "dado",
+          "with": "side-stone-backer-l",
+          "role": "female",
+          "notes": "tcf joint j-side-stone-backer-l-side-rail-low-l"
+        }
+      ]
+    },
+    {
+      "id": "side-rail-low-r",
+      "name": "Side bottom rail (right)",
+      "group": "Rails",
+      "kind": "box",
+      "dimensions": {
+        "width": 38,
+        "height": 102,
+        "depth": 2060
+      },
+      "transform": {
+        "position": {
+          "x": 996.5,
+          "y": 328.331,
+          "z": 20
+        },
+        "rotation": {
+          "x": 0,
+          "y": 0,
+          "z": 0
+        }
+      },
+      "materialId": "wood-primary",
+      "grain": "z",
+      "bind": {
+        "dimensions.depth": "depth - 140",
+        "transform.position.x": "-(31 - width / 2)"
+      },
+      "estimated": true,
+      "joinery": [
+        {
+          "type": "mortise-tenon",
+          "with": "foot-stile-r",
+          "role": "male",
+          "params": {
+            "tenonLengthMm": 38,
+            "tenonThicknessMm": 12.667,
+            "tenonWidthMm": 90,
+            "shoulderMm": 6
+          },
+          "notes": "tcf joint j-side-rail-low-r-foot-stile-r"
+        },
+        {
+          "type": "glue",
+          "with": "side-stone-r",
+          "role": "female",
+          "notes": "tcf joint j-side-stone-r-side-rail-low-r"
+        },
+        {
+          "type": "mortise-tenon",
+          "with": "deck",
+          "role": "male",
+          "params": {
+            "tenonLengthMm": 38,
+            "tenonThicknessMm": 12.667,
+            "tenonWidthMm": 90,
+            "shoulderMm": 6
+          },
+          "notes": "tcf joint j-side-rail-low-r-deck"
+        },
+        {
+          "type": "mortise-tenon",
+          "with": "head-post-r",
+          "role": "male",
+          "params": {
+            "tenonLengthMm": 38,
+            "tenonThicknessMm": 12.667,
+            "tenonWidthMm": 90,
+            "shoulderMm": 6
+          },
+          "notes": "tcf joint j-side-rail-low-r-head-post-r"
+        },
+        {
+          "type": "dado",
+          "with": "side-stone-backer-r",
+          "role": "female",
+          "notes": "tcf joint j-side-stone-backer-r-side-rail-low-r"
+        }
+      ]
+    },
+    {
+      "id": "side-rail-top-l",
+      "name": "Side top rail (left)",
+      "group": "Rails",
+      "kind": "box",
+      "dimensions": {
+        "width": 38,
+        "height": 102,
+        "depth": 2060
+      },
+      "transform": {
+        "position": {
+          "x": -996.5,
+          "y": 721.019,
+          "z": 20
+        },
+        "rotation": {
+          "x": 0,
+          "y": 0,
+          "z": 0
+        }
+      },
+      "materialId": "wood-primary",
+      "grain": "z",
+      "bind": {
+        "dimensions.depth": "depth - 140",
+        "transform.position.x": "31 - width / 2",
+        "transform.position.y": "height - 587.941"
+      },
+      "estimated": true,
+      "joinery": [
+        {
+          "type": "mortise-tenon",
+          "with": "foot-stile-l",
+          "role": "male",
+          "params": {
+            "tenonLengthMm": 38,
+            "tenonThicknessMm": 12.667,
+            "tenonWidthMm": 90,
+            "shoulderMm": 6
+          },
+          "notes": "tcf joint j-side-rail-top-l-foot-stile-l"
+        },
+        {
+          "type": "glue",
+          "with": "side-stone-l",
+          "role": "female",
+          "notes": "tcf joint j-side-stone-l-side-rail-top-l"
+        },
+        {
+          "type": "mortise-tenon",
+          "with": "head-post-l",
+          "role": "male",
+          "params": {
+            "tenonLengthMm": 38,
+            "tenonThicknessMm": 12.667,
+            "tenonWidthMm": 90,
+            "shoulderMm": 6
+          },
+          "notes": "tcf joint j-side-rail-top-l-head-post-l"
+        },
+        {
+          "type": "dado",
+          "with": "side-stone-backer-l",
+          "role": "female",
+          "notes": "tcf joint j-side-stone-backer-l-side-rail-top-l"
+        }
+      ]
+    },
+    {
+      "id": "side-rail-top-r",
+      "name": "Side top rail (right)",
+      "group": "Rails",
+      "kind": "box",
+      "dimensions": {
+        "width": 38,
+        "height": 102,
+        "depth": 2060
+      },
+      "transform": {
+        "position": {
+          "x": 996.5,
+          "y": 721.019,
+          "z": 20
+        },
+        "rotation": {
+          "x": 0,
+          "y": 0,
+          "z": 0
+        }
+      },
+      "materialId": "wood-primary",
+      "grain": "z",
+      "bind": {
+        "dimensions.depth": "depth - 140",
+        "transform.position.x": "-(31 - width / 2)",
+        "transform.position.y": "height - 587.941"
+      },
+      "estimated": true,
+      "joinery": [
+        {
+          "type": "mortise-tenon",
+          "with": "foot-stile-r",
+          "role": "male",
+          "params": {
+            "tenonLengthMm": 38,
+            "tenonThicknessMm": 12.667,
+            "tenonWidthMm": 90,
+            "shoulderMm": 6
+          },
+          "notes": "tcf joint j-side-rail-top-r-foot-stile-r"
+        },
+        {
+          "type": "glue",
+          "with": "side-stone-r",
+          "role": "female",
+          "notes": "tcf joint j-side-stone-r-side-rail-top-r"
+        },
+        {
+          "type": "mortise-tenon",
+          "with": "head-post-r",
+          "role": "male",
+          "params": {
+            "tenonLengthMm": 38,
+            "tenonThicknessMm": 12.667,
+            "tenonWidthMm": 90,
+            "shoulderMm": 6
+          },
+          "notes": "tcf joint j-side-rail-top-r-head-post-r"
+        },
+        {
+          "type": "dado",
+          "with": "side-stone-backer-r",
+          "role": "female",
+          "notes": "tcf joint j-side-stone-backer-r-side-rail-top-r"
+        }
+      ]
+    },
+    {
+      "id": "side-stone-l",
+      "name": "Side stone panel (left)",
+      "group": "Panels",
+      "kind": "box",
+      "dimensions": {
+        "width": 8,
+        "height": 290.688,
+        "depth": 2060
+      },
+      "transform": {
+        "position": {
+          "x": -1002.5,
+          "y": 524.675,
+          "z": 20
+        },
+        "rotation": {
+          "x": 0,
+          "y": 0,
+          "z": 0
+        }
+      },
+      "materialId": "stone",
+      "bind": {
+        "dimensions.depth": "depth - 140",
+        "transform.position.x": "25 - width / 2"
+      },
+      "estimated": true,
+      "joinery": [
+        {
+          "type": "glue",
+          "with": "foot-stile-l",
+          "role": "male",
+          "notes": "tcf joint j-side-stone-l-foot-stile-l"
+        },
+        {
+          "type": "glue",
+          "with": "side-rail-low-l",
+          "role": "male",
+          "notes": "tcf joint j-side-stone-l-side-rail-low-l"
+        },
+        {
+          "type": "glue",
+          "with": "side-rail-top-l",
+          "role": "male",
+          "notes": "tcf joint j-side-stone-l-side-rail-top-l"
+        },
+        {
+          "type": "glue",
+          "with": "head-post-l",
+          "role": "male",
+          "notes": "tcf joint j-side-stone-l-head-post-l"
+        },
+        {
+          "type": "glue",
+          "with": "side-stone-backer-l",
+          "role": "female",
+          "notes": "tcf joint j-side-stone-backer-l-side-stone-l"
+        }
+      ]
+    },
+    {
+      "id": "side-stone-r",
+      "name": "Side stone panel (right)",
+      "group": "Panels",
+      "kind": "box",
+      "dimensions": {
+        "width": 8,
+        "height": 290.688,
+        "depth": 2060
+      },
+      "transform": {
+        "position": {
+          "x": 1002.5,
+          "y": 524.675,
+          "z": 20
+        },
+        "rotation": {
+          "x": 0,
+          "y": 0,
+          "z": 0
+        }
+      },
+      "materialId": "stone",
+      "bind": {
+        "dimensions.depth": "depth - 140",
+        "transform.position.x": "-(25 - width / 2)"
+      },
+      "estimated": true,
+      "joinery": [
+        {
+          "type": "glue",
+          "with": "foot-stile-r",
+          "role": "male",
+          "notes": "tcf joint j-side-stone-r-foot-stile-r"
+        },
+        {
+          "type": "glue",
+          "with": "side-rail-low-r",
+          "role": "male",
+          "notes": "tcf joint j-side-stone-r-side-rail-low-r"
+        },
+        {
+          "type": "glue",
+          "with": "side-rail-top-r",
+          "role": "male",
+          "notes": "tcf joint j-side-stone-r-side-rail-top-r"
+        },
+        {
+          "type": "glue",
+          "with": "head-post-r",
+          "role": "male",
+          "notes": "tcf joint j-side-stone-r-head-post-r"
+        },
+        {
+          "type": "glue",
+          "with": "side-stone-backer-r",
+          "role": "female",
+          "notes": "tcf joint j-side-stone-backer-r-side-stone-r"
+        }
+      ]
+    },
+    {
+      "id": "deck",
+      "name": "Mattress deck",
+      "group": "Boards",
+      "kind": "box",
+      "dimensions": {
+        "width": 1955,
+        "height": 20,
+        "depth": 2060
+      },
+      "transform": {
+        "position": {
+          "x": 0,
+          "y": 370.872,
+          "z": 20
+        },
+        "rotation": {
+          "x": 0,
+          "y": 0,
+          "z": 0
+        }
+      },
+      "materialId": "wood-primary",
+      "grain": "z",
+      "bind": {
+        "dimensions.width": "width - 100",
+        "dimensions.depth": "depth - 140",
+        "transform.position.x": "0"
+      },
+      "estimated": true,
+      "joinery": [
+        {
+          "type": "mortise-tenon",
+          "with": "foot-stile-l",
+          "role": "male",
+          "params": {
+            "tenonLengthMm": 38,
+            "tenonThicknessMm": 6.667,
+            "tenonWidthMm": 1943,
+            "shoulderMm": 6
+          },
+          "notes": "tcf joint j-deck-foot-stile-l"
+        },
+        {
+          "type": "mortise-tenon",
+          "with": "foot-stile-r",
+          "role": "male",
+          "params": {
+            "tenonLengthMm": 38,
+            "tenonThicknessMm": 6.667,
+            "tenonWidthMm": 1943,
+            "shoulderMm": 6
+          },
+          "notes": "tcf joint j-deck-foot-stile-r"
+        },
+        {
+          "type": "mortise-tenon",
+          "with": "side-rail-low-l",
+          "role": "female",
+          "params": {
+            "tenonLengthMm": 38,
+            "tenonThicknessMm": 12.667,
+            "tenonWidthMm": 90,
+            "shoulderMm": 6
+          },
+          "notes": "tcf joint j-side-rail-low-l-deck"
+        },
+        {
+          "type": "mortise-tenon",
+          "with": "side-rail-low-r",
+          "role": "female",
+          "params": {
+            "tenonLengthMm": 38,
+            "tenonThicknessMm": 12.667,
+            "tenonWidthMm": 90,
+            "shoulderMm": 6
+          },
+          "notes": "tcf joint j-side-rail-low-r-deck"
+        },
+        {
+          "type": "mortise-tenon",
+          "with": "head-post-l",
+          "role": "male",
+          "params": {
+            "tenonLengthMm": 38,
+            "tenonThicknessMm": 6.667,
+            "tenonWidthMm": 1943,
+            "shoulderMm": 6
+          },
+          "notes": "tcf joint j-deck-head-post-l"
+        },
+        {
+          "type": "mortise-tenon",
+          "with": "head-post-r",
+          "role": "male",
+          "params": {
+            "tenonLengthMm": 38,
+            "tenonThicknessMm": 6.667,
+            "tenonWidthMm": 1943,
+            "shoulderMm": 6
+          },
+          "notes": "tcf joint j-deck-head-post-r"
+        }
+      ]
+    },
+    {
+      "id": "head-post-l",
+      "name": "Headboard stile (left)",
+      "group": "Posts and legs",
+      "kind": "box",
+      "dimensions": {
+        "width": 72.5,
+        "height": 1036.26,
+        "depth": 60
+      },
+      "transform": {
+        "position": {
+          "x": -991.25,
+          "y": 790.8299999999999,
+          "z": -1040
+        },
+        "rotation": {
+          "x": 0,
+          "y": 0,
+          "z": 0
+        }
+      },
+      "materialId": "wood-primary",
+      "grain": "y",
+      "bind": {
+        "dimensions.height": "height - 272.7",
+        "transform.position.x": "36.25 - width / 2",
+        "transform.position.y": "272.7 + (height - 272.7) / 2",
+        "transform.position.z": "60 - depth / 2"
+      },
+      "estimated": true,
+      "joinery": [
+        {
+          "type": "dowel",
+          "with": "leg-back-l",
+          "role": "male",
+          "notes": "tcf joint j-head-post-l-leg-back-l"
+        },
+        {
+          "type": "mortise-tenon",
+          "with": "side-rail-low-l",
+          "role": "female",
+          "params": {
+            "tenonLengthMm": 38,
+            "tenonThicknessMm": 12.667,
+            "tenonWidthMm": 90,
+            "shoulderMm": 6
+          },
+          "notes": "tcf joint j-side-rail-low-l-head-post-l"
+        },
+        {
+          "type": "mortise-tenon",
+          "with": "side-rail-top-l",
+          "role": "female",
+          "params": {
+            "tenonLengthMm": 38,
+            "tenonThicknessMm": 12.667,
+            "tenonWidthMm": 90,
+            "shoulderMm": 6
+          },
+          "notes": "tcf joint j-side-rail-top-l-head-post-l"
+        },
+        {
+          "type": "glue",
+          "with": "side-stone-l",
+          "role": "female",
+          "notes": "tcf joint j-side-stone-l-head-post-l"
+        },
+        {
+          "type": "mortise-tenon",
+          "with": "deck",
+          "role": "female",
+          "params": {
+            "tenonLengthMm": 38,
+            "tenonThicknessMm": 6.667,
+            "tenonWidthMm": 1943,
+            "shoulderMm": 6
+          },
+          "notes": "tcf joint j-deck-head-post-l"
+        },
+        {
+          "type": "mortise-tenon",
+          "with": "head-crest",
+          "role": "female",
+          "params": {
+            "tenonLengthMm": 38,
+            "tenonThicknessMm": 12.667,
+            "tenonWidthMm": 90,
+            "shoulderMm": 6
+          },
+          "notes": "tcf joint j-head-crest-head-post-l"
+        },
+        {
+          "type": "glue",
+          "with": "head-stone",
+          "role": "female",
+          "notes": "tcf joint j-head-stone-head-post-l"
+        },
+        {
+          "type": "mortise-tenon",
+          "with": "head-rail-mid",
+          "role": "female",
+          "params": {
+            "tenonLengthMm": 38,
+            "tenonThicknessMm": 12.667,
+            "tenonWidthMm": 90,
+            "shoulderMm": 6
+          },
+          "notes": "tcf joint j-head-rail-mid-head-post-l"
+        },
+        {
+          "type": "dado",
+          "with": "head-panel",
+          "role": "female",
+          "notes": "tcf joint j-head-panel-head-post-l"
+        },
+        {
+          "type": "dado",
+          "with": "side-stone-backer-l",
+          "role": "female",
+          "notes": "tcf joint j-side-stone-backer-l-head-post-l"
+        },
+        {
+          "type": "dado",
+          "with": "head-stone-backer",
+          "role": "female",
+          "notes": "tcf joint j-head-stone-backer-head-post-l"
+        }
+      ]
+    },
+    {
+      "id": "head-post-r",
+      "name": "Headboard stile (right)",
+      "group": "Posts and legs",
+      "kind": "box",
+      "dimensions": {
+        "width": 72.5,
+        "height": 1036.26,
+        "depth": 60
+      },
+      "transform": {
+        "position": {
+          "x": 991.25,
+          "y": 790.8299999999999,
+          "z": -1040
+        },
+        "rotation": {
+          "x": 0,
+          "y": 0,
+          "z": 0
+        }
+      },
+      "materialId": "wood-primary",
+      "grain": "y",
+      "bind": {
+        "dimensions.height": "height - 272.7",
+        "transform.position.x": "-(36.25 - width / 2)",
+        "transform.position.y": "272.7 + (height - 272.7) / 2",
+        "transform.position.z": "60 - depth / 2"
+      },
+      "estimated": true,
+      "joinery": [
+        {
+          "type": "dowel",
+          "with": "leg-back-r",
+          "role": "male",
+          "notes": "tcf joint j-head-post-r-leg-back-r"
+        },
+        {
+          "type": "mortise-tenon",
+          "with": "side-rail-low-r",
+          "role": "female",
+          "params": {
+            "tenonLengthMm": 38,
+            "tenonThicknessMm": 12.667,
+            "tenonWidthMm": 90,
+            "shoulderMm": 6
+          },
+          "notes": "tcf joint j-side-rail-low-r-head-post-r"
+        },
+        {
+          "type": "mortise-tenon",
+          "with": "side-rail-top-r",
+          "role": "female",
+          "params": {
+            "tenonLengthMm": 38,
+            "tenonThicknessMm": 12.667,
+            "tenonWidthMm": 90,
+            "shoulderMm": 6
+          },
+          "notes": "tcf joint j-side-rail-top-r-head-post-r"
+        },
+        {
+          "type": "glue",
+          "with": "side-stone-r",
+          "role": "female",
+          "notes": "tcf joint j-side-stone-r-head-post-r"
+        },
+        {
+          "type": "mortise-tenon",
+          "with": "deck",
+          "role": "female",
+          "params": {
+            "tenonLengthMm": 38,
+            "tenonThicknessMm": 6.667,
+            "tenonWidthMm": 1943,
+            "shoulderMm": 6
+          },
+          "notes": "tcf joint j-deck-head-post-r"
+        },
+        {
+          "type": "mortise-tenon",
+          "with": "head-crest",
+          "role": "female",
+          "params": {
+            "tenonLengthMm": 38,
+            "tenonThicknessMm": 12.667,
+            "tenonWidthMm": 90,
+            "shoulderMm": 6
+          },
+          "notes": "tcf joint j-head-crest-head-post-r"
+        },
+        {
+          "type": "glue",
+          "with": "head-stone",
+          "role": "female",
+          "notes": "tcf joint j-head-stone-head-post-r"
+        },
+        {
+          "type": "mortise-tenon",
+          "with": "head-rail-mid",
+          "role": "female",
+          "params": {
+            "tenonLengthMm": 38,
+            "tenonThicknessMm": 12.667,
+            "tenonWidthMm": 90,
+            "shoulderMm": 6
+          },
+          "notes": "tcf joint j-head-rail-mid-head-post-r"
+        },
+        {
+          "type": "dado",
+          "with": "head-panel",
+          "role": "female",
+          "notes": "tcf joint j-head-panel-head-post-r"
+        },
+        {
+          "type": "dado",
+          "with": "side-stone-backer-r",
+          "role": "female",
+          "notes": "tcf joint j-side-stone-backer-r-head-post-r"
+        },
+        {
+          "type": "dado",
+          "with": "head-stone-backer",
+          "role": "female",
+          "notes": "tcf joint j-head-stone-backer-head-post-r"
+        }
+      ]
+    },
+    {
+      "id": "head-crest",
+      "name": "Headboard crest rail (straight)",
+      "group": "Rails",
+      "kind": "box",
+      "dimensions": {
+        "width": 1910,
+        "height": 102,
+        "depth": 38
+      },
+      "transform": {
+        "position": {
+          "x": 0,
+          "y": 1253.42,
+          "z": -1040
+        },
+        "rotation": {
+          "x": 0,
+          "y": 0,
+          "z": 0
+        }
+      },
+      "materialId": "wood-primary",
+      "grain": "x",
+      "bind": {
+        "dimensions.width": "width - 145",
+        "transform.position.x": "0",
+        "transform.position.y": "height - 55.54",
+        "transform.position.z": "60 - depth / 2"
+      },
+      "estimated": true,
+      "joinery": [
+        {
+          "type": "mortise-tenon",
+          "with": "head-post-l",
+          "role": "male",
+          "params": {
+            "tenonLengthMm": 38,
+            "tenonThicknessMm": 12.667,
+            "tenonWidthMm": 90,
+            "shoulderMm": 6
+          },
+          "notes": "tcf joint j-head-crest-head-post-l"
+        },
+        {
+          "type": "mortise-tenon",
+          "with": "head-post-r",
+          "role": "male",
+          "params": {
+            "tenonLengthMm": 38,
+            "tenonThicknessMm": 12.667,
+            "tenonWidthMm": 90,
+            "shoulderMm": 6
+          },
+          "notes": "tcf joint j-head-crest-head-post-r"
+        },
+        {
+          "type": "glue",
+          "with": "head-stone",
+          "role": "female",
+          "notes": "tcf joint j-head-stone-head-crest"
+        },
+        {
+          "type": "dado",
+          "with": "head-stone-backer",
+          "role": "female",
+          "notes": "tcf joint j-head-stone-backer-head-crest"
+        }
+      ]
+    },
+    {
+      "id": "head-stone",
+      "name": "Headboard stone panel",
+      "group": "Panels",
+      "kind": "box",
+      "dimensions": {
+        "width": 1910,
+        "height": 378.043,
+        "depth": 8
+      },
+      "transform": {
+        "position": {
+          "x": 0,
+          "y": 1013.3985,
+          "z": -1034
+        },
+        "rotation": {
+          "x": 0,
+          "y": 0,
+          "z": 0
+        }
+      },
+      "materialId": "stone",
+      "bind": {
+        "dimensions.width": "width - 145",
+        "transform.position.x": "0",
+        "transform.position.y": "height - 295.5615",
+        "transform.position.z": "66 - depth / 2"
+      },
+      "estimated": true,
+      "joinery": [
+        {
+          "type": "glue",
+          "with": "head-post-l",
+          "role": "male",
+          "notes": "tcf joint j-head-stone-head-post-l"
+        },
+        {
+          "type": "glue",
+          "with": "head-post-r",
+          "role": "male",
+          "notes": "tcf joint j-head-stone-head-post-r"
+        },
+        {
+          "type": "glue",
+          "with": "head-crest",
+          "role": "male",
+          "notes": "tcf joint j-head-stone-head-crest"
+        },
+        {
+          "type": "glue",
+          "with": "head-rail-mid",
+          "role": "male",
+          "notes": "tcf joint j-head-stone-head-rail-mid"
+        },
+        {
+          "type": "glue",
+          "with": "head-stone-backer",
+          "role": "female",
+          "notes": "tcf joint j-head-stone-backer-head-stone"
+        }
+      ]
+    },
+    {
+      "id": "head-rail-mid",
+      "name": "Headboard mid rail",
+      "group": "Rails",
+      "kind": "box",
+      "dimensions": {
+        "width": 1910,
+        "height": 102,
+        "depth": 38
+      },
+      "transform": {
+        "position": {
+          "x": 0,
+          "y": 773.3770000000001,
+          "z": -1040
+        },
+        "rotation": {
+          "x": 0,
+          "y": 0,
+          "z": 0
+        }
+      },
+      "materialId": "wood-primary",
+      "grain": "x",
+      "bind": {
+        "dimensions.width": "width - 145",
+        "transform.position.x": "0",
+        "transform.position.y": "height - 535.583",
+        "transform.position.z": "60 - depth / 2"
+      },
+      "estimated": true,
+      "joinery": [
+        {
+          "type": "mortise-tenon",
+          "with": "head-post-l",
+          "role": "male",
+          "params": {
+            "tenonLengthMm": 38,
+            "tenonThicknessMm": 12.667,
+            "tenonWidthMm": 90,
+            "shoulderMm": 6
+          },
+          "notes": "tcf joint j-head-rail-mid-head-post-l"
+        },
+        {
+          "type": "mortise-tenon",
+          "with": "head-post-r",
+          "role": "male",
+          "params": {
+            "tenonLengthMm": 38,
+            "tenonThicknessMm": 12.667,
+            "tenonWidthMm": 90,
+            "shoulderMm": 6
+          },
+          "notes": "tcf joint j-head-rail-mid-head-post-r"
+        },
+        {
+          "type": "glue",
+          "with": "head-stone",
+          "role": "female",
+          "notes": "tcf joint j-head-stone-head-rail-mid"
+        },
+        {
+          "type": "dado",
+          "with": "head-stone-backer",
+          "role": "female",
+          "notes": "tcf joint j-head-stone-backer-head-rail-mid"
+        }
+      ]
+    },
+    {
+      "id": "head-panel",
+      "name": "Headboard lower wood panel",
+      "group": "Panels",
+      "kind": "box",
+      "dimensions": {
+        "width": 1910,
+        "height": 445.046,
+        "depth": 20
+      },
+      "transform": {
+        "position": {
+          "x": 0,
+          "y": 495.223,
+          "z": -1040
+        },
+        "rotation": {
+          "x": 0,
+          "y": 0,
+          "z": 0
+        }
+      },
+      "materialId": "wood-primary",
+      "grain": "x",
+      "bind": {
+        "dimensions.width": "width - 145",
+        "transform.position.x": "0",
+        "transform.position.z": "60 - depth / 2"
+      },
+      "estimated": true,
+      "joinery": [
+        {
+          "type": "dado",
+          "with": "head-post-l",
+          "role": "male",
+          "notes": "tcf joint j-head-panel-head-post-l"
+        },
+        {
+          "type": "dado",
+          "with": "head-post-r",
+          "role": "male",
+          "notes": "tcf joint j-head-panel-head-post-r"
+        }
+      ]
+    },
+    {
+      "id": "foot-stone-backer",
+      "name": "Footboard stone panel backer",
+      "group": "Panels",
+      "kind": "box",
+      "dimensions": {
+        "width": 1910,
+        "height": 290.688,
+        "depth": 12
+      },
+      "transform": {
+        "position": {
+          "x": 0,
+          "y": 524.675,
+          "z": 1071
+        },
+        "rotation": {
+          "x": 0,
+          "y": 0,
+          "z": 0
+        }
+      },
+      "materialId": "wood-substrate",
+      "grain": "x",
+      "bind": {
+        "dimensions.width": "width - 145",
+        "transform.position.x": "0",
+        "transform.position.z": "depth / 2 - 29"
+      },
+      "estimated": true,
+      "joinery": [
+        {
+          "type": "dado",
+          "with": "foot-stile-l",
+          "role": "male",
+          "notes": "tcf joint j-foot-stone-backer-foot-stile-l"
+        },
+        {
+          "type": "dado",
+          "with": "foot-stile-r",
+          "role": "male",
+          "notes": "tcf joint j-foot-stone-backer-foot-stile-r"
+        },
+        {
+          "type": "dado",
+          "with": "foot-rail-low",
+          "role": "male",
+          "notes": "tcf joint j-foot-stone-backer-foot-rail-low"
+        },
+        {
+          "type": "dado",
+          "with": "foot-rail-top",
+          "role": "male",
+          "notes": "tcf joint j-foot-stone-backer-foot-rail-top"
+        },
+        {
+          "type": "glue",
+          "with": "foot-stone",
+          "role": "male",
+          "notes": "tcf joint j-foot-stone-backer-foot-stone"
+        }
+      ]
+    },
+    {
+      "id": "side-stone-backer-l",
+      "name": "Side stone panel backer (left)",
+      "group": "Panels",
+      "kind": "box",
+      "dimensions": {
+        "width": 12,
+        "height": 290.688,
+        "depth": 2060
+      },
+      "transform": {
+        "position": {
+          "x": -992.5,
+          "y": 524.675,
+          "z": 20
+        },
+        "rotation": {
+          "x": 0,
+          "y": 0,
+          "z": 0
+        }
+      },
+      "materialId": "wood-substrate",
+      "grain": "z",
+      "bind": {
+        "dimensions.depth": "depth - 140",
+        "transform.position.x": "35 - width / 2"
+      },
+      "estimated": true,
+      "joinery": [
+        {
+          "type": "dado",
+          "with": "foot-stile-l",
+          "role": "male",
+          "notes": "tcf joint j-side-stone-backer-l-foot-stile-l"
+        },
+        {
+          "type": "dado",
+          "with": "side-rail-low-l",
+          "role": "male",
+          "notes": "tcf joint j-side-stone-backer-l-side-rail-low-l"
+        },
+        {
+          "type": "dado",
+          "with": "side-rail-top-l",
+          "role": "male",
+          "notes": "tcf joint j-side-stone-backer-l-side-rail-top-l"
+        },
+        {
+          "type": "glue",
+          "with": "side-stone-l",
+          "role": "male",
+          "notes": "tcf joint j-side-stone-backer-l-side-stone-l"
+        },
+        {
+          "type": "dado",
+          "with": "head-post-l",
+          "role": "male",
+          "notes": "tcf joint j-side-stone-backer-l-head-post-l"
+        }
+      ]
+    },
+    {
+      "id": "side-stone-backer-r",
+      "name": "Side stone panel backer (right)",
+      "group": "Panels",
+      "kind": "box",
+      "dimensions": {
+        "width": 12,
+        "height": 290.688,
+        "depth": 2060
+      },
+      "transform": {
+        "position": {
+          "x": 992.5,
+          "y": 524.675,
+          "z": 20
+        },
+        "rotation": {
+          "x": 0,
+          "y": 0,
+          "z": 0
+        }
+      },
+      "materialId": "wood-substrate",
+      "grain": "z",
+      "bind": {
+        "dimensions.depth": "depth - 140",
+        "transform.position.x": "-(35 - width / 2)"
+      },
+      "estimated": true,
+      "joinery": [
+        {
+          "type": "dado",
+          "with": "foot-stile-r",
+          "role": "male",
+          "notes": "tcf joint j-side-stone-backer-r-foot-stile-r"
+        },
+        {
+          "type": "dado",
+          "with": "side-rail-low-r",
+          "role": "male",
+          "notes": "tcf joint j-side-stone-backer-r-side-rail-low-r"
+        },
+        {
+          "type": "dado",
+          "with": "side-rail-top-r",
+          "role": "male",
+          "notes": "tcf joint j-side-stone-backer-r-side-rail-top-r"
+        },
+        {
+          "type": "glue",
+          "with": "side-stone-r",
+          "role": "male",
+          "notes": "tcf joint j-side-stone-backer-r-side-stone-r"
+        },
+        {
+          "type": "dado",
+          "with": "head-post-r",
+          "role": "male",
+          "notes": "tcf joint j-side-stone-backer-r-head-post-r"
+        }
+      ]
+    },
+    {
+      "id": "head-stone-backer",
+      "name": "Headboard stone panel backer",
+      "group": "Panels",
+      "kind": "box",
+      "dimensions": {
+        "width": 1910,
+        "height": 378.043,
+        "depth": 12
+      },
+      "transform": {
+        "position": {
+          "x": 0,
+          "y": 1013.3985,
+          "z": -1044
+        },
+        "rotation": {
+          "x": 0,
+          "y": 0,
+          "z": 0
+        }
+      },
+      "materialId": "wood-substrate",
+      "grain": "x",
+      "bind": {
+        "dimensions.width": "width - 145",
+        "transform.position.x": "0",
+        "transform.position.y": "height - 295.5615",
+        "transform.position.z": "56 - depth / 2"
+      },
+      "estimated": true,
+      "joinery": [
+        {
+          "type": "dado",
+          "with": "head-post-l",
+          "role": "male",
+          "notes": "tcf joint j-head-stone-backer-head-post-l"
+        },
+        {
+          "type": "dado",
+          "with": "head-post-r",
+          "role": "male",
+          "notes": "tcf joint j-head-stone-backer-head-post-r"
+        },
+        {
+          "type": "dado",
+          "with": "head-crest",
+          "role": "male",
+          "notes": "tcf joint j-head-stone-backer-head-crest"
+        },
+        {
+          "type": "glue",
+          "with": "head-stone",
+          "role": "male",
+          "notes": "tcf joint j-head-stone-backer-head-stone"
+        },
+        {
+          "type": "dado",
+          "with": "head-rail-mid",
+          "role": "male",
+          "notes": "tcf joint j-head-stone-backer-head-rail-mid"
+        }
+      ]
+    }
+  ],
+  "constraints": [
+    {
+      "type": "symmetric",
+      "parts": [
+        "leg-l",
+        "leg-r",
+        "leg-back-l",
+        "leg-back-r",
+        "foot-stile-l",
+        "foot-stile-r",
+        "side-rail-low-l",
+        "side-rail-low-r",
+        "side-rail-top-l",
+        "side-rail-top-r",
+        "side-stone-l",
+        "side-stone-r",
+        "head-post-l",
+        "head-post-r",
+        "side-stone-backer-l",
+        "side-stone-backer-r"
+      ],
+      "text": "symmetric (r-symmetry)"
+    }
+  ],
+  "tcf": {
+    "format": "tcf.design",
+    "formatVersion": "2.0.0",
+    "units": "mm",
+    "precision": "estimated",
+    "design": {
+      "id": "tcf-qa-bed-walnut-live-c-bed-mission-walnut-6-mv8x9yry",
+      "status": "proposed",
+      "piece": "bed",
+      "construction": {
+        "variant": "image-to-cad",
+        "label": "from the selected render",
+        "silhouette": "4 legs; 2 footboard end stiles; a single footboard bottom rail; a single footboard top rail; a single footboard stone panel; 2 side bottom rails; 2 side top rails; 2 side stone panels; 2 headboard stiles; a single headboard crest rail; a single headboard stone panel; a single headboard mid rail; a single headboard lower wood panel; a single footboard panel backer; 2 side panel backers; a single headboard panel backer",
+        "detail": "members measured from the render (image-to-cad); no joinery shown that the render does not show",
+        "form": "straight",
+        "sizeText": "76 by 80 in",
+        "camera": "low three-quarter view"
+      },
+      "answerMap": [
+        {
+          "answer": "piece",
+          "value": "bed",
+          "use": "superseded",
+          "reason": "geometry follows the selected render (image-to-cad; the render wins over the brief)"
+        },
+        {
+          "answer": "form",
+          "value": "straight",
+          "use": "superseded",
+          "reason": "geometry follows the selected render (image-to-cad; the render wins over the brief)"
+        },
+        {
+          "answer": "style",
+          "value": "mcm",
+          "use": "superseded",
+          "reason": "geometry follows the selected render (image-to-cad; the render wins over the brief)"
+        },
+        {
+          "answer": "material_mode",
+          "value": "multi",
+          "use": "material",
+          "effect": "single vs multi material (merged into material)"
+        },
+        {
+          "answer": "wood",
+          "value": "hickory",
+          "use": "material",
+          "effect": "wood-primary slot (species)"
+        },
+        {
+          "answer": "fume",
+          "value": "no_fume",
+          "use": "finish",
+          "effect": "wood catalog fume"
+        },
+        {
+          "answer": "stain",
+          "value": "clear_only",
+          "use": "finish",
+          "effect": "wood catalog stain"
+        },
+        {
+          "answer": "wood_finish",
+          "value": "hardwax_natural",
+          "use": "finish",
+          "effect": "wood catalog finish system"
+        },
+        {
+          "answer": "secondary",
+          "value": "stone",
+          "use": "accent",
+          "effect": "stone accent features / slots"
+        },
+        {
+          "answer": "stone_family",
+          "value": "quartzite",
+          "use": "material",
+          "effect": "stone catalog family"
+        },
+        {
+          "answer": "stone",
+          "value": "quartzite_dark",
+          "use": "material",
+          "effect": "stone slot (ThinSlabz product)"
+        },
+        {
+          "answer": "stone_finish",
+          "value": "honed",
+          "use": "finish",
+          "effect": "stone catalog finish"
+        },
+        {
+          "answer": "bookmatch",
+          "value": "none",
+          "use": "finish",
+          "effect": "no bookmatch"
+        },
+        {
+          "answer": "backlight",
+          "value": "no_light",
+          "use": "finish",
+          "effect": "no backlight"
+        },
+        {
+          "answer": "hardware_finish",
+          "value": "hand_rubbed",
+          "use": "finish",
+          "effect": "hardware catalog finish"
+        },
+        {
+          "answer": "material",
+          "value": "wood_accent",
+          "use": "material",
+          "effect": "frame material mode (wood / metal / other / wood + accent)"
+        },
+        {
+          "answer": "size",
+          "value": "king_76x80",
+          "use": "size",
+          "effect": "overall width / depth / height (size table)"
+        },
+        {
+          "answer": "special_construction",
+          "value": "none",
+          "use": "superseded",
+          "reason": "geometry follows the selected render (image-to-cad; the render wins over the brief)"
+        },
+        {
+          "answer": "accent_level",
+          "value": "throughout",
+          "use": "accent",
+          "effect": "accent plan level throughout: headboard, side_rails, posts"
+        }
+      ],
+      "revision": {
+        "id": "live-c-bed-mission-walnut-6-mv8x9yry-v3-i2c",
+        "parent": "live-c-bed-mission-walnut-6-mv8x9yry-v3",
+        "createdAt": "2026-10-19T05:44:32.189Z",
+        "author": {
+          "kind": "system",
+          "name": "tcf image-to-cad"
+        },
+        "summary": "geometry from the selected render (image-to-cad)"
+      },
+      "history": [
+        {
+          "id": "live-c-bed-mission-walnut-6-mv8x9yry-v1",
+          "parent": null,
+          "createdAt": "2026-10-16T03:36:48.406Z",
+          "author": {
+            "kind": "system",
+            "name": "tcf design studio"
+          },
+          "summary": "v1 original"
+        },
+        {
+          "id": "live-c-bed-mission-walnut-6-mv8x9yry-v2",
+          "parent": "live-c-bed-mission-walnut-6-mv8x9yry-v1",
+          "createdAt": "2026-10-16T03:37:25.731Z",
+          "author": {
+            "kind": "customer"
+          },
+          "summary": "v2 region",
+          "customerNotes": [
+            "add stone paneling"
+          ]
+        },
+        {
+          "id": "live-c-bed-mission-walnut-6-mv8x9yry-v3",
+          "parent": "live-c-bed-mission-walnut-6-mv8x9yry-v2",
+          "createdAt": "2026-10-16T03:39:04.384Z",
+          "author": {
+            "kind": "customer"
+          },
+          "summary": "v3 region",
+          "customerNotes": [
+            "make the molding match the footboard and headboard width"
+          ]
+        }
+      ],
+      "origin": {
+        "app": "tcf-design-studio",
+        "sessionId": "qa-bed-walnut",
+        "conceptId": "live-c-bed-mission-walnut-6-mv8x9yry",
+        "conceptSeed": "c-bed-mission-walnut",
+        "conceptNote": "card id carries the library seed concept c-bed-mission-walnut (lineup scoring only); woods, accents and shape come from the brief",
+        "versionId": "v3",
+        "answers": {
+          "piece": "bed",
+          "form": "straight",
+          "style": "mcm",
+          "material_mode": "multi",
+          "wood": "hickory",
+          "fume": "no_fume",
+          "stain": "clear_only",
+          "wood_finish": "hardwax_natural",
+          "secondary": "stone",
+          "stone_family": "quartzite",
+          "stone": "quartzite_dark",
+          "stone_finish": "honed",
+          "bookmatch": "none",
+          "backlight": "no_light",
+          "hardware_finish": "hand_rubbed",
+          "material": "wood_accent",
+          "size": "king_76x80",
+          "special_construction": "none",
+          "accent_level": "throughout"
+        },
+        "lineup": {
+          "index": 5,
+          "variant": "bed-crest",
+          "figure": "rift-sawn straight grain",
+          "seat": "bare",
+          "camera": "low three-quarter view",
+          "species": "hickory"
+        },
+        "exporter": {
+          "version": "tcf-design-exporter-1b",
+          "emitProfileShape": true
+        }
+      }
+    },
+    "migration": {
+      "from": "none",
+      "tool": "tcf-design-exporter-1b",
+      "at": "2026-10-19T06:47:38.830Z"
+    },
+    "notes": [
+      "Built by tcf image-to-cad from /uploads/studio/lineup/bench-edit-mvaf4thp.jpg; the render wins over the brief for geometry.",
+      "Wood tone: the render is darker (#9b6a3f) than briefed Hickory (#b9905f); CAD shows the render tone, BOM keeps Hickory — confirm a toned finish or a species change.",
+      "Image fit: Hand-measured on a 768 px grid. The render puts stone on the footboard and both side rails; the accent rules (accent mode = one spot) are applied by the exporter, not here: this list records what the image shows.",
+      "Not modeled (Leg (front)): splayed + tapered in the render; drawn as a plumb blank"
+    ],
+    "provenance": {
+      "defaults": {
+        "precision": "estimated",
+        "source": "from-render",
+        "note": "measured on the selected render, scaled by the known dimension"
+      },
+      "entries": {
+        "overall": {
+          "precision": "estimated",
+          "source": "from-render",
+          "note": "scale from SIZE_OPTION_IN.king_76x80.w (76 in mattress) + 25 mm clearance, between the side rails"
+        },
+        "parameters.width": {
+          "precision": "estimated",
+          "source": "size-table",
+          "ref": "SIZE_OPTION_IN.king_76x80.w (76 in mattress) + 25 mm clearance, between the side rails"
+        },
+        "parts[deck]": {
+          "precision": "estimated",
+          "source": "default",
+          "note": "hidden"
+        },
+        "parts[foot-stone-backer]": {
+          "precision": "estimated",
+          "source": "rule",
+          "note": "plywood backer under the 8 mm stone"
+        },
+        "parts[side-stone-backer-l]": {
+          "precision": "estimated",
+          "source": "rule",
+          "note": "plywood backer under the 8 mm stone"
+        },
+        "parts[side-stone-backer-r]": {
+          "precision": "estimated",
+          "source": "rule",
+          "note": "plywood backer under the 8 mm stone"
+        },
+        "parts[head-stone-backer]": {
+          "precision": "estimated",
+          "source": "rule",
+          "note": "plywood backer under the 8 mm stone"
+        }
+      }
+    },
+    "catalog": {
+      "wood:hickory.rift": {
+        "kind": "wood",
+        "name": "Hickory",
+        "speciesId": "hickory",
+        "species": "Carya spp.",
+        "grade": "FAS",
+        "cut": "rift",
+        "finish": {
+          "system": "hardwax-oil",
+          "sheen": "satin",
+          "productId": "hardwax_natural"
+        },
+        "fume": "none",
+        "stain": null,
+        "color": "#b9905f",
+        "figure": "rift-sawn straight grain",
+        "notes": [
+          "rift-sawn straight grain"
+        ],
+        "tone": {
+          "hex": "#9b6a3f",
+          "source": "from-render",
+          "note": "render shows #9b6a3f, the briefed Hickory finishes near #b9905f: the CAD colour follows the render, the BOM keeps Hickory; confirm species or a toned finish with the client"
+        }
+      },
+      "stone:thinslabz.stone-quartzite-dark": {
+        "kind": "stone",
+        "name": "Dark quartzite",
+        "vendor": "thinslabz",
+        "productId": "stone-quartzite-dark",
+        "thickMm": 8,
+        "finish": "honed",
+        "tier": "commission",
+        "bookmatch": false,
+        "color": "#4a4846",
+        "notes": [
+          "customer notice: Dark quartzite is not in the ThinSlabz launch library yet. The closest launch stone is Nero Marquina. We'll confirm dark quartzite availability, or the swap, with you before quoting.",
+          "stone-quartzite-dark is on neither ThinSlabz list; closest launch product stone-nero"
+        ]
+      },
+      "stone:thinslabz.stone-nero": {
+        "kind": "stone",
+        "name": "Nero Marquina",
+        "vendor": "thinslabz",
+        "productId": "stone-nero",
+        "thickMm": 8,
+        "finish": "honed",
+        "tier": "launch",
+        "bookmatch": false,
+        "color": "#1f1f22",
+        "notes": [
+          "alternate offered on the Materials page"
+        ]
+      },
+      "stone:thinslabz.stone-carrara": {
+        "kind": "stone",
+        "name": "Carrara Marble",
+        "vendor": "thinslabz",
+        "productId": "stone-carrara",
+        "thickMm": 8,
+        "finish": "honed",
+        "tier": "launch",
+        "bookmatch": false,
+        "color": "#e6e4df",
+        "notes": [
+          "alternate offered on the Materials page"
+        ]
+      },
+      "stone:thinslabz.stone-calacatta-gold": {
+        "kind": "stone",
+        "name": "Calacatta Gold Marble",
+        "vendor": "thinslabz",
+        "productId": "stone-calacatta-gold",
+        "thickMm": 8,
+        "finish": "honed",
+        "tier": "launch",
+        "bookmatch": false,
+        "color": "#ece3d0",
+        "notes": [
+          "alternate offered on the Materials page"
+        ]
+      },
+      "stone:thinslabz.stone-antique-wood": {
+        "kind": "stone",
+        "name": "Antique Wood Marble",
+        "vendor": "thinslabz",
+        "productId": "stone-antique-wood",
+        "thickMm": 8,
+        "finish": "honed",
+        "tier": "launch",
+        "bookmatch": false,
+        "color": "#6f5a48",
+        "notes": [
+          "alternate offered on the Materials page"
+        ]
+      },
+      "wood:hickory.rift.substrate": {
+        "kind": "wood",
+        "name": "Hickory (toned finish)",
+        "speciesId": "hickory",
+        "species": "Carya spp.",
+        "grade": "FAS",
+        "cut": "rift",
+        "finish": {
+          "system": "hardwax-oil",
+          "sheen": "satin",
+          "productId": "hardwax_natural"
+        },
+        "fume": "none",
+        "stain": null,
+        "color": "#d8c39a",
+        "figure": "rift-sawn straight grain",
+        "notes": [
+          "rift-sawn straight grain"
+        ],
+        "tone": {
+          "hex": "#d8c39a",
+          "source": "from-render",
+          "note": "per-part finish seen in the render: Baltic birch plywood backer (hidden)"
+        }
+      }
+    },
+    "slots": {
+      "wood-primary": {
+        "catalogId": "wood:hickory.rift",
+        "label": "Primary wood",
+        "usage": "frame, legs, top, panels",
+        "customerSelectable": true
+      },
+      "stone": {
+        "catalogId": "stone:thinslabz.stone-quartzite-dark",
+        "label": "Stone",
+        "usage": "accent surfaces (ThinSlabz)",
+        "customerSelectable": true,
+        "alternates": [
+          "stone:thinslabz.stone-nero",
+          "stone:thinslabz.stone-carrara",
+          "stone:thinslabz.stone-calacatta-gold",
+          "stone:thinslabz.stone-antique-wood"
+        ]
+      },
+      "wood-substrate": {
+        "catalogId": "wood:hickory.rift.substrate",
+        "label": "Hickory — toned finish",
+        "usage": "parts the render shows in this finish",
+        "customerSelectable": true
+      }
+    },
+    "hardware": {},
+    "profiles": {},
+    "assemblies": [
+      {
+        "id": "piece",
+        "name": "bed",
+        "parent": null
+      }
+    ],
+    "parts": {
+      "leg-l": {
+        "role": "post",
+        "assembly": "piece",
+        "slot": "wood-primary",
+        "precision": "estimated",
+        "grain": {
+          "axis": "y"
+        }
+      },
+      "leg-r": {
+        "role": "post",
+        "assembly": "piece",
+        "slot": "wood-primary",
+        "precision": "estimated",
+        "mirrorOf": "leg-l",
+        "grain": {
+          "axis": "y"
+        }
+      },
+      "leg-back-l": {
+        "role": "post",
+        "assembly": "piece",
+        "slot": "wood-primary",
+        "precision": "estimated",
+        "grain": {
+          "axis": "y"
+        }
+      },
+      "leg-back-r": {
+        "role": "post",
+        "assembly": "piece",
+        "slot": "wood-primary",
+        "precision": "estimated",
+        "mirrorOf": "leg-back-l",
+        "grain": {
+          "axis": "y"
+        }
+      },
+      "foot-stile-l": {
+        "role": "post",
+        "assembly": "piece",
+        "slot": "wood-primary",
+        "precision": "estimated",
+        "grain": {
+          "axis": "y"
+        }
+      },
+      "foot-stile-r": {
+        "role": "post",
+        "assembly": "piece",
+        "slot": "wood-primary",
+        "precision": "estimated",
+        "mirrorOf": "foot-stile-l",
+        "grain": {
+          "axis": "y"
+        }
+      },
+      "foot-rail-low": {
+        "role": "rail",
+        "assembly": "piece",
+        "slot": "wood-primary",
+        "precision": "estimated",
+        "grain": {
+          "axis": "x"
+        }
+      },
+      "foot-rail-top": {
+        "role": "rail",
+        "assembly": "piece",
+        "slot": "wood-primary",
+        "precision": "estimated",
+        "grain": {
+          "axis": "x"
+        }
+      },
+      "foot-stone": {
+        "role": "panel",
+        "assembly": "piece",
+        "slot": "stone",
+        "precision": "estimated"
+      },
+      "side-rail-low-l": {
+        "role": "rail",
+        "assembly": "piece",
+        "slot": "wood-primary",
+        "precision": "estimated",
+        "grain": {
+          "axis": "z"
+        }
+      },
+      "side-rail-low-r": {
+        "role": "rail",
+        "assembly": "piece",
+        "slot": "wood-primary",
+        "precision": "estimated",
+        "mirrorOf": "side-rail-low-l",
+        "grain": {
+          "axis": "z"
+        }
+      },
+      "side-rail-top-l": {
+        "role": "rail",
+        "assembly": "piece",
+        "slot": "wood-primary",
+        "precision": "estimated",
+        "grain": {
+          "axis": "z"
+        }
+      },
+      "side-rail-top-r": {
+        "role": "rail",
+        "assembly": "piece",
+        "slot": "wood-primary",
+        "precision": "estimated",
+        "mirrorOf": "side-rail-top-l",
+        "grain": {
+          "axis": "z"
+        }
+      },
+      "side-stone-l": {
+        "role": "panel",
+        "assembly": "piece",
+        "slot": "stone",
+        "precision": "estimated"
+      },
+      "side-stone-r": {
+        "role": "panel",
+        "assembly": "piece",
+        "slot": "stone",
+        "precision": "estimated",
+        "mirrorOf": "side-stone-l"
+      },
+      "deck": {
+        "role": "top",
+        "assembly": "piece",
+        "slot": "wood-primary",
+        "precision": "estimated",
+        "grain": {
+          "axis": "z"
+        }
+      },
+      "head-post-l": {
+        "role": "post",
+        "assembly": "piece",
+        "slot": "wood-primary",
+        "precision": "estimated",
+        "grain": {
+          "axis": "y"
+        }
+      },
+      "head-post-r": {
+        "role": "post",
+        "assembly": "piece",
+        "slot": "wood-primary",
+        "precision": "estimated",
+        "mirrorOf": "head-post-l",
+        "grain": {
+          "axis": "y"
+        }
+      },
+      "head-crest": {
+        "role": "rail",
+        "assembly": "piece",
+        "slot": "wood-primary",
+        "precision": "estimated",
+        "grain": {
+          "axis": "x"
+        }
+      },
+      "head-stone": {
+        "role": "panel",
+        "assembly": "piece",
+        "slot": "stone",
+        "precision": "estimated"
+      },
+      "head-rail-mid": {
+        "role": "rail",
+        "assembly": "piece",
+        "slot": "wood-primary",
+        "precision": "estimated",
+        "grain": {
+          "axis": "x"
+        }
+      },
+      "head-panel": {
+        "role": "panel",
+        "assembly": "piece",
+        "slot": "wood-primary",
+        "precision": "estimated",
+        "grain": {
+          "axis": "x"
+        }
+      },
+      "foot-stone-backer": {
+        "role": "panel",
+        "assembly": "piece",
+        "slot": "wood-substrate",
+        "precision": "estimated",
+        "grain": {
+          "axis": "x"
+        }
+      },
+      "side-stone-backer-l": {
+        "role": "panel",
+        "assembly": "piece",
+        "slot": "wood-substrate",
+        "precision": "estimated",
+        "grain": {
+          "axis": "z"
+        }
+      },
+      "side-stone-backer-r": {
+        "role": "panel",
+        "assembly": "piece",
+        "slot": "wood-substrate",
+        "precision": "estimated",
+        "mirrorOf": "side-stone-backer-l",
+        "grain": {
+          "axis": "z"
+        }
+      },
+      "head-stone-backer": {
+        "role": "panel",
+        "assembly": "piece",
+        "slot": "wood-substrate",
+        "precision": "estimated",
+        "grain": {
+          "axis": "x"
+        }
+      }
+    },
+    "parameters": {
+      "width": {
+        "default": 2055,
+        "step": 5,
+        "group": "Overall",
+        "editableBy": [
+          "designer",
+          "maker"
+        ]
+      },
+      "depth": {
+        "default": 2200,
+        "step": 5,
+        "group": "Overall",
+        "editableBy": [
+          "designer",
+          "maker"
+        ]
+      },
+      "height": {
+        "default": 1308.96,
+        "step": 5,
+        "group": "Overall",
+        "editableBy": [
+          "designer",
+          "maker"
+        ]
+      }
+    },
+    "relations": [
+      {
+        "id": "r-symmetry",
+        "type": "symmetric",
+        "plane": "yz",
+        "parts": [
+          "leg-l",
+          "leg-r",
+          "leg-back-l",
+          "leg-back-r",
+          "foot-stile-l",
+          "foot-stile-r",
+          "side-rail-low-l",
+          "side-rail-low-r",
+          "side-rail-top-l",
+          "side-rail-top-r",
+          "side-stone-l",
+          "side-stone-r",
+          "head-post-l",
+          "head-post-r",
+          "side-stone-backer-l",
+          "side-stone-backer-r"
+        ],
+        "source": "rule"
+      }
+    ],
+    "features": [],
+    "manufacturing": {
+      "allowances": {
+        "lengthMm": 25,
+        "widthMm": 6,
+        "thicknessRule": "next nominal quarter with ≥ 4.8 mm to mill"
+      },
+      "joints": [
+        {
+          "id": "j-foot-stile-l-leg-l",
+          "type": "dowel",
+          "makerCadType": "dowel",
+          "parts": [
+            {
+              "part": "foot-stile-l",
+              "role": "male"
+            },
+            {
+              "part": "leg-l",
+              "role": "female"
+            }
+          ],
+          "glue": "pva"
+        },
+        {
+          "id": "j-foot-stile-r-leg-r",
+          "type": "dowel",
+          "makerCadType": "dowel",
+          "parts": [
+            {
+              "part": "foot-stile-r",
+              "role": "male"
+            },
+            {
+              "part": "leg-r",
+              "role": "female"
+            }
+          ],
+          "glue": "pva"
+        },
+        {
+          "id": "j-head-post-l-leg-back-l",
+          "type": "dowel",
+          "makerCadType": "dowel",
+          "parts": [
+            {
+              "part": "head-post-l",
+              "role": "male"
+            },
+            {
+              "part": "leg-back-l",
+              "role": "female"
+            }
+          ],
+          "glue": "pva"
+        },
+        {
+          "id": "j-head-post-r-leg-back-r",
+          "type": "dowel",
+          "makerCadType": "dowel",
+          "parts": [
+            {
+              "part": "head-post-r",
+              "role": "male"
+            },
+            {
+              "part": "leg-back-r",
+              "role": "female"
+            }
+          ],
+          "glue": "pva"
+        },
+        {
+          "id": "j-foot-rail-low-foot-stile-l",
+          "type": "mortise-tenon",
+          "makerCadType": "mortise-tenon",
+          "parts": [
+            {
+              "part": "foot-rail-low",
+              "role": "male"
+            },
+            {
+              "part": "foot-stile-l",
+              "role": "female"
+            }
+          ],
+          "params": {
+            "tenonLengthMm": 38,
+            "tenonThicknessMm": 12.667,
+            "tenonWidthMm": 90,
+            "shoulderMm": 6
+          },
+          "glue": "pva"
+        },
+        {
+          "id": "j-foot-rail-top-foot-stile-l",
+          "type": "mortise-tenon",
+          "makerCadType": "mortise-tenon",
+          "parts": [
+            {
+              "part": "foot-rail-top",
+              "role": "male"
+            },
+            {
+              "part": "foot-stile-l",
+              "role": "female"
+            }
+          ],
+          "params": {
+            "tenonLengthMm": 38,
+            "tenonThicknessMm": 12.667,
+            "tenonWidthMm": 90,
+            "shoulderMm": 6
+          },
+          "glue": "pva"
+        },
+        {
+          "id": "j-foot-stone-foot-stile-l",
+          "type": "glue",
+          "makerCadType": "glue",
+          "parts": [
+            {
+              "part": "foot-stone",
+              "role": "male"
+            },
+            {
+              "part": "foot-stile-l",
+              "role": "female"
+            }
+          ],
+          "glue": "epoxy"
+        },
+        {
+          "id": "j-side-rail-low-l-foot-stile-l",
+          "type": "mortise-tenon",
+          "makerCadType": "mortise-tenon",
+          "parts": [
+            {
+              "part": "side-rail-low-l",
+              "role": "male"
+            },
+            {
+              "part": "foot-stile-l",
+              "role": "female"
+            }
+          ],
+          "params": {
+            "tenonLengthMm": 38,
+            "tenonThicknessMm": 12.667,
+            "tenonWidthMm": 90,
+            "shoulderMm": 6
+          },
+          "glue": "pva"
+        },
+        {
+          "id": "j-side-rail-top-l-foot-stile-l",
+          "type": "mortise-tenon",
+          "makerCadType": "mortise-tenon",
+          "parts": [
+            {
+              "part": "side-rail-top-l",
+              "role": "male"
+            },
+            {
+              "part": "foot-stile-l",
+              "role": "female"
+            }
+          ],
+          "params": {
+            "tenonLengthMm": 38,
+            "tenonThicknessMm": 12.667,
+            "tenonWidthMm": 90,
+            "shoulderMm": 6
+          },
+          "glue": "pva"
+        },
+        {
+          "id": "j-side-stone-l-foot-stile-l",
+          "type": "glue",
+          "makerCadType": "glue",
+          "parts": [
+            {
+              "part": "side-stone-l",
+              "role": "male"
+            },
+            {
+              "part": "foot-stile-l",
+              "role": "female"
+            }
+          ],
+          "glue": "epoxy"
+        },
+        {
+          "id": "j-deck-foot-stile-l",
+          "type": "mortise-tenon",
+          "makerCadType": "mortise-tenon",
+          "parts": [
+            {
+              "part": "deck",
+              "role": "male"
+            },
+            {
+              "part": "foot-stile-l",
+              "role": "female"
+            }
+          ],
+          "params": {
+            "tenonLengthMm": 38,
+            "tenonThicknessMm": 6.667,
+            "tenonWidthMm": 1943,
+            "shoulderMm": 6
+          },
+          "glue": "pva"
+        },
+        {
+          "id": "j-foot-stone-backer-foot-stile-l",
+          "type": "groove",
+          "makerCadType": "dado",
+          "parts": [
+            {
+              "part": "foot-stone-backer",
+              "role": "male"
+            },
+            {
+              "part": "foot-stile-l",
+              "role": "female"
+            }
+          ],
+          "glue": "pva"
+        },
+        {
+          "id": "j-side-stone-backer-l-foot-stile-l",
+          "type": "groove",
+          "makerCadType": "dado",
+          "parts": [
+            {
+              "part": "side-stone-backer-l",
+              "role": "male"
+            },
+            {
+              "part": "foot-stile-l",
+              "role": "female"
+            }
+          ],
+          "glue": "pva"
+        },
+        {
+          "id": "j-foot-rail-low-foot-stile-r",
+          "type": "mortise-tenon",
+          "makerCadType": "mortise-tenon",
+          "parts": [
+            {
+              "part": "foot-rail-low",
+              "role": "male"
+            },
+            {
+              "part": "foot-stile-r",
+              "role": "female"
+            }
+          ],
+          "params": {
+            "tenonLengthMm": 38,
+            "tenonThicknessMm": 12.667,
+            "tenonWidthMm": 90,
+            "shoulderMm": 6
+          },
+          "glue": "pva"
+        },
+        {
+          "id": "j-foot-rail-top-foot-stile-r",
+          "type": "mortise-tenon",
+          "makerCadType": "mortise-tenon",
+          "parts": [
+            {
+              "part": "foot-rail-top",
+              "role": "male"
+            },
+            {
+              "part": "foot-stile-r",
+              "role": "female"
+            }
+          ],
+          "params": {
+            "tenonLengthMm": 38,
+            "tenonThicknessMm": 12.667,
+            "tenonWidthMm": 90,
+            "shoulderMm": 6
+          },
+          "glue": "pva"
+        },
+        {
+          "id": "j-foot-stone-foot-stile-r",
+          "type": "glue",
+          "makerCadType": "glue",
+          "parts": [
+            {
+              "part": "foot-stone",
+              "role": "male"
+            },
+            {
+              "part": "foot-stile-r",
+              "role": "female"
+            }
+          ],
+          "glue": "epoxy"
+        },
+        {
+          "id": "j-side-rail-low-r-foot-stile-r",
+          "type": "mortise-tenon",
+          "makerCadType": "mortise-tenon",
+          "parts": [
+            {
+              "part": "side-rail-low-r",
+              "role": "male"
+            },
+            {
+              "part": "foot-stile-r",
+              "role": "female"
+            }
+          ],
+          "params": {
+            "tenonLengthMm": 38,
+            "tenonThicknessMm": 12.667,
+            "tenonWidthMm": 90,
+            "shoulderMm": 6
+          },
+          "glue": "pva"
+        },
+        {
+          "id": "j-side-rail-top-r-foot-stile-r",
+          "type": "mortise-tenon",
+          "makerCadType": "mortise-tenon",
+          "parts": [
+            {
+              "part": "side-rail-top-r",
+              "role": "male"
+            },
+            {
+              "part": "foot-stile-r",
+              "role": "female"
+            }
+          ],
+          "params": {
+            "tenonLengthMm": 38,
+            "tenonThicknessMm": 12.667,
+            "tenonWidthMm": 90,
+            "shoulderMm": 6
+          },
+          "glue": "pva"
+        },
+        {
+          "id": "j-side-stone-r-foot-stile-r",
+          "type": "glue",
+          "makerCadType": "glue",
+          "parts": [
+            {
+              "part": "side-stone-r",
+              "role": "male"
+            },
+            {
+              "part": "foot-stile-r",
+              "role": "female"
+            }
+          ],
+          "glue": "epoxy"
+        },
+        {
+          "id": "j-deck-foot-stile-r",
+          "type": "mortise-tenon",
+          "makerCadType": "mortise-tenon",
+          "parts": [
+            {
+              "part": "deck",
+              "role": "male"
+            },
+            {
+              "part": "foot-stile-r",
+              "role": "female"
+            }
+          ],
+          "params": {
+            "tenonLengthMm": 38,
+            "tenonThicknessMm": 6.667,
+            "tenonWidthMm": 1943,
+            "shoulderMm": 6
+          },
+          "glue": "pva"
+        },
+        {
+          "id": "j-foot-stone-backer-foot-stile-r",
+          "type": "groove",
+          "makerCadType": "dado",
+          "parts": [
+            {
+              "part": "foot-stone-backer",
+              "role": "male"
+            },
+            {
+              "part": "foot-stile-r",
+              "role": "female"
+            }
+          ],
+          "glue": "pva"
+        },
+        {
+          "id": "j-side-stone-backer-r-foot-stile-r",
+          "type": "groove",
+          "makerCadType": "dado",
+          "parts": [
+            {
+              "part": "side-stone-backer-r",
+              "role": "male"
+            },
+            {
+              "part": "foot-stile-r",
+              "role": "female"
+            }
+          ],
+          "glue": "pva"
+        },
+        {
+          "id": "j-foot-stone-foot-rail-low",
+          "type": "glue",
+          "makerCadType": "glue",
+          "parts": [
+            {
+              "part": "foot-stone",
+              "role": "male"
+            },
+            {
+              "part": "foot-rail-low",
+              "role": "female"
+            }
+          ],
+          "glue": "epoxy"
+        },
+        {
+          "id": "j-foot-stone-backer-foot-rail-low",
+          "type": "groove",
+          "makerCadType": "dado",
+          "parts": [
+            {
+              "part": "foot-stone-backer",
+              "role": "male"
+            },
+            {
+              "part": "foot-rail-low",
+              "role": "female"
+            }
+          ],
+          "glue": "pva"
+        },
+        {
+          "id": "j-foot-stone-foot-rail-top",
+          "type": "glue",
+          "makerCadType": "glue",
+          "parts": [
+            {
+              "part": "foot-stone",
+              "role": "male"
+            },
+            {
+              "part": "foot-rail-top",
+              "role": "female"
+            }
+          ],
+          "glue": "epoxy"
+        },
+        {
+          "id": "j-foot-stone-backer-foot-rail-top",
+          "type": "groove",
+          "makerCadType": "dado",
+          "parts": [
+            {
+              "part": "foot-stone-backer",
+              "role": "male"
+            },
+            {
+              "part": "foot-rail-top",
+              "role": "female"
+            }
+          ],
+          "glue": "pva"
+        },
+        {
+          "id": "j-foot-stone-backer-foot-stone",
+          "type": "glue",
+          "makerCadType": "glue",
+          "parts": [
+            {
+              "part": "foot-stone-backer",
+              "role": "male"
+            },
+            {
+              "part": "foot-stone",
+              "role": "female"
+            }
+          ],
+          "glue": "epoxy"
+        },
+        {
+          "id": "j-side-stone-l-side-rail-low-l",
+          "type": "glue",
+          "makerCadType": "glue",
+          "parts": [
+            {
+              "part": "side-stone-l",
+              "role": "male"
+            },
+            {
+              "part": "side-rail-low-l",
+              "role": "female"
+            }
+          ],
+          "glue": "epoxy"
+        },
+        {
+          "id": "j-side-rail-low-l-deck",
+          "type": "mortise-tenon",
+          "makerCadType": "mortise-tenon",
+          "parts": [
+            {
+              "part": "side-rail-low-l",
+              "role": "male"
+            },
+            {
+              "part": "deck",
+              "role": "female"
+            }
+          ],
+          "params": {
+            "tenonLengthMm": 38,
+            "tenonThicknessMm": 12.667,
+            "tenonWidthMm": 90,
+            "shoulderMm": 6
+          },
+          "glue": "pva"
+        },
+        {
+          "id": "j-side-rail-low-l-head-post-l",
+          "type": "mortise-tenon",
+          "makerCadType": "mortise-tenon",
+          "parts": [
+            {
+              "part": "side-rail-low-l",
+              "role": "male"
+            },
+            {
+              "part": "head-post-l",
+              "role": "female"
+            }
+          ],
+          "params": {
+            "tenonLengthMm": 38,
+            "tenonThicknessMm": 12.667,
+            "tenonWidthMm": 90,
+            "shoulderMm": 6
+          },
+          "glue": "pva"
+        },
+        {
+          "id": "j-side-stone-backer-l-side-rail-low-l",
+          "type": "groove",
+          "makerCadType": "dado",
+          "parts": [
+            {
+              "part": "side-stone-backer-l",
+              "role": "male"
+            },
+            {
+              "part": "side-rail-low-l",
+              "role": "female"
+            }
+          ],
+          "glue": "pva"
+        },
+        {
+          "id": "j-side-stone-r-side-rail-low-r",
+          "type": "glue",
+          "makerCadType": "glue",
+          "parts": [
+            {
+              "part": "side-stone-r",
+              "role": "male"
+            },
+            {
+              "part": "side-rail-low-r",
+              "role": "female"
+            }
+          ],
+          "glue": "epoxy"
+        },
+        {
+          "id": "j-side-rail-low-r-deck",
+          "type": "mortise-tenon",
+          "makerCadType": "mortise-tenon",
+          "parts": [
+            {
+              "part": "side-rail-low-r",
+              "role": "male"
+            },
+            {
+              "part": "deck",
+              "role": "female"
+            }
+          ],
+          "params": {
+            "tenonLengthMm": 38,
+            "tenonThicknessMm": 12.667,
+            "tenonWidthMm": 90,
+            "shoulderMm": 6
+          },
+          "glue": "pva"
+        },
+        {
+          "id": "j-side-rail-low-r-head-post-r",
+          "type": "mortise-tenon",
+          "makerCadType": "mortise-tenon",
+          "parts": [
+            {
+              "part": "side-rail-low-r",
+              "role": "male"
+            },
+            {
+              "part": "head-post-r",
+              "role": "female"
+            }
+          ],
+          "params": {
+            "tenonLengthMm": 38,
+            "tenonThicknessMm": 12.667,
+            "tenonWidthMm": 90,
+            "shoulderMm": 6
+          },
+          "glue": "pva"
+        },
+        {
+          "id": "j-side-stone-backer-r-side-rail-low-r",
+          "type": "groove",
+          "makerCadType": "dado",
+          "parts": [
+            {
+              "part": "side-stone-backer-r",
+              "role": "male"
+            },
+            {
+              "part": "side-rail-low-r",
+              "role": "female"
+            }
+          ],
+          "glue": "pva"
+        },
+        {
+          "id": "j-side-stone-l-side-rail-top-l",
+          "type": "glue",
+          "makerCadType": "glue",
+          "parts": [
+            {
+              "part": "side-stone-l",
+              "role": "male"
+            },
+            {
+              "part": "side-rail-top-l",
+              "role": "female"
+            }
+          ],
+          "glue": "epoxy"
+        },
+        {
+          "id": "j-side-rail-top-l-head-post-l",
+          "type": "mortise-tenon",
+          "makerCadType": "mortise-tenon",
+          "parts": [
+            {
+              "part": "side-rail-top-l",
+              "role": "male"
+            },
+            {
+              "part": "head-post-l",
+              "role": "female"
+            }
+          ],
+          "params": {
+            "tenonLengthMm": 38,
+            "tenonThicknessMm": 12.667,
+            "tenonWidthMm": 90,
+            "shoulderMm": 6
+          },
+          "glue": "pva"
+        },
+        {
+          "id": "j-side-stone-backer-l-side-rail-top-l",
+          "type": "groove",
+          "makerCadType": "dado",
+          "parts": [
+            {
+              "part": "side-stone-backer-l",
+              "role": "male"
+            },
+            {
+              "part": "side-rail-top-l",
+              "role": "female"
+            }
+          ],
+          "glue": "pva"
+        },
+        {
+          "id": "j-side-stone-r-side-rail-top-r",
+          "type": "glue",
+          "makerCadType": "glue",
+          "parts": [
+            {
+              "part": "side-stone-r",
+              "role": "male"
+            },
+            {
+              "part": "side-rail-top-r",
+              "role": "female"
+            }
+          ],
+          "glue": "epoxy"
+        },
+        {
+          "id": "j-side-rail-top-r-head-post-r",
+          "type": "mortise-tenon",
+          "makerCadType": "mortise-tenon",
+          "parts": [
+            {
+              "part": "side-rail-top-r",
+              "role": "male"
+            },
+            {
+              "part": "head-post-r",
+              "role": "female"
+            }
+          ],
+          "params": {
+            "tenonLengthMm": 38,
+            "tenonThicknessMm": 12.667,
+            "tenonWidthMm": 90,
+            "shoulderMm": 6
+          },
+          "glue": "pva"
+        },
+        {
+          "id": "j-side-stone-backer-r-side-rail-top-r",
+          "type": "groove",
+          "makerCadType": "dado",
+          "parts": [
+            {
+              "part": "side-stone-backer-r",
+              "role": "male"
+            },
+            {
+              "part": "side-rail-top-r",
+              "role": "female"
+            }
+          ],
+          "glue": "pva"
+        },
+        {
+          "id": "j-side-stone-l-head-post-l",
+          "type": "glue",
+          "makerCadType": "glue",
+          "parts": [
+            {
+              "part": "side-stone-l",
+              "role": "male"
+            },
+            {
+              "part": "head-post-l",
+              "role": "female"
+            }
+          ],
+          "glue": "epoxy"
+        },
+        {
+          "id": "j-side-stone-backer-l-side-stone-l",
+          "type": "glue",
+          "makerCadType": "glue",
+          "parts": [
+            {
+              "part": "side-stone-backer-l",
+              "role": "male"
+            },
+            {
+              "part": "side-stone-l",
+              "role": "female"
+            }
+          ],
+          "glue": "epoxy"
+        },
+        {
+          "id": "j-side-stone-r-head-post-r",
+          "type": "glue",
+          "makerCadType": "glue",
+          "parts": [
+            {
+              "part": "side-stone-r",
+              "role": "male"
+            },
+            {
+              "part": "head-post-r",
+              "role": "female"
+            }
+          ],
+          "glue": "epoxy"
+        },
+        {
+          "id": "j-side-stone-backer-r-side-stone-r",
+          "type": "glue",
+          "makerCadType": "glue",
+          "parts": [
+            {
+              "part": "side-stone-backer-r",
+              "role": "male"
+            },
+            {
+              "part": "side-stone-r",
+              "role": "female"
+            }
+          ],
+          "glue": "epoxy"
+        },
+        {
+          "id": "j-deck-head-post-l",
+          "type": "mortise-tenon",
+          "makerCadType": "mortise-tenon",
+          "parts": [
+            {
+              "part": "deck",
+              "role": "male"
+            },
+            {
+              "part": "head-post-l",
+              "role": "female"
+            }
+          ],
+          "params": {
+            "tenonLengthMm": 38,
+            "tenonThicknessMm": 6.667,
+            "tenonWidthMm": 1943,
+            "shoulderMm": 6
+          },
+          "glue": "pva"
+        },
+        {
+          "id": "j-deck-head-post-r",
+          "type": "mortise-tenon",
+          "makerCadType": "mortise-tenon",
+          "parts": [
+            {
+              "part": "deck",
+              "role": "male"
+            },
+            {
+              "part": "head-post-r",
+              "role": "female"
+            }
+          ],
+          "params": {
+            "tenonLengthMm": 38,
+            "tenonThicknessMm": 6.667,
+            "tenonWidthMm": 1943,
+            "shoulderMm": 6
+          },
+          "glue": "pva"
+        },
+        {
+          "id": "j-head-crest-head-post-l",
+          "type": "mortise-tenon",
+          "makerCadType": "mortise-tenon",
+          "parts": [
+            {
+              "part": "head-crest",
+              "role": "male"
+            },
+            {
+              "part": "head-post-l",
+              "role": "female"
+            }
+          ],
+          "params": {
+            "tenonLengthMm": 38,
+            "tenonThicknessMm": 12.667,
+            "tenonWidthMm": 90,
+            "shoulderMm": 6
+          },
+          "glue": "pva"
+        },
+        {
+          "id": "j-head-stone-head-post-l",
+          "type": "glue",
+          "makerCadType": "glue",
+          "parts": [
+            {
+              "part": "head-stone",
+              "role": "male"
+            },
+            {
+              "part": "head-post-l",
+              "role": "female"
+            }
+          ],
+          "glue": "epoxy"
+        },
+        {
+          "id": "j-head-rail-mid-head-post-l",
+          "type": "mortise-tenon",
+          "makerCadType": "mortise-tenon",
+          "parts": [
+            {
+              "part": "head-rail-mid",
+              "role": "male"
+            },
+            {
+              "part": "head-post-l",
+              "role": "female"
+            }
+          ],
+          "params": {
+            "tenonLengthMm": 38,
+            "tenonThicknessMm": 12.667,
+            "tenonWidthMm": 90,
+            "shoulderMm": 6
+          },
+          "glue": "pva"
+        },
+        {
+          "id": "j-head-panel-head-post-l",
+          "type": "groove",
+          "makerCadType": "dado",
+          "parts": [
+            {
+              "part": "head-panel",
+              "role": "male"
+            },
+            {
+              "part": "head-post-l",
+              "role": "female"
+            }
+          ],
+          "glue": "pva"
+        },
+        {
+          "id": "j-side-stone-backer-l-head-post-l",
+          "type": "groove",
+          "makerCadType": "dado",
+          "parts": [
+            {
+              "part": "side-stone-backer-l",
+              "role": "male"
+            },
+            {
+              "part": "head-post-l",
+              "role": "female"
+            }
+          ],
+          "glue": "pva"
+        },
+        {
+          "id": "j-head-stone-backer-head-post-l",
+          "type": "groove",
+          "makerCadType": "dado",
+          "parts": [
+            {
+              "part": "head-stone-backer",
+              "role": "male"
+            },
+            {
+              "part": "head-post-l",
+              "role": "female"
+            }
+          ],
+          "glue": "pva"
+        },
+        {
+          "id": "j-head-crest-head-post-r",
+          "type": "mortise-tenon",
+          "makerCadType": "mortise-tenon",
+          "parts": [
+            {
+              "part": "head-crest",
+              "role": "male"
+            },
+            {
+              "part": "head-post-r",
+              "role": "female"
+            }
+          ],
+          "params": {
+            "tenonLengthMm": 38,
+            "tenonThicknessMm": 12.667,
+            "tenonWidthMm": 90,
+            "shoulderMm": 6
+          },
+          "glue": "pva"
+        },
+        {
+          "id": "j-head-stone-head-post-r",
+          "type": "glue",
+          "makerCadType": "glue",
+          "parts": [
+            {
+              "part": "head-stone",
+              "role": "male"
+            },
+            {
+              "part": "head-post-r",
+              "role": "female"
+            }
+          ],
+          "glue": "epoxy"
+        },
+        {
+          "id": "j-head-rail-mid-head-post-r",
+          "type": "mortise-tenon",
+          "makerCadType": "mortise-tenon",
+          "parts": [
+            {
+              "part": "head-rail-mid",
+              "role": "male"
+            },
+            {
+              "part": "head-post-r",
+              "role": "female"
+            }
+          ],
+          "params": {
+            "tenonLengthMm": 38,
+            "tenonThicknessMm": 12.667,
+            "tenonWidthMm": 90,
+            "shoulderMm": 6
+          },
+          "glue": "pva"
+        },
+        {
+          "id": "j-head-panel-head-post-r",
+          "type": "groove",
+          "makerCadType": "dado",
+          "parts": [
+            {
+              "part": "head-panel",
+              "role": "male"
+            },
+            {
+              "part": "head-post-r",
+              "role": "female"
+            }
+          ],
+          "glue": "pva"
+        },
+        {
+          "id": "j-side-stone-backer-r-head-post-r",
+          "type": "groove",
+          "makerCadType": "dado",
+          "parts": [
+            {
+              "part": "side-stone-backer-r",
+              "role": "male"
+            },
+            {
+              "part": "head-post-r",
+              "role": "female"
+            }
+          ],
+          "glue": "pva"
+        },
+        {
+          "id": "j-head-stone-backer-head-post-r",
+          "type": "groove",
+          "makerCadType": "dado",
+          "parts": [
+            {
+              "part": "head-stone-backer",
+              "role": "male"
+            },
+            {
+              "part": "head-post-r",
+              "role": "female"
+            }
+          ],
+          "glue": "pva"
+        },
+        {
+          "id": "j-head-stone-head-crest",
+          "type": "glue",
+          "makerCadType": "glue",
+          "parts": [
+            {
+              "part": "head-stone",
+              "role": "male"
+            },
+            {
+              "part": "head-crest",
+              "role": "female"
+            }
+          ],
+          "glue": "epoxy"
+        },
+        {
+          "id": "j-head-stone-backer-head-crest",
+          "type": "groove",
+          "makerCadType": "dado",
+          "parts": [
+            {
+              "part": "head-stone-backer",
+              "role": "male"
+            },
+            {
+              "part": "head-crest",
+              "role": "female"
+            }
+          ],
+          "glue": "pva"
+        },
+        {
+          "id": "j-head-stone-head-rail-mid",
+          "type": "glue",
+          "makerCadType": "glue",
+          "parts": [
+            {
+              "part": "head-stone",
+              "role": "male"
+            },
+            {
+              "part": "head-rail-mid",
+              "role": "female"
+            }
+          ],
+          "glue": "epoxy"
+        },
+        {
+          "id": "j-head-stone-backer-head-stone",
+          "type": "glue",
+          "makerCadType": "glue",
+          "parts": [
+            {
+              "part": "head-stone-backer",
+              "role": "male"
+            },
+            {
+              "part": "head-stone",
+              "role": "female"
+            }
+          ],
+          "glue": "epoxy"
+        },
+        {
+          "id": "j-head-stone-backer-head-rail-mid",
+          "type": "groove",
+          "makerCadType": "dado",
+          "parts": [
+            {
+              "part": "head-stone-backer",
+              "role": "male"
+            },
+            {
+              "part": "head-rail-mid",
+              "role": "female"
+            }
+          ],
+          "glue": "pva"
+        }
+      ],
+      "cutList": [
+        {
+          "id": "cl-leg-1",
+          "parts": [
+            "leg-l",
+            "leg-r",
+            "leg-back-l",
+            "leg-back-r"
+          ],
+          "qty": 4,
+          "name": "Leg (front) ×4",
+          "slot": "wood-primary",
+          "stock": "lumber",
+          "grain": "length",
+          "finished": {
+            "lengthMm": 272.7,
+            "widthMm": 60,
+            "thicknessMm": 60
+          },
+          "precision": "estimated",
+          "rough": {
+            "lengthMm": 297.7,
+            "widthMm": 66,
+            "thicknessMm": 76.2,
+            "nominal": "12/4"
+          },
+          "boardFeet": 2.537897575795152
+        },
+        {
+          "id": "cl-foot-stile-2",
+          "parts": [
+            "foot-stile-l",
+            "foot-stile-r"
+          ],
+          "qty": 2,
+          "name": "Footboard end stile ×2",
+          "slot": "wood-primary",
+          "stock": "lumber",
+          "grain": "length",
+          "finished": {
+            "lengthMm": 503.95,
+            "widthMm": 72.5,
+            "thicknessMm": 50
+          },
+          "precision": "estimated",
+          "rough": {
+            "lengthMm": 528.95,
+            "widthMm": 78.5,
+            "thicknessMm": 63.5,
+            "nominal": "10/4"
+          },
+          "boardFeet": 2.234726387855554
+        },
+        {
+          "id": "cl-foot-rail-low-3",
+          "parts": [
+            "foot-rail-low",
+            "foot-rail-top",
+            "head-crest",
+            "head-rail-mid"
+          ],
+          "qty": 4,
+          "name": "Footboard bottom rail ×4",
+          "slot": "wood-primary",
+          "stock": "lumber",
+          "grain": "length",
+          "finished": {
+            "lengthMm": 1910,
+            "widthMm": 102,
+            "thicknessMm": 38
+          },
+          "precision": "estimated",
+          "rough": {
+            "lengthMm": 1935,
+            "widthMm": 108,
+            "thicknessMm": 44.45,
+            "nominal": "7/4"
+          },
+          "boardFeet": 15.746093992187989
+        },
+        {
+          "id": "cl-foot-stone-4",
+          "parts": [
+            "foot-stone"
+          ],
+          "qty": 1,
+          "name": "Footboard stone panel",
+          "slot": "stone",
+          "stock": "slab",
+          "grain": "none",
+          "finished": {
+            "lengthMm": 1910,
+            "widthMm": 290.688,
+            "thicknessMm": 8
+          },
+          "precision": "estimated",
+          "slabAreaM2": 0.555
+        },
+        {
+          "id": "cl-side-rail-low-5",
+          "parts": [
+            "side-rail-low-l",
+            "side-rail-low-r",
+            "side-rail-top-l",
+            "side-rail-top-r"
+          ],
+          "qty": 4,
+          "name": "Side bottom rail ×4",
+          "slot": "wood-primary",
+          "stock": "lumber",
+          "grain": "length",
+          "finished": {
+            "lengthMm": 2060,
+            "widthMm": 102,
+            "thicknessMm": 38
+          },
+          "precision": "estimated",
+          "rough": {
+            "lengthMm": 2085,
+            "widthMm": 108,
+            "thicknessMm": 44.45,
+            "nominal": "7/4"
+          },
+          "boardFeet": 16.966721433442874
+        },
+        {
+          "id": "cl-side-stone-6",
+          "parts": [
+            "side-stone-l",
+            "side-stone-r"
+          ],
+          "qty": 2,
+          "name": "Side stone panel ×2",
+          "slot": "stone",
+          "stock": "slab",
+          "grain": "none",
+          "finished": {
+            "lengthMm": 2060,
+            "widthMm": 290.688,
+            "thicknessMm": 8
+          },
+          "precision": "estimated",
+          "slabAreaM2": 1.198
+        },
+        {
+          "id": "cl-deck-7",
+          "parts": [
+            "deck"
+          ],
+          "qty": 1,
+          "name": "Mattress deck",
+          "slot": "wood-primary",
+          "stock": "lumber",
+          "grain": "length",
+          "finished": {
+            "lengthMm": 2060,
+            "widthMm": 1955,
+            "thicknessMm": 20
+          },
+          "precision": "estimated",
+          "rough": {
+            "lengthMm": 2085,
+            "widthMm": 1961,
+            "thicknessMm": 25.4,
+            "nominal": "4/4"
+          },
+          "boardFeet": 44.0102390621448
+        },
+        {
+          "id": "cl-head-post-8",
+          "parts": [
+            "head-post-l",
+            "head-post-r"
+          ],
+          "qty": 2,
+          "name": "Headboard stile ×2",
+          "slot": "wood-primary",
+          "stock": "lumber",
+          "grain": "length",
+          "finished": {
+            "lengthMm": 1036.26,
+            "widthMm": 72.5,
+            "thicknessMm": 60
+          },
+          "precision": "estimated",
+          "rough": {
+            "lengthMm": 1061.26,
+            "widthMm": 78.5,
+            "thicknessMm": 76.2,
+            "nominal": "12/4"
+          },
+          "boardFeet": 5.380377864922398
+        },
+        {
+          "id": "cl-head-stone-9",
+          "parts": [
+            "head-stone"
+          ],
+          "qty": 1,
+          "name": "Headboard stone panel",
+          "slot": "stone",
+          "stock": "slab",
+          "grain": "none",
+          "finished": {
+            "lengthMm": 1910,
+            "widthMm": 378.043,
+            "thicknessMm": 8
+          },
+          "precision": "estimated",
+          "slabAreaM2": 0.722
+        },
+        {
+          "id": "cl-head-panel-10",
+          "parts": [
+            "head-panel"
+          ],
+          "qty": 1,
+          "name": "Headboard lower wood panel",
+          "slot": "wood-primary",
+          "stock": "lumber",
+          "grain": "length",
+          "finished": {
+            "lengthMm": 1910,
+            "widthMm": 445.046,
+            "thicknessMm": 20
+          },
+          "precision": "estimated",
+          "rough": {
+            "lengthMm": 1935,
+            "widthMm": 451.046,
+            "thicknessMm": 25.4,
+            "nominal": "4/4"
+          },
+          "boardFeet": 9.394461257672516
+        },
+        {
+          "id": "cl-foot-stone-backer-11",
+          "parts": [
+            "foot-stone-backer"
+          ],
+          "qty": 1,
+          "name": "Footboard stone panel backer",
+          "slot": "wood-substrate",
+          "stock": "lumber",
+          "grain": "length",
+          "finished": {
+            "lengthMm": 1910,
+            "widthMm": 290.688,
+            "thicknessMm": 12
+          },
+          "precision": "estimated",
+          "rough": {
+            "lengthMm": 1935,
+            "widthMm": 296.688,
+            "thicknessMm": 19.05,
+            "nominal": "3/4"
+          },
+          "boardFeet": 4.634600331700664
+        },
+        {
+          "id": "cl-side-stone-backer-12",
+          "parts": [
+            "side-stone-backer-l",
+            "side-stone-backer-r"
+          ],
+          "qty": 2,
+          "name": "Side stone panel backer ×2",
+          "slot": "wood-substrate",
+          "stock": "lumber",
+          "grain": "length",
+          "finished": {
+            "lengthMm": 2060,
+            "widthMm": 290.688,
+            "thicknessMm": 12
+          },
+          "precision": "estimated",
+          "rough": {
+            "lengthMm": 2085,
+            "widthMm": 296.688,
+            "thicknessMm": 19.05,
+            "nominal": "3/4"
+          },
+          "boardFeet": 9.987743350486705
+        },
+        {
+          "id": "cl-head-stone-backer-13",
+          "parts": [
+            "head-stone-backer"
+          ],
+          "qty": 1,
+          "name": "Headboard stone panel backer",
+          "slot": "wood-substrate",
+          "stock": "lumber",
+          "grain": "length",
+          "finished": {
+            "lengthMm": 1910,
+            "widthMm": 378.043,
+            "thicknessMm": 12
+          },
+          "precision": "estimated",
+          "rough": {
+            "lengthMm": 1935,
+            "widthMm": 384.043,
+            "thicknessMm": 19.05,
+            "nominal": "3/4"
+          },
+          "boardFeet": 5.9991837053986625
+        }
+      ],
+      "bom": [
+        {
+          "id": "bom-wood-primary",
+          "kind": "lumber",
+          "slot": "wood-primary",
+          "catalogId": "wood:hickory.rift",
+          "description": "lumber for 7 cut rows (net 96.27 bf + 30 %); species Hickory, finish tone #9b6a3f (from the render)",
+          "quantity": 125.2,
+          "unit": "bf",
+          "wastePct": 30,
+          "fromCutList": [
+            "cl-leg-1",
+            "cl-foot-stile-2",
+            "cl-foot-rail-low-3",
+            "cl-side-rail-low-5",
+            "cl-deck-7",
+            "cl-head-post-8",
+            "cl-head-panel-10"
+          ]
+        },
+        {
+          "id": "bom-stone",
+          "kind": "slab",
+          "slot": "stone",
+          "catalogId": "stone:thinslabz.stone-quartzite-dark",
+          "description": "stone panels (+ 20 %)",
+          "quantity": 2.97,
+          "unit": "m2",
+          "wastePct": 20,
+          "fromCutList": [
+            "cl-foot-stone-4",
+            "cl-side-stone-6",
+            "cl-head-stone-9"
+          ]
+        },
+        {
+          "id": "bom-wood-substrate",
+          "kind": "lumber",
+          "slot": "wood-substrate",
+          "catalogId": "wood:hickory.rift.substrate",
+          "description": "lumber for 3 cut rows (net 20.62 bf + 30 %); species Hickory (toned finish), finish tone #d8c39a (from the render)",
+          "quantity": 26.8,
+          "unit": "bf",
+          "wastePct": 30,
+          "fromCutList": [
+            "cl-foot-stone-backer-11",
+            "cl-side-stone-backer-12",
+            "cl-head-stone-backer-13"
+          ]
+        }
+      ],
+      "derivedFrom": "live-c-bed-mission-walnut-6-mv8x9yry-v3-i2c",
+      "status": "current"
+    },
+    "renders": [
+      {
+        "id": "render-v3",
+        "url": "/uploads/studio/lineup/bench-edit-mvaf4thp.jpg",
+        "revisionId": null,
+        "promptHash": null,
+        "status": "legacy",
+        "notes": [
+          "Rendered before prompt hashes were stored (or by an edit prompt); reference only."
+        ]
+      }
+    ],
+    "promptContract": {
+      "version": "tcf-prompt-1",
+      "canonicalization": "tcf-canonical-json-1",
+      "hash": "sha256",
+      "inputs": [
+        "piece.category",
+        "piece.title (carries variant, form, seat, special construction)",
+        "overall (rounded to 10 mm)",
+        "@tcf.slots → @tcf.catalog (kind,name,cut,finish,fume,color,colorHex,grade)",
+        "@tcf.features (type, accent.kind/level/treatment/surface, slot)",
+        "@tcf.design.origin.answers.style"
+      ],
+      "template": "src/lib/prompts.ts renderPrompt(promptInputs(file), view): the text is rendered from the design (construction, features, excludes, rails, seat, pulls); the hash covers the tcf-prompt-1 projection"
+    },
+    "imageFit": {
+      "engine": "tcf-image-to-cad-1",
+      "source": {
+        "url": "/uploads/studio/lineup/bench-edit-mvaf4thp.jpg",
+        "width": 2368,
+        "height": 1776,
+        "extraction": "hand"
+      },
+      "known": {
+        "axis": "x",
+        "mm": 1955,
+        "ref": "SIZE_OPTION_IN.king_76x80.w (76 in mattress) + 25 mm clearance, between the side rails",
+        "between": [
+          "side-rail-low",
+          "side-rail-low"
+        ]
+      },
+      "camera": {
+        "yaw": -47,
+        "pitch": 11.5,
+        "dist": 18273.54842634566,
+        "fov": 35,
+        "scale": 0.034492368410612095,
+        "cx": 194.10162685692322,
+        "cy": 159.9367296252252
+      },
+      "iterations": 2,
+      "scores": {
+        "after": {
+          "silhouetteIoU": 0.8313270627223549,
+          "edgeChamferPx": 4.720968885405426,
+          "edgePrecisionPx": 4.503952571944705,
+          "edgeRecallPx": 4.937985198866149,
+          "score": 0.6809108813943051,
+          "camera": {
+            "yaw": -47,
+            "pitch": 11.5,
+            "dist": 18273.54842634566,
+            "fov": 35,
+            "scale": 0.034492368410612095,
+            "cx": 194.10162685692322,
+            "cy": 159.9367296252252
+          }
+        },
+        "before": {
+          "silhouetteIoU": 0.8106854273406234,
+          "edgeChamferPx": 4.585214033557609,
+          "edgePrecisionPx": 4.872587860156172,
+          "edgeRecallPx": 4.297840206959045,
+          "score": 0.6726933595300271
+        },
+        "groups": {
+          "leg": {
+            "visiblePx": 562,
+            "regionIoU": 0.692,
+            "regionEdgeChamferPx": 3.33,
+            "silhouettePrecision": 0.249,
+            "box": "32,201,187,271",
+            "before": {
+              "regionIoU": 0.642,
+              "regionEdgeChamferPx": 3.42
+            }
+          },
+          "leg-back": {
+            "visiblePx": 256,
+            "regionIoU": 0,
+            "regionEdgeChamferPx": 21.81,
+            "silhouettePrecision": 0,
+            "box": "348,200,357,231",
+            "before": {
+              "regionIoU": 0,
+              "regionEdgeChamferPx": 18.07
+            }
+          },
+          "foot-stile": {
+            "visiblePx": 925,
+            "regionIoU": 0.9,
+            "regionEdgeChamferPx": 3.32,
+            "silhouettePrecision": 0.95,
+            "box": "29,146,186,240",
+            "before": {
+              "regionIoU": 0.767,
+              "regionEdgeChamferPx": 3.27
+            }
+          },
+          "foot-rail-low": {
+            "visiblePx": 1644,
+            "regionIoU": 0.803,
+            "regionEdgeChamferPx": 2.75,
+            "silhouettePrecision": 0.989,
+            "box": "35,190,176,237",
+            "before": {
+              "regionIoU": 0.749,
+              "regionEdgeChamferPx": 3.11
+            }
+          },
+          "foot-rail-top": {
+            "visiblePx": 1795,
+            "regionIoU": 1,
+            "regionEdgeChamferPx": 4.65,
+            "silhouettePrecision": 1,
+            "box": "35,148,178,192",
+            "before": {
+              "regionIoU": 0.807,
+              "regionEdgeChamferPx": 3.17
+            }
+          },
+          "foot-stone": {
+            "visiblePx": 4462,
+            "regionIoU": 0.908,
+            "regionEdgeChamferPx": 3.8,
+            "silhouettePrecision": 1,
+            "box": "36,160,176,225",
+            "accentPositionErrorPx": 55.7,
+            "accentPositionErrorMm": 760,
+            "accentToneIoU": 0.156,
+            "before": {
+              "regionIoU": 0.842,
+              "regionEdgeChamferPx": 3.65
+            }
+          },
+          "side-rail-low": {
+            "visiblePx": 1918,
+            "regionIoU": 0.969,
+            "regionEdgeChamferPx": 4.38,
+            "silhouettePrecision": 0.956,
+            "box": "143,160,351,238",
+            "before": {
+              "regionIoU": 0.825,
+              "regionEdgeChamferPx": 4.1
+            }
+          },
+          "side-rail-top": {
+            "visiblePx": 3841,
+            "regionIoU": 0.891,
+            "regionEdgeChamferPx": 5.65,
+            "silhouettePrecision": 0.594,
+            "box": "36,119,351,192",
+            "before": {
+              "regionIoU": 0.872,
+              "regionEdgeChamferPx": 5.6
+            }
+          },
+          "side-stone": {
+            "visiblePx": 8174,
+            "regionIoU": 0.9,
+            "regionEdgeChamferPx": 4.9,
+            "silhouettePrecision": 0.915,
+            "box": "65,130,350,226",
+            "accentPositionErrorPx": 12.1,
+            "accentPositionErrorMm": 175,
+            "accentToneIoU": 0.241,
+            "before": {
+              "regionIoU": 0.834,
+              "regionEdgeChamferPx": 4.3
+            }
+          },
+          "deck": {
+            "visiblePx": 1116,
+            "regionIoU": 1,
+            "regionEdgeChamferPx": 4.87,
+            "silhouettePrecision": 1,
+            "box": "139,159,243,180",
+            "before": {
+              "regionIoU": 0.781,
+              "regionEdgeChamferPx": 3.58
+            }
+          },
+          "head-post": {
+            "visiblePx": 1411,
+            "regionIoU": 0.876,
+            "regionEdgeChamferPx": 4.83,
+            "silhouettePrecision": 0.542,
+            "box": "198,64,358,202",
+            "before": {
+              "regionIoU": 0.891,
+              "regionEdgeChamferPx": 5.85
+            }
+          },
+          "head-crest": {
+            "visiblePx": 1660,
+            "regionIoU": 0.685,
+            "regionEdgeChamferPx": 4.82,
+            "silhouettePrecision": 0.979,
+            "box": "204,66,347,101",
+            "before": {
+              "regionIoU": 0.879,
+              "regionEdgeChamferPx": 3.57
+            }
+          },
+          "head-stone": {
+            "visiblePx": 5581,
+            "regionIoU": 0.954,
+            "regionEdgeChamferPx": 4.94,
+            "silhouettePrecision": 1,
+            "box": "204,77,347,141",
+            "accentPositionErrorPx": 17.5,
+            "accentPositionErrorMm": 234,
+            "accentToneIoU": 0.359,
+            "before": {
+              "regionIoU": 0.995,
+              "regionEdgeChamferPx": 8.16
+            }
+          },
+          "head-rail-mid": {
+            "visiblePx": 1521,
+            "regionIoU": 1,
+            "regionEdgeChamferPx": 4.47,
+            "silhouettePrecision": 1,
+            "box": "204,114,347,150",
+            "before": {
+              "regionIoU": 1,
+              "regionEdgeChamferPx": 10.08
+            }
+          },
+          "head-panel": {
+            "visiblePx": 3010,
+            "regionIoU": 1,
+            "regionEdgeChamferPx": 5.76,
+            "silhouettePrecision": 1,
+            "box": "204,125,335,168",
+            "before": {
+              "regionIoU": 0.988,
+              "regionEdgeChamferPx": 6.46
+            }
+          }
+        },
+        "proportions": {
+          "imageAspect": 1.751,
+          "cadAspect": 1.589,
+          "proportionErrorPct": -9.2,
+          "heightToWidth": 0.637,
+          "depthToWidth": 1.071,
+          "overallMm": {
+            "width": 2055,
+            "height": 1308.96,
+            "depth": 2200
+          }
+        },
+        "rowFit": {},
+        "rowTrims": {}
+      },
+      "proportions": {
+        "imageAspect": 1.751,
+        "cadAspect": 1.589,
+        "proportionErrorPct": -9.2,
+        "heightToWidth": 0.637,
+        "depthToWidth": 1.071,
+        "overallMm": {
+          "width": 2055,
+          "height": 1308.96,
+          "depth": 2200
+        }
+      },
+      "groups": [
+        {
+          "member": "leg",
+          "type": "post",
+          "parts": [
+            "leg-l",
+            "leg-r"
+          ],
+          "provenance": "from-render",
+          "confidence": 0.7,
+          "scores": {
+            "visiblePx": 562,
+            "regionIoU": 0.692,
+            "regionEdgeChamferPx": 3.33,
+            "silhouettePrecision": 0.249,
+            "box": "32,201,187,271",
+            "before": {
+              "regionIoU": 0.642,
+              "regionEdgeChamferPx": 3.42
+            }
+          },
+          "notes": [
+            "splayed + tapered in the render; drawn as a plumb blank"
+          ]
+        },
+        {
+          "member": "leg-back",
+          "type": "post",
+          "parts": [
+            "leg-back-l",
+            "leg-back-r"
+          ],
+          "provenance": "from-render",
+          "confidence": 0.55,
+          "scores": {
+            "visiblePx": 256,
+            "regionIoU": 0,
+            "regionEdgeChamferPx": 21.81,
+            "silhouettePrecision": 0,
+            "box": "348,200,357,231",
+            "before": {
+              "regionIoU": 0,
+              "regionEdgeChamferPx": 18.07
+            }
+          }
+        },
+        {
+          "member": "foot-stile",
+          "type": "post",
+          "parts": [
+            "foot-stile-l",
+            "foot-stile-r"
+          ],
+          "provenance": "from-render",
+          "confidence": 0.7,
+          "scores": {
+            "visiblePx": 925,
+            "regionIoU": 0.9,
+            "regionEdgeChamferPx": 3.32,
+            "silhouettePrecision": 0.95,
+            "box": "29,146,186,240",
+            "before": {
+              "regionIoU": 0.767,
+              "regionEdgeChamferPx": 3.27
+            }
+          }
+        },
+        {
+          "member": "foot-rail-low",
+          "type": "rail",
+          "parts": [
+            "foot-rail-low"
+          ],
+          "provenance": "from-render",
+          "confidence": 0.7,
+          "scores": {
+            "visiblePx": 1644,
+            "regionIoU": 0.803,
+            "regionEdgeChamferPx": 2.75,
+            "silhouettePrecision": 0.989,
+            "box": "35,190,176,237",
+            "before": {
+              "regionIoU": 0.749,
+              "regionEdgeChamferPx": 3.11
+            }
+          }
+        },
+        {
+          "member": "foot-rail-top",
+          "type": "rail",
+          "parts": [
+            "foot-rail-top"
+          ],
+          "provenance": "from-render",
+          "confidence": 0.75,
+          "scores": {
+            "visiblePx": 1795,
+            "regionIoU": 1,
+            "regionEdgeChamferPx": 4.65,
+            "silhouettePrecision": 1,
+            "box": "35,148,178,192",
+            "before": {
+              "regionIoU": 0.807,
+              "regionEdgeChamferPx": 3.17
+            }
+          }
+        },
+        {
+          "member": "foot-stone",
+          "type": "panel",
+          "parts": [
+            "foot-stone"
+          ],
+          "provenance": "from-render",
+          "confidence": 0.8,
+          "scores": {
+            "visiblePx": 4462,
+            "regionIoU": 0.908,
+            "regionEdgeChamferPx": 3.8,
+            "silhouettePrecision": 1,
+            "box": "36,160,176,225",
+            "accentPositionErrorPx": 55.7,
+            "accentPositionErrorMm": 760,
+            "accentToneIoU": 0.156,
+            "before": {
+              "regionIoU": 0.842,
+              "regionEdgeChamferPx": 3.65
+            }
+          }
+        },
+        {
+          "member": "side-rail-low",
+          "type": "rail",
+          "parts": [
+            "side-rail-low-l",
+            "side-rail-low-r"
+          ],
+          "provenance": "from-render",
+          "confidence": 0.7,
+          "scores": {
+            "visiblePx": 1918,
+            "regionIoU": 0.969,
+            "regionEdgeChamferPx": 4.38,
+            "silhouettePrecision": 0.956,
+            "box": "143,160,351,238",
+            "before": {
+              "regionIoU": 0.825,
+              "regionEdgeChamferPx": 4.1
+            }
+          }
+        },
+        {
+          "member": "side-rail-top",
+          "type": "rail",
+          "parts": [
+            "side-rail-top-l",
+            "side-rail-top-r"
+          ],
+          "provenance": "from-render",
+          "confidence": 0.75,
+          "scores": {
+            "visiblePx": 3841,
+            "regionIoU": 0.891,
+            "regionEdgeChamferPx": 5.65,
+            "silhouettePrecision": 0.594,
+            "box": "36,119,351,192",
+            "before": {
+              "regionIoU": 0.872,
+              "regionEdgeChamferPx": 5.6
+            }
+          }
+        },
+        {
+          "member": "side-stone",
+          "type": "panel",
+          "parts": [
+            "side-stone-l",
+            "side-stone-r"
+          ],
+          "provenance": "from-render",
+          "confidence": 0.75,
+          "scores": {
+            "visiblePx": 8174,
+            "regionIoU": 0.9,
+            "regionEdgeChamferPx": 4.9,
+            "silhouettePrecision": 0.915,
+            "box": "65,130,350,226",
+            "accentPositionErrorPx": 12.1,
+            "accentPositionErrorMm": 175,
+            "accentToneIoU": 0.241,
+            "before": {
+              "regionIoU": 0.834,
+              "regionEdgeChamferPx": 4.3
+            }
+          }
+        },
+        {
+          "member": "deck",
+          "type": "board",
+          "parts": [
+            "deck"
+          ],
+          "provenance": "estimated",
+          "confidence": 0.3,
+          "scores": {
+            "visiblePx": 1116,
+            "regionIoU": 1,
+            "regionEdgeChamferPx": 4.87,
+            "silhouettePrecision": 1,
+            "box": "139,159,243,180",
+            "before": {
+              "regionIoU": 0.781,
+              "regionEdgeChamferPx": 3.58
+            }
+          },
+          "notes": [
+            "hidden"
+          ]
+        },
+        {
+          "member": "head-post",
+          "type": "post",
+          "parts": [
+            "head-post-l",
+            "head-post-r"
+          ],
+          "provenance": "from-render",
+          "confidence": 0.7,
+          "scores": {
+            "visiblePx": 1411,
+            "regionIoU": 0.876,
+            "regionEdgeChamferPx": 4.83,
+            "silhouettePrecision": 0.542,
+            "box": "198,64,358,202",
+            "before": {
+              "regionIoU": 0.891,
+              "regionEdgeChamferPx": 5.85
+            }
+          }
+        },
+        {
+          "member": "head-crest",
+          "type": "rail",
+          "parts": [
+            "head-crest"
+          ],
+          "provenance": "from-render",
+          "confidence": 0.8,
+          "scores": {
+            "visiblePx": 1660,
+            "regionIoU": 0.685,
+            "regionEdgeChamferPx": 4.82,
+            "silhouettePrecision": 0.979,
+            "box": "204,66,347,101",
+            "before": {
+              "regionIoU": 0.879,
+              "regionEdgeChamferPx": 3.57
+            }
+          }
+        },
+        {
+          "member": "head-stone",
+          "type": "panel",
+          "parts": [
+            "head-stone"
+          ],
+          "provenance": "from-render",
+          "confidence": 0.85,
+          "scores": {
+            "visiblePx": 5581,
+            "regionIoU": 0.954,
+            "regionEdgeChamferPx": 4.94,
+            "silhouettePrecision": 1,
+            "box": "204,77,347,141",
+            "accentPositionErrorPx": 17.5,
+            "accentPositionErrorMm": 234,
+            "accentToneIoU": 0.359,
+            "before": {
+              "regionIoU": 0.995,
+              "regionEdgeChamferPx": 8.16
+            }
+          }
+        },
+        {
+          "member": "head-rail-mid",
+          "type": "rail",
+          "parts": [
+            "head-rail-mid"
+          ],
+          "provenance": "from-render",
+          "confidence": 0.7,
+          "scores": {
+            "visiblePx": 1521,
+            "regionIoU": 1,
+            "regionEdgeChamferPx": 4.47,
+            "silhouettePrecision": 1,
+            "box": "204,114,347,150",
+            "before": {
+              "regionIoU": 1,
+              "regionEdgeChamferPx": 10.08
+            }
+          }
+        },
+        {
+          "member": "head-panel",
+          "type": "panel",
+          "parts": [
+            "head-panel"
+          ],
+          "provenance": "from-render",
+          "confidence": 0.5,
+          "scores": {
+            "visiblePx": 3010,
+            "regionIoU": 1,
+            "regionEdgeChamferPx": 5.76,
+            "silhouettePrecision": 1,
+            "box": "204,125,335,168",
+            "before": {
+              "regionIoU": 0.988,
+              "regionEdgeChamferPx": 6.46
+            }
+          }
+        },
+        {
+          "member": "foot-stone-backer",
+          "type": "panel",
+          "parts": [
+            "foot-stone-backer"
+          ],
+          "provenance": "rule",
+          "confidence": 0.8,
+          "scores": {},
+          "notes": [
+            "plywood backer under the 8 mm stone"
+          ]
+        },
+        {
+          "member": "side-stone-backer",
+          "type": "panel",
+          "parts": [
+            "side-stone-backer-l",
+            "side-stone-backer-r"
+          ],
+          "provenance": "rule",
+          "confidence": 0.75,
+          "scores": {},
+          "notes": [
+            "plywood backer under the 8 mm stone"
+          ]
+        },
+        {
+          "member": "head-stone-backer",
+          "type": "panel",
+          "parts": [
+            "head-stone-backer"
+          ],
+          "provenance": "rule",
+          "confidence": 0.85,
+          "scores": {},
+          "notes": [
+            "plywood backer under the 8 mm stone"
+          ]
+        }
+      ],
+      "lowConfidence": [
+        "leg",
+        "leg-back",
+        "side-rail-top",
+        "deck",
+        "head-post"
+      ],
+      "members": [
+        {
+          "id": "leg",
+          "type": "post",
+          "center": {
+            "x": -990,
+            "y": 136.35,
+            "z": 1040
+          },
+          "size": {
+            "x": 60,
+            "y": 272.7,
+            "z": 60
+          },
+          "slot": "wood",
+          "provenance": "from-render",
+          "label": "Leg (front)",
+          "mirror": true,
+          "measured": [
+            "height ratio to the frame"
+          ],
+          "confidence": 0.7,
+          "notes": [
+            "splayed + tapered in the render; drawn as a plumb blank"
+          ]
+        },
+        {
+          "id": "leg-back",
+          "type": "post",
+          "center": {
+            "x": -990,
+            "y": 136.35,
+            "z": -1090
+          },
+          "size": {
+            "x": 60,
+            "y": 272.7,
+            "z": 60
+          },
+          "slot": "wood",
+          "provenance": "from-render",
+          "label": "Leg (head end)",
+          "mirror": true,
+          "measured": [
+            "height"
+          ],
+          "confidence": 0.55
+        },
+        {
+          "id": "foot-stile",
+          "type": "post",
+          "center": {
+            "x": -991.25,
+            "y": 524.6748,
+            "z": 1055
+          },
+          "size": {
+            "x": 72.5,
+            "y": 503.9496,
+            "z": 50
+          },
+          "slot": "wood",
+          "provenance": "from-render",
+          "label": "Footboard end stile",
+          "mirror": true,
+          "measured": [
+            "width",
+            "height"
+          ],
+          "confidence": 0.7
+        },
+        {
+          "id": "foot-rail-low",
+          "type": "rail",
+          "center": {
+            "x": 0,
+            "y": 328.3308,
+            "z": 1055
+          },
+          "size": {
+            "x": 1910,
+            "y": 102,
+            "z": 38
+          },
+          "slot": "wood",
+          "provenance": "from-render",
+          "label": "Footboard bottom rail",
+          "measured": [
+            "height"
+          ],
+          "confidence": 0.7
+        },
+        {
+          "id": "foot-rail-top",
+          "type": "rail",
+          "center": {
+            "x": 0,
+            "y": 721.0187999999999,
+            "z": 1055
+          },
+          "size": {
+            "x": 1910,
+            "y": 102,
+            "z": 38
+          },
+          "slot": "wood",
+          "provenance": "from-render",
+          "label": "Footboard top rail",
+          "measured": [
+            "height"
+          ],
+          "confidence": 0.75
+        },
+        {
+          "id": "foot-stone",
+          "type": "panel",
+          "center": {
+            "x": 0,
+            "y": 524.6748,
+            "z": 1061
+          },
+          "size": {
+            "x": 1910,
+            "y": 290.6879999999999,
+            "z": 8
+          },
+          "slot": "stone",
+          "provenance": "from-render",
+          "label": "Footboard stone panel",
+          "measured": [
+            "width",
+            "height"
+          ],
+          "confidence": 0.8
+        },
+        {
+          "id": "side-rail-low",
+          "type": "rail",
+          "center": {
+            "x": -996.5,
+            "y": 328.3308,
+            "z": 0
+          },
+          "size": {
+            "x": 38,
+            "y": 102,
+            "z": 2060
+          },
+          "slot": "wood",
+          "provenance": "from-render",
+          "label": "Side bottom rail",
+          "mirror": true,
+          "measured": [
+            "height"
+          ],
+          "confidence": 0.7
+        },
+        {
+          "id": "side-rail-top",
+          "type": "rail",
+          "center": {
+            "x": -996.5,
+            "y": 721.0187999999999,
+            "z": 0
+          },
+          "size": {
+            "x": 38,
+            "y": 102,
+            "z": 2060
+          },
+          "slot": "wood",
+          "provenance": "from-render",
+          "label": "Side top rail",
+          "mirror": true,
+          "measured": [
+            "height"
+          ],
+          "confidence": 0.75
+        },
+        {
+          "id": "side-stone",
+          "type": "panel",
+          "center": {
+            "x": -1002.5,
+            "y": 524.6748,
+            "z": 0
+          },
+          "size": {
+            "x": 8,
+            "y": 290.6879999999999,
+            "z": 2060
+          },
+          "slot": "stone",
+          "provenance": "from-render",
+          "label": "Side stone panel",
+          "mirror": true,
+          "measured": [
+            "length",
+            "height"
+          ],
+          "confidence": 0.75
+        },
+        {
+          "id": "deck",
+          "type": "board",
+          "center": {
+            "x": 0,
+            "y": 370.872,
+            "z": 0
+          },
+          "size": {
+            "x": 1955,
+            "y": 20,
+            "z": 2060
+          },
+          "slot": "wood",
+          "provenance": "estimated",
+          "label": "Mattress deck",
+          "confidence": 0.3,
+          "notes": [
+            "hidden"
+          ]
+        },
+        {
+          "id": "head-post",
+          "type": "post",
+          "center": {
+            "x": -991.25,
+            "y": 790.83,
+            "z": -1060
+          },
+          "size": {
+            "x": 72.5,
+            "y": 1036.26,
+            "z": 60
+          },
+          "slot": "wood",
+          "provenance": "from-render",
+          "label": "Headboard stile",
+          "mirror": true,
+          "measured": [
+            "width",
+            "height"
+          ],
+          "confidence": 0.7
+        },
+        {
+          "id": "head-crest",
+          "type": "rail",
+          "center": {
+            "x": 0,
+            "y": 1253.42,
+            "z": -1060
+          },
+          "size": {
+            "x": 1910,
+            "y": 102,
+            "z": 38
+          },
+          "slot": "wood",
+          "provenance": "from-render",
+          "label": "Headboard crest rail (straight)",
+          "measured": [
+            "height",
+            "straight"
+          ],
+          "confidence": 0.8
+        },
+        {
+          "id": "head-stone",
+          "type": "panel",
+          "center": {
+            "x": 0,
+            "y": 1013.3986,
+            "z": -1054
+          },
+          "size": {
+            "x": 1910,
+            "y": 378.04280000000006,
+            "z": 8
+          },
+          "slot": "stone",
+          "provenance": "from-render",
+          "label": "Headboard stone panel",
+          "measured": [
+            "width",
+            "height"
+          ],
+          "confidence": 0.85
+        },
+        {
+          "id": "head-rail-mid",
+          "type": "rail",
+          "center": {
+            "x": 0,
+            "y": 773.3772,
+            "z": -1060
+          },
+          "size": {
+            "x": 1910,
+            "y": 102,
+            "z": 38
+          },
+          "slot": "wood",
+          "provenance": "from-render",
+          "label": "Headboard mid rail",
+          "measured": [
+            "height"
+          ],
+          "confidence": 0.7
+        },
+        {
+          "id": "head-panel",
+          "type": "panel",
+          "center": {
+            "x": 0,
+            "y": 495.2232,
+            "z": -1060
+          },
+          "size": {
+            "x": 1910,
+            "y": 445.0464,
+            "z": 20
+          },
+          "slot": "wood",
+          "provenance": "from-render",
+          "label": "Headboard lower wood panel",
+          "measured": [
+            "visible part"
+          ],
+          "confidence": 0.5
+        },
+        {
+          "id": "foot-stone-backer",
+          "type": "panel",
+          "center": {
+            "x": 0,
+            "y": 524.6748,
+            "z": 1051
+          },
+          "size": {
+            "x": 1910,
+            "y": 290.6879999999999,
+            "z": 12
+          },
+          "slot": "substrate",
+          "provenance": "rule",
+          "label": "Footboard stone panel backer",
+          "measured": [],
+          "confidence": 0.8,
+          "notes": [
+            "plywood backer under the 8 mm stone"
+          ]
+        },
+        {
+          "id": "side-stone-backer",
+          "type": "panel",
+          "center": {
+            "x": -992.5,
+            "y": 524.6748,
+            "z": 0
+          },
+          "size": {
+            "x": 12,
+            "y": 290.6879999999999,
+            "z": 2060
+          },
+          "slot": "substrate",
+          "provenance": "rule",
+          "label": "Side stone panel backer",
+          "mirror": true,
+          "measured": [],
+          "confidence": 0.75,
+          "notes": [
+            "plywood backer under the 8 mm stone"
+          ]
+        },
+        {
+          "id": "head-stone-backer",
+          "type": "panel",
+          "center": {
+            "x": 0,
+            "y": 1013.3986,
+            "z": -1064
+          },
+          "size": {
+            "x": 1910,
+            "y": 378.04280000000006,
+            "z": 12
+          },
+          "slot": "substrate",
+          "provenance": "rule",
+          "label": "Headboard stone panel backer",
+          "measured": [],
+          "confidence": 0.85,
+          "notes": [
+            "plywood backer under the 8 mm stone"
+          ]
+        }
+      ],
+      "at": "2026-10-19T05:44:32.189Z"
+    }
+  }
+}

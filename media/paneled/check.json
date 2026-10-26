@@ -1,0 +1,110 @@
+{
+  "generatedBy": "scripts/check-paneled.ts",
+  "poses": 402,
+  "collisionParts": 928,
+  "moving": 240,
+  "pairTests": 124735,
+  "allowedContacts": 962,
+  "minClearanceMm": 3,
+  "minPair": "peg-r-f-355 ↔ screen-stile-f-r @ lever 0.00° out/engaged",
+  "lever": {
+    "anyMm": 3.5,
+    "anyPair": "lever ↔ lock-shield-hub @ lever 0.00° out/engaged",
+    "oakMm": 10.34,
+    "oakPair": "lever-stub ↔ side-stone-r-c61-0 @ lever 45.68° out/engaged",
+    "knobMm": 34.5,
+    "knobPair": "lever-knob-p ↔ side-stone-r-c47-2 @ lever 0.00° out/engaged"
+  },
+  "slot": {
+    "escutcheonMm": 4.85,
+    "slateMm": 10.34,
+    "backerMm": 10.34,
+    "slotWidthEsc": 28,
+    "slotWidthStone": 39,
+    "radius": 170
+  },
+  "footrest": {
+    "skirtMm": null,
+    "skirtPair": "",
+    "screensMm": 95.49
+  },
+  "sculpted": {
+    "parts": 57,
+    "worstOutsideMm": 0.0000030447994703308723
+  },
+  "weightsKg": {
+    "stonePerSide": 5.82,
+    "stone": 11.64,
+    "backer": 3.39,
+    "oakScreens": 6.15,
+    "armExtra": 2.41,
+    "copper": 0.13,
+    "knobStub": 0.15,
+    "total": 23.88
+  },
+  "stone": {
+    "name": "Honed Vermont slate (unfading gray-green / black)",
+    "t": 10,
+    "w": 512,
+    "h": 414
+  },
+  "screen": {
+    "stileX0": 405,
+    "faceX": 455,
+    "railX0": 426,
+    "backer": [
+      429.5,
+      441.5
+    ],
+    "stone": [
+      441.5,
+      451.5
+    ],
+    "esc": [
+      451.5,
+      453.1
+    ],
+    "y0": 110,
+    "y1": 600,
+    "railH": 48,
+    "stileZ": [
+      246,
+      294
+    ],
+    "rebate": 10,
+    "packerX": [
+      390,
+      405
+    ],
+    "packerY": [
+      [
+        140,
+        180
+      ],
+      [
+        540,
+        580
+      ]
+    ]
+  },
+  "opening": {
+    "y0": 158,
+    "y1": 552,
+    "z0": -246,
+    "z1": 246
+  },
+  "knob": {
+    "x0": 486,
+    "x1": 531,
+    "r": 16
+  },
+  "skirt": {
+    "enabled": false,
+    "y0": 60,
+    "h": 28,
+    "z": [
+      260,
+      280
+    ]
+  }
+}

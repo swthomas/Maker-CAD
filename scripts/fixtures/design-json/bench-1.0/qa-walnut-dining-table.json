@@ -1,0 +1,348 @@
+{
+  "format": "maker-cad.import",
+  "formatVersion": "1.0",
+  "units": "mm",
+  "axes": "x-right,y-up,z-front",
+  "piece": {
+    "id": "qa-walnut-dining-table-v1",
+    "title": "Black walnut dining table · Organic modern",
+    "category": "table",
+    "source": {
+      "app": "tcf-design-studio",
+      "url": "http://localhost:3000/exports/cad/qa-walnut-dining-table.json",
+      "sessionId": "qa-walnut-dining-table",
+      "version": "v1",
+      "exportedAt": "2026-10-12T05:00:00.000Z"
+    },
+    "brief": "Piece: dining table · Size: eight seat 96 · Style: organic modern · Material mode: multi-media — hardwood primary with secondary paneling · Wood: black walnut · Cushion thickness: thick cushion 5–7\" · Cover: leather · Leather color: tobacco · Fume: no ammonia fuming · Stain: clear, no stain · Wood finish: hardwax oil, natural (matte–satin) · Cushion core: foam core + down wrap · Leather grade: full-grain semi-aniline leather · Secondary: ThinSlabz thin natural stone (~8 mm) · Hardware metal: copper · Hardware finish: hand-rubbed · Stone family: marble · Stone: Calacatta Gold · Stone finish: honed · Bookmatch: none · Backlight: no backlight · Material: wood with an accent material · Accent level: accent · Seat: leather · Form: curved / steam-bent arcs",
+    "imageUrls": [
+      "http://localhost:3000/uploads/studio/lineup/live-c-table-oak-stone-1.jpg"
+    ],
+    "estimated": true,
+    "notes": [
+      "ThinSlabz thin natural stone (~8 mm) accent: tabletop (field inset in the top). Rails framing stone are 4 in deep.",
+      "Form is curved in the render; curves are approximated with straight boxes.",
+      "Estimated from the interview answers and size option, not measured from the render. Check every dimension before cutting.",
+      "Exported by TCF Design Studio (tcf-cad-neutral-0.1 → maker-cad.import 1.0)."
+    ]
+  },
+  "overall": {
+    "width": 2438,
+    "height": 762,
+    "depth": 1067
+  },
+  "materials": [
+    {
+      "id": "wood-walnut",
+      "name": "Black walnut",
+      "kind": "wood",
+      "species": "Black walnut (Juglans nigra)",
+      "finish": "Hardwax oil, natural (matte–satin)",
+      "color": "#5c3a24"
+    },
+    {
+      "id": "stone-calacatta-gold",
+      "name": "Calacatta Gold",
+      "kind": "stone",
+      "color": "#ece3d0"
+    }
+  ],
+  "parameters": {
+    "width": {
+      "value": 2438,
+      "unit": "mm",
+      "label": "Overall width",
+      "description": "Estimated from the size option"
+    },
+    "depth": {
+      "value": 1067,
+      "unit": "mm",
+      "label": "Overall depth"
+    },
+    "height": {
+      "value": 762,
+      "unit": "mm",
+      "label": "Overall height"
+    },
+    "legSection": {
+      "value": 51,
+      "unit": "mm",
+      "label": "Leg section",
+      "description": "Square side or round diameter"
+    },
+    "topThickness": {
+      "value": 51,
+      "unit": "mm",
+      "label": "Top thickness"
+    },
+    "legHeight": {
+      "expression": "height - topThickness",
+      "unit": "mm",
+      "label": "Leg height"
+    }
+  },
+  "parts": [
+    {
+      "id": "leg-fl",
+      "name": "Front left leg",
+      "group": "Legs",
+      "kind": "cylinder",
+      "dimensions": {
+        "diameter": 51,
+        "length": 711,
+        "axis": "y"
+      },
+      "transform": {
+        "position": {
+          "x": -1155.5,
+          "y": 355.5,
+          "z": 470
+        }
+      },
+      "materialId": "wood-walnut",
+      "grain": "y",
+      "bind": {
+        "dimensions.diameter": "legSection",
+        "dimensions.length": "legHeight",
+        "transform.position.y": "legHeight / 2"
+      },
+      "estimated": true,
+      "editable": [
+        "dimensions.diameter"
+      ]
+    },
+    {
+      "id": "leg-fr",
+      "name": "Front right leg",
+      "group": "Legs",
+      "kind": "cylinder",
+      "dimensions": {
+        "diameter": 51,
+        "length": 711,
+        "axis": "y"
+      },
+      "transform": {
+        "position": {
+          "x": 1155.5,
+          "y": 355.5,
+          "z": 470
+        }
+      },
+      "materialId": "wood-walnut",
+      "grain": "y",
+      "bind": {
+        "dimensions.diameter": "legSection",
+        "dimensions.length": "legHeight",
+        "transform.position.y": "legHeight / 2"
+      },
+      "estimated": true,
+      "editable": [
+        "dimensions.diameter"
+      ]
+    },
+    {
+      "id": "leg-rl",
+      "name": "Rear left leg",
+      "group": "Legs",
+      "kind": "cylinder",
+      "dimensions": {
+        "diameter": 51,
+        "length": 711,
+        "axis": "y"
+      },
+      "transform": {
+        "position": {
+          "x": -1155.5,
+          "y": 355.5,
+          "z": -470
+        }
+      },
+      "materialId": "wood-walnut",
+      "grain": "y",
+      "bind": {
+        "dimensions.diameter": "legSection",
+        "dimensions.length": "legHeight",
+        "transform.position.y": "legHeight / 2"
+      },
+      "estimated": true,
+      "editable": [
+        "dimensions.diameter"
+      ]
+    },
+    {
+      "id": "leg-rr",
+      "name": "Rear right leg",
+      "group": "Legs",
+      "kind": "cylinder",
+      "dimensions": {
+        "diameter": 51,
+        "length": 711,
+        "axis": "y"
+      },
+      "transform": {
+        "position": {
+          "x": 1155.5,
+          "y": 355.5,
+          "z": -470
+        }
+      },
+      "materialId": "wood-walnut",
+      "grain": "y",
+      "bind": {
+        "dimensions.diameter": "legSection",
+        "dimensions.length": "legHeight",
+        "transform.position.y": "legHeight / 2"
+      },
+      "estimated": true,
+      "editable": [
+        "dimensions.diameter"
+      ]
+    },
+    {
+      "id": "apron-front",
+      "name": "Front apron rail",
+      "group": "Apron",
+      "kind": "box",
+      "dimensions": {
+        "width": 2260,
+        "height": 89,
+        "depth": 26
+      },
+      "transform": {
+        "position": {
+          "x": 0,
+          "y": 666.5,
+          "z": 470
+        }
+      },
+      "materialId": "wood-walnut",
+      "grain": "x",
+      "estimated": true
+    },
+    {
+      "id": "apron-back",
+      "name": "Back apron rail",
+      "group": "Apron",
+      "kind": "box",
+      "dimensions": {
+        "width": 2260,
+        "height": 89,
+        "depth": 26
+      },
+      "transform": {
+        "position": {
+          "x": 0,
+          "y": 666.5,
+          "z": -470
+        }
+      },
+      "materialId": "wood-walnut",
+      "grain": "x",
+      "estimated": true
+    },
+    {
+      "id": "apron-left",
+      "name": "Left apron rail",
+      "group": "Apron",
+      "kind": "box",
+      "dimensions": {
+        "width": 26,
+        "height": 89,
+        "depth": 889
+      },
+      "transform": {
+        "position": {
+          "x": -1155.5,
+          "y": 666.5,
+          "z": 0
+        }
+      },
+      "materialId": "wood-walnut",
+      "grain": "z",
+      "estimated": true
+    },
+    {
+      "id": "apron-right",
+      "name": "Right apron rail",
+      "group": "Apron",
+      "kind": "box",
+      "dimensions": {
+        "width": 26,
+        "height": 89,
+        "depth": 889
+      },
+      "transform": {
+        "position": {
+          "x": 1155.5,
+          "y": 666.5,
+          "z": 0
+        }
+      },
+      "materialId": "wood-walnut",
+      "grain": "z",
+      "estimated": true
+    },
+    {
+      "id": "top",
+      "name": "Top (soft edges in render)",
+      "group": "Top",
+      "kind": "box",
+      "dimensions": {
+        "width": 2438,
+        "height": 51,
+        "depth": 1067
+      },
+      "transform": {
+        "position": {
+          "x": 0,
+          "y": 736.5,
+          "z": 0
+        }
+      },
+      "materialId": "wood-walnut",
+      "grain": "x",
+      "bind": {
+        "dimensions.height": "topThickness",
+        "transform.position.y": "height - topThickness / 2",
+        "dimensions.width": "width",
+        "dimensions.depth": "depth"
+      },
+      "estimated": true,
+      "editable": [
+        "dimensions.width",
+        "dimensions.depth"
+      ],
+      "notes": [
+        "Shape is curved in the render; approximated here.",
+        "Accent: Calacatta Gold (field inset in the top)"
+      ]
+    }
+  ],
+  "constraints": [
+    {
+      "type": "symmetric",
+      "parts": [
+        "leg-fl",
+        "leg-fr",
+        "leg-rl",
+        "leg-rr"
+      ],
+      "text": "Legs are symmetric about the centre lines (x = 0, z = 0)."
+    },
+    {
+      "type": "on-top-of",
+      "parts": [
+        "top",
+        "leg-fl",
+        "leg-fr",
+        "leg-rl",
+        "leg-rr"
+      ],
+      "text": "Top rests on the legs."
+    },
+    {
+      "type": "text",
+      "text": "Curved in the render: backs, arms and edges are drawn as straight boxes."
+    }
+  ]
+}

@@ -1,0 +1,767 @@
+{
+  "$schema": "http://json-schema.org/draft-07/schema#",
+  "$id": "https://maker-cad.local/schema/maker-cad.import-1.json",
+  "title": "maker-cad.import (formatVersion 1.x)",
+  "description": "A furniture piece as editable parametric parts. Units mm. Right-handed, +X right, +Y up, +Z toward the front of the piece (toward the viewer). Unknown fields are ignored by importers of the same major version.",
+  "type": "object",
+  "required": [
+    "format",
+    "formatVersion",
+    "units",
+    "piece",
+    "parts"
+  ],
+  "properties": {
+    "format": {
+      "const": "maker-cad.import"
+    },
+    "formatVersion": {
+      "description": "MAJOR.MINOR (\"1.0\", \"1.1\" or \"1.2\"). The integer 1 is accepted as \"1.0\". Importers accept any 1.x; a different major is a breaking change and is refused. 1.1 adds part.profile.shape (rect, rounded-rect) and the optional makerCad block; 1.2 adds the ring, arc and top-rounded shape kinds. Each minor is additive: every 1.0 file is a valid 1.1 and 1.2 file. Writers use the lowest minor that carries what the file uses.",
+      "oneOf": [
+        {
+          "type": "string",
+          "pattern": "^[0-9]+(\\.[0-9]+){0,2}$"
+        },
+        {
+          "type": "integer",
+          "minimum": 1
+        }
+      ]
+    },
+    "units": {
+      "const": "mm"
+    },
+    "axes": {
+      "const": "x-right,y-up,z-front",
+      "description": "Optional, informative. The only frame in 1.x."
+    },
+    "piece": {
+      "$ref": "#/definitions/piece"
+    },
+    "overall": {
+      "$ref": "#/definitions/size3"
+    },
+    "materials": {
+      "type": "array",
+      "items": {
+        "$ref": "#/definitions/material"
+      }
+    },
+    "parameters": {
+      "type": "object",
+      "propertyNames": {
+        "pattern": "^[A-Za-z_][A-Za-z0-9_]*$"
+      },
+      "additionalProperties": {
+        "$ref": "#/definitions/parameter"
+      }
+    },
+    "parts": {
+      "type": "array",
+      "minItems": 1,
+      "items": {
+        "$ref": "#/definitions/part"
+      }
+    },
+    "constraints": {
+      "type": "array",
+      "items": {
+        "$ref": "#/definitions/constraint"
+      }
+    },
+    "makerCad": {
+      "type": "object",
+      "description": "1.1 (optional): Maker CAD's own round-trip state; other readers ignore it. offFeatureParts = full 1.0 parts that exist only while a (now disabled) feature/accent is on, keyed by feature id, so it can be switched back on after a re-import.",
+      "properties": {
+        "version": {
+          "type": "integer"
+        },
+        "offFeatureParts": {
+          "type": "object",
+          "additionalProperties": {
+            "type": "array",
+            "items": {
+              "$ref": "#/definitions/part"
+            }
+          }
+        }
+      }
+    }
+  },
+  "definitions": {
+    "nonEmpty": {
+      "type": "string",
+      "minLength": 1
+    },
+    "pos": {
+      "type": "number",
+      "exclusiveMinimum": 0
+    },
+    "vec3": {
+      "type": "object",
+      "required": [
+        "x",
+        "y",
+        "z"
+      ],
+      "properties": {
+        "x": {
+          "type": "number"
+        },
+        "y": {
+          "type": "number"
+        },
+        "z": {
+          "type": "number"
+        }
+      }
+    },
+    "quat": {
+      "type": "object",
+      "required": [
+        "x",
+        "y",
+        "z",
+        "w"
+      ],
+      "properties": {
+        "x": {
+          "type": "number"
+        },
+        "y": {
+          "type": "number"
+        },
+        "z": {
+          "type": "number"
+        },
+        "w": {
+          "type": "number"
+        }
+      }
+    },
+    "size3": {
+      "type": "object",
+      "required": [
+        "width",
+        "height",
+        "depth"
+      ],
+      "properties": {
+        "width": {
+          "$ref": "#/definitions/pos"
+        },
+        "height": {
+          "$ref": "#/definitions/pos"
+        },
+        "depth": {
+          "$ref": "#/definitions/pos"
+        }
+      }
+    },
+    "piece": {
+      "type": "object",
+      "required": [
+        "id",
+        "title"
+      ],
+      "properties": {
+        "id": {
+          "$ref": "#/definitions/nonEmpty"
+        },
+        "title": {
+          "$ref": "#/definitions/nonEmpty"
+        },
+        "category": {
+          "type": "string",
+          "description": "chair, table, bench, bed, cabinet, shelf, desk, stool, other … (free text; these are the known values)"
+        },
+        "source": {
+          "type": "object",
+          "properties": {
+            "app": {
+              "type": "string"
+            },
+            "url": {
+              "type": "string"
+            },
+            "sessionId": {
+              "type": "string"
+            },
+            "version": {
+              "type": "string"
+            },
+            "exportedAt": {
+              "type": "string",
+              "description": "ISO 8601"
+            }
+          }
+        },
+        "brief": {
+          "type": "string"
+        },
+        "imageUrls": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          },
+          "description": "Renders/photos. Relative URLs resolve against the import file's URL."
+        },
+        "estimated": {
+          "type": "boolean",
+          "description": "true = dimensions are estimates (e.g. from a brief), not measured. Default false."
+        },
+        "notes": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          }
+        }
+      }
+    },
+    "material": {
+      "type": "object",
+      "required": [
+        "id",
+        "name",
+        "kind"
+      ],
+      "properties": {
+        "id": {
+          "$ref": "#/definitions/nonEmpty"
+        },
+        "name": {
+          "$ref": "#/definitions/nonEmpty"
+        },
+        "kind": {
+          "enum": [
+            "wood",
+            "metal",
+            "stone",
+            "upholstery",
+            "other"
+          ]
+        },
+        "species": {
+          "type": "string"
+        },
+        "finish": {
+          "type": "string"
+        },
+        "color": {
+          "type": "string",
+          "pattern": "^#[0-9a-fA-F]{6}$"
+        }
+      }
+    },
+    "parameter": {
+      "type": "object",
+      "properties": {
+        "value": {
+          "type": "number"
+        },
+        "expression": {
+          "type": "string",
+          "description": "Arithmetic over other parameter names: + - * / ( ), min(), max(), round()"
+        },
+        "unit": {
+          "enum": [
+            "mm",
+            "deg",
+            "count",
+            "ratio"
+          ]
+        },
+        "min": {
+          "type": "number"
+        },
+        "max": {
+          "type": "number"
+        },
+        "label": {
+          "type": "string"
+        },
+        "description": {
+          "type": "string"
+        }
+      },
+      "anyOf": [
+        {
+          "required": [
+            "value"
+          ]
+        },
+        {
+          "required": [
+            "expression"
+          ]
+        }
+      ]
+    },
+    "point2": {
+      "type": "array",
+      "items": {
+        "type": "number"
+      },
+      "minItems": 2,
+      "maxItems": 2
+    },
+    "polyline": {
+      "type": "array",
+      "items": {
+        "$ref": "#/definitions/point2"
+      },
+      "minItems": 3
+    },
+    "circleHole": {
+      "type": "object",
+      "required": [
+        "cx",
+        "cy",
+        "diameter"
+      ],
+      "properties": {
+        "cx": {
+          "type": "number"
+        },
+        "cy": {
+          "type": "number"
+        },
+        "diameter": {
+          "$ref": "#/definitions/pos"
+        }
+      }
+    },
+    "edge": {
+      "type": "object",
+      "required": [
+        "type"
+      ],
+      "properties": {
+        "edges": {
+          "description": "Which edges: \"all\", a face (\"top\" \"bottom\" \"front\" \"back\" \"left\" \"right\" = every edge of that face), an edge \"top-front\", or a list. Faces are in the part's local frame (+Y top, +Z front, +X right).",
+          "oneOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "array",
+              "items": {
+                "type": "string"
+              }
+            }
+          ]
+        },
+        "type": {
+          "enum": [
+            "roundover",
+            "fillet",
+            "chamfer",
+            "profile",
+            "break"
+          ]
+        },
+        "radius": {
+          "$ref": "#/definitions/pos"
+        },
+        "size": {
+          "$ref": "#/definitions/pos"
+        },
+        "profile": {
+          "type": "string",
+          "description": "Named router profile, e.g. roundover-6, chamfer-3, ogee-10"
+        }
+      }
+    },
+    "joint": {
+      "type": "object",
+      "required": [
+        "type",
+        "with"
+      ],
+      "properties": {
+        "type": {
+          "enum": [
+            "mortise-tenon",
+            "through-tenon",
+            "dowel",
+            "domino",
+            "pocket-screw",
+            "bolt",
+            "screw",
+            "biscuit",
+            "dado",
+            "rabbet",
+            "dovetail",
+            "finger",
+            "half-lap",
+            "bridle",
+            "glue",
+            "other"
+          ]
+        },
+        "with": {
+          "$ref": "#/definitions/nonEmpty",
+          "description": "id of the mating part"
+        },
+        "role": {
+          "enum": [
+            "male",
+            "female",
+            "both"
+          ]
+        },
+        "count": {
+          "type": "integer",
+          "minimum": 1
+        },
+        "params": {
+          "type": "object",
+          "additionalProperties": {
+            "type": [
+              "number",
+              "string",
+              "boolean"
+            ]
+          },
+          "description": "e.g. {length: 25, width: 10, thickness: 10} for a tenon, {diameter: 10, length: 40} for a dowel, {size: \"M8\", length: 60} for a bolt"
+        },
+        "notes": {
+          "type": "string"
+        }
+      }
+    },
+    "transform": {
+      "type": "object",
+      "required": [
+        "position"
+      ],
+      "properties": {
+        "position": {
+          "$ref": "#/definitions/vec3",
+          "description": "World position of the part's local origin = its centre (mm). y is height above the floor."
+        },
+        "rotation": {
+          "$ref": "#/definitions/vec3",
+          "description": "Euler degrees, order XYZ: R = Rx·Ry·Rz (three.js Euler 'XYZ'). Ignored when quaternion is present."
+        },
+        "quaternion": {
+          "$ref": "#/definitions/quat",
+          "description": "Unit quaternion; wins over rotation."
+        }
+      }
+    },
+    "part": {
+      "type": "object",
+      "required": [
+        "id",
+        "name",
+        "kind",
+        "dimensions",
+        "transform"
+      ],
+      "properties": {
+        "id": {
+          "$ref": "#/definitions/nonEmpty"
+        },
+        "name": {
+          "$ref": "#/definitions/nonEmpty"
+        },
+        "group": {
+          "type": "string",
+          "description": "Group for the tree / the source app's selector (e.g. Legs, Frame, Seat, Back)"
+        },
+        "kind": {
+          "enum": [
+            "box",
+            "cylinder",
+            "extrusion",
+            "mesh"
+          ],
+          "description": "mesh is reserved and refused in 1.x"
+        },
+        "dimensions": {
+          "type": "object"
+        },
+        "profile": {
+          "type": "object",
+          "required": [
+            "outer"
+          ],
+          "description": "extrusion only: local XY polygon (mm, about the part origin), extruded along local Z from -depth/2 to +depth/2",
+          "properties": {
+            "outer": {
+              "$ref": "#/definitions/polyline"
+            },
+            "holes": {
+              "type": "array",
+              "items": {
+                "oneOf": [
+                  {
+                    "$ref": "#/definitions/polyline"
+                  },
+                  {
+                    "$ref": "#/definitions/circleHole"
+                  }
+                ]
+              }
+            },
+            "shape": {
+              "description": "1.1 (optional): bindable rect / rounded-rect outline. holes[] are shapes too (bind keys profile.shape.holes.<n>.width …); when given they replace profile.holes.",
+              "allOf": [
+                {
+                  "$ref": "#/definitions/profileShape"
+                }
+              ],
+              "properties": {
+                "holes": {
+                  "type": "array",
+                  "items": {
+                    "$ref": "#/definitions/profileShape"
+                  }
+                }
+              }
+            }
+          }
+        },
+        "transform": {
+          "$ref": "#/definitions/transform"
+        },
+        "materialId": {
+          "type": "string"
+        },
+        "grain": {
+          "enum": [
+            "x",
+            "y",
+            "z"
+          ],
+          "description": "Local axis the wood grain runs along"
+        },
+        "edges": {
+          "type": "array",
+          "items": {
+            "$ref": "#/definitions/edge"
+          }
+        },
+        "joinery": {
+          "type": "array",
+          "items": {
+            "$ref": "#/definitions/joint"
+          }
+        },
+        "bind": {
+          "type": "object",
+          "additionalProperties": {
+            "type": "string"
+          },
+          "description": "Field path → expression over parameters, e.g. {\"dimensions.height\": \"seatHeight - seatThickness\", \"transform.position.y\": \"(seatHeight - seatThickness) / 2\"}. Bindable: dimensions.*, transform.position.x|y|z, transform.rotation.x|y|z; 1.1 adds profile.shape.width|height|radius|cx|cy and profile.shape.holes.<n>.width|height|radius|cx|cy.",
+          "propertyNames": {
+            "pattern": "^(dimensions\\.(width|height|depth|diameter|length)|transform\\.(position|rotation)\\.[xyz]|profile\\.shape\\.(width|height|radius|thickness|rise|cx|cy)|profile\\.shape\\.holes\\.[0-9]+\\.(width|height|radius|thickness|rise|cx|cy))$"
+          }
+        },
+        "estimated": {
+          "type": "boolean"
+        },
+        "locked": {
+          "type": "boolean",
+          "description": "Hint: don't edit (e.g. a purchased part). The UI disables its fields until unlocked."
+        },
+        "editable": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          },
+          "description": "Hint: field paths the source expects the maker to adjust"
+        },
+        "notes": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          }
+        }
+      },
+      "allOf": [
+        {
+          "if": {
+            "properties": {
+              "kind": {
+                "const": "box"
+              }
+            }
+          },
+          "then": {
+            "properties": {
+              "dimensions": {
+                "$ref": "#/definitions/size3"
+              }
+            }
+          }
+        },
+        {
+          "if": {
+            "properties": {
+              "kind": {
+                "const": "cylinder"
+              }
+            }
+          },
+          "then": {
+            "properties": {
+              "dimensions": {
+                "type": "object",
+                "required": [
+                  "diameter",
+                  "length"
+                ],
+                "properties": {
+                  "diameter": {
+                    "$ref": "#/definitions/pos"
+                  },
+                  "length": {
+                    "$ref": "#/definitions/pos"
+                  },
+                  "axis": {
+                    "enum": [
+                      "x",
+                      "y",
+                      "z"
+                    ]
+                  }
+                }
+              }
+            }
+          }
+        },
+        {
+          "if": {
+            "properties": {
+              "kind": {
+                "const": "extrusion"
+              }
+            }
+          },
+          "then": {
+            "required": [
+              "profile"
+            ],
+            "properties": {
+              "dimensions": {
+                "type": "object",
+                "required": [
+                  "depth"
+                ],
+                "properties": {
+                  "depth": {
+                    "$ref": "#/definitions/pos"
+                  }
+                }
+              }
+            }
+          }
+        }
+      ]
+    },
+    "constraint": {
+      "type": "object",
+      "required": [
+        "type"
+      ],
+      "description": "Descriptive only in 1.x (shown, not solved).",
+      "properties": {
+        "type": {
+          "enum": [
+            "on-top-of",
+            "flush",
+            "centered",
+            "symmetric",
+            "equal",
+            "distance",
+            "text"
+          ]
+        },
+        "parts": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          }
+        },
+        "value": {
+          "type": "number"
+        },
+        "text": {
+          "type": "string"
+        }
+      }
+    },
+    "profileShape": {
+      "type": "object",
+      "required": [
+        "kind",
+        "width"
+      ],
+      "description": "Parametric extrusion outline about (cx, cy) in the profile plane. 1.1: rect, rounded-rect. 1.2 (additive): ring, arc, top-rounded. Every number may be bound like a dimension (bind keys profile.shape.width|height|radius|thickness|rise|cx|cy, and profile.shape.holes.N.*). Readers regenerate profile.outer / holes from it; profile.outer stays required for 1.0 readers and should equal the regenerated outline (rounded corners 8 segments each; a ring 64 points from +x counter-clockwise; each arc edge 32 straight pieces).",
+      "properties": {
+        "kind": {
+          "enum": [
+            "rect",
+            "rounded-rect",
+            "ring",
+            "arc",
+            "top-rounded"
+          ],
+          "description": "rect | rounded-rect (1.1); ring | arc | top-rounded (1.2)"
+        },
+        "width": {
+          "$ref": "#/definitions/pos",
+          "description": "rect / rounded-rect / top-rounded: overall width; ring: outer diameter along x; arc: the chord between the outer edge's two ends"
+        },
+        "height": {
+          "$ref": "#/definitions/pos",
+          "description": "rect / rounded-rect / top-rounded: overall height; ring: outer diameter along y (= width for a circle; unequal = ellipse, tessellated only). Not used by arc."
+        },
+        "radius": {
+          "type": "number",
+          "minimum": 0,
+          "description": "rounded-rect corner radius (clamped to half the shorter side)"
+        },
+        "cx": {
+          "type": "number"
+        },
+        "cy": {
+          "type": "number"
+        },
+        "thickness": {
+          "$ref": "#/definitions/pos",
+          "description": "1.2. ring: band (wall) thickness — the inner edge becomes a hole; omit for a solid disc. arc: radial thickness of the band (required, < the arc radius)."
+        },
+        "rise": {
+          "type": "number",
+          "minimum": 0,
+          "description": "1.2. arc: sagitta of the outer edge — apex at (cx, cy + rise), ends at (cx ± width/2, cy); 0 < rise ≤ width/2 (required). top-rounded: height of the arch above where the straight sides end, 0 < rise ≤ min(width/2, height); default width/2 (a half circle)."
+        }
+      },
+      "allOf": [
+        {
+          "if": {
+            "properties": {
+              "kind": {
+                "const": "arc"
+              }
+            }
+          },
+          "then": {
+            "required": [
+              "rise",
+              "thickness"
+            ]
+          },
+          "else": {
+            "required": [
+              "height"
+            ]
+          }
+        }
+      ]
+    }
+  }
+}

@@ -1,0 +1,3 @@
+part,qty,material,thickness_mm,process,bbox_mm,files,notes
+plate 300x200 6-hole,1,steel-A36,6.0,laser,300.0 x 200.0 x 6.0,metal/plate-300x200-6-hole_steel-A36_6.0mm_qty1.dxf metal/plate-300x200-6-hole_steel-A36_6.0mm_qty1.step metal/plate-300x200-6-hole_steel-A36_6.0mm_qty1.stl,
+board 300x200 1-hole 1-cut,1,oak,12.0,wood,300.0 x 200.0 x 12.0,wood/board-300x200-1-hole-1-cut_oak_12.0mm_qty1.dxf wood/board-300x200-1-hole-1-cut_oak_12.0mm_qty1.step wood/board-300x200-1-hole-1-cut_oak_12.0mm_qty1.stl,

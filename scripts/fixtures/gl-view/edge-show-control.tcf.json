@@ -1,0 +1,454 @@
+{
+ "format": "maker-cad.import",
+ "formatVersion": "1.1",
+ "units": "mm",
+ "axes": "x-right,y-up,z-front",
+ "piece": {
+  "id": "edge-show-control",
+  "title": "Kept-edge show-through control: one rb1 leg sleeve and its end block (Gauge r18b)",
+  "category": "test"
+ },
+ "materials": [
+  {
+   "id": "wood-primary",
+   "name": "Black walnut (plain-sawn)",
+   "kind": "wood",
+   "species": "Juglans nigra",
+   "finish": "hardwax-oil, satin",
+   "color": "#684c3a"
+  },
+  {
+   "id": "stone",
+   "name": "Carrara Marble",
+   "kind": "stone",
+   "color": "#e8e4dc"
+  },
+  {
+   "id": "plywood-6",
+   "name": "Baltic birch plywood 6 mm",
+   "kind": "wood",
+   "color": "#d8c39a"
+  },
+  {
+   "id": "metal-sheet",
+   "name": "Copper, bright",
+   "kind": "metal",
+   "color": "#b87333"
+  },
+  {
+   "id": "metal-solid",
+   "name": "Copper, bright (solid)",
+   "kind": "metal",
+   "finish": "copper_bright",
+   "color": "#b87333"
+  }
+ ],
+ "parts": [
+  {
+   "id": "leg-front-l-end",
+   "name": "Leg (front) (left), turned-down end",
+   "group": "Posts and legs",
+   "kind": "box",
+   "materialId": "wood-primary",
+   "dimensions": {
+    "width": 122.8,
+    "height": 125,
+    "depth": 122.8
+   },
+   "transform": {
+    "position": {
+     "x": -1124,
+     "y": 62.5,
+     "z": 535
+    },
+    "rotation": {
+     "x": 0,
+     "y": 0,
+     "z": 0
+    }
+   },
+   "grain": "y",
+   "bind": {
+    "transform.position.x": "(95 - 2438 / 2) - (width - 2438) / 2",
+    "transform.position.z": "(1260 / 2 - 95) + (depth - 1260) / 2"
+   },
+   "notes": [
+    "leg-front-l's turned-down end inside leg-front-sleeve-l: part of the leg (cut from its blank), reduced 0.6 mm a side so the sleeve sits flush"
+   ]
+  },
+  {
+   "id": "leg-front-sleeve-l",
+   "name": "Copper sheet sleeve (Vivid Copper) (front) (left)",
+   "group": "Posts and legs",
+   "kind": "extrusion",
+   "dimensions": {
+    "depth": 125
+   },
+   "profile": {
+    "outer": [
+     [
+      -62,
+      -60.8
+     ],
+     [
+      -61.977,
+      -61.034
+     ],
+     [
+      -61.909,
+      -61.259
+     ],
+     [
+      -61.798,
+      -61.467
+     ],
+     [
+      -61.649,
+      -61.649
+     ],
+     [
+      -61.467,
+      -61.798
+     ],
+     [
+      -61.259,
+      -61.909
+     ],
+     [
+      -61.034,
+      -61.977
+     ],
+     [
+      -60.8,
+      -62
+     ],
+     [
+      60.8,
+      -62
+     ],
+     [
+      61.034,
+      -61.977
+     ],
+     [
+      61.259,
+      -61.909
+     ],
+     [
+      61.467,
+      -61.798
+     ],
+     [
+      61.649,
+      -61.649
+     ],
+     [
+      61.798,
+      -61.467
+     ],
+     [
+      61.909,
+      -61.259
+     ],
+     [
+      61.977,
+      -61.034
+     ],
+     [
+      62,
+      -60.8
+     ],
+     [
+      62,
+      60.8
+     ],
+     [
+      61.977,
+      61.034
+     ],
+     [
+      61.909,
+      61.259
+     ],
+     [
+      61.798,
+      61.467
+     ],
+     [
+      61.649,
+      61.649
+     ],
+     [
+      61.467,
+      61.798
+     ],
+     [
+      61.259,
+      61.909
+     ],
+     [
+      61.034,
+      61.977
+     ],
+     [
+      60.8,
+      62
+     ],
+     [
+      -60.8,
+      62
+     ],
+     [
+      -61.034,
+      61.977
+     ],
+     [
+      -61.259,
+      61.909
+     ],
+     [
+      -61.467,
+      61.798
+     ],
+     [
+      -61.649,
+      61.649
+     ],
+     [
+      -61.798,
+      61.467
+     ],
+     [
+      -61.909,
+      61.259
+     ],
+     [
+      -61.977,
+      61.034
+     ],
+     [
+      -62,
+      60.8
+     ]
+    ],
+    "holes": [
+     [
+      [
+       -61.4,
+       -60.8
+      ],
+      [
+       -61.388,
+       -60.917
+      ],
+      [
+       -61.354,
+       -61.03
+      ],
+      [
+       -61.299,
+       -61.133
+      ],
+      [
+       -61.224,
+       -61.224
+      ],
+      [
+       -61.133,
+       -61.299
+      ],
+      [
+       -61.03,
+       -61.354
+      ],
+      [
+       -60.917,
+       -61.388
+      ],
+      [
+       -60.8,
+       -61.4
+      ],
+      [
+       60.8,
+       -61.4
+      ],
+      [
+       60.917,
+       -61.388
+      ],
+      [
+       61.03,
+       -61.354
+      ],
+      [
+       61.133,
+       -61.299
+      ],
+      [
+       61.224,
+       -61.224
+      ],
+      [
+       61.299,
+       -61.133
+      ],
+      [
+       61.354,
+       -61.03
+      ],
+      [
+       61.388,
+       -60.917
+      ],
+      [
+       61.4,
+       -60.8
+      ],
+      [
+       61.4,
+       60.8
+      ],
+      [
+       61.388,
+       60.917
+      ],
+      [
+       61.354,
+       61.03
+      ],
+      [
+       61.299,
+       61.133
+      ],
+      [
+       61.224,
+       61.224
+      ],
+      [
+       61.133,
+       61.299
+      ],
+      [
+       61.03,
+       61.354
+      ],
+      [
+       60.917,
+       61.388
+      ],
+      [
+       60.8,
+       61.4
+      ],
+      [
+       -60.8,
+       61.4
+      ],
+      [
+       -60.917,
+       61.388
+      ],
+      [
+       -61.03,
+       61.354
+      ],
+      [
+       -61.133,
+       61.299
+      ],
+      [
+       -61.224,
+       61.224
+      ],
+      [
+       -61.299,
+       61.133
+      ],
+      [
+       -61.354,
+       61.03
+      ],
+      [
+       -61.388,
+       60.917
+      ],
+      [
+       -61.4,
+       60.8
+      ]
+     ]
+    ],
+    "shape": {
+     "kind": "rounded-rect",
+     "width": 124,
+     "height": 124,
+     "radius": 1.2,
+     "holes": [
+      {
+       "kind": "rounded-rect",
+       "width": 122.8,
+       "height": 122.8,
+       "radius": 0.6
+      }
+     ]
+    }
+   },
+   "transform": {
+    "position": {
+     "x": -1124,
+     "y": 62.5,
+     "z": 535
+    },
+    "rotation": {
+     "x": 90,
+     "y": 0,
+     "z": 0
+    }
+   },
+   "materialId": "metal-sheet",
+   "bind": {
+    "transform.position.x": "(95 - 2438 / 2) - (width - 2438) / 2",
+    "transform.position.z": "(1260 / 2 - 95) + (depth - 1260) / 2"
+   },
+   "estimated": true,
+   "joinery": [
+    {
+     "type": "glue",
+     "with": "leg-front-l",
+     "role": "male",
+     "notes": "tcf joint j-leg-front-sleeve-l-leg-front-l"
+    }
+   ],
+   "notes": [
+    "sheet sleeve (0.6 mm) wrapped over leg-front-l's turned-down end, 125 mm up from the floor, flush with the leg above; the wood runs to the floor inside it"
+   ]
+  }
+ ],
+ "parameters": {
+  "width": {
+   "value": 2438,
+   "unit": "mm",
+   "min": 1706.6,
+   "max": 3169.4,
+   "label": "Overall width",
+   "description": "known dimension (overall width 2438 mm from the session's size option / brief); the overall extent of the parts"
+  },
+  "depth": {
+   "value": 1260,
+   "unit": "mm",
+   "min": 882,
+   "max": 1638,
+   "label": "Overall depth",
+   "description": "measured from the image, scaled by the known dimension; the overall extent of the parts"
+  },
+  "height": {
+   "value": 1016,
+   "unit": "mm",
+   "min": 711.2,
+   "max": 1320.8,
+   "label": "Overall height",
+   "description": "measured from the image, scaled by the known dimension; the overall extent of the parts"
+  }
+ }
+}

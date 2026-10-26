@@ -1,0 +1,15 @@
+# r18g union rule (src/buriedEdges.ts, src/extrudeView.ts). Run: sh scripts/mutation/run-mutants.sh scripts/mutation/union-edges.txt "npx tsx scripts/test-buried-edges.mts"
+M71g|src/extrudeView.ts|s/dropBuried\(seg, p\.id, solids, true\)/dropBuried(seg, p.id, solids)/
+M72g|src/buriedEdges.ts|s/union && near\.length > 1/false/
+M73g|src/buriedEdges.ts|s/near\.length > 1\)/near.length > 2)/
+M74g|src/buriedEdges.ts|s/const UNION_STEP_MM = 1\.5/const UNION_STEP_MM = 40/
+M75g|src/buriedEdges.ts|s/ts\.map\(\(t\) => !near\.some/ts.map((t) => near.some/
+M76g|src/buriedEdges.ts|s/const UNION_MIN_BURIED = 0\.8/const UNION_MIN_BURIED = 0.0/
+M77g|src/buriedEdges.ts|s/const UNION_MIN_BURIED = 0\.8/const UNION_MIN_BURIED = 1.01/
+M78g|src/buriedEdges.ts|s/if \(!open\) \{ dropped\+\+; continue; \}/if (!open) { kept.push(a.x, a.y, a.z, b.x, b.y, b.z); continue; }/
+M79g|src/buriedEdges.ts|s/Math\.max\(UNION_STEP_MM \/ len, 0\)/0/
+M80g|src/buriedEdges.ts|s/const t0 = k === 0 \? 0 :/const t0 = /
+M81g|src/buriedEdges.ts|s/e === ts\.length - 1 \? 1 :/ /
+M82g|src/buriedEdges.ts|s/\.\.\.Array\.from\(\{ length: 39 \}, \(_, k\) => \(k \+ 1\) \/ 40\), //
+M83g|src/buriedEdges.ts|s/const near = solids\.filter\(\(s\) => s\.id !== selfId && /const near = solids.filter((s) => /
+M84g|src/buriedEdges.ts|s/trimmed\+\+; continue;/continue;/

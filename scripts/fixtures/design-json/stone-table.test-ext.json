@@ -1,0 +1,1168 @@
+{
+ "format": "maker-cad.import",
+ "formatVersion": "1.0",
+ "units": "mm",
+ "axes": "x-right,y-up,z-front",
+ "piece": {
+  "id": "mill-sample-stone-table-1-ext",
+  "title": "Walnut dining table with stone inlay (extrusion sample)",
+  "category": "table",
+  "source": {
+   "app": "maker-cad (Mill sample fixture)",
+   "version": "fixture-1",
+   "exportedAt": "2026-10-17T22:30:00-06:00"
+  },
+  "brief": "Sample in maker-cad.import 1.0 for the design-JSON workstream: arched end aprons, a framed top with an R30 rounded profile and a stone pocket, an 8 mm stone panel and a holed stretcher are extrusions. Aprons framing the stone are 102 mm deep (stone accent rule).",
+  "estimated": false,
+  "notes": [
+   "1.0 top-level fields only; Bench's extension block will add vendor ids, accents, cut list and precision when their draft lands."
+  ]
+ },
+ "overall": {
+  "width": 1200,
+  "height": 760,
+  "depth": 700
+ },
+ "materials": [
+  {
+   "id": "walnut",
+   "name": "Black walnut",
+   "kind": "wood",
+   "species": "Juglans nigra",
+   "finish": "Oil + wax",
+   "color": "#5c3a24"
+  },
+  {
+   "id": "stone-carrara",
+   "name": "Carrara marble panel (ThinSlabz, 8 mm)",
+   "kind": "stone",
+   "finish": "Honed, sealed",
+   "color": "#ede9e2"
+  },
+  {
+   "id": "baltic-birch",
+   "name": "Baltic birch substrate",
+   "kind": "wood",
+   "species": "Betula",
+   "color": "#d8c29a"
+  },
+  {
+   "id": "bronze-glide",
+   "name": "Bronze glide (hardware kit)",
+   "kind": "metal",
+   "finish": "Oil-rubbed",
+   "color": "#8b7355"
+  }
+ ],
+ "parameters": {
+  "width": {
+   "value": 1200,
+   "unit": "mm",
+   "label": "Overall width",
+   "min": 900,
+   "max": 2400
+  },
+  "depth": {
+   "value": 700,
+   "unit": "mm",
+   "label": "Overall depth",
+   "min": 500,
+   "max": 1100
+  },
+  "height": {
+   "value": 760,
+   "unit": "mm",
+   "label": "Overall height",
+   "min": 700,
+   "max": 800
+  },
+  "topThickness": {
+   "value": 25,
+   "unit": "mm",
+   "label": "Top frame thickness"
+  },
+  "legSection": {
+   "value": 50,
+   "unit": "mm",
+   "label": "Leg section"
+  },
+  "railDepth": {
+   "value": 102,
+   "unit": "mm",
+   "label": "Apron depth",
+   "description": "102 mm (4 in): aprons framing a stone top are deepened by the stone accent rule; 64 mm without stone"
+  },
+  "legHeight": {
+   "expression": "height - topThickness",
+   "unit": "mm",
+   "label": "Leg height"
+  }
+ },
+ "parts": [
+  {
+   "id": "leg-fl",
+   "name": "Front left leg",
+   "group": "Legs",
+   "kind": "box",
+   "dimensions": {
+    "width": 50,
+    "height": 735,
+    "depth": 50
+   },
+   "transform": {
+    "position": {
+     "x": -535.0,
+     "y": 367.5,
+     "z": 285.0
+    }
+   },
+   "materialId": "walnut",
+   "grain": "y",
+   "bind": {
+    "dimensions.width": "legSection",
+    "dimensions.depth": "legSection",
+    "dimensions.height": "legHeight",
+    "transform.position.y": "legHeight / 2"
+   },
+   "edges": [
+    {
+     "edges": "all",
+     "type": "break",
+     "size": 1
+    }
+   ],
+   "editable": [
+    "dimensions.width"
+   ]
+  },
+  {
+   "id": "glide-fl",
+   "name": "Front left glide",
+   "group": "Hardware",
+   "kind": "cylinder",
+   "dimensions": {
+    "diameter": 25,
+    "length": 6,
+    "axis": "y"
+   },
+   "transform": {
+    "position": {
+     "x": -535.0,
+     "y": 3,
+     "z": 285.0
+    }
+   },
+   "materialId": "bronze-glide",
+   "locked": true,
+   "notes": [
+    "Purchased: bronze leveling glide, 5/16-18 insert"
+   ],
+   "x-mill-test": {
+    "kit": "glides"
+   }
+  },
+  {
+   "id": "leg-fr",
+   "name": "Front right leg",
+   "group": "Legs",
+   "kind": "box",
+   "dimensions": {
+    "width": 50,
+    "height": 735,
+    "depth": 50
+   },
+   "transform": {
+    "position": {
+     "x": 535.0,
+     "y": 367.5,
+     "z": 285.0
+    }
+   },
+   "materialId": "walnut",
+   "grain": "y",
+   "bind": {
+    "dimensions.width": "legSection",
+    "dimensions.depth": "legSection",
+    "dimensions.height": "legHeight",
+    "transform.position.y": "legHeight / 2"
+   },
+   "edges": [
+    {
+     "edges": "all",
+     "type": "break",
+     "size": 1
+    }
+   ],
+   "editable": [
+    "dimensions.width"
+   ]
+  },
+  {
+   "id": "glide-fr",
+   "name": "Front right glide",
+   "group": "Hardware",
+   "kind": "cylinder",
+   "dimensions": {
+    "diameter": 25,
+    "length": 6,
+    "axis": "y"
+   },
+   "transform": {
+    "position": {
+     "x": 535.0,
+     "y": 3,
+     "z": 285.0
+    }
+   },
+   "materialId": "bronze-glide",
+   "locked": true,
+   "notes": [
+    "Purchased: bronze leveling glide, 5/16-18 insert"
+   ]
+  },
+  {
+   "id": "leg-rl",
+   "name": "Rear left leg",
+   "group": "Legs",
+   "kind": "box",
+   "dimensions": {
+    "width": 50,
+    "height": 735,
+    "depth": 50
+   },
+   "transform": {
+    "position": {
+     "x": -535.0,
+     "y": 367.5,
+     "z": -285.0
+    }
+   },
+   "materialId": "walnut",
+   "grain": "y",
+   "bind": {
+    "dimensions.width": "legSection",
+    "dimensions.depth": "legSection",
+    "dimensions.height": "legHeight",
+    "transform.position.y": "legHeight / 2"
+   },
+   "edges": [
+    {
+     "edges": "all",
+     "type": "break",
+     "size": 1
+    }
+   ],
+   "editable": [
+    "dimensions.width"
+   ]
+  },
+  {
+   "id": "glide-rl",
+   "name": "Rear left glide",
+   "group": "Hardware",
+   "kind": "cylinder",
+   "dimensions": {
+    "diameter": 25,
+    "length": 6,
+    "axis": "y"
+   },
+   "transform": {
+    "position": {
+     "x": -535.0,
+     "y": 3,
+     "z": -285.0
+    }
+   },
+   "materialId": "bronze-glide",
+   "locked": true,
+   "notes": [
+    "Purchased: bronze leveling glide, 5/16-18 insert"
+   ]
+  },
+  {
+   "id": "leg-rr",
+   "name": "Rear right leg",
+   "group": "Legs",
+   "kind": "box",
+   "dimensions": {
+    "width": 50,
+    "height": 735,
+    "depth": 50
+   },
+   "transform": {
+    "position": {
+     "x": 535.0,
+     "y": 367.5,
+     "z": -285.0
+    }
+   },
+   "materialId": "walnut",
+   "grain": "y",
+   "bind": {
+    "dimensions.width": "legSection",
+    "dimensions.depth": "legSection",
+    "dimensions.height": "legHeight",
+    "transform.position.y": "legHeight / 2"
+   },
+   "edges": [
+    {
+     "edges": "all",
+     "type": "break",
+     "size": 1
+    }
+   ],
+   "editable": [
+    "dimensions.width"
+   ]
+  },
+  {
+   "id": "glide-rr",
+   "name": "Rear right glide",
+   "group": "Hardware",
+   "kind": "cylinder",
+   "dimensions": {
+    "diameter": 25,
+    "length": 6,
+    "axis": "y"
+   },
+   "transform": {
+    "position": {
+     "x": 535.0,
+     "y": 3,
+     "z": -285.0
+    }
+   },
+   "materialId": "bronze-glide",
+   "locked": true,
+   "notes": [
+    "Purchased: bronze leveling glide, 5/16-18 insert"
+   ]
+  },
+  {
+   "id": "apron-front",
+   "name": "Front apron",
+   "group": "Aprons",
+   "kind": "box",
+   "dimensions": {
+    "width": 1020.0,
+    "height": 102,
+    "depth": 20
+   },
+   "transform": {
+    "position": {
+     "x": 0,
+     "y": 684.0,
+     "z": 295.0
+    }
+   },
+   "materialId": "walnut",
+   "grain": "x",
+   "bind": {
+    "dimensions.height": "railDepth",
+    "transform.position.y": "legHeight - railDepth / 2"
+   },
+   "joinery": [
+    {
+     "type": "mortise-tenon",
+     "with": "leg-fl",
+     "role": "male",
+     "params": {
+      "tenonLength": 25,
+      "tenonThickness": 8
+     }
+    },
+    {
+     "type": "mortise-tenon",
+     "with": "leg-fr",
+     "role": "male",
+     "params": {
+      "tenonLength": 25,
+      "tenonThickness": 8
+     }
+    }
+   ]
+  },
+  {
+   "id": "apron-back",
+   "name": "Back apron",
+   "group": "Aprons",
+   "kind": "box",
+   "dimensions": {
+    "width": 1020.0,
+    "height": 102,
+    "depth": 20
+   },
+   "transform": {
+    "position": {
+     "x": 0,
+     "y": 684.0,
+     "z": -295.0
+    }
+   },
+   "materialId": "walnut",
+   "grain": "x",
+   "bind": {
+    "dimensions.height": "railDepth",
+    "transform.position.y": "legHeight - railDepth / 2"
+   },
+   "joinery": [
+    {
+     "type": "mortise-tenon",
+     "with": "leg-rl",
+     "role": "male",
+     "params": {
+      "tenonLength": 25,
+      "tenonThickness": 8
+     }
+    },
+    {
+     "type": "mortise-tenon",
+     "with": "leg-rr",
+     "role": "male",
+     "params": {
+      "tenonLength": 25,
+      "tenonThickness": 8
+     }
+    }
+   ]
+  },
+  {
+   "id": "apron-left",
+   "name": "Left end apron",
+   "group": "Aprons",
+   "kind": "extrusion",
+   "dimensions": {
+    "depth": 20
+   },
+   "profile": {
+    "outer": [
+     [
+      260.0,
+      51.0
+     ],
+     [
+      -260.0,
+      51.0
+     ],
+     [
+      -260.0,
+      -51.0
+     ],
+     [
+      -216.667,
+      -45.306
+     ],
+     [
+      -173.333,
+      -40.0
+     ],
+     [
+      -130.0,
+      -35.444
+     ],
+     [
+      -86.667,
+      -31.947
+     ],
+     [
+      -43.333,
+      -29.75
+     ],
+     [
+      0.0,
+      -29.0
+     ],
+     [
+      43.333,
+      -29.75
+     ],
+     [
+      86.667,
+      -31.947
+     ],
+     [
+      130.0,
+      -35.444
+     ],
+     [
+      173.333,
+      -40.0
+     ],
+     [
+      216.667,
+      -45.306
+     ],
+     [
+      260.0,
+      -51.0
+     ]
+    ]
+   },
+   "transform": {
+    "position": {
+     "x": -545.0,
+     "y": 684.0,
+     "z": 0
+    },
+    "rotation": {
+     "x": 0,
+     "y": 90,
+     "z": 0
+    }
+   },
+   "materialId": "walnut",
+   "grain": "x",
+   "notes": [
+    "Arched bottom edge, 22 mm rise; bandsaw + template rout"
+   ],
+   "joinery": [
+    {
+     "type": "mortise-tenon",
+     "with": "leg-fl",
+     "role": "male"
+    },
+    {
+     "type": "mortise-tenon",
+     "with": "leg-rl",
+     "role": "male"
+    }
+   ],
+   "x-mill-test": {
+    "profile": "end-apron",
+    "precision": "guess"
+   }
+  },
+  {
+   "id": "apron-right",
+   "name": "Right end apron",
+   "group": "Aprons",
+   "kind": "extrusion",
+   "dimensions": {
+    "depth": 20
+   },
+   "profile": {
+    "outer": [
+     [
+      260.0,
+      51.0
+     ],
+     [
+      -260.0,
+      51.0
+     ],
+     [
+      -260.0,
+      -51.0
+     ],
+     [
+      -216.667,
+      -45.306
+     ],
+     [
+      -173.333,
+      -40.0
+     ],
+     [
+      -130.0,
+      -35.444
+     ],
+     [
+      -86.667,
+      -31.947
+     ],
+     [
+      -43.333,
+      -29.75
+     ],
+     [
+      0.0,
+      -29.0
+     ],
+     [
+      43.333,
+      -29.75
+     ],
+     [
+      86.667,
+      -31.947
+     ],
+     [
+      130.0,
+      -35.444
+     ],
+     [
+      173.333,
+      -40.0
+     ],
+     [
+      216.667,
+      -45.306
+     ],
+     [
+      260.0,
+      -51.0
+     ]
+    ]
+   },
+   "transform": {
+    "position": {
+     "x": 545.0,
+     "y": 684.0,
+     "z": 0
+    },
+    "rotation": {
+     "x": 0,
+     "y": 90,
+     "z": 0
+    }
+   },
+   "materialId": "walnut",
+   "grain": "x",
+   "notes": [
+    "Arched bottom edge, 22 mm rise; bandsaw + template rout"
+   ],
+   "joinery": [
+    {
+     "type": "mortise-tenon",
+     "with": "leg-fr",
+     "role": "male"
+    },
+    {
+     "type": "mortise-tenon",
+     "with": "leg-rr",
+     "role": "male"
+    }
+   ]
+  },
+  {
+   "id": "stretcher",
+   "name": "Center stretcher",
+   "group": "Base",
+   "kind": "extrusion",
+   "dimensions": {
+    "depth": 32
+   },
+   "profile": {
+    "outer": [
+     [
+      -260.0,
+      -30
+     ],
+     [
+      260.0,
+      -30
+     ],
+     [
+      260.0,
+      30
+     ],
+     [
+      -260.0,
+      30
+     ]
+    ],
+    "holes": [
+     {
+      "cx": 0,
+      "cy": 0,
+      "diameter": 16
+     }
+    ]
+   },
+   "transform": {
+    "position": {
+     "x": 0,
+     "y": 160,
+     "z": 0
+    },
+    "rotation": {
+     "x": 0,
+     "y": 90,
+     "z": 0
+    }
+   },
+   "materialId": "walnut",
+   "grain": "x",
+   "notes": [
+    "\u00d816 through-hole for the wedged through-tenon of the long stretcher"
+   ],
+   "joinery": [
+    {
+     "type": "through-tenon",
+     "with": "long-stretcher",
+     "role": "female"
+    }
+   ]
+  },
+  {
+   "id": "long-stretcher",
+   "name": "Long stretcher",
+   "group": "Base",
+   "kind": "box",
+   "dimensions": {
+    "width": 1070.0,
+    "height": 45,
+    "depth": 28
+   },
+   "transform": {
+    "position": {
+     "x": 0,
+     "y": 160,
+     "z": 0
+    }
+   },
+   "materialId": "walnut",
+   "grain": "x",
+   "joinery": [
+    {
+     "type": "through-tenon",
+     "with": "stretcher",
+     "role": "male",
+     "notes": "wedged"
+    }
+   ],
+   "x-mill-test": {
+    "cut": {
+     "label": "Long stretcher",
+     "qty": 1,
+     "finished": {
+      "l": 1070,
+      "w": 45,
+      "t": 28
+     },
+     "stock": "8/4 walnut"
+    }
+   }
+  },
+  {
+   "id": "top-frame",
+   "name": "Top frame",
+   "group": "Top",
+   "kind": "extrusion",
+   "dimensions": {
+    "depth": 25
+   },
+   "profile": {
+    "outer": [
+     [
+      600.0,
+      320.0
+     ],
+     [
+      598.978,
+      327.765
+     ],
+     [
+      595.981,
+      335.0
+     ],
+     [
+      591.213,
+      341.213
+     ],
+     [
+      585.0,
+      345.981
+     ],
+     [
+      577.765,
+      348.978
+     ],
+     [
+      570.0,
+      350.0
+     ],
+     [
+      -570.0,
+      350.0
+     ],
+     [
+      -577.765,
+      348.978
+     ],
+     [
+      -585.0,
+      345.981
+     ],
+     [
+      -591.213,
+      341.213
+     ],
+     [
+      -595.981,
+      335.0
+     ],
+     [
+      -598.978,
+      327.765
+     ],
+     [
+      -600.0,
+      320.0
+     ],
+     [
+      -600.0,
+      -320.0
+     ],
+     [
+      -598.978,
+      -327.765
+     ],
+     [
+      -595.981,
+      -335.0
+     ],
+     [
+      -591.213,
+      -341.213
+     ],
+     [
+      -585.0,
+      -345.981
+     ],
+     [
+      -577.765,
+      -348.978
+     ],
+     [
+      -570.0,
+      -350.0
+     ],
+     [
+      570.0,
+      -350.0
+     ],
+     [
+      577.765,
+      -348.978
+     ],
+     [
+      585.0,
+      -345.981
+     ],
+     [
+      591.213,
+      -341.213
+     ],
+     [
+      595.981,
+      -335.0
+     ],
+     [
+      598.978,
+      -327.765
+     ],
+     [
+      600.0,
+      -320.0
+     ]
+    ],
+    "holes": [
+     [
+      [
+       -500,
+       -250
+      ],
+      [
+       500,
+       -250
+      ],
+      [
+       500,
+       250
+      ],
+      [
+       -500,
+       250
+      ]
+     ]
+    ]
+   },
+   "transform": {
+    "position": {
+     "x": 0,
+     "y": 747.5,
+     "z": 0
+    },
+    "rotation": {
+     "x": -90,
+     "y": 0,
+     "z": 0
+    }
+   },
+   "materialId": "walnut",
+   "grain": "x",
+   "bind": {
+    "dimensions.depth": "topThickness",
+    "transform.position.y": "height - topThickness / 2"
+   },
+   "edges": [
+    {
+     "edges": "top",
+     "type": "roundover",
+     "radius": 3
+    },
+    {
+     "edges": "bottom",
+     "type": "chamfer",
+     "size": 6
+    }
+   ],
+   "notes": [
+    "Mitred frame glued up then profiled; R30 corners; rebate for the stone + substrate"
+   ]
+  },
+  {
+   "id": "stone-panel",
+   "name": "Stone panel",
+   "group": "Top",
+   "kind": "extrusion",
+   "dimensions": {
+    "depth": 8
+   },
+   "profile": {
+    "outer": [
+     [
+      -499,
+      -249
+     ],
+     [
+      499,
+      -249
+     ],
+     [
+      499,
+      249
+     ],
+     [
+      -499,
+      249
+     ]
+    ]
+   },
+   "transform": {
+    "position": {
+     "x": 0,
+     "y": 756,
+     "z": 0
+    },
+    "rotation": {
+     "x": -90,
+     "y": 0,
+     "z": 0
+    }
+   },
+   "materialId": "stone-carrara",
+   "locked": true,
+   "notes": [
+    "Purchased: ThinSlabz stone-carrara, 8 mm, cut to 998 \u00d7 498 (1 mm reveal)"
+   ]
+  },
+  {
+   "id": "substrate",
+   "name": "Stone substrate",
+   "group": "Top",
+   "kind": "box",
+   "dimensions": {
+    "width": 1000,
+    "height": 16,
+    "depth": 500
+   },
+   "transform": {
+    "position": {
+     "x": 0,
+     "y": 744,
+     "z": 0
+    }
+   },
+   "materialId": "baltic-birch",
+   "notes": [
+    "Bonded to the stone with flexible epoxy"
+   ]
+  }
+ ],
+ "constraints": [
+  {
+   "type": "symmetric",
+   "parts": [
+    "leg-fl",
+    "leg-fr",
+    "leg-rl",
+    "leg-rr"
+   ],
+   "text": "Legs symmetric about x = 0 and z = 0"
+  },
+  {
+   "type": "on-top-of",
+   "parts": [
+    "top-frame",
+    "leg-fl",
+    "leg-fr",
+    "leg-rl",
+    "leg-rr"
+   ],
+   "text": "Top frame rests on the legs"
+  },
+  {
+   "type": "flush",
+   "parts": [
+    "stone-panel",
+    "top-frame"
+   ],
+   "text": "Stone panel flush with the top frame (1 mm reveal)"
+  }
+ ],
+ "x-mill-test": {
+  "schema": "mill-test",
+  "version": "0.0",
+  "precision": "measured",
+  "notes": [
+   "test block"
+  ],
+  "profiles": [
+   {
+    "id": "end-apron",
+    "label": "End apron, square",
+    "outer": [
+     [
+      -260,
+      51
+     ],
+     [
+      260,
+      51
+     ],
+     [
+      260,
+      -51
+     ],
+     [
+      -260,
+      -51
+     ]
+    ],
+    "radii": [
+     0,
+     0,
+     12,
+     12
+    ]
+   }
+  ],
+  "materials": {
+   "stone-carrara": {
+    "class": "stone-panel",
+    "vendor": {
+     "id": "thinslabz",
+     "name": "ThinSlabz",
+     "product": "stone-carrara"
+    },
+    "thicknessMm": 8,
+    "look": "stone-limestone"
+   },
+   "walnut": {
+    "class": "solid-wood",
+    "figure": "straight grain, no sap",
+    "vendor": "local-yard"
+   },
+   "nope": {
+    "class": "x"
+   }
+  },
+  "accents": [
+   {
+    "id": "stone-top",
+    "label": "Stone top",
+    "material": "stone-carrara",
+    "kind": "stone",
+    "treatment": "inlay",
+    "parts": [
+     "stone-panel",
+     "apron-front",
+     "apron-back",
+     "ghost"
+    ],
+    "on": true,
+    "drives": [
+     {
+      "param": "railDepth",
+      "value": 102,
+      "without": 64,
+      "why": "rails framing stone are 4 in"
+     },
+     {
+      "param": "nosuch",
+      "value": 1
+     }
+    ]
+   }
+  ],
+  "hardware": [
+   {
+    "id": "glides",
+    "name": "Bronze leveling glides",
+    "vendor": {
+     "id": "hardware-co",
+     "sku": "BG-25"
+    },
+    "qty": 4,
+    "items": [
+     {
+      "name": "glide",
+      "qty": 4,
+      "sku": "BG-25"
+     },
+     {
+      "name": "threaded insert 5/16-18",
+      "qty": 4
+     }
+    ],
+    "parts": [
+     "glide-fl",
+     "glide-fr",
+     "glide-rl",
+     "glide-rr"
+    ]
+   }
+  ],
+  "constraints": [
+   {
+    "id": "c1",
+    "type": "inset",
+    "refs": [
+     {
+      "part": "stone-panel",
+      "face": "top"
+     },
+     {
+      "part": "top-frame",
+      "face": "top"
+     }
+    ],
+    "value": 0,
+    "unit": "mm",
+    "text": "stone flush with frame",
+    "source": "bench-rules"
+   }
+  ],
+  "parts": {
+   "top-frame": {
+    "precision": "measured",
+    "fields": {
+     "dimensions.depth": "stock"
+    },
+    "grain": {
+     "axis": "x",
+     "figure": "quartersawn",
+     "match": "book"
+    },
+    "process": [
+     "cnc",
+     "glue-up"
+    ],
+    "finish": "oil + wax"
+   }
+  },
+  "cutList": []
+ }
+}

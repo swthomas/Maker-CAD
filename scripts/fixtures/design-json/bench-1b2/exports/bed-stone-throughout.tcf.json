@@ -1,0 +1,7074 @@
+{
+  "format": "maker-cad.import",
+  "formatVersion": "1.0",
+  "units": "mm",
+  "axes": "x-right,y-up,z-front",
+  "piece": {
+    "id": "tcf-qa-bed-live-c-bed-mission-walnut-6-mv8x9yry",
+    "title": "Bed, 76 by 80 in — tall posts and a crest · straight",
+    "category": "bed",
+    "source": {
+      "app": "tcf-design-studio",
+      "url": "http://localhost:3000/exports/cad/qa-bed-v3-20261018T054635613Z-nyue.tcf.json",
+      "sessionId": "qa-bed",
+      "version": "live-c-bed-mission-walnut-6-mv8x9yry-v3",
+      "exportedAt": "2026-10-18T05:46:35.613Z"
+    },
+    "brief": "Piece: bed · Form: straight · Style: mcm · Material mode: multi · Wood: hickory · Fume: no fume · Stain: clear only · Wood finish: hardwax natural · Secondary: stone · Stone family: quartzite · Stone: quartzite dark · Stone finish: honed · Bookmatch: none · Backlight: no light · Hardware finish: hand rubbed · Material: wood accent · Size: king 76x80 · Special construction: none · Accent level: throughout",
+    "imageUrls": [
+      "http://localhost:3000/uploads/studio/lineup/bench-edit-mvaf4thp.jpg"
+    ],
+    "estimated": true,
+    "notes": [
+      "Mattress not drawn: deck top at railTop - 75 + 19 mm; a 250 mm mattress puts the sleeping surface near 525 mm.",
+      "Estimated from the interview answers and size option, not measured from the render. Check every dimension before cutting.",
+      "Exported by TCF Design Studio (tcf-design-exporter-1b, tcf.design 2.0.0)."
+    ]
+  },
+  "overall": {
+    "width": 2123,
+    "height": 1270,
+    "depth": 2225
+  },
+  "materials": [
+    {
+      "id": "wood-primary",
+      "name": "Hickory (rift-sawn)",
+      "kind": "wood",
+      "species": "Carya spp.",
+      "finish": "hardwax-oil, satin",
+      "color": "#b9905f"
+    },
+    {
+      "id": "stone",
+      "name": "Dark quartzite (ThinSlabz 8 mm)",
+      "kind": "stone",
+      "finish": "honed",
+      "color": "#4a4846"
+    }
+  ],
+  "parameters": {
+    "width": {
+      "value": 1930,
+      "unit": "mm",
+      "min": 970,
+      "max": 2000,
+      "label": "Mattress width",
+      "description": "mattress size; the frame adds 25 mm clearance and the posts"
+    },
+    "depth": {
+      "value": 2032,
+      "unit": "mm",
+      "min": 1900,
+      "max": 2150,
+      "label": "Mattress length"
+    },
+    "height": {
+      "value": 1270,
+      "unit": "mm",
+      "min": 900,
+      "max": 1600,
+      "label": "Headboard height"
+    },
+    "postSection": {
+      "value": 76,
+      "unit": "mm",
+      "min": 64,
+      "max": 130,
+      "label": "Post section"
+    },
+    "railTop": {
+      "value": 330,
+      "unit": "mm",
+      "min": 200,
+      "max": 450,
+      "label": "Side rail top height"
+    },
+    "railHeight": {
+      "value": 152,
+      "unit": "mm",
+      "min": 100,
+      "max": 220,
+      "label": "Side rail height"
+    },
+    "railThickness": {
+      "value": 32,
+      "unit": "mm",
+      "min": 25,
+      "max": 45,
+      "label": "Rail thickness"
+    },
+    "headRail": {
+      "value": 102,
+      "unit": "mm",
+      "min": 64,
+      "max": 160,
+      "label": "Headboard rail height"
+    },
+    "headThickness": {
+      "value": 32,
+      "unit": "mm",
+      "min": 22,
+      "max": 45,
+      "label": "Headboard frame thickness"
+    },
+    "headPanelThickness": {
+      "value": 16,
+      "unit": "mm",
+      "min": 12,
+      "max": 25,
+      "label": "Headboard panel thickness"
+    },
+    "footHeight": {
+      "value": 650,
+      "unit": "mm",
+      "min": 300,
+      "max": 900,
+      "label": "Footboard height",
+      "description": "raised from the style height to fit two 100 mm rails and a 120 mm field above the side rails"
+    },
+    "footThickness": {
+      "value": 32,
+      "unit": "mm",
+      "min": 22,
+      "max": 45,
+      "label": "Footboard frame thickness"
+    },
+    "footRail": {
+      "value": 100,
+      "unit": "mm",
+      "min": 64,
+      "max": 160,
+      "label": "Footboard rail height"
+    },
+    "footPanelThickness": {
+      "value": 16,
+      "unit": "mm",
+      "min": 12,
+      "max": 25,
+      "label": "Footboard panel thickness"
+    },
+    "slatCount": {
+      "value": 12,
+      "unit": "count",
+      "min": 8,
+      "max": 20,
+      "label": "Deck slats"
+    },
+    "headboardRecess": {
+      "value": 8,
+      "unit": "mm",
+      "min": 0,
+      "max": 32,
+      "label": "headboard center panel: recess"
+    },
+    "sideRailsRecess": {
+      "value": 8,
+      "unit": "mm",
+      "min": 0,
+      "max": 32,
+      "label": "side rails: recess"
+    },
+    "postsCladThickness": {
+      "value": 8,
+      "unit": "mm",
+      "min": 0,
+      "max": 32,
+      "label": "corner posts: cladThickness"
+    }
+  },
+  "parts": [
+    {
+      "id": "post-hl",
+      "name": "Head post left",
+      "group": "Legs",
+      "kind": "box",
+      "dimensions": {
+        "width": 76,
+        "height": 1168,
+        "depth": 76
+      },
+      "transform": {
+        "position": {
+          "x": -1015.5,
+          "y": 584,
+          "z": -1066.5
+        },
+        "rotation": {
+          "x": 0,
+          "y": 0,
+          "z": 0
+        }
+      },
+      "materialId": "wood-primary",
+      "grain": "y",
+      "edges": [
+        {
+          "type": "chamfer",
+          "size": 3,
+          "edges": "bottom"
+        },
+        {
+          "type": "roundover",
+          "radius": 2,
+          "edges": [
+            "front-left",
+            "front-right",
+            "back-left",
+            "back-right"
+          ]
+        }
+      ],
+      "bind": {
+        "dimensions.width": "postSection",
+        "dimensions.height": "height - headRail",
+        "dimensions.depth": "postSection",
+        "transform.position.x": "-((width + 25) / 2 + postSection / 2)",
+        "transform.position.y": "0 + (height - headRail) / 2",
+        "transform.position.z": "-((depth + 25) / 2 + postSection / 2)"
+      },
+      "joinery": [
+        {
+          "type": "glue",
+          "with": "post-hl-clad-x",
+          "role": "female",
+          "notes": "tcf joint j-post-hl-clad-x-post-hl"
+        },
+        {
+          "type": "glue",
+          "with": "post-hl-clad-z",
+          "role": "female",
+          "notes": "tcf joint j-post-hl-clad-z-post-hl"
+        },
+        {
+          "type": "bolt",
+          "with": "rail-left",
+          "role": "female",
+          "notes": "tcf joint j-rail-left-post-hl"
+        },
+        {
+          "type": "bolt",
+          "with": "rail-head",
+          "role": "female",
+          "notes": "tcf joint j-rail-head-post-hl"
+        },
+        {
+          "type": "mortise-tenon",
+          "with": "head-rail-low",
+          "role": "female",
+          "params": {
+            "tenonLengthMm": 38,
+            "tenonThicknessMm": 11,
+            "tenonWidthMm": 90,
+            "shoulderMm": 6
+          },
+          "notes": "tcf joint j-head-rail-low-post-hl"
+        },
+        {
+          "type": "mortise-tenon",
+          "with": "head-crest",
+          "role": "male",
+          "params": {
+            "tenonLengthMm": 38,
+            "tenonThicknessMm": 25,
+            "tenonWidthMm": 64,
+            "shoulderMm": 6,
+            "haunched": true
+          },
+          "notes": "tcf joint j-post-hl-head-crest"
+        },
+        {
+          "type": "glue",
+          "with": "headboard",
+          "role": "female",
+          "notes": "tcf joint j-headboard-post-hl"
+        },
+        {
+          "type": "glue",
+          "with": "headboard-face",
+          "role": "female",
+          "notes": "tcf joint j-headboard-face-post-hl"
+        }
+      ],
+      "estimated": true
+    },
+    {
+      "id": "post-hl-clad-x",
+      "name": "Head post left stone face (side)",
+      "group": "Legs",
+      "kind": "box",
+      "dimensions": {
+        "width": 8,
+        "height": 1168,
+        "depth": 76
+      },
+      "transform": {
+        "position": {
+          "x": -1057.5,
+          "y": 584,
+          "z": -1066.5
+        },
+        "rotation": {
+          "x": 0,
+          "y": 0,
+          "z": 0
+        }
+      },
+      "materialId": "stone",
+      "bind": {
+        "dimensions.width": "postsCladThickness",
+        "dimensions.height": "height - headRail",
+        "dimensions.depth": "postSection",
+        "transform.position.x": "(-((width + 25) / 2 + postSection / 2)) + -1 * (postSection / 2 + postsCladThickness / 2)",
+        "transform.position.y": "0 + (height - headRail) / 2",
+        "transform.position.z": "-((depth + 25) / 2 + postSection / 2)"
+      },
+      "joinery": [
+        {
+          "type": "glue",
+          "with": "post-hl",
+          "role": "male",
+          "notes": "tcf joint j-post-hl-clad-x-post-hl"
+        },
+        {
+          "type": "glue",
+          "with": "post-hl-clad-z",
+          "role": "male",
+          "notes": "tcf joint j-post-hl-clad-x-post-hl-clad-z"
+        }
+      ],
+      "estimated": true
+    },
+    {
+      "id": "post-hl-clad-z",
+      "name": "Head post left stone face (front)",
+      "group": "Legs",
+      "kind": "box",
+      "dimensions": {
+        "width": 84,
+        "height": 1168,
+        "depth": 8
+      },
+      "transform": {
+        "position": {
+          "x": -1019.5,
+          "y": 584,
+          "z": -1108.5
+        },
+        "rotation": {
+          "x": 0,
+          "y": 0,
+          "z": 0
+        }
+      },
+      "materialId": "stone",
+      "bind": {
+        "dimensions.width": "postSection + postsCladThickness",
+        "dimensions.height": "height - headRail",
+        "dimensions.depth": "postsCladThickness",
+        "transform.position.x": "(-((width + 25) / 2 + postSection / 2)) + -1 * postsCladThickness / 2",
+        "transform.position.y": "0 + (height - headRail) / 2",
+        "transform.position.z": "(-((depth + 25) / 2 + postSection / 2)) + -1 * (postSection / 2 + postsCladThickness / 2)"
+      },
+      "joinery": [
+        {
+          "type": "glue",
+          "with": "post-hl",
+          "role": "male",
+          "notes": "tcf joint j-post-hl-clad-z-post-hl"
+        },
+        {
+          "type": "glue",
+          "with": "post-hl-clad-x",
+          "role": "female",
+          "notes": "tcf joint j-post-hl-clad-x-post-hl-clad-z"
+        }
+      ],
+      "estimated": true
+    },
+    {
+      "id": "post-hr",
+      "name": "Head post right",
+      "group": "Legs",
+      "kind": "box",
+      "dimensions": {
+        "width": 76,
+        "height": 1168,
+        "depth": 76
+      },
+      "transform": {
+        "position": {
+          "x": 1015.5,
+          "y": 584,
+          "z": -1066.5
+        },
+        "rotation": {
+          "x": 0,
+          "y": 0,
+          "z": 0
+        }
+      },
+      "materialId": "wood-primary",
+      "grain": "y",
+      "edges": [
+        {
+          "type": "chamfer",
+          "size": 3,
+          "edges": "bottom"
+        },
+        {
+          "type": "roundover",
+          "radius": 2,
+          "edges": [
+            "front-left",
+            "front-right",
+            "back-left",
+            "back-right"
+          ]
+        }
+      ],
+      "bind": {
+        "dimensions.width": "postSection",
+        "dimensions.height": "height - headRail",
+        "dimensions.depth": "postSection",
+        "transform.position.x": "(width + 25) / 2 + postSection / 2",
+        "transform.position.y": "0 + (height - headRail) / 2",
+        "transform.position.z": "-((depth + 25) / 2 + postSection / 2)"
+      },
+      "joinery": [
+        {
+          "type": "glue",
+          "with": "post-hr-clad-x",
+          "role": "female",
+          "notes": "tcf joint j-post-hr-clad-x-post-hr"
+        },
+        {
+          "type": "glue",
+          "with": "post-hr-clad-z",
+          "role": "female",
+          "notes": "tcf joint j-post-hr-clad-z-post-hr"
+        },
+        {
+          "type": "bolt",
+          "with": "rail-right",
+          "role": "female",
+          "notes": "tcf joint j-rail-right-post-hr"
+        },
+        {
+          "type": "bolt",
+          "with": "rail-head",
+          "role": "female",
+          "notes": "tcf joint j-rail-head-post-hr"
+        },
+        {
+          "type": "mortise-tenon",
+          "with": "head-rail-low",
+          "role": "female",
+          "params": {
+            "tenonLengthMm": 38,
+            "tenonThicknessMm": 11,
+            "tenonWidthMm": 90,
+            "shoulderMm": 6
+          },
+          "notes": "tcf joint j-head-rail-low-post-hr"
+        },
+        {
+          "type": "mortise-tenon",
+          "with": "head-crest",
+          "role": "male",
+          "params": {
+            "tenonLengthMm": 38,
+            "tenonThicknessMm": 25,
+            "tenonWidthMm": 64,
+            "shoulderMm": 6,
+            "haunched": true
+          },
+          "notes": "tcf joint j-post-hr-head-crest"
+        },
+        {
+          "type": "glue",
+          "with": "headboard",
+          "role": "female",
+          "notes": "tcf joint j-headboard-post-hr"
+        },
+        {
+          "type": "glue",
+          "with": "headboard-face",
+          "role": "female",
+          "notes": "tcf joint j-headboard-face-post-hr"
+        }
+      ],
+      "estimated": true
+    },
+    {
+      "id": "post-hr-clad-x",
+      "name": "Head post right stone face (side)",
+      "group": "Legs",
+      "kind": "box",
+      "dimensions": {
+        "width": 8,
+        "height": 1168,
+        "depth": 76
+      },
+      "transform": {
+        "position": {
+          "x": 1057.5,
+          "y": 584,
+          "z": -1066.5
+        },
+        "rotation": {
+          "x": 0,
+          "y": 0,
+          "z": 0
+        }
+      },
+      "materialId": "stone",
+      "bind": {
+        "dimensions.width": "postsCladThickness",
+        "dimensions.height": "height - headRail",
+        "dimensions.depth": "postSection",
+        "transform.position.x": "((width + 25) / 2 + postSection / 2) + 1 * (postSection / 2 + postsCladThickness / 2)",
+        "transform.position.y": "0 + (height - headRail) / 2",
+        "transform.position.z": "-((depth + 25) / 2 + postSection / 2)"
+      },
+      "joinery": [
+        {
+          "type": "glue",
+          "with": "post-hr",
+          "role": "male",
+          "notes": "tcf joint j-post-hr-clad-x-post-hr"
+        },
+        {
+          "type": "glue",
+          "with": "post-hr-clad-z",
+          "role": "male",
+          "notes": "tcf joint j-post-hr-clad-x-post-hr-clad-z"
+        }
+      ],
+      "estimated": true
+    },
+    {
+      "id": "post-hr-clad-z",
+      "name": "Head post right stone face (front)",
+      "group": "Legs",
+      "kind": "box",
+      "dimensions": {
+        "width": 84,
+        "height": 1168,
+        "depth": 8
+      },
+      "transform": {
+        "position": {
+          "x": 1019.5,
+          "y": 584,
+          "z": -1108.5
+        },
+        "rotation": {
+          "x": 0,
+          "y": 0,
+          "z": 0
+        }
+      },
+      "materialId": "stone",
+      "bind": {
+        "dimensions.width": "postSection + postsCladThickness",
+        "dimensions.height": "height - headRail",
+        "dimensions.depth": "postsCladThickness",
+        "transform.position.x": "((width + 25) / 2 + postSection / 2) + 1 * postsCladThickness / 2",
+        "transform.position.y": "0 + (height - headRail) / 2",
+        "transform.position.z": "(-((depth + 25) / 2 + postSection / 2)) + -1 * (postSection / 2 + postsCladThickness / 2)"
+      },
+      "joinery": [
+        {
+          "type": "glue",
+          "with": "post-hr",
+          "role": "male",
+          "notes": "tcf joint j-post-hr-clad-z-post-hr"
+        },
+        {
+          "type": "glue",
+          "with": "post-hr-clad-x",
+          "role": "female",
+          "notes": "tcf joint j-post-hr-clad-x-post-hr-clad-z"
+        }
+      ],
+      "estimated": true
+    },
+    {
+      "id": "post-fl",
+      "name": "Foot post left",
+      "group": "Legs",
+      "kind": "box",
+      "dimensions": {
+        "width": 76,
+        "height": 650,
+        "depth": 76
+      },
+      "transform": {
+        "position": {
+          "x": -1015.5,
+          "y": 325,
+          "z": 1066.5
+        },
+        "rotation": {
+          "x": 0,
+          "y": 0,
+          "z": 0
+        }
+      },
+      "materialId": "wood-primary",
+      "grain": "y",
+      "edges": [
+        {
+          "type": "chamfer",
+          "size": 3,
+          "edges": "bottom"
+        },
+        {
+          "type": "roundover",
+          "radius": 2,
+          "edges": [
+            "front-left",
+            "front-right",
+            "back-left",
+            "back-right"
+          ]
+        }
+      ],
+      "bind": {
+        "dimensions.width": "postSection",
+        "dimensions.height": "footHeight",
+        "dimensions.depth": "postSection",
+        "transform.position.x": "-((width + 25) / 2 + postSection / 2)",
+        "transform.position.y": "0 + (footHeight) / 2",
+        "transform.position.z": "(depth + 25) / 2 + postSection / 2"
+      },
+      "joinery": [
+        {
+          "type": "glue",
+          "with": "post-fl-clad-x",
+          "role": "female",
+          "notes": "tcf joint j-post-fl-clad-x-post-fl"
+        },
+        {
+          "type": "glue",
+          "with": "post-fl-clad-z",
+          "role": "female",
+          "notes": "tcf joint j-post-fl-clad-z-post-fl"
+        },
+        {
+          "type": "bolt",
+          "with": "rail-left",
+          "role": "female",
+          "notes": "tcf joint j-rail-left-post-fl"
+        },
+        {
+          "type": "bolt",
+          "with": "rail-foot",
+          "role": "female",
+          "notes": "tcf joint j-rail-foot-post-fl"
+        },
+        {
+          "type": "mortise-tenon",
+          "with": "foot-rail-low",
+          "role": "female",
+          "params": {
+            "tenonLengthMm": 38,
+            "tenonThicknessMm": 11,
+            "tenonWidthMm": 88,
+            "shoulderMm": 6
+          },
+          "notes": "tcf joint j-foot-rail-low-post-fl"
+        },
+        {
+          "type": "mortise-tenon",
+          "with": "foot-rail-top",
+          "role": "female",
+          "params": {
+            "tenonLengthMm": 38,
+            "tenonThicknessMm": 11,
+            "tenonWidthMm": 88,
+            "shoulderMm": 6
+          },
+          "notes": "tcf joint j-foot-rail-top-post-fl"
+        },
+        {
+          "type": "dado",
+          "with": "footboard",
+          "role": "female",
+          "params": {
+            "grooveDepthMm": 6,
+            "grooveWidthMm": 6,
+            "floating": true
+          },
+          "notes": "tcf joint j-footboard-post-fl"
+        }
+      ],
+      "estimated": true
+    },
+    {
+      "id": "post-fl-clad-x",
+      "name": "Foot post left stone face (side)",
+      "group": "Legs",
+      "kind": "box",
+      "dimensions": {
+        "width": 8,
+        "height": 650,
+        "depth": 76
+      },
+      "transform": {
+        "position": {
+          "x": -1057.5,
+          "y": 325,
+          "z": 1066.5
+        },
+        "rotation": {
+          "x": 0,
+          "y": 0,
+          "z": 0
+        }
+      },
+      "materialId": "stone",
+      "bind": {
+        "dimensions.width": "postsCladThickness",
+        "dimensions.height": "footHeight",
+        "dimensions.depth": "postSection",
+        "transform.position.x": "(-((width + 25) / 2 + postSection / 2)) + -1 * (postSection / 2 + postsCladThickness / 2)",
+        "transform.position.y": "0 + (footHeight) / 2",
+        "transform.position.z": "(depth + 25) / 2 + postSection / 2"
+      },
+      "joinery": [
+        {
+          "type": "glue",
+          "with": "post-fl",
+          "role": "male",
+          "notes": "tcf joint j-post-fl-clad-x-post-fl"
+        },
+        {
+          "type": "glue",
+          "with": "post-fl-clad-z",
+          "role": "male",
+          "notes": "tcf joint j-post-fl-clad-x-post-fl-clad-z"
+        }
+      ],
+      "estimated": true
+    },
+    {
+      "id": "post-fl-clad-z",
+      "name": "Foot post left stone face (front)",
+      "group": "Legs",
+      "kind": "box",
+      "dimensions": {
+        "width": 84,
+        "height": 650,
+        "depth": 8
+      },
+      "transform": {
+        "position": {
+          "x": -1019.5,
+          "y": 325,
+          "z": 1108.5
+        },
+        "rotation": {
+          "x": 0,
+          "y": 0,
+          "z": 0
+        }
+      },
+      "materialId": "stone",
+      "bind": {
+        "dimensions.width": "postSection + postsCladThickness",
+        "dimensions.height": "footHeight",
+        "dimensions.depth": "postsCladThickness",
+        "transform.position.x": "(-((width + 25) / 2 + postSection / 2)) + -1 * postsCladThickness / 2",
+        "transform.position.y": "0 + (footHeight) / 2",
+        "transform.position.z": "((depth + 25) / 2 + postSection / 2) + 1 * (postSection / 2 + postsCladThickness / 2)"
+      },
+      "joinery": [
+        {
+          "type": "glue",
+          "with": "post-fl",
+          "role": "male",
+          "notes": "tcf joint j-post-fl-clad-z-post-fl"
+        },
+        {
+          "type": "glue",
+          "with": "post-fl-clad-x",
+          "role": "female",
+          "notes": "tcf joint j-post-fl-clad-x-post-fl-clad-z"
+        }
+      ],
+      "estimated": true
+    },
+    {
+      "id": "post-fr",
+      "name": "Foot post right",
+      "group": "Legs",
+      "kind": "box",
+      "dimensions": {
+        "width": 76,
+        "height": 650,
+        "depth": 76
+      },
+      "transform": {
+        "position": {
+          "x": 1015.5,
+          "y": 325,
+          "z": 1066.5
+        },
+        "rotation": {
+          "x": 0,
+          "y": 0,
+          "z": 0
+        }
+      },
+      "materialId": "wood-primary",
+      "grain": "y",
+      "edges": [
+        {
+          "type": "chamfer",
+          "size": 3,
+          "edges": "bottom"
+        },
+        {
+          "type": "roundover",
+          "radius": 2,
+          "edges": [
+            "front-left",
+            "front-right",
+            "back-left",
+            "back-right"
+          ]
+        }
+      ],
+      "bind": {
+        "dimensions.width": "postSection",
+        "dimensions.height": "footHeight",
+        "dimensions.depth": "postSection",
+        "transform.position.x": "(width + 25) / 2 + postSection / 2",
+        "transform.position.y": "0 + (footHeight) / 2",
+        "transform.position.z": "(depth + 25) / 2 + postSection / 2"
+      },
+      "joinery": [
+        {
+          "type": "glue",
+          "with": "post-fr-clad-x",
+          "role": "female",
+          "notes": "tcf joint j-post-fr-clad-x-post-fr"
+        },
+        {
+          "type": "glue",
+          "with": "post-fr-clad-z",
+          "role": "female",
+          "notes": "tcf joint j-post-fr-clad-z-post-fr"
+        },
+        {
+          "type": "bolt",
+          "with": "rail-right",
+          "role": "female",
+          "notes": "tcf joint j-rail-right-post-fr"
+        },
+        {
+          "type": "bolt",
+          "with": "rail-foot",
+          "role": "female",
+          "notes": "tcf joint j-rail-foot-post-fr"
+        },
+        {
+          "type": "mortise-tenon",
+          "with": "foot-rail-low",
+          "role": "female",
+          "params": {
+            "tenonLengthMm": 38,
+            "tenonThicknessMm": 11,
+            "tenonWidthMm": 88,
+            "shoulderMm": 6
+          },
+          "notes": "tcf joint j-foot-rail-low-post-fr"
+        },
+        {
+          "type": "mortise-tenon",
+          "with": "foot-rail-top",
+          "role": "female",
+          "params": {
+            "tenonLengthMm": 38,
+            "tenonThicknessMm": 11,
+            "tenonWidthMm": 88,
+            "shoulderMm": 6
+          },
+          "notes": "tcf joint j-foot-rail-top-post-fr"
+        },
+        {
+          "type": "dado",
+          "with": "footboard",
+          "role": "female",
+          "params": {
+            "grooveDepthMm": 6,
+            "grooveWidthMm": 6,
+            "floating": true
+          },
+          "notes": "tcf joint j-footboard-post-fr"
+        }
+      ],
+      "estimated": true
+    },
+    {
+      "id": "post-fr-clad-x",
+      "name": "Foot post right stone face (side)",
+      "group": "Legs",
+      "kind": "box",
+      "dimensions": {
+        "width": 8,
+        "height": 650,
+        "depth": 76
+      },
+      "transform": {
+        "position": {
+          "x": 1057.5,
+          "y": 325,
+          "z": 1066.5
+        },
+        "rotation": {
+          "x": 0,
+          "y": 0,
+          "z": 0
+        }
+      },
+      "materialId": "stone",
+      "bind": {
+        "dimensions.width": "postsCladThickness",
+        "dimensions.height": "footHeight",
+        "dimensions.depth": "postSection",
+        "transform.position.x": "((width + 25) / 2 + postSection / 2) + 1 * (postSection / 2 + postsCladThickness / 2)",
+        "transform.position.y": "0 + (footHeight) / 2",
+        "transform.position.z": "(depth + 25) / 2 + postSection / 2"
+      },
+      "joinery": [
+        {
+          "type": "glue",
+          "with": "post-fr",
+          "role": "male",
+          "notes": "tcf joint j-post-fr-clad-x-post-fr"
+        },
+        {
+          "type": "glue",
+          "with": "post-fr-clad-z",
+          "role": "male",
+          "notes": "tcf joint j-post-fr-clad-x-post-fr-clad-z"
+        }
+      ],
+      "estimated": true
+    },
+    {
+      "id": "post-fr-clad-z",
+      "name": "Foot post right stone face (front)",
+      "group": "Legs",
+      "kind": "box",
+      "dimensions": {
+        "width": 84,
+        "height": 650,
+        "depth": 8
+      },
+      "transform": {
+        "position": {
+          "x": 1019.5,
+          "y": 325,
+          "z": 1108.5
+        },
+        "rotation": {
+          "x": 0,
+          "y": 0,
+          "z": 0
+        }
+      },
+      "materialId": "stone",
+      "bind": {
+        "dimensions.width": "postSection + postsCladThickness",
+        "dimensions.height": "footHeight",
+        "dimensions.depth": "postsCladThickness",
+        "transform.position.x": "((width + 25) / 2 + postSection / 2) + 1 * postsCladThickness / 2",
+        "transform.position.y": "0 + (footHeight) / 2",
+        "transform.position.z": "((depth + 25) / 2 + postSection / 2) + 1 * (postSection / 2 + postsCladThickness / 2)"
+      },
+      "joinery": [
+        {
+          "type": "glue",
+          "with": "post-fr",
+          "role": "male",
+          "notes": "tcf joint j-post-fr-clad-z-post-fr"
+        },
+        {
+          "type": "glue",
+          "with": "post-fr-clad-x",
+          "role": "female",
+          "notes": "tcf joint j-post-fr-clad-x-post-fr-clad-z"
+        }
+      ],
+      "estimated": true
+    },
+    {
+      "id": "rail-left",
+      "name": "Side rail left",
+      "group": "Rails",
+      "kind": "box",
+      "dimensions": {
+        "width": 32,
+        "height": 152,
+        "depth": 2057
+      },
+      "transform": {
+        "position": {
+          "x": -993.5,
+          "y": 254,
+          "z": 0
+        },
+        "rotation": {
+          "x": 0,
+          "y": 0,
+          "z": 0
+        }
+      },
+      "materialId": "wood-primary",
+      "grain": "z",
+      "edges": [
+        {
+          "type": "roundover",
+          "radius": 3,
+          "edges": [
+            "top-left",
+            "top-right"
+          ]
+        }
+      ],
+      "bind": {
+        "dimensions.width": "railThickness",
+        "dimensions.height": "railHeight",
+        "dimensions.depth": "depth + 25",
+        "transform.position.x": "-1 * ((width + 25) / 2 + railThickness / 2)",
+        "transform.position.y": "railTop - railHeight / 2"
+      },
+      "joinery": [
+        {
+          "type": "bolt",
+          "with": "post-hl",
+          "role": "male",
+          "notes": "tcf joint j-rail-left-post-hl"
+        },
+        {
+          "type": "bolt",
+          "with": "post-fl",
+          "role": "male",
+          "notes": "tcf joint j-rail-left-post-fl"
+        },
+        {
+          "type": "glue",
+          "with": "rail-left-inlay",
+          "role": "female",
+          "notes": "tcf joint j-rail-left-inlay-rail-left"
+        },
+        {
+          "type": "screw",
+          "with": "cleat-left",
+          "role": "female",
+          "notes": "tcf joint j-cleat-left-rail-left"
+        },
+        {
+          "type": "mortise-tenon",
+          "with": "slat-1",
+          "role": "female",
+          "params": {
+            "tenonLengthMm": 19,
+            "tenonThicknessMm": 6,
+            "tenonWidthMm": 63,
+            "shoulderMm": 6
+          },
+          "notes": "tcf joint j-slat-1-rail-left"
+        },
+        {
+          "type": "mortise-tenon",
+          "with": "slat-2",
+          "role": "female",
+          "params": {
+            "tenonLengthMm": 19,
+            "tenonThicknessMm": 6,
+            "tenonWidthMm": 63,
+            "shoulderMm": 6
+          },
+          "notes": "tcf joint j-slat-2-rail-left"
+        },
+        {
+          "type": "mortise-tenon",
+          "with": "slat-3",
+          "role": "female",
+          "params": {
+            "tenonLengthMm": 19,
+            "tenonThicknessMm": 6,
+            "tenonWidthMm": 63,
+            "shoulderMm": 6
+          },
+          "notes": "tcf joint j-slat-3-rail-left"
+        },
+        {
+          "type": "mortise-tenon",
+          "with": "slat-4",
+          "role": "female",
+          "params": {
+            "tenonLengthMm": 19,
+            "tenonThicknessMm": 6,
+            "tenonWidthMm": 63,
+            "shoulderMm": 6
+          },
+          "notes": "tcf joint j-slat-4-rail-left"
+        },
+        {
+          "type": "mortise-tenon",
+          "with": "slat-5",
+          "role": "female",
+          "params": {
+            "tenonLengthMm": 19,
+            "tenonThicknessMm": 6,
+            "tenonWidthMm": 63,
+            "shoulderMm": 6
+          },
+          "notes": "tcf joint j-slat-5-rail-left"
+        },
+        {
+          "type": "mortise-tenon",
+          "with": "slat-6",
+          "role": "female",
+          "params": {
+            "tenonLengthMm": 19,
+            "tenonThicknessMm": 6,
+            "tenonWidthMm": 63,
+            "shoulderMm": 6
+          },
+          "notes": "tcf joint j-slat-6-rail-left"
+        },
+        {
+          "type": "mortise-tenon",
+          "with": "slat-7",
+          "role": "female",
+          "params": {
+            "tenonLengthMm": 19,
+            "tenonThicknessMm": 6,
+            "tenonWidthMm": 63,
+            "shoulderMm": 6
+          },
+          "notes": "tcf joint j-slat-7-rail-left"
+        },
+        {
+          "type": "mortise-tenon",
+          "with": "slat-8",
+          "role": "female",
+          "params": {
+            "tenonLengthMm": 19,
+            "tenonThicknessMm": 6,
+            "tenonWidthMm": 63,
+            "shoulderMm": 6
+          },
+          "notes": "tcf joint j-slat-8-rail-left"
+        },
+        {
+          "type": "mortise-tenon",
+          "with": "slat-9",
+          "role": "female",
+          "params": {
+            "tenonLengthMm": 19,
+            "tenonThicknessMm": 6,
+            "tenonWidthMm": 63,
+            "shoulderMm": 6
+          },
+          "notes": "tcf joint j-slat-9-rail-left"
+        },
+        {
+          "type": "mortise-tenon",
+          "with": "slat-10",
+          "role": "female",
+          "params": {
+            "tenonLengthMm": 19,
+            "tenonThicknessMm": 6,
+            "tenonWidthMm": 63,
+            "shoulderMm": 6
+          },
+          "notes": "tcf joint j-slat-10-rail-left"
+        },
+        {
+          "type": "mortise-tenon",
+          "with": "slat-11",
+          "role": "female",
+          "params": {
+            "tenonLengthMm": 19,
+            "tenonThicknessMm": 6,
+            "tenonWidthMm": 63,
+            "shoulderMm": 6
+          },
+          "notes": "tcf joint j-slat-11-rail-left"
+        },
+        {
+          "type": "mortise-tenon",
+          "with": "slat-12",
+          "role": "female",
+          "params": {
+            "tenonLengthMm": 19,
+            "tenonThicknessMm": 6,
+            "tenonWidthMm": 63,
+            "shoulderMm": 6
+          },
+          "notes": "tcf joint j-slat-12-rail-left"
+        }
+      ],
+      "estimated": true
+    },
+    {
+      "id": "rail-right",
+      "name": "Side rail right",
+      "group": "Rails",
+      "kind": "box",
+      "dimensions": {
+        "width": 32,
+        "height": 152,
+        "depth": 2057
+      },
+      "transform": {
+        "position": {
+          "x": 993.5,
+          "y": 254,
+          "z": 0
+        },
+        "rotation": {
+          "x": 0,
+          "y": 0,
+          "z": 0
+        }
+      },
+      "materialId": "wood-primary",
+      "grain": "z",
+      "edges": [
+        {
+          "type": "roundover",
+          "radius": 3,
+          "edges": [
+            "top-left",
+            "top-right"
+          ]
+        }
+      ],
+      "bind": {
+        "dimensions.width": "railThickness",
+        "dimensions.height": "railHeight",
+        "dimensions.depth": "depth + 25",
+        "transform.position.x": "1 * ((width + 25) / 2 + railThickness / 2)",
+        "transform.position.y": "railTop - railHeight / 2"
+      },
+      "joinery": [
+        {
+          "type": "bolt",
+          "with": "post-hr",
+          "role": "male",
+          "notes": "tcf joint j-rail-right-post-hr"
+        },
+        {
+          "type": "bolt",
+          "with": "post-fr",
+          "role": "male",
+          "notes": "tcf joint j-rail-right-post-fr"
+        },
+        {
+          "type": "glue",
+          "with": "rail-right-inlay",
+          "role": "female",
+          "notes": "tcf joint j-rail-right-inlay-rail-right"
+        },
+        {
+          "type": "screw",
+          "with": "cleat-right",
+          "role": "female",
+          "notes": "tcf joint j-cleat-right-rail-right"
+        },
+        {
+          "type": "mortise-tenon",
+          "with": "slat-1",
+          "role": "female",
+          "params": {
+            "tenonLengthMm": 19,
+            "tenonThicknessMm": 6,
+            "tenonWidthMm": 63,
+            "shoulderMm": 6
+          },
+          "notes": "tcf joint j-slat-1-rail-right"
+        },
+        {
+          "type": "mortise-tenon",
+          "with": "slat-2",
+          "role": "female",
+          "params": {
+            "tenonLengthMm": 19,
+            "tenonThicknessMm": 6,
+            "tenonWidthMm": 63,
+            "shoulderMm": 6
+          },
+          "notes": "tcf joint j-slat-2-rail-right"
+        },
+        {
+          "type": "mortise-tenon",
+          "with": "slat-3",
+          "role": "female",
+          "params": {
+            "tenonLengthMm": 19,
+            "tenonThicknessMm": 6,
+            "tenonWidthMm": 63,
+            "shoulderMm": 6
+          },
+          "notes": "tcf joint j-slat-3-rail-right"
+        },
+        {
+          "type": "mortise-tenon",
+          "with": "slat-4",
+          "role": "female",
+          "params": {
+            "tenonLengthMm": 19,
+            "tenonThicknessMm": 6,
+            "tenonWidthMm": 63,
+            "shoulderMm": 6
+          },
+          "notes": "tcf joint j-slat-4-rail-right"
+        },
+        {
+          "type": "mortise-tenon",
+          "with": "slat-5",
+          "role": "female",
+          "params": {
+            "tenonLengthMm": 19,
+            "tenonThicknessMm": 6,
+            "tenonWidthMm": 63,
+            "shoulderMm": 6
+          },
+          "notes": "tcf joint j-slat-5-rail-right"
+        },
+        {
+          "type": "mortise-tenon",
+          "with": "slat-6",
+          "role": "female",
+          "params": {
+            "tenonLengthMm": 19,
+            "tenonThicknessMm": 6,
+            "tenonWidthMm": 63,
+            "shoulderMm": 6
+          },
+          "notes": "tcf joint j-slat-6-rail-right"
+        },
+        {
+          "type": "mortise-tenon",
+          "with": "slat-7",
+          "role": "female",
+          "params": {
+            "tenonLengthMm": 19,
+            "tenonThicknessMm": 6,
+            "tenonWidthMm": 63,
+            "shoulderMm": 6
+          },
+          "notes": "tcf joint j-slat-7-rail-right"
+        },
+        {
+          "type": "mortise-tenon",
+          "with": "slat-8",
+          "role": "female",
+          "params": {
+            "tenonLengthMm": 19,
+            "tenonThicknessMm": 6,
+            "tenonWidthMm": 63,
+            "shoulderMm": 6
+          },
+          "notes": "tcf joint j-slat-8-rail-right"
+        },
+        {
+          "type": "mortise-tenon",
+          "with": "slat-9",
+          "role": "female",
+          "params": {
+            "tenonLengthMm": 19,
+            "tenonThicknessMm": 6,
+            "tenonWidthMm": 63,
+            "shoulderMm": 6
+          },
+          "notes": "tcf joint j-slat-9-rail-right"
+        },
+        {
+          "type": "mortise-tenon",
+          "with": "slat-10",
+          "role": "female",
+          "params": {
+            "tenonLengthMm": 19,
+            "tenonThicknessMm": 6,
+            "tenonWidthMm": 63,
+            "shoulderMm": 6
+          },
+          "notes": "tcf joint j-slat-10-rail-right"
+        },
+        {
+          "type": "mortise-tenon",
+          "with": "slat-11",
+          "role": "female",
+          "params": {
+            "tenonLengthMm": 19,
+            "tenonThicknessMm": 6,
+            "tenonWidthMm": 63,
+            "shoulderMm": 6
+          },
+          "notes": "tcf joint j-slat-11-rail-right"
+        },
+        {
+          "type": "mortise-tenon",
+          "with": "slat-12",
+          "role": "female",
+          "params": {
+            "tenonLengthMm": 19,
+            "tenonThicknessMm": 6,
+            "tenonWidthMm": 63,
+            "shoulderMm": 6
+          },
+          "notes": "tcf joint j-slat-12-rail-right"
+        }
+      ],
+      "estimated": true
+    },
+    {
+      "id": "rail-head",
+      "name": "Head end rail",
+      "group": "Rails",
+      "kind": "box",
+      "dimensions": {
+        "width": 1955,
+        "height": 152,
+        "depth": 32
+      },
+      "transform": {
+        "position": {
+          "x": 0,
+          "y": 254,
+          "z": -1066.5
+        },
+        "rotation": {
+          "x": 0,
+          "y": 0,
+          "z": 0
+        }
+      },
+      "materialId": "wood-primary",
+      "grain": "x",
+      "bind": {
+        "dimensions.width": "width + 25",
+        "dimensions.height": "railHeight",
+        "dimensions.depth": "railThickness",
+        "transform.position.y": "railTop - railHeight / 2",
+        "transform.position.z": "-1 * ((depth + 25) / 2 + postSection / 2)"
+      },
+      "joinery": [
+        {
+          "type": "bolt",
+          "with": "post-hl",
+          "role": "male",
+          "notes": "tcf joint j-rail-head-post-hl"
+        },
+        {
+          "type": "bolt",
+          "with": "post-hr",
+          "role": "male",
+          "notes": "tcf joint j-rail-head-post-hr"
+        }
+      ],
+      "estimated": true
+    },
+    {
+      "id": "rail-foot",
+      "name": "Foot end rail",
+      "group": "Rails",
+      "kind": "box",
+      "dimensions": {
+        "width": 1955,
+        "height": 152,
+        "depth": 32
+      },
+      "transform": {
+        "position": {
+          "x": 0,
+          "y": 254,
+          "z": 1066.5
+        },
+        "rotation": {
+          "x": 0,
+          "y": 0,
+          "z": 0
+        }
+      },
+      "materialId": "wood-primary",
+      "grain": "x",
+      "bind": {
+        "dimensions.width": "width + 25",
+        "dimensions.height": "railHeight",
+        "dimensions.depth": "railThickness",
+        "transform.position.y": "railTop - railHeight / 2",
+        "transform.position.z": "1 * ((depth + 25) / 2 + postSection / 2)"
+      },
+      "joinery": [
+        {
+          "type": "bolt",
+          "with": "post-fl",
+          "role": "male",
+          "notes": "tcf joint j-rail-foot-post-fl"
+        },
+        {
+          "type": "bolt",
+          "with": "post-fr",
+          "role": "male",
+          "notes": "tcf joint j-rail-foot-post-fr"
+        }
+      ],
+      "estimated": true
+    },
+    {
+      "id": "rail-left-inlay",
+      "name": "Side rail left stone strip",
+      "group": "Rails",
+      "kind": "box",
+      "dimensions": {
+        "width": 8,
+        "height": 102,
+        "depth": 1957
+      },
+      "transform": {
+        "position": {
+          "x": -1005.5,
+          "y": 254,
+          "z": 0
+        },
+        "rotation": {
+          "x": 0,
+          "y": 0,
+          "z": 0
+        }
+      },
+      "materialId": "stone",
+      "bind": {
+        "dimensions.width": "sideRailsRecess",
+        "dimensions.height": "railHeight - 50",
+        "dimensions.depth": "depth + 25 - 100",
+        "transform.position.x": "(-1 * ((width + 25) / 2 + railThickness / 2)) + -1 * ((railThickness) / 2 - sideRailsRecess / 2)",
+        "transform.position.y": "railTop - railHeight / 2",
+        "transform.position.z": "0"
+      },
+      "joinery": [
+        {
+          "type": "glue",
+          "with": "rail-left",
+          "role": "male",
+          "notes": "tcf joint j-rail-left-inlay-rail-left"
+        }
+      ],
+      "estimated": true
+    },
+    {
+      "id": "rail-right-inlay",
+      "name": "Side rail right stone strip",
+      "group": "Rails",
+      "kind": "box",
+      "dimensions": {
+        "width": 8,
+        "height": 102,
+        "depth": 1957
+      },
+      "transform": {
+        "position": {
+          "x": 1005.5,
+          "y": 254,
+          "z": 0
+        },
+        "rotation": {
+          "x": 0,
+          "y": 0,
+          "z": 0
+        }
+      },
+      "materialId": "stone",
+      "bind": {
+        "dimensions.width": "sideRailsRecess",
+        "dimensions.height": "railHeight - 50",
+        "dimensions.depth": "depth + 25 - 100",
+        "transform.position.x": "(1 * ((width + 25) / 2 + railThickness / 2)) + 1 * ((railThickness) / 2 - sideRailsRecess / 2)",
+        "transform.position.y": "railTop - railHeight / 2",
+        "transform.position.z": "0"
+      },
+      "joinery": [
+        {
+          "type": "glue",
+          "with": "rail-right",
+          "role": "male",
+          "notes": "tcf joint j-rail-right-inlay-rail-right"
+        }
+      ],
+      "estimated": true
+    },
+    {
+      "id": "cleat-left",
+      "name": "Slat cleat left",
+      "group": "Rails",
+      "kind": "box",
+      "dimensions": {
+        "width": 25,
+        "height": 38,
+        "depth": 2057
+      },
+      "transform": {
+        "position": {
+          "x": -965,
+          "y": 236,
+          "z": 0
+        },
+        "rotation": {
+          "x": 0,
+          "y": 0,
+          "z": 0
+        }
+      },
+      "materialId": "wood-primary",
+      "grain": "z",
+      "bind": {
+        "dimensions.depth": "depth + 25",
+        "transform.position.x": "-1 * ((width + 25) / 2 - 12.5)",
+        "transform.position.y": "railTop - 75 - 19"
+      },
+      "joinery": [
+        {
+          "type": "screw",
+          "with": "rail-left",
+          "role": "male",
+          "notes": "tcf joint j-cleat-left-rail-left"
+        },
+        {
+          "type": "screw",
+          "with": "slat-1",
+          "role": "female",
+          "notes": "tcf joint j-slat-1-cleat-left"
+        },
+        {
+          "type": "screw",
+          "with": "slat-2",
+          "role": "female",
+          "notes": "tcf joint j-slat-2-cleat-left"
+        },
+        {
+          "type": "screw",
+          "with": "slat-3",
+          "role": "female",
+          "notes": "tcf joint j-slat-3-cleat-left"
+        },
+        {
+          "type": "screw",
+          "with": "slat-4",
+          "role": "female",
+          "notes": "tcf joint j-slat-4-cleat-left"
+        },
+        {
+          "type": "screw",
+          "with": "slat-5",
+          "role": "female",
+          "notes": "tcf joint j-slat-5-cleat-left"
+        },
+        {
+          "type": "screw",
+          "with": "slat-6",
+          "role": "female",
+          "notes": "tcf joint j-slat-6-cleat-left"
+        },
+        {
+          "type": "screw",
+          "with": "slat-7",
+          "role": "female",
+          "notes": "tcf joint j-slat-7-cleat-left"
+        },
+        {
+          "type": "screw",
+          "with": "slat-8",
+          "role": "female",
+          "notes": "tcf joint j-slat-8-cleat-left"
+        },
+        {
+          "type": "screw",
+          "with": "slat-9",
+          "role": "female",
+          "notes": "tcf joint j-slat-9-cleat-left"
+        },
+        {
+          "type": "screw",
+          "with": "slat-10",
+          "role": "female",
+          "notes": "tcf joint j-slat-10-cleat-left"
+        },
+        {
+          "type": "screw",
+          "with": "slat-11",
+          "role": "female",
+          "notes": "tcf joint j-slat-11-cleat-left"
+        },
+        {
+          "type": "screw",
+          "with": "slat-12",
+          "role": "female",
+          "notes": "tcf joint j-slat-12-cleat-left"
+        }
+      ],
+      "estimated": true
+    },
+    {
+      "id": "cleat-right",
+      "name": "Slat cleat right",
+      "group": "Rails",
+      "kind": "box",
+      "dimensions": {
+        "width": 25,
+        "height": 38,
+        "depth": 2057
+      },
+      "transform": {
+        "position": {
+          "x": 965,
+          "y": 236,
+          "z": 0
+        },
+        "rotation": {
+          "x": 0,
+          "y": 0,
+          "z": 0
+        }
+      },
+      "materialId": "wood-primary",
+      "grain": "z",
+      "bind": {
+        "dimensions.depth": "depth + 25",
+        "transform.position.x": "1 * ((width + 25) / 2 - 12.5)",
+        "transform.position.y": "railTop - 75 - 19"
+      },
+      "joinery": [
+        {
+          "type": "screw",
+          "with": "rail-right",
+          "role": "male",
+          "notes": "tcf joint j-cleat-right-rail-right"
+        },
+        {
+          "type": "screw",
+          "with": "slat-1",
+          "role": "female",
+          "notes": "tcf joint j-slat-1-cleat-right"
+        },
+        {
+          "type": "screw",
+          "with": "slat-2",
+          "role": "female",
+          "notes": "tcf joint j-slat-2-cleat-right"
+        },
+        {
+          "type": "screw",
+          "with": "slat-3",
+          "role": "female",
+          "notes": "tcf joint j-slat-3-cleat-right"
+        },
+        {
+          "type": "screw",
+          "with": "slat-4",
+          "role": "female",
+          "notes": "tcf joint j-slat-4-cleat-right"
+        },
+        {
+          "type": "screw",
+          "with": "slat-5",
+          "role": "female",
+          "notes": "tcf joint j-slat-5-cleat-right"
+        },
+        {
+          "type": "screw",
+          "with": "slat-6",
+          "role": "female",
+          "notes": "tcf joint j-slat-6-cleat-right"
+        },
+        {
+          "type": "screw",
+          "with": "slat-7",
+          "role": "female",
+          "notes": "tcf joint j-slat-7-cleat-right"
+        },
+        {
+          "type": "screw",
+          "with": "slat-8",
+          "role": "female",
+          "notes": "tcf joint j-slat-8-cleat-right"
+        },
+        {
+          "type": "screw",
+          "with": "slat-9",
+          "role": "female",
+          "notes": "tcf joint j-slat-9-cleat-right"
+        },
+        {
+          "type": "screw",
+          "with": "slat-10",
+          "role": "female",
+          "notes": "tcf joint j-slat-10-cleat-right"
+        },
+        {
+          "type": "screw",
+          "with": "slat-11",
+          "role": "female",
+          "notes": "tcf joint j-slat-11-cleat-right"
+        },
+        {
+          "type": "screw",
+          "with": "slat-12",
+          "role": "female",
+          "notes": "tcf joint j-slat-12-cleat-right"
+        }
+      ],
+      "estimated": true
+    },
+    {
+      "id": "slat-1",
+      "name": "Deck slat 1",
+      "group": "Rails",
+      "kind": "box",
+      "dimensions": {
+        "width": 1955,
+        "height": 19,
+        "depth": 75
+      },
+      "transform": {
+        "position": {
+          "x": 0,
+          "y": 264.5,
+          "z": -920.6153846153846
+        },
+        "rotation": {
+          "x": 0,
+          "y": 0,
+          "z": 0
+        }
+      },
+      "materialId": "wood-primary",
+      "grain": "x",
+      "bind": {
+        "dimensions.width": "width + 25",
+        "transform.position.y": "railTop - 75 + 9.5",
+        "transform.position.z": "(-1 * ((depth + 25) / 2 + postSection / 2)) + 1 * (railThickness) / 2 + (((1 * ((depth + 25) / 2 + postSection / 2)) + -1 * (railThickness) / 2) - ((-1 * ((depth + 25) / 2 + postSection / 2)) + 1 * (railThickness) / 2) - 12 * 75) / 13 * 1 + 75 * 0.5"
+      },
+      "joinery": [
+        {
+          "type": "mortise-tenon",
+          "with": "rail-left",
+          "role": "male",
+          "params": {
+            "tenonLengthMm": 19,
+            "tenonThicknessMm": 6,
+            "tenonWidthMm": 63,
+            "shoulderMm": 6
+          },
+          "notes": "tcf joint j-slat-1-rail-left"
+        },
+        {
+          "type": "mortise-tenon",
+          "with": "rail-right",
+          "role": "male",
+          "params": {
+            "tenonLengthMm": 19,
+            "tenonThicknessMm": 6,
+            "tenonWidthMm": 63,
+            "shoulderMm": 6
+          },
+          "notes": "tcf joint j-slat-1-rail-right"
+        },
+        {
+          "type": "screw",
+          "with": "cleat-left",
+          "role": "male",
+          "notes": "tcf joint j-slat-1-cleat-left"
+        },
+        {
+          "type": "screw",
+          "with": "cleat-right",
+          "role": "male",
+          "notes": "tcf joint j-slat-1-cleat-right"
+        }
+      ],
+      "estimated": true
+    },
+    {
+      "id": "slat-2",
+      "name": "Deck slat 2",
+      "group": "Rails",
+      "kind": "box",
+      "dimensions": {
+        "width": 1955,
+        "height": 19,
+        "depth": 75
+      },
+      "transform": {
+        "position": {
+          "x": 0,
+          "y": 264.5,
+          "z": -753.2307692307693
+        },
+        "rotation": {
+          "x": 0,
+          "y": 0,
+          "z": 0
+        }
+      },
+      "materialId": "wood-primary",
+      "grain": "x",
+      "bind": {
+        "dimensions.width": "width + 25",
+        "transform.position.y": "railTop - 75 + 9.5",
+        "transform.position.z": "(-1 * ((depth + 25) / 2 + postSection / 2)) + 1 * (railThickness) / 2 + (((1 * ((depth + 25) / 2 + postSection / 2)) + -1 * (railThickness) / 2) - ((-1 * ((depth + 25) / 2 + postSection / 2)) + 1 * (railThickness) / 2) - 12 * 75) / 13 * 2 + 75 * 1.5"
+      },
+      "joinery": [
+        {
+          "type": "mortise-tenon",
+          "with": "rail-left",
+          "role": "male",
+          "params": {
+            "tenonLengthMm": 19,
+            "tenonThicknessMm": 6,
+            "tenonWidthMm": 63,
+            "shoulderMm": 6
+          },
+          "notes": "tcf joint j-slat-2-rail-left"
+        },
+        {
+          "type": "mortise-tenon",
+          "with": "rail-right",
+          "role": "male",
+          "params": {
+            "tenonLengthMm": 19,
+            "tenonThicknessMm": 6,
+            "tenonWidthMm": 63,
+            "shoulderMm": 6
+          },
+          "notes": "tcf joint j-slat-2-rail-right"
+        },
+        {
+          "type": "screw",
+          "with": "cleat-left",
+          "role": "male",
+          "notes": "tcf joint j-slat-2-cleat-left"
+        },
+        {
+          "type": "screw",
+          "with": "cleat-right",
+          "role": "male",
+          "notes": "tcf joint j-slat-2-cleat-right"
+        }
+      ],
+      "estimated": true
+    },
+    {
+      "id": "slat-3",
+      "name": "Deck slat 3",
+      "group": "Rails",
+      "kind": "box",
+      "dimensions": {
+        "width": 1955,
+        "height": 19,
+        "depth": 75
+      },
+      "transform": {
+        "position": {
+          "x": 0,
+          "y": 264.5,
+          "z": -585.8461538461538
+        },
+        "rotation": {
+          "x": 0,
+          "y": 0,
+          "z": 0
+        }
+      },
+      "materialId": "wood-primary",
+      "grain": "x",
+      "bind": {
+        "dimensions.width": "width + 25",
+        "transform.position.y": "railTop - 75 + 9.5",
+        "transform.position.z": "(-1 * ((depth + 25) / 2 + postSection / 2)) + 1 * (railThickness) / 2 + (((1 * ((depth + 25) / 2 + postSection / 2)) + -1 * (railThickness) / 2) - ((-1 * ((depth + 25) / 2 + postSection / 2)) + 1 * (railThickness) / 2) - 12 * 75) / 13 * 3 + 75 * 2.5"
+      },
+      "joinery": [
+        {
+          "type": "mortise-tenon",
+          "with": "rail-left",
+          "role": "male",
+          "params": {
+            "tenonLengthMm": 19,
+            "tenonThicknessMm": 6,
+            "tenonWidthMm": 63,
+            "shoulderMm": 6
+          },
+          "notes": "tcf joint j-slat-3-rail-left"
+        },
+        {
+          "type": "mortise-tenon",
+          "with": "rail-right",
+          "role": "male",
+          "params": {
+            "tenonLengthMm": 19,
+            "tenonThicknessMm": 6,
+            "tenonWidthMm": 63,
+            "shoulderMm": 6
+          },
+          "notes": "tcf joint j-slat-3-rail-right"
+        },
+        {
+          "type": "screw",
+          "with": "cleat-left",
+          "role": "male",
+          "notes": "tcf joint j-slat-3-cleat-left"
+        },
+        {
+          "type": "screw",
+          "with": "cleat-right",
+          "role": "male",
+          "notes": "tcf joint j-slat-3-cleat-right"
+        }
+      ],
+      "estimated": true
+    },
+    {
+      "id": "slat-4",
+      "name": "Deck slat 4",
+      "group": "Rails",
+      "kind": "box",
+      "dimensions": {
+        "width": 1955,
+        "height": 19,
+        "depth": 75
+      },
+      "transform": {
+        "position": {
+          "x": 0,
+          "y": 264.5,
+          "z": -418.46153846153845
+        },
+        "rotation": {
+          "x": 0,
+          "y": 0,
+          "z": 0
+        }
+      },
+      "materialId": "wood-primary",
+      "grain": "x",
+      "bind": {
+        "dimensions.width": "width + 25",
+        "transform.position.y": "railTop - 75 + 9.5",
+        "transform.position.z": "(-1 * ((depth + 25) / 2 + postSection / 2)) + 1 * (railThickness) / 2 + (((1 * ((depth + 25) / 2 + postSection / 2)) + -1 * (railThickness) / 2) - ((-1 * ((depth + 25) / 2 + postSection / 2)) + 1 * (railThickness) / 2) - 12 * 75) / 13 * 4 + 75 * 3.5"
+      },
+      "joinery": [
+        {
+          "type": "mortise-tenon",
+          "with": "rail-left",
+          "role": "male",
+          "params": {
+            "tenonLengthMm": 19,
+            "tenonThicknessMm": 6,
+            "tenonWidthMm": 63,
+            "shoulderMm": 6
+          },
+          "notes": "tcf joint j-slat-4-rail-left"
+        },
+        {
+          "type": "mortise-tenon",
+          "with": "rail-right",
+          "role": "male",
+          "params": {
+            "tenonLengthMm": 19,
+            "tenonThicknessMm": 6,
+            "tenonWidthMm": 63,
+            "shoulderMm": 6
+          },
+          "notes": "tcf joint j-slat-4-rail-right"
+        },
+        {
+          "type": "screw",
+          "with": "cleat-left",
+          "role": "male",
+          "notes": "tcf joint j-slat-4-cleat-left"
+        },
+        {
+          "type": "screw",
+          "with": "cleat-right",
+          "role": "male",
+          "notes": "tcf joint j-slat-4-cleat-right"
+        }
+      ],
+      "estimated": true
+    },
+    {
+      "id": "slat-5",
+      "name": "Deck slat 5",
+      "group": "Rails",
+      "kind": "box",
+      "dimensions": {
+        "width": 1955,
+        "height": 19,
+        "depth": 75
+      },
+      "transform": {
+        "position": {
+          "x": 0,
+          "y": 264.5,
+          "z": -251.0769230769231
+        },
+        "rotation": {
+          "x": 0,
+          "y": 0,
+          "z": 0
+        }
+      },
+      "materialId": "wood-primary",
+      "grain": "x",
+      "bind": {
+        "dimensions.width": "width + 25",
+        "transform.position.y": "railTop - 75 + 9.5",
+        "transform.position.z": "(-1 * ((depth + 25) / 2 + postSection / 2)) + 1 * (railThickness) / 2 + (((1 * ((depth + 25) / 2 + postSection / 2)) + -1 * (railThickness) / 2) - ((-1 * ((depth + 25) / 2 + postSection / 2)) + 1 * (railThickness) / 2) - 12 * 75) / 13 * 5 + 75 * 4.5"
+      },
+      "joinery": [
+        {
+          "type": "mortise-tenon",
+          "with": "rail-left",
+          "role": "male",
+          "params": {
+            "tenonLengthMm": 19,
+            "tenonThicknessMm": 6,
+            "tenonWidthMm": 63,
+            "shoulderMm": 6
+          },
+          "notes": "tcf joint j-slat-5-rail-left"
+        },
+        {
+          "type": "mortise-tenon",
+          "with": "rail-right",
+          "role": "male",
+          "params": {
+            "tenonLengthMm": 19,
+            "tenonThicknessMm": 6,
+            "tenonWidthMm": 63,
+            "shoulderMm": 6
+          },
+          "notes": "tcf joint j-slat-5-rail-right"
+        },
+        {
+          "type": "screw",
+          "with": "cleat-left",
+          "role": "male",
+          "notes": "tcf joint j-slat-5-cleat-left"
+        },
+        {
+          "type": "screw",
+          "with": "cleat-right",
+          "role": "male",
+          "notes": "tcf joint j-slat-5-cleat-right"
+        }
+      ],
+      "estimated": true
+    },
+    {
+      "id": "slat-6",
+      "name": "Deck slat 6",
+      "group": "Rails",
+      "kind": "box",
+      "dimensions": {
+        "width": 1955,
+        "height": 19,
+        "depth": 75
+      },
+      "transform": {
+        "position": {
+          "x": 0,
+          "y": 264.5,
+          "z": -83.69230769230762
+        },
+        "rotation": {
+          "x": 0,
+          "y": 0,
+          "z": 0
+        }
+      },
+      "materialId": "wood-primary",
+      "grain": "x",
+      "bind": {
+        "dimensions.width": "width + 25",
+        "transform.position.y": "railTop - 75 + 9.5",
+        "transform.position.z": "(-1 * ((depth + 25) / 2 + postSection / 2)) + 1 * (railThickness) / 2 + (((1 * ((depth + 25) / 2 + postSection / 2)) + -1 * (railThickness) / 2) - ((-1 * ((depth + 25) / 2 + postSection / 2)) + 1 * (railThickness) / 2) - 12 * 75) / 13 * 6 + 75 * 5.5"
+      },
+      "joinery": [
+        {
+          "type": "mortise-tenon",
+          "with": "rail-left",
+          "role": "male",
+          "params": {
+            "tenonLengthMm": 19,
+            "tenonThicknessMm": 6,
+            "tenonWidthMm": 63,
+            "shoulderMm": 6
+          },
+          "notes": "tcf joint j-slat-6-rail-left"
+        },
+        {
+          "type": "mortise-tenon",
+          "with": "rail-right",
+          "role": "male",
+          "params": {
+            "tenonLengthMm": 19,
+            "tenonThicknessMm": 6,
+            "tenonWidthMm": 63,
+            "shoulderMm": 6
+          },
+          "notes": "tcf joint j-slat-6-rail-right"
+        },
+        {
+          "type": "screw",
+          "with": "cleat-left",
+          "role": "male",
+          "notes": "tcf joint j-slat-6-cleat-left"
+        },
+        {
+          "type": "screw",
+          "with": "cleat-right",
+          "role": "male",
+          "notes": "tcf joint j-slat-6-cleat-right"
+        }
+      ],
+      "estimated": true
+    },
+    {
+      "id": "slat-7",
+      "name": "Deck slat 7",
+      "group": "Rails",
+      "kind": "box",
+      "dimensions": {
+        "width": 1955,
+        "height": 19,
+        "depth": 75
+      },
+      "transform": {
+        "position": {
+          "x": 0,
+          "y": 264.5,
+          "z": 83.69230769230774
+        },
+        "rotation": {
+          "x": 0,
+          "y": 0,
+          "z": 0
+        }
+      },
+      "materialId": "wood-primary",
+      "grain": "x",
+      "bind": {
+        "dimensions.width": "width + 25",
+        "transform.position.y": "railTop - 75 + 9.5",
+        "transform.position.z": "(-1 * ((depth + 25) / 2 + postSection / 2)) + 1 * (railThickness) / 2 + (((1 * ((depth + 25) / 2 + postSection / 2)) + -1 * (railThickness) / 2) - ((-1 * ((depth + 25) / 2 + postSection / 2)) + 1 * (railThickness) / 2) - 12 * 75) / 13 * 7 + 75 * 6.5"
+      },
+      "joinery": [
+        {
+          "type": "mortise-tenon",
+          "with": "rail-left",
+          "role": "male",
+          "params": {
+            "tenonLengthMm": 19,
+            "tenonThicknessMm": 6,
+            "tenonWidthMm": 63,
+            "shoulderMm": 6
+          },
+          "notes": "tcf joint j-slat-7-rail-left"
+        },
+        {
+          "type": "mortise-tenon",
+          "with": "rail-right",
+          "role": "male",
+          "params": {
+            "tenonLengthMm": 19,
+            "tenonThicknessMm": 6,
+            "tenonWidthMm": 63,
+            "shoulderMm": 6
+          },
+          "notes": "tcf joint j-slat-7-rail-right"
+        },
+        {
+          "type": "screw",
+          "with": "cleat-left",
+          "role": "male",
+          "notes": "tcf joint j-slat-7-cleat-left"
+        },
+        {
+          "type": "screw",
+          "with": "cleat-right",
+          "role": "male",
+          "notes": "tcf joint j-slat-7-cleat-right"
+        }
+      ],
+      "estimated": true
+    },
+    {
+      "id": "slat-8",
+      "name": "Deck slat 8",
+      "group": "Rails",
+      "kind": "box",
+      "dimensions": {
+        "width": 1955,
+        "height": 19,
+        "depth": 75
+      },
+      "transform": {
+        "position": {
+          "x": 0,
+          "y": 264.5,
+          "z": 251.0769230769231
+        },
+        "rotation": {
+          "x": 0,
+          "y": 0,
+          "z": 0
+        }
+      },
+      "materialId": "wood-primary",
+      "grain": "x",
+      "bind": {
+        "dimensions.width": "width + 25",
+        "transform.position.y": "railTop - 75 + 9.5",
+        "transform.position.z": "(-1 * ((depth + 25) / 2 + postSection / 2)) + 1 * (railThickness) / 2 + (((1 * ((depth + 25) / 2 + postSection / 2)) + -1 * (railThickness) / 2) - ((-1 * ((depth + 25) / 2 + postSection / 2)) + 1 * (railThickness) / 2) - 12 * 75) / 13 * 8 + 75 * 7.5"
+      },
+      "joinery": [
+        {
+          "type": "mortise-tenon",
+          "with": "rail-left",
+          "role": "male",
+          "params": {
+            "tenonLengthMm": 19,
+            "tenonThicknessMm": 6,
+            "tenonWidthMm": 63,
+            "shoulderMm": 6
+          },
+          "notes": "tcf joint j-slat-8-rail-left"
+        },
+        {
+          "type": "mortise-tenon",
+          "with": "rail-right",
+          "role": "male",
+          "params": {
+            "tenonLengthMm": 19,
+            "tenonThicknessMm": 6,
+            "tenonWidthMm": 63,
+            "shoulderMm": 6
+          },
+          "notes": "tcf joint j-slat-8-rail-right"
+        },
+        {
+          "type": "screw",
+          "with": "cleat-left",
+          "role": "male",
+          "notes": "tcf joint j-slat-8-cleat-left"
+        },
+        {
+          "type": "screw",
+          "with": "cleat-right",
+          "role": "male",
+          "notes": "tcf joint j-slat-8-cleat-right"
+        }
+      ],
+      "estimated": true
+    },
+    {
+      "id": "slat-9",
+      "name": "Deck slat 9",
+      "group": "Rails",
+      "kind": "box",
+      "dimensions": {
+        "width": 1955,
+        "height": 19,
+        "depth": 75
+      },
+      "transform": {
+        "position": {
+          "x": 0,
+          "y": 264.5,
+          "z": 418.46153846153845
+        },
+        "rotation": {
+          "x": 0,
+          "y": 0,
+          "z": 0
+        }
+      },
+      "materialId": "wood-primary",
+      "grain": "x",
+      "bind": {
+        "dimensions.width": "width + 25",
+        "transform.position.y": "railTop - 75 + 9.5",
+        "transform.position.z": "(-1 * ((depth + 25) / 2 + postSection / 2)) + 1 * (railThickness) / 2 + (((1 * ((depth + 25) / 2 + postSection / 2)) + -1 * (railThickness) / 2) - ((-1 * ((depth + 25) / 2 + postSection / 2)) + 1 * (railThickness) / 2) - 12 * 75) / 13 * 9 + 75 * 8.5"
+      },
+      "joinery": [
+        {
+          "type": "mortise-tenon",
+          "with": "rail-left",
+          "role": "male",
+          "params": {
+            "tenonLengthMm": 19,
+            "tenonThicknessMm": 6,
+            "tenonWidthMm": 63,
+            "shoulderMm": 6
+          },
+          "notes": "tcf joint j-slat-9-rail-left"
+        },
+        {
+          "type": "mortise-tenon",
+          "with": "rail-right",
+          "role": "male",
+          "params": {
+            "tenonLengthMm": 19,
+            "tenonThicknessMm": 6,
+            "tenonWidthMm": 63,
+            "shoulderMm": 6
+          },
+          "notes": "tcf joint j-slat-9-rail-right"
+        },
+        {
+          "type": "screw",
+          "with": "cleat-left",
+          "role": "male",
+          "notes": "tcf joint j-slat-9-cleat-left"
+        },
+        {
+          "type": "screw",
+          "with": "cleat-right",
+          "role": "male",
+          "notes": "tcf joint j-slat-9-cleat-right"
+        }
+      ],
+      "estimated": true
+    },
+    {
+      "id": "slat-10",
+      "name": "Deck slat 10",
+      "group": "Rails",
+      "kind": "box",
+      "dimensions": {
+        "width": 1955,
+        "height": 19,
+        "depth": 75
+      },
+      "transform": {
+        "position": {
+          "x": 0,
+          "y": 264.5,
+          "z": 585.8461538461538
+        },
+        "rotation": {
+          "x": 0,
+          "y": 0,
+          "z": 0
+        }
+      },
+      "materialId": "wood-primary",
+      "grain": "x",
+      "bind": {
+        "dimensions.width": "width + 25",
+        "transform.position.y": "railTop - 75 + 9.5",
+        "transform.position.z": "(-1 * ((depth + 25) / 2 + postSection / 2)) + 1 * (railThickness) / 2 + (((1 * ((depth + 25) / 2 + postSection / 2)) + -1 * (railThickness) / 2) - ((-1 * ((depth + 25) / 2 + postSection / 2)) + 1 * (railThickness) / 2) - 12 * 75) / 13 * 10 + 75 * 9.5"
+      },
+      "joinery": [
+        {
+          "type": "mortise-tenon",
+          "with": "rail-left",
+          "role": "male",
+          "params": {
+            "tenonLengthMm": 19,
+            "tenonThicknessMm": 6,
+            "tenonWidthMm": 63,
+            "shoulderMm": 6
+          },
+          "notes": "tcf joint j-slat-10-rail-left"
+        },
+        {
+          "type": "mortise-tenon",
+          "with": "rail-right",
+          "role": "male",
+          "params": {
+            "tenonLengthMm": 19,
+            "tenonThicknessMm": 6,
+            "tenonWidthMm": 63,
+            "shoulderMm": 6
+          },
+          "notes": "tcf joint j-slat-10-rail-right"
+        },
+        {
+          "type": "screw",
+          "with": "cleat-left",
+          "role": "male",
+          "notes": "tcf joint j-slat-10-cleat-left"
+        },
+        {
+          "type": "screw",
+          "with": "cleat-right",
+          "role": "male",
+          "notes": "tcf joint j-slat-10-cleat-right"
+        }
+      ],
+      "estimated": true
+    },
+    {
+      "id": "slat-11",
+      "name": "Deck slat 11",
+      "group": "Rails",
+      "kind": "box",
+      "dimensions": {
+        "width": 1955,
+        "height": 19,
+        "depth": 75
+      },
+      "transform": {
+        "position": {
+          "x": 0,
+          "y": 264.5,
+          "z": 753.2307692307693
+        },
+        "rotation": {
+          "x": 0,
+          "y": 0,
+          "z": 0
+        }
+      },
+      "materialId": "wood-primary",
+      "grain": "x",
+      "bind": {
+        "dimensions.width": "width + 25",
+        "transform.position.y": "railTop - 75 + 9.5",
+        "transform.position.z": "(-1 * ((depth + 25) / 2 + postSection / 2)) + 1 * (railThickness) / 2 + (((1 * ((depth + 25) / 2 + postSection / 2)) + -1 * (railThickness) / 2) - ((-1 * ((depth + 25) / 2 + postSection / 2)) + 1 * (railThickness) / 2) - 12 * 75) / 13 * 11 + 75 * 10.5"
+      },
+      "joinery": [
+        {
+          "type": "mortise-tenon",
+          "with": "rail-left",
+          "role": "male",
+          "params": {
+            "tenonLengthMm": 19,
+            "tenonThicknessMm": 6,
+            "tenonWidthMm": 63,
+            "shoulderMm": 6
+          },
+          "notes": "tcf joint j-slat-11-rail-left"
+        },
+        {
+          "type": "mortise-tenon",
+          "with": "rail-right",
+          "role": "male",
+          "params": {
+            "tenonLengthMm": 19,
+            "tenonThicknessMm": 6,
+            "tenonWidthMm": 63,
+            "shoulderMm": 6
+          },
+          "notes": "tcf joint j-slat-11-rail-right"
+        },
+        {
+          "type": "screw",
+          "with": "cleat-left",
+          "role": "male",
+          "notes": "tcf joint j-slat-11-cleat-left"
+        },
+        {
+          "type": "screw",
+          "with": "cleat-right",
+          "role": "male",
+          "notes": "tcf joint j-slat-11-cleat-right"
+        }
+      ],
+      "estimated": true
+    },
+    {
+      "id": "slat-12",
+      "name": "Deck slat 12",
+      "group": "Rails",
+      "kind": "box",
+      "dimensions": {
+        "width": 1955,
+        "height": 19,
+        "depth": 75
+      },
+      "transform": {
+        "position": {
+          "x": 0,
+          "y": 264.5,
+          "z": 920.6153846153848
+        },
+        "rotation": {
+          "x": 0,
+          "y": 0,
+          "z": 0
+        }
+      },
+      "materialId": "wood-primary",
+      "grain": "x",
+      "bind": {
+        "dimensions.width": "width + 25",
+        "transform.position.y": "railTop - 75 + 9.5",
+        "transform.position.z": "(-1 * ((depth + 25) / 2 + postSection / 2)) + 1 * (railThickness) / 2 + (((1 * ((depth + 25) / 2 + postSection / 2)) + -1 * (railThickness) / 2) - ((-1 * ((depth + 25) / 2 + postSection / 2)) + 1 * (railThickness) / 2) - 12 * 75) / 13 * 12 + 75 * 11.5"
+      },
+      "joinery": [
+        {
+          "type": "mortise-tenon",
+          "with": "rail-left",
+          "role": "male",
+          "params": {
+            "tenonLengthMm": 19,
+            "tenonThicknessMm": 6,
+            "tenonWidthMm": 63,
+            "shoulderMm": 6
+          },
+          "notes": "tcf joint j-slat-12-rail-left"
+        },
+        {
+          "type": "mortise-tenon",
+          "with": "rail-right",
+          "role": "male",
+          "params": {
+            "tenonLengthMm": 19,
+            "tenonThicknessMm": 6,
+            "tenonWidthMm": 63,
+            "shoulderMm": 6
+          },
+          "notes": "tcf joint j-slat-12-rail-right"
+        },
+        {
+          "type": "screw",
+          "with": "cleat-left",
+          "role": "male",
+          "notes": "tcf joint j-slat-12-cleat-left"
+        },
+        {
+          "type": "screw",
+          "with": "cleat-right",
+          "role": "male",
+          "notes": "tcf joint j-slat-12-cleat-right"
+        }
+      ],
+      "estimated": true
+    },
+    {
+      "id": "head-rail-low",
+      "name": "Headboard bottom rail",
+      "group": "Headboard",
+      "kind": "box",
+      "dimensions": {
+        "width": 1955,
+        "height": 102,
+        "depth": 32
+      },
+      "transform": {
+        "position": {
+          "x": 0,
+          "y": 381,
+          "z": -1066.5
+        },
+        "rotation": {
+          "x": 0,
+          "y": 0,
+          "z": 0
+        }
+      },
+      "materialId": "wood-primary",
+      "grain": "x",
+      "bind": {
+        "dimensions.width": "width + 25",
+        "dimensions.height": "headRail",
+        "dimensions.depth": "headThickness",
+        "transform.position.y": "railTop + headRail / 2",
+        "transform.position.z": "-((depth + 25) / 2 + postSection / 2)"
+      },
+      "joinery": [
+        {
+          "type": "mortise-tenon",
+          "with": "post-hl",
+          "role": "male",
+          "params": {
+            "tenonLengthMm": 38,
+            "tenonThicknessMm": 11,
+            "tenonWidthMm": 90,
+            "shoulderMm": 6
+          },
+          "notes": "tcf joint j-head-rail-low-post-hl"
+        },
+        {
+          "type": "mortise-tenon",
+          "with": "post-hr",
+          "role": "male",
+          "params": {
+            "tenonLengthMm": 38,
+            "tenonThicknessMm": 11,
+            "tenonWidthMm": 90,
+            "shoulderMm": 6
+          },
+          "notes": "tcf joint j-head-rail-low-post-hr"
+        },
+        {
+          "type": "glue",
+          "with": "headboard",
+          "role": "female",
+          "notes": "tcf joint j-headboard-head-rail-low"
+        },
+        {
+          "type": "glue",
+          "with": "headboard-face",
+          "role": "female",
+          "notes": "tcf joint j-headboard-face-head-rail-low"
+        }
+      ],
+      "estimated": true
+    },
+    {
+      "id": "head-crest",
+      "name": "Headboard crest",
+      "group": "Headboard",
+      "kind": "box",
+      "dimensions": {
+        "width": 2107,
+        "height": 102,
+        "depth": 76
+      },
+      "transform": {
+        "position": {
+          "x": 0,
+          "y": 1219,
+          "z": -1066.5
+        },
+        "rotation": {
+          "x": 0,
+          "y": 0,
+          "z": 0
+        }
+      },
+      "materialId": "wood-primary",
+      "grain": "x",
+      "edges": [
+        {
+          "type": "roundover",
+          "radius": 6,
+          "edges": [
+            "top-front",
+            "top-back"
+          ]
+        }
+      ],
+      "bind": {
+        "dimensions.width": "width + 25 + 2 * postSection",
+        "dimensions.height": "headRail",
+        "dimensions.depth": "postSection",
+        "transform.position.y": "height - headRail / 2",
+        "transform.position.z": "-((depth + 25) / 2 + postSection / 2)"
+      },
+      "joinery": [
+        {
+          "type": "mortise-tenon",
+          "with": "post-hl",
+          "role": "female",
+          "params": {
+            "tenonLengthMm": 38,
+            "tenonThicknessMm": 25,
+            "tenonWidthMm": 64,
+            "shoulderMm": 6,
+            "haunched": true
+          },
+          "notes": "tcf joint j-post-hl-head-crest"
+        },
+        {
+          "type": "mortise-tenon",
+          "with": "post-hr",
+          "role": "female",
+          "params": {
+            "tenonLengthMm": 38,
+            "tenonThicknessMm": 25,
+            "tenonWidthMm": 64,
+            "shoulderMm": 6,
+            "haunched": true
+          },
+          "notes": "tcf joint j-post-hr-head-crest"
+        },
+        {
+          "type": "glue",
+          "with": "headboard",
+          "role": "female",
+          "notes": "tcf joint j-headboard-head-crest"
+        },
+        {
+          "type": "glue",
+          "with": "headboard-face",
+          "role": "female",
+          "notes": "tcf joint j-headboard-face-head-crest"
+        }
+      ],
+      "estimated": true
+    },
+    {
+      "id": "headboard",
+      "name": "Headboard panel",
+      "group": "Headboard",
+      "kind": "box",
+      "dimensions": {
+        "width": 1955,
+        "height": 736,
+        "depth": 8
+      },
+      "transform": {
+        "position": {
+          "x": 0,
+          "y": 800,
+          "z": -1062.5
+        },
+        "rotation": {
+          "x": 0,
+          "y": 0,
+          "z": 0
+        }
+      },
+      "materialId": "wood-primary",
+      "grain": "y",
+      "bind": {
+        "dimensions.width": "width + 25",
+        "dimensions.height": "height - headRail - (railTop + headRail)",
+        "dimensions.depth": "headPanelThickness - headboardRecess",
+        "transform.position.y": "(railTop + headRail) + (height - headRail - (railTop + headRail)) / 2",
+        "transform.position.z": "(-((depth + 25) / 2 + postSection / 2)) + 1 * (headThickness) / 2 - 1 * (headboardRecess + (headPanelThickness - headboardRecess) / 2)"
+      },
+      "joinery": [
+        {
+          "type": "glue",
+          "with": "post-hl",
+          "role": "male",
+          "notes": "tcf joint j-headboard-post-hl"
+        },
+        {
+          "type": "glue",
+          "with": "post-hr",
+          "role": "male",
+          "notes": "tcf joint j-headboard-post-hr"
+        },
+        {
+          "type": "glue",
+          "with": "head-rail-low",
+          "role": "male",
+          "notes": "tcf joint j-headboard-head-rail-low"
+        },
+        {
+          "type": "glue",
+          "with": "head-crest",
+          "role": "male",
+          "notes": "tcf joint j-headboard-head-crest"
+        },
+        {
+          "type": "glue",
+          "with": "headboard-face",
+          "role": "male",
+          "notes": "tcf joint j-headboard-headboard-face"
+        }
+      ],
+      "estimated": true
+    },
+    {
+      "id": "headboard-face",
+      "name": "Headboard panel stone facing",
+      "group": "Headboard",
+      "kind": "box",
+      "dimensions": {
+        "width": 1955,
+        "height": 736,
+        "depth": 8
+      },
+      "transform": {
+        "position": {
+          "x": 0,
+          "y": 800,
+          "z": -1054.5
+        },
+        "rotation": {
+          "x": 0,
+          "y": 0,
+          "z": 0
+        }
+      },
+      "materialId": "stone",
+      "bind": {
+        "dimensions.width": "width + 25",
+        "dimensions.height": "height - headRail - (railTop + headRail)",
+        "dimensions.depth": "headboardRecess",
+        "transform.position.y": "(railTop + headRail) + (height - headRail - (railTop + headRail)) / 2",
+        "transform.position.z": "(-((depth + 25) / 2 + postSection / 2)) + 1 * (headThickness) / 2 - 1 * headboardRecess / 2"
+      },
+      "joinery": [
+        {
+          "type": "glue",
+          "with": "post-hl",
+          "role": "male",
+          "notes": "tcf joint j-headboard-face-post-hl"
+        },
+        {
+          "type": "glue",
+          "with": "post-hr",
+          "role": "male",
+          "notes": "tcf joint j-headboard-face-post-hr"
+        },
+        {
+          "type": "glue",
+          "with": "head-rail-low",
+          "role": "male",
+          "notes": "tcf joint j-headboard-face-head-rail-low"
+        },
+        {
+          "type": "glue",
+          "with": "head-crest",
+          "role": "male",
+          "notes": "tcf joint j-headboard-face-head-crest"
+        },
+        {
+          "type": "glue",
+          "with": "headboard",
+          "role": "female",
+          "notes": "tcf joint j-headboard-headboard-face"
+        }
+      ],
+      "estimated": true
+    },
+    {
+      "id": "foot-rail-low",
+      "name": "Footboard bottom rail",
+      "group": "Footboard",
+      "kind": "box",
+      "dimensions": {
+        "width": 1955,
+        "height": 100,
+        "depth": 32
+      },
+      "transform": {
+        "position": {
+          "x": 0,
+          "y": 380,
+          "z": 1066.5
+        },
+        "rotation": {
+          "x": 0,
+          "y": 0,
+          "z": 0
+        }
+      },
+      "materialId": "wood-primary",
+      "grain": "x",
+      "bind": {
+        "dimensions.width": "width + 25",
+        "dimensions.height": "footRail",
+        "dimensions.depth": "footThickness",
+        "transform.position.y": "railTop + footRail / 2",
+        "transform.position.z": "(depth + 25) / 2 + postSection / 2"
+      },
+      "joinery": [
+        {
+          "type": "mortise-tenon",
+          "with": "post-fl",
+          "role": "male",
+          "params": {
+            "tenonLengthMm": 38,
+            "tenonThicknessMm": 11,
+            "tenonWidthMm": 88,
+            "shoulderMm": 6
+          },
+          "notes": "tcf joint j-foot-rail-low-post-fl"
+        },
+        {
+          "type": "mortise-tenon",
+          "with": "post-fr",
+          "role": "male",
+          "params": {
+            "tenonLengthMm": 38,
+            "tenonThicknessMm": 11,
+            "tenonWidthMm": 88,
+            "shoulderMm": 6
+          },
+          "notes": "tcf joint j-foot-rail-low-post-fr"
+        },
+        {
+          "type": "dado",
+          "with": "footboard",
+          "role": "female",
+          "params": {
+            "grooveDepthMm": 6,
+            "grooveWidthMm": 6,
+            "floating": true
+          },
+          "notes": "tcf joint j-footboard-foot-rail-low"
+        }
+      ],
+      "estimated": true
+    },
+    {
+      "id": "foot-rail-top",
+      "name": "Footboard top rail",
+      "group": "Footboard",
+      "kind": "box",
+      "dimensions": {
+        "width": 1955,
+        "height": 100,
+        "depth": 32
+      },
+      "transform": {
+        "position": {
+          "x": 0,
+          "y": 600,
+          "z": 1066.5
+        },
+        "rotation": {
+          "x": 0,
+          "y": 0,
+          "z": 0
+        }
+      },
+      "materialId": "wood-primary",
+      "grain": "x",
+      "bind": {
+        "dimensions.width": "width + 25",
+        "dimensions.height": "footRail",
+        "dimensions.depth": "footThickness",
+        "transform.position.y": "footHeight - footRail / 2",
+        "transform.position.z": "(depth + 25) / 2 + postSection / 2"
+      },
+      "joinery": [
+        {
+          "type": "mortise-tenon",
+          "with": "post-fl",
+          "role": "male",
+          "params": {
+            "tenonLengthMm": 38,
+            "tenonThicknessMm": 11,
+            "tenonWidthMm": 88,
+            "shoulderMm": 6
+          },
+          "notes": "tcf joint j-foot-rail-top-post-fl"
+        },
+        {
+          "type": "mortise-tenon",
+          "with": "post-fr",
+          "role": "male",
+          "params": {
+            "tenonLengthMm": 38,
+            "tenonThicknessMm": 11,
+            "tenonWidthMm": 88,
+            "shoulderMm": 6
+          },
+          "notes": "tcf joint j-foot-rail-top-post-fr"
+        },
+        {
+          "type": "dado",
+          "with": "footboard",
+          "role": "female",
+          "params": {
+            "grooveDepthMm": 6,
+            "grooveWidthMm": 6,
+            "floating": true
+          },
+          "notes": "tcf joint j-footboard-foot-rail-top"
+        }
+      ],
+      "estimated": true
+    },
+    {
+      "id": "footboard",
+      "name": "Footboard panel",
+      "group": "Footboard",
+      "kind": "box",
+      "dimensions": {
+        "width": 1955,
+        "height": 120,
+        "depth": 16
+      },
+      "transform": {
+        "position": {
+          "x": 0,
+          "y": 490,
+          "z": 1074.5
+        },
+        "rotation": {
+          "x": 0,
+          "y": 0,
+          "z": 0
+        }
+      },
+      "materialId": "wood-primary",
+      "grain": "y",
+      "bind": {
+        "dimensions.width": "width + 25",
+        "dimensions.height": "footHeight - 2 * footRail - railTop",
+        "dimensions.depth": "footPanelThickness",
+        "transform.position.y": "(railTop + footRail) + (footHeight - 2 * footRail - railTop) / 2",
+        "transform.position.z": "((depth + 25) / 2 + postSection / 2) + 1 * (footThickness) / 2 - 1 * footPanelThickness / 2"
+      },
+      "joinery": [
+        {
+          "type": "dado",
+          "with": "post-fl",
+          "role": "male",
+          "params": {
+            "grooveDepthMm": 6,
+            "grooveWidthMm": 6,
+            "floating": true
+          },
+          "notes": "tcf joint j-footboard-post-fl"
+        },
+        {
+          "type": "dado",
+          "with": "post-fr",
+          "role": "male",
+          "params": {
+            "grooveDepthMm": 6,
+            "grooveWidthMm": 6,
+            "floating": true
+          },
+          "notes": "tcf joint j-footboard-post-fr"
+        },
+        {
+          "type": "dado",
+          "with": "foot-rail-low",
+          "role": "male",
+          "params": {
+            "grooveDepthMm": 6,
+            "grooveWidthMm": 6,
+            "floating": true
+          },
+          "notes": "tcf joint j-footboard-foot-rail-low"
+        },
+        {
+          "type": "dado",
+          "with": "foot-rail-top",
+          "role": "male",
+          "params": {
+            "grooveDepthMm": 6,
+            "grooveWidthMm": 6,
+            "floating": true
+          },
+          "notes": "tcf joint j-footboard-foot-rail-top"
+        }
+      ],
+      "estimated": true
+    }
+  ],
+  "constraints": [
+    {
+      "type": "equal",
+      "parts": [
+        "slat-1",
+        "slat-2",
+        "slat-3",
+        "slat-4",
+        "slat-5",
+        "slat-6",
+        "slat-7",
+        "slat-8",
+        "slat-9",
+        "slat-10",
+        "slat-11",
+        "slat-12"
+      ],
+      "text": "equal-spacing (r-slat-spacing)"
+    },
+    {
+      "type": "text",
+      "parts": [
+        "headboard-face",
+        "head-rail-low",
+        "head-crest",
+        "post-hl",
+        "post-hr"
+      ],
+      "text": "frames (r-frames-headboard-face)"
+    },
+    {
+      "type": "text",
+      "parts": [
+        "headboard",
+        "head-rail-low",
+        "head-crest",
+        "post-hl",
+        "post-hr"
+      ],
+      "text": "frames (r-frames-headboard)"
+    },
+    {
+      "type": "text",
+      "parts": [
+        "footboard",
+        "foot-rail-low",
+        "foot-rail-top",
+        "post-fl",
+        "post-fr"
+      ],
+      "text": "frames (r-frames-footboard)"
+    },
+    {
+      "type": "symmetric",
+      "parts": [
+        "post-hl",
+        "post-hl-clad-x",
+        "post-hl-clad-z",
+        "post-hr",
+        "post-hr-clad-x",
+        "post-hr-clad-z",
+        "post-fl",
+        "post-fl-clad-x",
+        "post-fl-clad-z",
+        "post-fr",
+        "post-fr-clad-x",
+        "post-fr-clad-z",
+        "rail-left",
+        "rail-right",
+        "rail-head",
+        "rail-foot",
+        "rail-left-inlay",
+        "rail-right-inlay",
+        "cleat-left",
+        "cleat-right",
+        "slat-1",
+        "slat-2",
+        "slat-3",
+        "slat-4",
+        "slat-5",
+        "slat-6",
+        "slat-7",
+        "slat-8",
+        "slat-9",
+        "slat-10",
+        "slat-11",
+        "slat-12",
+        "head-rail-low",
+        "head-crest",
+        "headboard",
+        "headboard-face",
+        "foot-rail-low",
+        "foot-rail-top",
+        "footboard"
+      ],
+      "text": "symmetric (r-sym-x)"
+    },
+    {
+      "type": "symmetric",
+      "parts": [
+        "post-hl",
+        "post-hr"
+      ],
+      "text": "mirror (r-mirror-post-hl)"
+    },
+    {
+      "type": "symmetric",
+      "parts": [
+        "post-fl",
+        "post-fr"
+      ],
+      "text": "mirror (r-mirror-post-fl)"
+    },
+    {
+      "type": "symmetric",
+      "parts": [
+        "rail-left",
+        "rail-right"
+      ],
+      "text": "mirror (r-mirror-rail-left)"
+    },
+    {
+      "type": "symmetric",
+      "parts": [
+        "cleat-left",
+        "cleat-right"
+      ],
+      "text": "mirror (r-mirror-cleat-left)"
+    }
+  ],
+  "tcf": {
+    "format": "tcf.design",
+    "formatVersion": "2.0.0",
+    "units": "mm",
+    "precision": "estimated",
+    "design": {
+      "id": "tcf-qa-bed-live-c-bed-mission-walnut-6-mv8x9yry",
+      "status": "proposed",
+      "piece": "bed",
+      "construction": {
+        "variant": "bed-crest",
+        "label": "tall posts and a crest",
+        "silhouette": "back: tall posts and a simple crest",
+        "detail": "crest tenoned onto the posts",
+        "form": "straight",
+        "sizeText": "76 by 80 in",
+        "camera": "low three-quarter view"
+      },
+      "revision": {
+        "id": "live-c-bed-mission-walnut-6-mv8x9yry-v3",
+        "parent": "live-c-bed-mission-walnut-6-mv8x9yry-v2",
+        "createdAt": "2026-10-16T03:39:04.384Z",
+        "author": {
+          "kind": "customer"
+        },
+        "summary": "v3 region",
+        "customerNotes": [
+          "make the molding match the footboard and headboard width"
+        ]
+      },
+      "history": [
+        {
+          "id": "live-c-bed-mission-walnut-6-mv8x9yry-v1",
+          "parent": null,
+          "createdAt": "2026-10-16T03:36:48.406Z",
+          "author": {
+            "kind": "system",
+            "name": "tcf design studio"
+          },
+          "summary": "v1 original"
+        },
+        {
+          "id": "live-c-bed-mission-walnut-6-mv8x9yry-v2",
+          "parent": "live-c-bed-mission-walnut-6-mv8x9yry-v1",
+          "createdAt": "2026-10-16T03:37:25.731Z",
+          "author": {
+            "kind": "customer"
+          },
+          "summary": "v2 region",
+          "customerNotes": [
+            "add stone paneling"
+          ]
+        }
+      ],
+      "origin": {
+        "app": "tcf-design-studio",
+        "sessionId": "qa-bed",
+        "conceptId": "live-c-bed-mission-walnut-6-mv8x9yry",
+        "versionId": "v3",
+        "answers": {
+          "piece": "bed",
+          "form": "straight",
+          "style": "mcm",
+          "material_mode": "multi",
+          "wood": "hickory",
+          "fume": "no_fume",
+          "stain": "clear_only",
+          "wood_finish": "hardwax_natural",
+          "secondary": "stone",
+          "stone_family": "quartzite",
+          "stone": "quartzite_dark",
+          "stone_finish": "honed",
+          "bookmatch": "none",
+          "backlight": "no_light",
+          "hardware_finish": "hand_rubbed",
+          "material": "wood_accent",
+          "size": "king_76x80",
+          "special_construction": "none",
+          "accent_level": "throughout"
+        },
+        "lineup": {
+          "index": 5,
+          "variant": "bed-crest",
+          "figure": "rift-sawn straight grain",
+          "seat": "bare",
+          "camera": "low three-quarter view",
+          "species": "hickory"
+        },
+        "exporter": {
+          "version": "tcf-design-exporter-1b",
+          "emitProfileShape": true
+        }
+      }
+    },
+    "migration": {
+      "from": "none",
+      "tool": "tcf-design-exporter-1b",
+      "at": "2026-10-18T05:46:35.613Z"
+    },
+    "notes": [
+      "Built by tcf-design-exporter-1b from the interview answers; variant bed-crest."
+    ],
+    "provenance": {
+      "defaults": {
+        "precision": "derived",
+        "source": "rule"
+      },
+      "entries": {
+        "overall": {
+          "precision": "estimated",
+          "source": "size-table",
+          "ref": "SIZE_OPTION_IN.king_76x80"
+        },
+        "parameters.width": {
+          "precision": "estimated",
+          "source": "size-table",
+          "ref": "SIZE_OPTION_IN.king_76x80.w"
+        },
+        "parameters.depth": {
+          "precision": "estimated",
+          "source": "size-table",
+          "ref": "SIZE_OPTION_IN.king_76x80.d"
+        },
+        "parameters.height": {
+          "precision": "estimated",
+          "source": "size-table",
+          "ref": "SIZE_OPTION_IN.king_76x80.h"
+        },
+        "parameters.postSection": {
+          "precision": "derived",
+          "source": "rule",
+          "ref": "style-mods.bedPostIn"
+        },
+        "parameters.railTop": {
+          "precision": "derived",
+          "source": "rule",
+          "ref": "template.bed.railTop"
+        },
+        "parameters.railHeight": {
+          "precision": "derived",
+          "source": "rule",
+          "ref": "template.bed.rail"
+        },
+        "parameters.railThickness": {
+          "precision": "derived",
+          "source": "rule",
+          "ref": "template.bed.rail"
+        },
+        "parameters.headRail": {
+          "precision": "derived",
+          "source": "rule",
+          "ref": "template.bed.headboard"
+        },
+        "parameters.headThickness": {
+          "precision": "derived",
+          "source": "rule",
+          "ref": "template.bed.headboard"
+        },
+        "parameters.headPanelThickness": {
+          "precision": "derived",
+          "source": "rule",
+          "ref": "template.bed.headboard"
+        },
+        "parameters.footHeight": {
+          "precision": "derived",
+          "source": "rule",
+          "ref": "template.bed.footboard.minHeight"
+        },
+        "parameters.footThickness": {
+          "precision": "derived",
+          "source": "rule",
+          "ref": "template.bed.footboard"
+        },
+        "parameters.footRail": {
+          "precision": "derived",
+          "source": "rule",
+          "ref": "template.bed.footboard"
+        },
+        "parameters.footPanelThickness": {
+          "precision": "derived",
+          "source": "rule",
+          "ref": "template.bed.footboard"
+        },
+        "parameters.slatCount": {
+          "precision": "derived",
+          "source": "rule",
+          "ref": "template.bed.deck"
+        },
+        "parameters.headboardRecess": {
+          "precision": "derived",
+          "source": "rule",
+          "ref": "feature:stone-headboard-inset-panel"
+        },
+        "parameters.sideRailsRecess": {
+          "precision": "derived",
+          "source": "rule",
+          "ref": "feature:stone-side-rails-inset-panel"
+        },
+        "parameters.postsCladThickness": {
+          "precision": "derived",
+          "source": "rule",
+          "ref": "feature:stone-posts-clad"
+        }
+      }
+    },
+    "catalog": {
+      "wood:hickory.rift": {
+        "kind": "wood",
+        "name": "Hickory",
+        "speciesId": "hickory",
+        "species": "Carya spp.",
+        "grade": "FAS",
+        "cut": "rift",
+        "finish": {
+          "system": "hardwax-oil",
+          "sheen": "satin",
+          "productId": "hardwax_natural"
+        },
+        "fume": "none",
+        "stain": null,
+        "color": "#b9905f",
+        "figure": "rift-sawn straight grain",
+        "notes": [
+          "rift-sawn straight grain"
+        ]
+      },
+      "stone:thinslabz.stone-quartzite-dark": {
+        "kind": "stone",
+        "name": "Dark quartzite",
+        "vendor": "thinslabz",
+        "productId": "stone-quartzite-dark",
+        "thickMm": 8,
+        "finish": "honed",
+        "tier": "commission",
+        "bookmatch": false,
+        "color": "#4a4846",
+        "notes": [
+          "stone-quartzite-dark is not on the ThinSlabz launch or commission list yet; confirm availability before quoting"
+        ]
+      },
+      "stone:thinslabz.stone-carrara": {
+        "kind": "stone",
+        "name": "Carrara Marble",
+        "vendor": "thinslabz",
+        "productId": "stone-carrara",
+        "thickMm": 8,
+        "finish": "honed",
+        "tier": "launch",
+        "bookmatch": false,
+        "color": "#4a4846",
+        "notes": [
+          "alternate offered on the Materials page"
+        ]
+      },
+      "stone:thinslabz.stone-calacatta-gold": {
+        "kind": "stone",
+        "name": "Calacatta Gold Marble",
+        "vendor": "thinslabz",
+        "productId": "stone-calacatta-gold",
+        "thickMm": 8,
+        "finish": "honed",
+        "tier": "launch",
+        "bookmatch": false,
+        "color": "#4a4846",
+        "notes": [
+          "alternate offered on the Materials page"
+        ]
+      },
+      "stone:thinslabz.stone-nero": {
+        "kind": "stone",
+        "name": "Nero Marquina",
+        "vendor": "thinslabz",
+        "productId": "stone-nero",
+        "thickMm": 8,
+        "finish": "honed",
+        "tier": "launch",
+        "bookmatch": false,
+        "color": "#4a4846",
+        "notes": [
+          "alternate offered on the Materials page"
+        ]
+      },
+      "stone:thinslabz.stone-antique-wood": {
+        "kind": "stone",
+        "name": "Antique Wood Marble",
+        "vendor": "thinslabz",
+        "productId": "stone-antique-wood",
+        "thickMm": 8,
+        "finish": "honed",
+        "tier": "launch",
+        "bookmatch": false,
+        "color": "#4a4846",
+        "notes": [
+          "alternate offered on the Materials page"
+        ]
+      }
+    },
+    "slots": {
+      "wood-primary": {
+        "catalogId": "wood:hickory.rift",
+        "label": "Primary wood",
+        "usage": "frame, legs, top, panels",
+        "customerSelectable": true
+      },
+      "stone": {
+        "catalogId": "stone:thinslabz.stone-quartzite-dark",
+        "label": "Stone",
+        "usage": "accent surfaces (ThinSlabz)",
+        "customerSelectable": true,
+        "alternates": [
+          "stone:thinslabz.stone-carrara",
+          "stone:thinslabz.stone-calacatta-gold",
+          "stone:thinslabz.stone-nero",
+          "stone:thinslabz.stone-antique-wood"
+        ]
+      }
+    },
+    "hardware": {
+      "bed-bolts": {
+        "name": "Bed bolts",
+        "vendor": "hardware-vendor",
+        "items": [
+          {
+            "name": "6\" bed bolt with barrel nut",
+            "qty": 1
+          },
+          {
+            "name": "Bed bolt cover",
+            "qty": 1
+          }
+        ],
+        "parts": [
+          "rail-left",
+          "rail-head",
+          "rail-right",
+          "rail-foot"
+        ]
+      },
+      "screws": {
+        "name": "Shop screws",
+        "vendor": "shop",
+        "items": [
+          {
+            "name": "#8 × 1-1/2\" screw",
+            "qty": 6
+          }
+        ],
+        "parts": [
+          "cleat-left",
+          "cleat-right",
+          "slat-1",
+          "slat-2",
+          "slat-3",
+          "slat-4",
+          "slat-5",
+          "slat-6",
+          "slat-7",
+          "slat-8",
+          "slat-9",
+          "slat-10",
+          "slat-11",
+          "slat-12"
+        ]
+      }
+    },
+    "profiles": {},
+    "assemblies": [
+      {
+        "id": "bed",
+        "name": "Bed",
+        "parent": null
+      },
+      {
+        "id": "headboard-asm",
+        "name": "Headboard (head posts + frame)",
+        "parent": "bed",
+        "glueUp": 1
+      },
+      {
+        "id": "footboard-asm",
+        "name": "Footboard (foot posts + frame)",
+        "parent": "bed",
+        "glueUp": 1
+      },
+      {
+        "id": "rails",
+        "name": "Side rails + deck",
+        "parent": "bed",
+        "glueUp": 2
+      }
+    ],
+    "parts": {
+      "post-hl": {
+        "role": "post",
+        "assembly": "headboard-asm",
+        "slot": "wood-primary",
+        "featureOwned": "stone-posts-clad",
+        "precision": "estimated",
+        "grain": {
+          "axis": "y",
+          "figure": "rift-sawn straight grain"
+        }
+      },
+      "post-hl-clad-x": {
+        "role": "panel",
+        "assembly": "headboard-asm",
+        "slot": "stone",
+        "featureOwned": "stone-posts-clad",
+        "precision": "estimated",
+        "process": [
+          "ThinSlabz panel cut to size, epoxied to the leg face, edges eased 1 mm"
+        ]
+      },
+      "post-hl-clad-z": {
+        "role": "panel",
+        "assembly": "headboard-asm",
+        "slot": "stone",
+        "featureOwned": "stone-posts-clad",
+        "precision": "estimated",
+        "process": [
+          "ThinSlabz panel, mitred or butted over the side face edge"
+        ]
+      },
+      "post-hr": {
+        "role": "post",
+        "assembly": "headboard-asm",
+        "slot": "wood-primary",
+        "mirrorOf": "post-hl",
+        "featureOwned": "stone-posts-clad",
+        "precision": "estimated",
+        "grain": {
+          "axis": "y",
+          "figure": "rift-sawn straight grain"
+        }
+      },
+      "post-hr-clad-x": {
+        "role": "panel",
+        "assembly": "headboard-asm",
+        "slot": "stone",
+        "featureOwned": "stone-posts-clad",
+        "precision": "estimated",
+        "process": [
+          "ThinSlabz panel cut to size, epoxied to the leg face, edges eased 1 mm"
+        ]
+      },
+      "post-hr-clad-z": {
+        "role": "panel",
+        "assembly": "headboard-asm",
+        "slot": "stone",
+        "featureOwned": "stone-posts-clad",
+        "precision": "estimated",
+        "process": [
+          "ThinSlabz panel, mitred or butted over the side face edge"
+        ]
+      },
+      "post-fl": {
+        "role": "post",
+        "assembly": "footboard-asm",
+        "slot": "wood-primary",
+        "featureOwned": "stone-posts-clad",
+        "precision": "estimated",
+        "grain": {
+          "axis": "y",
+          "figure": "rift-sawn straight grain"
+        }
+      },
+      "post-fl-clad-x": {
+        "role": "panel",
+        "assembly": "footboard-asm",
+        "slot": "stone",
+        "featureOwned": "stone-posts-clad",
+        "precision": "estimated",
+        "process": [
+          "ThinSlabz panel cut to size, epoxied to the leg face, edges eased 1 mm"
+        ]
+      },
+      "post-fl-clad-z": {
+        "role": "panel",
+        "assembly": "footboard-asm",
+        "slot": "stone",
+        "featureOwned": "stone-posts-clad",
+        "precision": "estimated",
+        "process": [
+          "ThinSlabz panel, mitred or butted over the side face edge"
+        ]
+      },
+      "post-fr": {
+        "role": "post",
+        "assembly": "footboard-asm",
+        "slot": "wood-primary",
+        "mirrorOf": "post-fl",
+        "featureOwned": "stone-posts-clad",
+        "precision": "estimated",
+        "grain": {
+          "axis": "y",
+          "figure": "rift-sawn straight grain"
+        }
+      },
+      "post-fr-clad-x": {
+        "role": "panel",
+        "assembly": "footboard-asm",
+        "slot": "stone",
+        "featureOwned": "stone-posts-clad",
+        "precision": "estimated",
+        "process": [
+          "ThinSlabz panel cut to size, epoxied to the leg face, edges eased 1 mm"
+        ]
+      },
+      "post-fr-clad-z": {
+        "role": "panel",
+        "assembly": "footboard-asm",
+        "slot": "stone",
+        "featureOwned": "stone-posts-clad",
+        "precision": "estimated",
+        "process": [
+          "ThinSlabz panel, mitred or butted over the side face edge"
+        ]
+      },
+      "rail-left": {
+        "role": "rail",
+        "assembly": "rails",
+        "slot": "wood-primary",
+        "precision": "estimated",
+        "grain": {
+          "axis": "z",
+          "figure": "rift-sawn straight grain"
+        }
+      },
+      "rail-right": {
+        "role": "rail",
+        "assembly": "rails",
+        "slot": "wood-primary",
+        "mirrorOf": "rail-left",
+        "precision": "estimated",
+        "grain": {
+          "axis": "z",
+          "figure": "rift-sawn straight grain"
+        }
+      },
+      "rail-head": {
+        "role": "rail",
+        "assembly": "headboard-asm",
+        "slot": "wood-primary",
+        "precision": "estimated",
+        "grain": {
+          "axis": "x",
+          "figure": "rift-sawn straight grain"
+        }
+      },
+      "rail-foot": {
+        "role": "rail",
+        "assembly": "footboard-asm",
+        "slot": "wood-primary",
+        "precision": "estimated",
+        "grain": {
+          "axis": "x",
+          "figure": "rift-sawn straight grain"
+        }
+      },
+      "rail-left-inlay": {
+        "role": "inlay-field",
+        "assembly": "rails",
+        "slot": "stone",
+        "featureOwned": "stone-side-rails-inset-panel",
+        "inlaidIn": "rail-left",
+        "precision": "estimated",
+        "process": [
+          "rout a pocket its own depth into the rail face, bond the ThinSlabz strip with epoxy"
+        ]
+      },
+      "rail-right-inlay": {
+        "role": "inlay-field",
+        "assembly": "rails",
+        "slot": "stone",
+        "featureOwned": "stone-side-rails-inset-panel",
+        "inlaidIn": "rail-right",
+        "precision": "estimated",
+        "process": [
+          "rout a pocket its own depth into the rail face, bond the ThinSlabz strip with epoxy"
+        ]
+      },
+      "cleat-left": {
+        "role": "cleat",
+        "assembly": "rails",
+        "slot": "wood-primary",
+        "precision": "estimated",
+        "process": [
+          "glued and screwed to the rail, 300 mm centres"
+        ],
+        "grain": {
+          "axis": "z",
+          "figure": "rift-sawn straight grain"
+        }
+      },
+      "cleat-right": {
+        "role": "cleat",
+        "assembly": "rails",
+        "slot": "wood-primary",
+        "mirrorOf": "cleat-left",
+        "precision": "estimated",
+        "process": [
+          "glued and screwed to the rail, 300 mm centres"
+        ],
+        "grain": {
+          "axis": "z",
+          "figure": "rift-sawn straight grain"
+        }
+      },
+      "slat-1": {
+        "role": "slat",
+        "assembly": "rails",
+        "slot": "wood-primary",
+        "precision": "estimated",
+        "grain": {
+          "axis": "x",
+          "figure": "rift-sawn straight grain"
+        }
+      },
+      "slat-2": {
+        "role": "slat",
+        "assembly": "rails",
+        "slot": "wood-primary",
+        "precision": "estimated",
+        "grain": {
+          "axis": "x",
+          "figure": "rift-sawn straight grain"
+        }
+      },
+      "slat-3": {
+        "role": "slat",
+        "assembly": "rails",
+        "slot": "wood-primary",
+        "precision": "estimated",
+        "grain": {
+          "axis": "x",
+          "figure": "rift-sawn straight grain"
+        }
+      },
+      "slat-4": {
+        "role": "slat",
+        "assembly": "rails",
+        "slot": "wood-primary",
+        "precision": "estimated",
+        "grain": {
+          "axis": "x",
+          "figure": "rift-sawn straight grain"
+        }
+      },
+      "slat-5": {
+        "role": "slat",
+        "assembly": "rails",
+        "slot": "wood-primary",
+        "precision": "estimated",
+        "grain": {
+          "axis": "x",
+          "figure": "rift-sawn straight grain"
+        }
+      },
+      "slat-6": {
+        "role": "slat",
+        "assembly": "rails",
+        "slot": "wood-primary",
+        "precision": "estimated",
+        "grain": {
+          "axis": "x",
+          "figure": "rift-sawn straight grain"
+        }
+      },
+      "slat-7": {
+        "role": "slat",
+        "assembly": "rails",
+        "slot": "wood-primary",
+        "precision": "estimated",
+        "grain": {
+          "axis": "x",
+          "figure": "rift-sawn straight grain"
+        }
+      },
+      "slat-8": {
+        "role": "slat",
+        "assembly": "rails",
+        "slot": "wood-primary",
+        "precision": "estimated",
+        "grain": {
+          "axis": "x",
+          "figure": "rift-sawn straight grain"
+        }
+      },
+      "slat-9": {
+        "role": "slat",
+        "assembly": "rails",
+        "slot": "wood-primary",
+        "precision": "estimated",
+        "grain": {
+          "axis": "x",
+          "figure": "rift-sawn straight grain"
+        }
+      },
+      "slat-10": {
+        "role": "slat",
+        "assembly": "rails",
+        "slot": "wood-primary",
+        "precision": "estimated",
+        "grain": {
+          "axis": "x",
+          "figure": "rift-sawn straight grain"
+        }
+      },
+      "slat-11": {
+        "role": "slat",
+        "assembly": "rails",
+        "slot": "wood-primary",
+        "precision": "estimated",
+        "grain": {
+          "axis": "x",
+          "figure": "rift-sawn straight grain"
+        }
+      },
+      "slat-12": {
+        "role": "slat",
+        "assembly": "rails",
+        "slot": "wood-primary",
+        "precision": "estimated",
+        "grain": {
+          "axis": "x",
+          "figure": "rift-sawn straight grain"
+        }
+      },
+      "head-rail-low": {
+        "role": "rail",
+        "assembly": "headboard-asm",
+        "slot": "wood-primary",
+        "featureOwned": "stone-headboard-inset-panel",
+        "precision": "estimated",
+        "grain": {
+          "axis": "x",
+          "figure": "rift-sawn straight grain"
+        }
+      },
+      "head-crest": {
+        "role": "crest-rail",
+        "assembly": "headboard-asm",
+        "slot": "wood-primary",
+        "featureOwned": "stone-headboard-inset-panel",
+        "precision": "estimated",
+        "grain": {
+          "axis": "x",
+          "figure": "rift-sawn straight grain"
+        }
+      },
+      "headboard": {
+        "role": "panel",
+        "assembly": "headboard-asm",
+        "slot": "wood-primary",
+        "featureOwned": "stone-headboard-inset-panel",
+        "precision": "estimated",
+        "process": [
+          "float in a 6 mm groove (panel tongue not drawn)"
+        ],
+        "grain": {
+          "axis": "y",
+          "figure": "rift-sawn straight grain"
+        }
+      },
+      "headboard-face": {
+        "role": "inlay-field",
+        "assembly": "headboard-asm",
+        "slot": "stone",
+        "featureOwned": "stone-headboard-inset-panel",
+        "precision": "estimated",
+        "process": [
+          "ThinSlabz panel bonded to the panel core with flexible epoxy; frame rebate takes the edge"
+        ]
+      },
+      "foot-rail-low": {
+        "role": "rail",
+        "assembly": "footboard-asm",
+        "slot": "wood-primary",
+        "precision": "estimated",
+        "grain": {
+          "axis": "x",
+          "figure": "rift-sawn straight grain"
+        }
+      },
+      "foot-rail-top": {
+        "role": "rail",
+        "assembly": "footboard-asm",
+        "slot": "wood-primary",
+        "precision": "estimated",
+        "grain": {
+          "axis": "x",
+          "figure": "rift-sawn straight grain"
+        }
+      },
+      "footboard": {
+        "role": "panel",
+        "assembly": "footboard-asm",
+        "slot": "wood-primary",
+        "precision": "estimated",
+        "process": [
+          "float in a 6 mm groove (panel tongue not drawn)"
+        ],
+        "grain": {
+          "axis": "y",
+          "figure": "rift-sawn straight grain"
+        }
+      }
+    },
+    "parameters": {
+      "width": {
+        "default": 1930,
+        "step": 5,
+        "group": "Overall",
+        "editableBy": [
+          "customer",
+          "designer",
+          "maker"
+        ]
+      },
+      "depth": {
+        "default": 2032,
+        "step": 5,
+        "group": "Overall",
+        "editableBy": [
+          "customer",
+          "designer",
+          "maker"
+        ]
+      },
+      "height": {
+        "default": 1270,
+        "step": 5,
+        "group": "Overall",
+        "editableBy": [
+          "designer",
+          "maker"
+        ]
+      },
+      "postSection": {
+        "default": 76,
+        "step": 1,
+        "group": "Frame",
+        "editableBy": [
+          "designer",
+          "maker"
+        ]
+      },
+      "railTop": {
+        "default": 330,
+        "step": 5,
+        "group": "Frame",
+        "editableBy": [
+          "designer",
+          "maker"
+        ]
+      },
+      "railHeight": {
+        "default": 152,
+        "step": 1,
+        "group": "Frame",
+        "editableBy": [
+          "designer",
+          "maker"
+        ],
+        "ownedBy": "feature:stone-side-rails-inset-panel"
+      },
+      "railThickness": {
+        "default": 32,
+        "step": 1,
+        "group": "Frame",
+        "editableBy": [
+          "maker"
+        ],
+        "ownedBy": "feature:stone-side-rails-inset-panel"
+      },
+      "headRail": {
+        "default": 102,
+        "step": 1,
+        "group": "Headboard",
+        "editableBy": [
+          "designer",
+          "maker"
+        ],
+        "ownedBy": "feature:stone-headboard-inset-panel"
+      },
+      "headThickness": {
+        "default": 32,
+        "step": 1,
+        "group": "Headboard",
+        "editableBy": [
+          "maker"
+        ],
+        "ownedBy": "feature:stone-headboard-inset-panel"
+      },
+      "headPanelThickness": {
+        "default": 16,
+        "step": 1,
+        "group": "Headboard",
+        "editableBy": [
+          "maker"
+        ]
+      },
+      "footHeight": {
+        "default": 650,
+        "step": 5,
+        "group": "Footboard",
+        "editableBy": [
+          "designer",
+          "maker"
+        ]
+      },
+      "footThickness": {
+        "default": 32,
+        "step": 1,
+        "group": "Footboard",
+        "editableBy": [
+          "maker"
+        ]
+      },
+      "footRail": {
+        "default": 100,
+        "step": 1,
+        "group": "Footboard",
+        "editableBy": [
+          "designer",
+          "maker"
+        ]
+      },
+      "footPanelThickness": {
+        "default": 16,
+        "step": 1,
+        "group": "Footboard",
+        "editableBy": [
+          "maker"
+        ]
+      },
+      "slatCount": {
+        "default": 12,
+        "step": 1,
+        "group": "Deck",
+        "editableBy": [
+          "maker"
+        ]
+      },
+      "headboardRecess": {
+        "default": 8,
+        "step": 0.5,
+        "group": "Accent",
+        "editableBy": [
+          "maker"
+        ],
+        "ownedBy": "feature:stone-headboard-inset-panel"
+      },
+      "sideRailsRecess": {
+        "default": 8,
+        "step": 0.5,
+        "group": "Accent",
+        "editableBy": [
+          "maker"
+        ],
+        "ownedBy": "feature:stone-side-rails-inset-panel"
+      },
+      "postsCladThickness": {
+        "default": 8,
+        "step": 0.5,
+        "group": "Accent",
+        "editableBy": [
+          "maker"
+        ],
+        "ownedBy": "feature:stone-posts-clad"
+      }
+    },
+    "relations": [
+      {
+        "id": "r-slat-spacing",
+        "type": "equal-spacing",
+        "axis": "z",
+        "parts": [
+          "slat-1",
+          "slat-2",
+          "slat-3",
+          "slat-4",
+          "slat-5",
+          "slat-6",
+          "slat-7",
+          "slat-8",
+          "slat-9",
+          "slat-10",
+          "slat-11",
+          "slat-12"
+        ],
+        "between": [
+          "rail-head",
+          "rail-foot"
+        ]
+      },
+      {
+        "id": "r-frames-headboard-face",
+        "type": "frames",
+        "parts": [
+          "headboard-face",
+          "head-rail-low",
+          "head-crest",
+          "post-hl",
+          "post-hr"
+        ],
+        "param": "headboardRecess"
+      },
+      {
+        "id": "r-frames-headboard",
+        "type": "frames",
+        "parts": [
+          "headboard",
+          "head-rail-low",
+          "head-crest",
+          "post-hl",
+          "post-hr"
+        ]
+      },
+      {
+        "id": "r-frames-footboard",
+        "type": "frames",
+        "parts": [
+          "footboard",
+          "foot-rail-low",
+          "foot-rail-top",
+          "post-fl",
+          "post-fr"
+        ]
+      },
+      {
+        "id": "r-sym-x",
+        "type": "symmetric",
+        "plane": "yz",
+        "parts": [
+          "post-hl",
+          "post-hl-clad-x",
+          "post-hl-clad-z",
+          "post-hr",
+          "post-hr-clad-x",
+          "post-hr-clad-z",
+          "post-fl",
+          "post-fl-clad-x",
+          "post-fl-clad-z",
+          "post-fr",
+          "post-fr-clad-x",
+          "post-fr-clad-z",
+          "rail-left",
+          "rail-right",
+          "rail-head",
+          "rail-foot",
+          "rail-left-inlay",
+          "rail-right-inlay",
+          "cleat-left",
+          "cleat-right",
+          "slat-1",
+          "slat-2",
+          "slat-3",
+          "slat-4",
+          "slat-5",
+          "slat-6",
+          "slat-7",
+          "slat-8",
+          "slat-9",
+          "slat-10",
+          "slat-11",
+          "slat-12",
+          "head-rail-low",
+          "head-crest",
+          "headboard",
+          "headboard-face",
+          "foot-rail-low",
+          "foot-rail-top",
+          "footboard"
+        ]
+      },
+      {
+        "id": "r-mirror-post-hl",
+        "type": "mirror",
+        "plane": "yz",
+        "parts": [
+          "post-hl",
+          "post-hr"
+        ]
+      },
+      {
+        "id": "r-mirror-post-fl",
+        "type": "mirror",
+        "plane": "yz",
+        "parts": [
+          "post-fl",
+          "post-fr"
+        ]
+      },
+      {
+        "id": "r-mirror-rail-left",
+        "type": "mirror",
+        "plane": "yz",
+        "parts": [
+          "rail-left",
+          "rail-right"
+        ]
+      },
+      {
+        "id": "r-mirror-cleat-left",
+        "type": "mirror",
+        "plane": "yz",
+        "parts": [
+          "cleat-left",
+          "cleat-right"
+        ]
+      }
+    ],
+    "features": [
+      {
+        "id": "stone-headboard-inset-panel",
+        "type": "stone-panel-frame",
+        "label": "Stone inset panel: headboard center panel (throughout)",
+        "enabled": true,
+        "accent": {
+          "kind": "stone",
+          "level": "throughout",
+          "treatment": "inset_panel",
+          "surface": "headboard",
+          "where": "the headboard center panel",
+          "rulesRef": "ACCENT_RULES.bed.stone.throughout:headboard"
+        },
+        "slot": "stone",
+        "parts": [
+          "head-rail-low",
+          "head-crest",
+          "headboard",
+          "headboard-face"
+        ],
+        "creates": [
+          "headboard-face"
+        ],
+        "drives": {
+          "headRail": {
+            "value": 102,
+            "offValue": 100,
+            "reason": "LIMITS.stoneRailMm: rails framing stone are 4 in deep"
+          },
+          "headThickness": {
+            "value": 32,
+            "offValue": 32,
+            "reason": "LIMITS.stoneRailThickMm: rails framing stone are 1.5 in thick, never thicker than the leg"
+          },
+          "headboardRecess": {
+            "value": 8,
+            "offValue": 0,
+            "reason": "materials-launch.stone.thickMm: the ThinSlabz panel sits its own thickness into the frame"
+          }
+        },
+        "owns": [
+          "headRail",
+          "headThickness",
+          "headboardRecess",
+          "headboard-face"
+        ],
+        "rules": [
+          {
+            "ref": "accent-rules.LIMITS.stoneRailMm",
+            "requires": "headRail = 102",
+            "satisfied": true
+          },
+          {
+            "ref": "accent-rules.LIMITS.stoneRailThickMm",
+            "requires": "headThickness = 32",
+            "satisfied": true
+          },
+          {
+            "ref": "accent-rules.materials-launch.stone.thickMm",
+            "requires": "headboardRecess = 8",
+            "satisfied": true
+          }
+        ],
+        "excludes": [
+          "slats or spindles",
+          "the slat deck",
+          "the mattress",
+          "the footboard panel"
+        ]
+      },
+      {
+        "id": "stone-side-rails-inset-panel",
+        "type": "stone-panel-frame",
+        "label": "Stone inset panel: side rails (throughout)",
+        "enabled": true,
+        "accent": {
+          "kind": "stone",
+          "level": "throughout",
+          "treatment": "inset_panel",
+          "surface": "side_rails",
+          "where": "the side rails",
+          "rulesRef": "ACCENT_RULES.bed.stone.throughout:side_rails"
+        },
+        "slot": "stone",
+        "parts": [
+          "rail-left-inlay",
+          "rail-left",
+          "rail-right-inlay",
+          "rail-right"
+        ],
+        "creates": [
+          "rail-left-inlay",
+          "rail-right-inlay"
+        ],
+        "drives": {
+          "railThickness": {
+            "value": 32,
+            "offValue": 32,
+            "reason": "LIMITS.stoneRailThickMm: rails framing stone are 1.5 in thick, never thicker than the leg"
+          },
+          "sideRailsRecess": {
+            "value": 8,
+            "offValue": 0,
+            "reason": "materials-launch.stone.thickMm: the ThinSlabz panel sits its own thickness into the frame"
+          },
+          "railHeight": {
+            "value": 152,
+            "offValue": 140,
+            "reason": "LIMITS.stoneSideRailMinMm: bed side rails carrying a stone strip are at least 6 in tall"
+          }
+        },
+        "owns": [
+          "railThickness",
+          "sideRailsRecess",
+          "railHeight",
+          "rail-left-inlay",
+          "rail-right-inlay"
+        ],
+        "rules": [
+          {
+            "ref": "accent-rules.LIMITS.stoneRailThickMm",
+            "requires": "railThickness = 32",
+            "satisfied": true
+          },
+          {
+            "ref": "accent-rules.materials-launch.stone.thickMm",
+            "requires": "sideRailsRecess = 8",
+            "satisfied": true
+          },
+          {
+            "ref": "accent-rules.LIMITS.stoneSideRailMinMm",
+            "requires": "railHeight = 152",
+            "satisfied": true
+          }
+        ]
+      },
+      {
+        "id": "stone-posts-clad",
+        "type": "stone-clad",
+        "label": "Stone clad: corner posts (throughout)",
+        "enabled": true,
+        "accent": {
+          "kind": "stone",
+          "level": "throughout",
+          "treatment": "clad",
+          "surface": "posts",
+          "where": "the corner posts",
+          "rulesRef": "ACCENT_RULES.bed.stone.throughout:posts"
+        },
+        "slot": "stone",
+        "parts": [
+          "post-hl",
+          "post-hl-clad-x",
+          "post-hl-clad-z",
+          "post-hr",
+          "post-hr-clad-x",
+          "post-hr-clad-z",
+          "post-fl",
+          "post-fl-clad-x",
+          "post-fl-clad-z",
+          "post-fr",
+          "post-fr-clad-x",
+          "post-fr-clad-z"
+        ],
+        "creates": [
+          "post-hl-clad-x",
+          "post-hl-clad-z",
+          "post-hr-clad-x",
+          "post-hr-clad-z",
+          "post-fl-clad-x",
+          "post-fl-clad-z",
+          "post-fr-clad-x",
+          "post-fr-clad-z"
+        ],
+        "drives": {
+          "postsCladThickness": {
+            "value": 8,
+            "reason": "materials-launch.stone.thickMm: ThinSlabz faces on the two outside faces"
+          }
+        },
+        "owns": [
+          "postsCladThickness",
+          "post-hl-clad-x",
+          "post-hl-clad-z",
+          "post-hr-clad-x",
+          "post-hr-clad-z",
+          "post-fl-clad-x",
+          "post-fl-clad-z",
+          "post-fr-clad-x",
+          "post-fr-clad-z"
+        ],
+        "rules": [
+          {
+            "ref": "accent-rules.materials-launch.stone.thickMm",
+            "requires": "postsCladThickness = 8",
+            "satisfied": true
+          },
+          {
+            "ref": "accent-rules.LIMITS.stoneLegMinMm",
+            "requires": "leg / post section >= 76",
+            "satisfied": true
+          }
+        ]
+      }
+    ],
+    "manufacturing": {
+      "allowances": {
+        "lengthMm": 25,
+        "widthMm": 6,
+        "thicknessRule": "next nominal quarter with ≥ 4.8 mm to mill"
+      },
+      "joints": [
+        {
+          "id": "j-post-hl-clad-x-post-hl",
+          "type": "glue",
+          "parts": [
+            {
+              "part": "post-hl-clad-x",
+              "role": "male"
+            },
+            {
+              "part": "post-hl",
+              "role": "female"
+            }
+          ],
+          "glue": "epoxy",
+          "notes": [
+            "bonded with flexible epoxy"
+          ],
+          "makerCadType": "glue"
+        },
+        {
+          "id": "j-post-hl-clad-z-post-hl",
+          "type": "glue",
+          "parts": [
+            {
+              "part": "post-hl-clad-z",
+              "role": "male"
+            },
+            {
+              "part": "post-hl",
+              "role": "female"
+            }
+          ],
+          "glue": "epoxy",
+          "notes": [
+            "bonded with flexible epoxy"
+          ],
+          "makerCadType": "glue"
+        },
+        {
+          "id": "j-rail-left-post-hl",
+          "type": "metal-fastener",
+          "parts": [
+            {
+              "part": "rail-left",
+              "role": "male"
+            },
+            {
+              "part": "post-hl",
+              "role": "female"
+            }
+          ],
+          "fastener": {
+            "kitId": "bed-bolts",
+            "spec": "6 in bed bolt + barrel nut",
+            "qty": 2
+          },
+          "glue": "none",
+          "makerCadType": "bolt"
+        },
+        {
+          "id": "j-rail-head-post-hl",
+          "type": "metal-fastener",
+          "parts": [
+            {
+              "part": "rail-head",
+              "role": "male"
+            },
+            {
+              "part": "post-hl",
+              "role": "female"
+            }
+          ],
+          "fastener": {
+            "kitId": "bed-bolts",
+            "spec": "6 in bed bolt + barrel nut",
+            "qty": 2
+          },
+          "glue": "none",
+          "makerCadType": "bolt"
+        },
+        {
+          "id": "j-head-rail-low-post-hl",
+          "type": "mortise-tenon",
+          "parts": [
+            {
+              "part": "head-rail-low",
+              "role": "male"
+            },
+            {
+              "part": "post-hl",
+              "role": "female"
+            }
+          ],
+          "params": {
+            "tenonLengthMm": 38,
+            "tenonThicknessMm": 11,
+            "tenonWidthMm": 90,
+            "shoulderMm": 6
+          },
+          "glue": "pva",
+          "makerCadType": "mortise-tenon"
+        },
+        {
+          "id": "j-post-hl-head-crest",
+          "type": "mortise-tenon",
+          "parts": [
+            {
+              "part": "post-hl",
+              "role": "male"
+            },
+            {
+              "part": "head-crest",
+              "role": "female"
+            }
+          ],
+          "params": {
+            "tenonLengthMm": 38,
+            "tenonThicknessMm": 25,
+            "tenonWidthMm": 64,
+            "shoulderMm": 6,
+            "haunched": true
+          },
+          "glue": "pva",
+          "notes": [
+            "lineup variant bed-crest: crest tenoned onto the posts"
+          ],
+          "makerCadType": "mortise-tenon"
+        },
+        {
+          "id": "j-headboard-post-hl",
+          "type": "glue",
+          "parts": [
+            {
+              "part": "headboard",
+              "role": "male"
+            },
+            {
+              "part": "post-hl",
+              "role": "female"
+            }
+          ],
+          "glue": "epoxy",
+          "notes": [
+            "bonded with flexible epoxy"
+          ],
+          "makerCadType": "glue"
+        },
+        {
+          "id": "j-headboard-face-post-hl",
+          "type": "glue",
+          "parts": [
+            {
+              "part": "headboard-face",
+              "role": "male"
+            },
+            {
+              "part": "post-hl",
+              "role": "female"
+            }
+          ],
+          "glue": "epoxy",
+          "notes": [
+            "bonded with flexible epoxy"
+          ],
+          "makerCadType": "glue"
+        },
+        {
+          "id": "j-post-hl-clad-x-post-hl-clad-z",
+          "type": "glue",
+          "parts": [
+            {
+              "part": "post-hl-clad-x",
+              "role": "male"
+            },
+            {
+              "part": "post-hl-clad-z",
+              "role": "female"
+            }
+          ],
+          "glue": "epoxy",
+          "notes": [
+            "bonded with flexible epoxy"
+          ],
+          "makerCadType": "glue"
+        },
+        {
+          "id": "j-post-hr-clad-x-post-hr",
+          "type": "glue",
+          "parts": [
+            {
+              "part": "post-hr-clad-x",
+              "role": "male"
+            },
+            {
+              "part": "post-hr",
+              "role": "female"
+            }
+          ],
+          "glue": "epoxy",
+          "notes": [
+            "bonded with flexible epoxy"
+          ],
+          "makerCadType": "glue"
+        },
+        {
+          "id": "j-post-hr-clad-z-post-hr",
+          "type": "glue",
+          "parts": [
+            {
+              "part": "post-hr-clad-z",
+              "role": "male"
+            },
+            {
+              "part": "post-hr",
+              "role": "female"
+            }
+          ],
+          "glue": "epoxy",
+          "notes": [
+            "bonded with flexible epoxy"
+          ],
+          "makerCadType": "glue"
+        },
+        {
+          "id": "j-rail-right-post-hr",
+          "type": "metal-fastener",
+          "parts": [
+            {
+              "part": "rail-right",
+              "role": "male"
+            },
+            {
+              "part": "post-hr",
+              "role": "female"
+            }
+          ],
+          "fastener": {
+            "kitId": "bed-bolts",
+            "spec": "6 in bed bolt + barrel nut",
+            "qty": 2
+          },
+          "glue": "none",
+          "makerCadType": "bolt"
+        },
+        {
+          "id": "j-rail-head-post-hr",
+          "type": "metal-fastener",
+          "parts": [
+            {
+              "part": "rail-head",
+              "role": "male"
+            },
+            {
+              "part": "post-hr",
+              "role": "female"
+            }
+          ],
+          "fastener": {
+            "kitId": "bed-bolts",
+            "spec": "6 in bed bolt + barrel nut",
+            "qty": 2
+          },
+          "glue": "none",
+          "makerCadType": "bolt"
+        },
+        {
+          "id": "j-head-rail-low-post-hr",
+          "type": "mortise-tenon",
+          "parts": [
+            {
+              "part": "head-rail-low",
+              "role": "male"
+            },
+            {
+              "part": "post-hr",
+              "role": "female"
+            }
+          ],
+          "params": {
+            "tenonLengthMm": 38,
+            "tenonThicknessMm": 11,
+            "tenonWidthMm": 90,
+            "shoulderMm": 6
+          },
+          "glue": "pva",
+          "makerCadType": "mortise-tenon"
+        },
+        {
+          "id": "j-post-hr-head-crest",
+          "type": "mortise-tenon",
+          "parts": [
+            {
+              "part": "post-hr",
+              "role": "male"
+            },
+            {
+              "part": "head-crest",
+              "role": "female"
+            }
+          ],
+          "params": {
+            "tenonLengthMm": 38,
+            "tenonThicknessMm": 25,
+            "tenonWidthMm": 64,
+            "shoulderMm": 6,
+            "haunched": true
+          },
+          "glue": "pva",
+          "notes": [
+            "lineup variant bed-crest: crest tenoned onto the posts"
+          ],
+          "makerCadType": "mortise-tenon"
+        },
+        {
+          "id": "j-headboard-post-hr",
+          "type": "glue",
+          "parts": [
+            {
+              "part": "headboard",
+              "role": "male"
+            },
+            {
+              "part": "post-hr",
+              "role": "female"
+            }
+          ],
+          "glue": "epoxy",
+          "notes": [
+            "bonded with flexible epoxy"
+          ],
+          "makerCadType": "glue"
+        },
+        {
+          "id": "j-headboard-face-post-hr",
+          "type": "glue",
+          "parts": [
+            {
+              "part": "headboard-face",
+              "role": "male"
+            },
+            {
+              "part": "post-hr",
+              "role": "female"
+            }
+          ],
+          "glue": "epoxy",
+          "notes": [
+            "bonded with flexible epoxy"
+          ],
+          "makerCadType": "glue"
+        },
+        {
+          "id": "j-post-hr-clad-x-post-hr-clad-z",
+          "type": "glue",
+          "parts": [
+            {
+              "part": "post-hr-clad-x",
+              "role": "male"
+            },
+            {
+              "part": "post-hr-clad-z",
+              "role": "female"
+            }
+          ],
+          "glue": "epoxy",
+          "notes": [
+            "bonded with flexible epoxy"
+          ],
+          "makerCadType": "glue"
+        },
+        {
+          "id": "j-post-fl-clad-x-post-fl",
+          "type": "glue",
+          "parts": [
+            {
+              "part": "post-fl-clad-x",
+              "role": "male"
+            },
+            {
+              "part": "post-fl",
+              "role": "female"
+            }
+          ],
+          "glue": "epoxy",
+          "notes": [
+            "bonded with flexible epoxy"
+          ],
+          "makerCadType": "glue"
+        },
+        {
+          "id": "j-post-fl-clad-z-post-fl",
+          "type": "glue",
+          "parts": [
+            {
+              "part": "post-fl-clad-z",
+              "role": "male"
+            },
+            {
+              "part": "post-fl",
+              "role": "female"
+            }
+          ],
+          "glue": "epoxy",
+          "notes": [
+            "bonded with flexible epoxy"
+          ],
+          "makerCadType": "glue"
+        },
+        {
+          "id": "j-rail-left-post-fl",
+          "type": "metal-fastener",
+          "parts": [
+            {
+              "part": "rail-left",
+              "role": "male"
+            },
+            {
+              "part": "post-fl",
+              "role": "female"
+            }
+          ],
+          "fastener": {
+            "kitId": "bed-bolts",
+            "spec": "6 in bed bolt + barrel nut",
+            "qty": 2
+          },
+          "glue": "none",
+          "makerCadType": "bolt"
+        },
+        {
+          "id": "j-rail-foot-post-fl",
+          "type": "metal-fastener",
+          "parts": [
+            {
+              "part": "rail-foot",
+              "role": "male"
+            },
+            {
+              "part": "post-fl",
+              "role": "female"
+            }
+          ],
+          "fastener": {
+            "kitId": "bed-bolts",
+            "spec": "6 in bed bolt + barrel nut",
+            "qty": 2
+          },
+          "glue": "none",
+          "makerCadType": "bolt"
+        },
+        {
+          "id": "j-foot-rail-low-post-fl",
+          "type": "mortise-tenon",
+          "parts": [
+            {
+              "part": "foot-rail-low",
+              "role": "male"
+            },
+            {
+              "part": "post-fl",
+              "role": "female"
+            }
+          ],
+          "params": {
+            "tenonLengthMm": 38,
+            "tenonThicknessMm": 11,
+            "tenonWidthMm": 88,
+            "shoulderMm": 6
+          },
+          "glue": "pva",
+          "makerCadType": "mortise-tenon"
+        },
+        {
+          "id": "j-foot-rail-top-post-fl",
+          "type": "mortise-tenon",
+          "parts": [
+            {
+              "part": "foot-rail-top",
+              "role": "male"
+            },
+            {
+              "part": "post-fl",
+              "role": "female"
+            }
+          ],
+          "params": {
+            "tenonLengthMm": 38,
+            "tenonThicknessMm": 11,
+            "tenonWidthMm": 88,
+            "shoulderMm": 6
+          },
+          "glue": "pva",
+          "makerCadType": "mortise-tenon"
+        },
+        {
+          "id": "j-footboard-post-fl",
+          "type": "groove",
+          "parts": [
+            {
+              "part": "footboard",
+              "role": "male"
+            },
+            {
+              "part": "post-fl",
+              "role": "female"
+            }
+          ],
+          "params": {
+            "grooveDepthMm": 6,
+            "grooveWidthMm": 6,
+            "floating": true
+          },
+          "glue": "none",
+          "makerCadType": "dado"
+        },
+        {
+          "id": "j-post-fl-clad-x-post-fl-clad-z",
+          "type": "glue",
+          "parts": [
+            {
+              "part": "post-fl-clad-x",
+              "role": "male"
+            },
+            {
+              "part": "post-fl-clad-z",
+              "role": "female"
+            }
+          ],
+          "glue": "epoxy",
+          "notes": [
+            "bonded with flexible epoxy"
+          ],
+          "makerCadType": "glue"
+        },
+        {
+          "id": "j-post-fr-clad-x-post-fr",
+          "type": "glue",
+          "parts": [
+            {
+              "part": "post-fr-clad-x",
+              "role": "male"
+            },
+            {
+              "part": "post-fr",
+              "role": "female"
+            }
+          ],
+          "glue": "epoxy",
+          "notes": [
+            "bonded with flexible epoxy"
+          ],
+          "makerCadType": "glue"
+        },
+        {
+          "id": "j-post-fr-clad-z-post-fr",
+          "type": "glue",
+          "parts": [
+            {
+              "part": "post-fr-clad-z",
+              "role": "male"
+            },
+            {
+              "part": "post-fr",
+              "role": "female"
+            }
+          ],
+          "glue": "epoxy",
+          "notes": [
+            "bonded with flexible epoxy"
+          ],
+          "makerCadType": "glue"
+        },
+        {
+          "id": "j-rail-right-post-fr",
+          "type": "metal-fastener",
+          "parts": [
+            {
+              "part": "rail-right",
+              "role": "male"
+            },
+            {
+              "part": "post-fr",
+              "role": "female"
+            }
+          ],
+          "fastener": {
+            "kitId": "bed-bolts",
+            "spec": "6 in bed bolt + barrel nut",
+            "qty": 2
+          },
+          "glue": "none",
+          "makerCadType": "bolt"
+        },
+        {
+          "id": "j-rail-foot-post-fr",
+          "type": "metal-fastener",
+          "parts": [
+            {
+              "part": "rail-foot",
+              "role": "male"
+            },
+            {
+              "part": "post-fr",
+              "role": "female"
+            }
+          ],
+          "fastener": {
+            "kitId": "bed-bolts",
+            "spec": "6 in bed bolt + barrel nut",
+            "qty": 2
+          },
+          "glue": "none",
+          "makerCadType": "bolt"
+        },
+        {
+          "id": "j-foot-rail-low-post-fr",
+          "type": "mortise-tenon",
+          "parts": [
+            {
+              "part": "foot-rail-low",
+              "role": "male"
+            },
+            {
+              "part": "post-fr",
+              "role": "female"
+            }
+          ],
+          "params": {
+            "tenonLengthMm": 38,
+            "tenonThicknessMm": 11,
+            "tenonWidthMm": 88,
+            "shoulderMm": 6
+          },
+          "glue": "pva",
+          "makerCadType": "mortise-tenon"
+        },
+        {
+          "id": "j-foot-rail-top-post-fr",
+          "type": "mortise-tenon",
+          "parts": [
+            {
+              "part": "foot-rail-top",
+              "role": "male"
+            },
+            {
+              "part": "post-fr",
+              "role": "female"
+            }
+          ],
+          "params": {
+            "tenonLengthMm": 38,
+            "tenonThicknessMm": 11,
+            "tenonWidthMm": 88,
+            "shoulderMm": 6
+          },
+          "glue": "pva",
+          "makerCadType": "mortise-tenon"
+        },
+        {
+          "id": "j-footboard-post-fr",
+          "type": "groove",
+          "parts": [
+            {
+              "part": "footboard",
+              "role": "male"
+            },
+            {
+              "part": "post-fr",
+              "role": "female"
+            }
+          ],
+          "params": {
+            "grooveDepthMm": 6,
+            "grooveWidthMm": 6,
+            "floating": true
+          },
+          "glue": "none",
+          "makerCadType": "dado"
+        },
+        {
+          "id": "j-post-fr-clad-x-post-fr-clad-z",
+          "type": "glue",
+          "parts": [
+            {
+              "part": "post-fr-clad-x",
+              "role": "male"
+            },
+            {
+              "part": "post-fr-clad-z",
+              "role": "female"
+            }
+          ],
+          "glue": "epoxy",
+          "notes": [
+            "bonded with flexible epoxy"
+          ],
+          "makerCadType": "glue"
+        },
+        {
+          "id": "j-rail-left-inlay-rail-left",
+          "type": "glue",
+          "parts": [
+            {
+              "part": "rail-left-inlay",
+              "role": "male"
+            },
+            {
+              "part": "rail-left",
+              "role": "female"
+            }
+          ],
+          "glue": "epoxy",
+          "notes": [
+            "let into a routed pocket / groove its own depth"
+          ],
+          "makerCadType": "glue"
+        },
+        {
+          "id": "j-cleat-left-rail-left",
+          "type": "metal-fastener",
+          "parts": [
+            {
+              "part": "cleat-left",
+              "role": "male"
+            },
+            {
+              "part": "rail-left",
+              "role": "female"
+            }
+          ],
+          "fastener": {
+            "kitId": "screws",
+            "spec": "glued and screwed, 300 mm centres",
+            "qty": 6
+          },
+          "glue": "none",
+          "makerCadType": "screw"
+        },
+        {
+          "id": "j-slat-1-rail-left",
+          "type": "mortise-tenon",
+          "parts": [
+            {
+              "part": "slat-1",
+              "role": "male"
+            },
+            {
+              "part": "rail-left",
+              "role": "female"
+            }
+          ],
+          "params": {
+            "tenonLengthMm": 19,
+            "tenonThicknessMm": 6,
+            "tenonWidthMm": 63,
+            "shoulderMm": 6
+          },
+          "glue": "pva",
+          "makerCadType": "mortise-tenon"
+        },
+        {
+          "id": "j-slat-2-rail-left",
+          "type": "mortise-tenon",
+          "parts": [
+            {
+              "part": "slat-2",
+              "role": "male"
+            },
+            {
+              "part": "rail-left",
+              "role": "female"
+            }
+          ],
+          "params": {
+            "tenonLengthMm": 19,
+            "tenonThicknessMm": 6,
+            "tenonWidthMm": 63,
+            "shoulderMm": 6
+          },
+          "glue": "pva",
+          "makerCadType": "mortise-tenon"
+        },
+        {
+          "id": "j-slat-3-rail-left",
+          "type": "mortise-tenon",
+          "parts": [
+            {
+              "part": "slat-3",
+              "role": "male"
+            },
+            {
+              "part": "rail-left",
+              "role": "female"
+            }
+          ],
+          "params": {
+            "tenonLengthMm": 19,
+            "tenonThicknessMm": 6,
+            "tenonWidthMm": 63,
+            "shoulderMm": 6
+          },
+          "glue": "pva",
+          "makerCadType": "mortise-tenon"
+        },
+        {
+          "id": "j-slat-4-rail-left",
+          "type": "mortise-tenon",
+          "parts": [
+            {
+              "part": "slat-4",
+              "role": "male"
+            },
+            {
+              "part": "rail-left",
+              "role": "female"
+            }
+          ],
+          "params": {
+            "tenonLengthMm": 19,
+            "tenonThicknessMm": 6,
+            "tenonWidthMm": 63,
+            "shoulderMm": 6
+          },
+          "glue": "pva",
+          "makerCadType": "mortise-tenon"
+        },
+        {
+          "id": "j-slat-5-rail-left",
+          "type": "mortise-tenon",
+          "parts": [
+            {
+              "part": "slat-5",
+              "role": "male"
+            },
+            {
+              "part": "rail-left",
+              "role": "female"
+            }
+          ],
+          "params": {
+            "tenonLengthMm": 19,
+            "tenonThicknessMm": 6,
+            "tenonWidthMm": 63,
+            "shoulderMm": 6
+          },
+          "glue": "pva",
+          "makerCadType": "mortise-tenon"
+        },
+        {
+          "id": "j-slat-6-rail-left",
+          "type": "mortise-tenon",
+          "parts": [
+            {
+              "part": "slat-6",
+              "role": "male"
+            },
+            {
+              "part": "rail-left",
+              "role": "female"
+            }
+          ],
+          "params": {
+            "tenonLengthMm": 19,
+            "tenonThicknessMm": 6,
+            "tenonWidthMm": 63,
+            "shoulderMm": 6
+          },
+          "glue": "pva",
+          "makerCadType": "mortise-tenon"
+        },
+        {
+          "id": "j-slat-7-rail-left",
+          "type": "mortise-tenon",
+          "parts": [
+            {
+              "part": "slat-7",
+              "role": "male"
+            },
+            {
+              "part": "rail-left",
+              "role": "female"
+            }
+          ],
+          "params": {
+            "tenonLengthMm": 19,
+            "tenonThicknessMm": 6,
+            "tenonWidthMm": 63,
+            "shoulderMm": 6
+          },
+          "glue": "pva",
+          "makerCadType": "mortise-tenon"
+        },
+        {
+          "id": "j-slat-8-rail-left",
+          "type": "mortise-tenon",
+          "parts": [
+            {
+              "part": "slat-8",
+              "role": "male"
+            },
+            {
+              "part": "rail-left",
+              "role": "female"
+            }
+          ],
+          "params": {
+            "tenonLengthMm": 19,
+            "tenonThicknessMm": 6,
+            "tenonWidthMm": 63,
+            "shoulderMm": 6
+          },
+          "glue": "pva",
+          "makerCadType": "mortise-tenon"
+        },
+        {
+          "id": "j-slat-9-rail-left",
+          "type": "mortise-tenon",
+          "parts": [
+            {
+              "part": "slat-9",
+              "role": "male"
+            },
+            {
+              "part": "rail-left",
+              "role": "female"
+            }
+          ],
+          "params": {
+            "tenonLengthMm": 19,
+            "tenonThicknessMm": 6,
+            "tenonWidthMm": 63,
+            "shoulderMm": 6
+          },
+          "glue": "pva",
+          "makerCadType": "mortise-tenon"
+        },
+        {
+          "id": "j-slat-10-rail-left",
+          "type": "mortise-tenon",
+          "parts": [
+            {
+              "part": "slat-10",
+              "role": "male"
+            },
+            {
+              "part": "rail-left",
+              "role": "female"
+            }
+          ],
+          "params": {
+            "tenonLengthMm": 19,
+            "tenonThicknessMm": 6,
+            "tenonWidthMm": 63,
+            "shoulderMm": 6
+          },
+          "glue": "pva",
+          "makerCadType": "mortise-tenon"
+        },
+        {
+          "id": "j-slat-11-rail-left",
+          "type": "mortise-tenon",
+          "parts": [
+            {
+              "part": "slat-11",
+              "role": "male"
+            },
+            {
+              "part": "rail-left",
+              "role": "female"
+            }
+          ],
+          "params": {
+            "tenonLengthMm": 19,
+            "tenonThicknessMm": 6,
+            "tenonWidthMm": 63,
+            "shoulderMm": 6
+          },
+          "glue": "pva",
+          "makerCadType": "mortise-tenon"
+        },
+        {
+          "id": "j-slat-12-rail-left",
+          "type": "mortise-tenon",
+          "parts": [
+            {
+              "part": "slat-12",
+              "role": "male"
+            },
+            {
+              "part": "rail-left",
+              "role": "female"
+            }
+          ],
+          "params": {
+            "tenonLengthMm": 19,
+            "tenonThicknessMm": 6,
+            "tenonWidthMm": 63,
+            "shoulderMm": 6
+          },
+          "glue": "pva",
+          "makerCadType": "mortise-tenon"
+        },
+        {
+          "id": "j-rail-right-inlay-rail-right",
+          "type": "glue",
+          "parts": [
+            {
+              "part": "rail-right-inlay",
+              "role": "male"
+            },
+            {
+              "part": "rail-right",
+              "role": "female"
+            }
+          ],
+          "glue": "epoxy",
+          "notes": [
+            "let into a routed pocket / groove its own depth"
+          ],
+          "makerCadType": "glue"
+        },
+        {
+          "id": "j-cleat-right-rail-right",
+          "type": "metal-fastener",
+          "parts": [
+            {
+              "part": "cleat-right",
+              "role": "male"
+            },
+            {
+              "part": "rail-right",
+              "role": "female"
+            }
+          ],
+          "fastener": {
+            "kitId": "screws",
+            "spec": "glued and screwed, 300 mm centres",
+            "qty": 6
+          },
+          "glue": "none",
+          "makerCadType": "screw"
+        },
+        {
+          "id": "j-slat-1-rail-right",
+          "type": "mortise-tenon",
+          "parts": [
+            {
+              "part": "slat-1",
+              "role": "male"
+            },
+            {
+              "part": "rail-right",
+              "role": "female"
+            }
+          ],
+          "params": {
+            "tenonLengthMm": 19,
+            "tenonThicknessMm": 6,
+            "tenonWidthMm": 63,
+            "shoulderMm": 6
+          },
+          "glue": "pva",
+          "makerCadType": "mortise-tenon"
+        },
+        {
+          "id": "j-slat-2-rail-right",
+          "type": "mortise-tenon",
+          "parts": [
+            {
+              "part": "slat-2",
+              "role": "male"
+            },
+            {
+              "part": "rail-right",
+              "role": "female"
+            }
+          ],
+          "params": {
+            "tenonLengthMm": 19,
+            "tenonThicknessMm": 6,
+            "tenonWidthMm": 63,
+            "shoulderMm": 6
+          },
+          "glue": "pva",
+          "makerCadType": "mortise-tenon"
+        },
+        {
+          "id": "j-slat-3-rail-right",
+          "type": "mortise-tenon",
+          "parts": [
+            {
+              "part": "slat-3",
+              "role": "male"
+            },
+            {
+              "part": "rail-right",
+              "role": "female"
+            }
+          ],
+          "params": {
+            "tenonLengthMm": 19,
+            "tenonThicknessMm": 6,
+            "tenonWidthMm": 63,
+            "shoulderMm": 6
+          },
+          "glue": "pva",
+          "makerCadType": "mortise-tenon"
+        },
+        {
+          "id": "j-slat-4-rail-right",
+          "type": "mortise-tenon",
+          "parts": [
+            {
+              "part": "slat-4",
+              "role": "male"
+            },
+            {
+              "part": "rail-right",
+              "role": "female"
+            }
+          ],
+          "params": {
+            "tenonLengthMm": 19,
+            "tenonThicknessMm": 6,
+            "tenonWidthMm": 63,
+            "shoulderMm": 6
+          },
+          "glue": "pva",
+          "makerCadType": "mortise-tenon"
+        },
+        {
+          "id": "j-slat-5-rail-right",
+          "type": "mortise-tenon",
+          "parts": [
+            {
+              "part": "slat-5",
+              "role": "male"
+            },
+            {
+              "part": "rail-right",
+              "role": "female"
+            }
+          ],
+          "params": {
+            "tenonLengthMm": 19,
+            "tenonThicknessMm": 6,
+            "tenonWidthMm": 63,
+            "shoulderMm": 6
+          },
+          "glue": "pva",
+          "makerCadType": "mortise-tenon"
+        },
+        {
+          "id": "j-slat-6-rail-right",
+          "type": "mortise-tenon",
+          "parts": [
+            {
+              "part": "slat-6",
+              "role": "male"
+            },
+            {
+              "part": "rail-right",
+              "role": "female"
+            }
+          ],
+          "params": {
+            "tenonLengthMm": 19,
+            "tenonThicknessMm": 6,
+            "tenonWidthMm": 63,
+            "shoulderMm": 6
+          },
+          "glue": "pva",
+          "makerCadType": "mortise-tenon"
+        },
+        {
+          "id": "j-slat-7-rail-right",
+          "type": "mortise-tenon",
+          "parts": [
+            {
+              "part": "slat-7",
+              "role": "male"
+            },
+            {
+              "part": "rail-right",
+              "role": "female"
+            }
+          ],
+          "params": {
+            "tenonLengthMm": 19,
+            "tenonThicknessMm": 6,
+            "tenonWidthMm": 63,
+            "shoulderMm": 6
+          },
+          "glue": "pva",
+          "makerCadType": "mortise-tenon"
+        },
+        {
+          "id": "j-slat-8-rail-right",
+          "type": "mortise-tenon",
+          "parts": [
+            {
+              "part": "slat-8",
+              "role": "male"
+            },
+            {
+              "part": "rail-right",
+              "role": "female"
+            }
+          ],
+          "params": {
+            "tenonLengthMm": 19,
+            "tenonThicknessMm": 6,
+            "tenonWidthMm": 63,
+            "shoulderMm": 6
+          },
+          "glue": "pva",
+          "makerCadType": "mortise-tenon"
+        },
+        {
+          "id": "j-slat-9-rail-right",
+          "type": "mortise-tenon",
+          "parts": [
+            {
+              "part": "slat-9",
+              "role": "male"
+            },
+            {
+              "part": "rail-right",
+              "role": "female"
+            }
+          ],
+          "params": {
+            "tenonLengthMm": 19,
+            "tenonThicknessMm": 6,
+            "tenonWidthMm": 63,
+            "shoulderMm": 6
+          },
+          "glue": "pva",
+          "makerCadType": "mortise-tenon"
+        },
+        {
+          "id": "j-slat-10-rail-right",
+          "type": "mortise-tenon",
+          "parts": [
+            {
+              "part": "slat-10",
+              "role": "male"
+            },
+            {
+              "part": "rail-right",
+              "role": "female"
+            }
+          ],
+          "params": {
+            "tenonLengthMm": 19,
+            "tenonThicknessMm": 6,
+            "tenonWidthMm": 63,
+            "shoulderMm": 6
+          },
+          "glue": "pva",
+          "makerCadType": "mortise-tenon"
+        },
+        {
+          "id": "j-slat-11-rail-right",
+          "type": "mortise-tenon",
+          "parts": [
+            {
+              "part": "slat-11",
+              "role": "male"
+            },
+            {
+              "part": "rail-right",
+              "role": "female"
+            }
+          ],
+          "params": {
+            "tenonLengthMm": 19,
+            "tenonThicknessMm": 6,
+            "tenonWidthMm": 63,
+            "shoulderMm": 6
+          },
+          "glue": "pva",
+          "makerCadType": "mortise-tenon"
+        },
+        {
+          "id": "j-slat-12-rail-right",
+          "type": "mortise-tenon",
+          "parts": [
+            {
+              "part": "slat-12",
+              "role": "male"
+            },
+            {
+              "part": "rail-right",
+              "role": "female"
+            }
+          ],
+          "params": {
+            "tenonLengthMm": 19,
+            "tenonThicknessMm": 6,
+            "tenonWidthMm": 63,
+            "shoulderMm": 6
+          },
+          "glue": "pva",
+          "makerCadType": "mortise-tenon"
+        },
+        {
+          "id": "j-slat-1-cleat-left",
+          "type": "metal-fastener",
+          "parts": [
+            {
+              "part": "slat-1",
+              "role": "male"
+            },
+            {
+              "part": "cleat-left",
+              "role": "female"
+            }
+          ],
+          "fastener": {
+            "kitId": "screws",
+            "spec": "one screw each end",
+            "qty": 2
+          },
+          "glue": "none",
+          "makerCadType": "screw"
+        },
+        {
+          "id": "j-slat-2-cleat-left",
+          "type": "metal-fastener",
+          "parts": [
+            {
+              "part": "slat-2",
+              "role": "male"
+            },
+            {
+              "part": "cleat-left",
+              "role": "female"
+            }
+          ],
+          "fastener": {
+            "kitId": "screws",
+            "spec": "one screw each end",
+            "qty": 2
+          },
+          "glue": "none",
+          "makerCadType": "screw"
+        },
+        {
+          "id": "j-slat-3-cleat-left",
+          "type": "metal-fastener",
+          "parts": [
+            {
+              "part": "slat-3",
+              "role": "male"
+            },
+            {
+              "part": "cleat-left",
+              "role": "female"
+            }
+          ],
+          "fastener": {
+            "kitId": "screws",
+            "spec": "one screw each end",
+            "qty": 2
+          },
+          "glue": "none",
+          "makerCadType": "screw"
+        },
+        {
+          "id": "j-slat-4-cleat-left",
+          "type": "metal-fastener",
+          "parts": [
+            {
+              "part": "slat-4",
+              "role": "male"
+            },
+            {
+              "part": "cleat-left",
+              "role": "female"
+            }
+          ],
+          "fastener": {
+            "kitId": "screws",
+            "spec": "one screw each end",
+            "qty": 2
+          },
+          "glue": "none",
+          "makerCadType": "screw"
+        },
+        {
+          "id": "j-slat-5-cleat-left",
+          "type": "metal-fastener",
+          "parts": [
+            {
+              "part": "slat-5",
+              "role": "male"
+            },
+            {
+              "part": "cleat-left",
+              "role": "female"
+            }
+          ],
+          "fastener": {
+            "kitId": "screws",
+            "spec": "one screw each end",
+            "qty": 2
+          },
+          "glue": "none",
+          "makerCadType": "screw"
+        },
+        {
+          "id": "j-slat-6-cleat-left",
+          "type": "metal-fastener",
+          "parts": [
+            {
+              "part": "slat-6",
+              "role": "male"
+            },
+            {
+              "part": "cleat-left",
+              "role": "female"
+            }
+          ],
+          "fastener": {
+            "kitId": "screws",
+            "spec": "one screw each end",
+            "qty": 2
+          },
+          "glue": "none",
+          "makerCadType": "screw"
+        },
+        {
+          "id": "j-slat-7-cleat-left",
+          "type": "metal-fastener",
+          "parts": [
+            {
+              "part": "slat-7",
+              "role": "male"
+            },
+            {
+              "part": "cleat-left",
+              "role": "female"
+            }
+          ],
+          "fastener": {
+            "kitId": "screws",
+            "spec": "one screw each end",
+            "qty": 2
+          },
+          "glue": "none",
+          "makerCadType": "screw"
+        },
+        {
+          "id": "j-slat-8-cleat-left",
+          "type": "metal-fastener",
+          "parts": [
+            {
+              "part": "slat-8",
+              "role": "male"
+            },
+            {
+              "part": "cleat-left",
+              "role": "female"
+            }
+          ],
+          "fastener": {
+            "kitId": "screws",
+            "spec": "one screw each end",
+            "qty": 2
+          },
+          "glue": "none",
+          "makerCadType": "screw"
+        },
+        {
+          "id": "j-slat-9-cleat-left",
+          "type": "metal-fastener",
+          "parts": [
+            {
+              "part": "slat-9",
+              "role": "male"
+            },
+            {
+              "part": "cleat-left",
+              "role": "female"
+            }
+          ],
+          "fastener": {
+            "kitId": "screws",
+            "spec": "one screw each end",
+            "qty": 2
+          },
+          "glue": "none",
+          "makerCadType": "screw"
+        },
+        {
+          "id": "j-slat-10-cleat-left",
+          "type": "metal-fastener",
+          "parts": [
+            {
+              "part": "slat-10",
+              "role": "male"
+            },
+            {
+              "part": "cleat-left",
+              "role": "female"
+            }
+          ],
+          "fastener": {
+            "kitId": "screws",
+            "spec": "one screw each end",
+            "qty": 2
+          },
+          "glue": "none",
+          "makerCadType": "screw"
+        },
+        {
+          "id": "j-slat-11-cleat-left",
+          "type": "metal-fastener",
+          "parts": [
+            {
+              "part": "slat-11",
+              "role": "male"
+            },
+            {
+              "part": "cleat-left",
+              "role": "female"
+            }
+          ],
+          "fastener": {
+            "kitId": "screws",
+            "spec": "one screw each end",
+            "qty": 2
+          },
+          "glue": "none",
+          "makerCadType": "screw"
+        },
+        {
+          "id": "j-slat-12-cleat-left",
+          "type": "metal-fastener",
+          "parts": [
+            {
+              "part": "slat-12",
+              "role": "male"
+            },
+            {
+              "part": "cleat-left",
+              "role": "female"
+            }
+          ],
+          "fastener": {
+            "kitId": "screws",
+            "spec": "one screw each end",
+            "qty": 2
+          },
+          "glue": "none",
+          "makerCadType": "screw"
+        },
+        {
+          "id": "j-slat-1-cleat-right",
+          "type": "metal-fastener",
+          "parts": [
+            {
+              "part": "slat-1",
+              "role": "male"
+            },
+            {
+              "part": "cleat-right",
+              "role": "female"
+            }
+          ],
+          "fastener": {
+            "kitId": "screws",
+            "spec": "one screw each end",
+            "qty": 2
+          },
+          "glue": "none",
+          "makerCadType": "screw"
+        },
+        {
+          "id": "j-slat-2-cleat-right",
+          "type": "metal-fastener",
+          "parts": [
+            {
+              "part": "slat-2",
+              "role": "male"
+            },
+            {
+              "part": "cleat-right",
+              "role": "female"
+            }
+          ],
+          "fastener": {
+            "kitId": "screws",
+            "spec": "one screw each end",
+            "qty": 2
+          },
+          "glue": "none",
+          "makerCadType": "screw"
+        },
+        {
+          "id": "j-slat-3-cleat-right",
+          "type": "metal-fastener",
+          "parts": [
+            {
+              "part": "slat-3",
+              "role": "male"
+            },
+            {
+              "part": "cleat-right",
+              "role": "female"
+            }
+          ],
+          "fastener": {
+            "kitId": "screws",
+            "spec": "one screw each end",
+            "qty": 2
+          },
+          "glue": "none",
+          "makerCadType": "screw"
+        },
+        {
+          "id": "j-slat-4-cleat-right",
+          "type": "metal-fastener",
+          "parts": [
+            {
+              "part": "slat-4",
+              "role": "male"
+            },
+            {
+              "part": "cleat-right",
+              "role": "female"
+            }
+          ],
+          "fastener": {
+            "kitId": "screws",
+            "spec": "one screw each end",
+            "qty": 2
+          },
+          "glue": "none",
+          "makerCadType": "screw"
+        },
+        {
+          "id": "j-slat-5-cleat-right",
+          "type": "metal-fastener",
+          "parts": [
+            {
+              "part": "slat-5",
+              "role": "male"
+            },
+            {
+              "part": "cleat-right",
+              "role": "female"
+            }
+          ],
+          "fastener": {
+            "kitId": "screws",
+            "spec": "one screw each end",
+            "qty": 2
+          },
+          "glue": "none",
+          "makerCadType": "screw"
+        },
+        {
+          "id": "j-slat-6-cleat-right",
+          "type": "metal-fastener",
+          "parts": [
+            {
+              "part": "slat-6",
+              "role": "male"
+            },
+            {
+              "part": "cleat-right",
+              "role": "female"
+            }
+          ],
+          "fastener": {
+            "kitId": "screws",
+            "spec": "one screw each end",
+            "qty": 2
+          },
+          "glue": "none",
+          "makerCadType": "screw"
+        },
+        {
+          "id": "j-slat-7-cleat-right",
+          "type": "metal-fastener",
+          "parts": [
+            {
+              "part": "slat-7",
+              "role": "male"
+            },
+            {
+              "part": "cleat-right",
+              "role": "female"
+            }
+          ],
+          "fastener": {
+            "kitId": "screws",
+            "spec": "one screw each end",
+            "qty": 2
+          },
+          "glue": "none",
+          "makerCadType": "screw"
+        },
+        {
+          "id": "j-slat-8-cleat-right",
+          "type": "metal-fastener",
+          "parts": [
+            {
+              "part": "slat-8",
+              "role": "male"
+            },
+            {
+              "part": "cleat-right",
+              "role": "female"
+            }
+          ],
+          "fastener": {
+            "kitId": "screws",
+            "spec": "one screw each end",
+            "qty": 2
+          },
+          "glue": "none",
+          "makerCadType": "screw"
+        },
+        {
+          "id": "j-slat-9-cleat-right",
+          "type": "metal-fastener",
+          "parts": [
+            {
+              "part": "slat-9",
+              "role": "male"
+            },
+            {
+              "part": "cleat-right",
+              "role": "female"
+            }
+          ],
+          "fastener": {
+            "kitId": "screws",
+            "spec": "one screw each end",
+            "qty": 2
+          },
+          "glue": "none",
+          "makerCadType": "screw"
+        },
+        {
+          "id": "j-slat-10-cleat-right",
+          "type": "metal-fastener",
+          "parts": [
+            {
+              "part": "slat-10",
+              "role": "male"
+            },
+            {
+              "part": "cleat-right",
+              "role": "female"
+            }
+          ],
+          "fastener": {
+            "kitId": "screws",
+            "spec": "one screw each end",
+            "qty": 2
+          },
+          "glue": "none",
+          "makerCadType": "screw"
+        },
+        {
+          "id": "j-slat-11-cleat-right",
+          "type": "metal-fastener",
+          "parts": [
+            {
+              "part": "slat-11",
+              "role": "male"
+            },
+            {
+              "part": "cleat-right",
+              "role": "female"
+            }
+          ],
+          "fastener": {
+            "kitId": "screws",
+            "spec": "one screw each end",
+            "qty": 2
+          },
+          "glue": "none",
+          "makerCadType": "screw"
+        },
+        {
+          "id": "j-slat-12-cleat-right",
+          "type": "metal-fastener",
+          "parts": [
+            {
+              "part": "slat-12",
+              "role": "male"
+            },
+            {
+              "part": "cleat-right",
+              "role": "female"
+            }
+          ],
+          "fastener": {
+            "kitId": "screws",
+            "spec": "one screw each end",
+            "qty": 2
+          },
+          "glue": "none",
+          "makerCadType": "screw"
+        },
+        {
+          "id": "j-headboard-head-rail-low",
+          "type": "glue",
+          "parts": [
+            {
+              "part": "headboard",
+              "role": "male"
+            },
+            {
+              "part": "head-rail-low",
+              "role": "female"
+            }
+          ],
+          "glue": "epoxy",
+          "notes": [
+            "bonded with flexible epoxy"
+          ],
+          "makerCadType": "glue"
+        },
+        {
+          "id": "j-headboard-face-head-rail-low",
+          "type": "glue",
+          "parts": [
+            {
+              "part": "headboard-face",
+              "role": "male"
+            },
+            {
+              "part": "head-rail-low",
+              "role": "female"
+            }
+          ],
+          "glue": "epoxy",
+          "notes": [
+            "bonded with flexible epoxy"
+          ],
+          "makerCadType": "glue"
+        },
+        {
+          "id": "j-headboard-head-crest",
+          "type": "glue",
+          "parts": [
+            {
+              "part": "headboard",
+              "role": "male"
+            },
+            {
+              "part": "head-crest",
+              "role": "female"
+            }
+          ],
+          "glue": "epoxy",
+          "notes": [
+            "bonded with flexible epoxy"
+          ],
+          "makerCadType": "glue"
+        },
+        {
+          "id": "j-headboard-face-head-crest",
+          "type": "glue",
+          "parts": [
+            {
+              "part": "headboard-face",
+              "role": "male"
+            },
+            {
+              "part": "head-crest",
+              "role": "female"
+            }
+          ],
+          "glue": "epoxy",
+          "notes": [
+            "bonded with flexible epoxy"
+          ],
+          "makerCadType": "glue"
+        },
+        {
+          "id": "j-headboard-headboard-face",
+          "type": "glue",
+          "parts": [
+            {
+              "part": "headboard",
+              "role": "male"
+            },
+            {
+              "part": "headboard-face",
+              "role": "female"
+            }
+          ],
+          "glue": "epoxy",
+          "notes": [
+            "bonded with flexible epoxy"
+          ],
+          "makerCadType": "glue"
+        },
+        {
+          "id": "j-footboard-foot-rail-low",
+          "type": "groove",
+          "parts": [
+            {
+              "part": "footboard",
+              "role": "male"
+            },
+            {
+              "part": "foot-rail-low",
+              "role": "female"
+            }
+          ],
+          "params": {
+            "grooveDepthMm": 6,
+            "grooveWidthMm": 6,
+            "floating": true
+          },
+          "glue": "none",
+          "makerCadType": "dado"
+        },
+        {
+          "id": "j-footboard-foot-rail-top",
+          "type": "groove",
+          "parts": [
+            {
+              "part": "footboard",
+              "role": "male"
+            },
+            {
+              "part": "foot-rail-top",
+              "role": "female"
+            }
+          ],
+          "params": {
+            "grooveDepthMm": 6,
+            "grooveWidthMm": 6,
+            "floating": true
+          },
+          "glue": "none",
+          "makerCadType": "dado"
+        }
+      ],
+      "cutList": [
+        {
+          "id": "cl-post-hl",
+          "parts": [
+            "post-hl",
+            "post-hr"
+          ],
+          "qty": 2,
+          "name": "Head post ×2",
+          "slot": "wood-primary",
+          "stock": "lumber",
+          "grain": "length",
+          "finished": {
+            "lengthMm": 1206,
+            "widthMm": 76,
+            "thicknessMm": 76
+          },
+          "precision": "derived",
+          "rough": {
+            "lengthMm": 1231,
+            "widthMm": 82,
+            "thicknessMm": 82.55,
+            "nominal": "13/4"
+          },
+          "boardFeet": 7.06,
+          "notes": "length includes 38 mm of tenons"
+        },
+        {
+          "id": "cl-post-hl-clad-x",
+          "parts": [
+            "post-hl-clad-x",
+            "post-hr-clad-x"
+          ],
+          "qty": 2,
+          "name": "Head post left stone face (side) ×2",
+          "slot": "stone",
+          "stock": "slab",
+          "grain": "none",
+          "finished": {
+            "lengthMm": 1168,
+            "widthMm": 76,
+            "thicknessMm": 8
+          },
+          "precision": "derived",
+          "slabAreaM2": 0.178
+        },
+        {
+          "id": "cl-post-hl-clad-z",
+          "parts": [
+            "post-hl-clad-z",
+            "post-hr-clad-z"
+          ],
+          "qty": 2,
+          "name": "Head post left stone face (front) ×2",
+          "slot": "stone",
+          "stock": "slab",
+          "grain": "none",
+          "finished": {
+            "lengthMm": 1168,
+            "widthMm": 84,
+            "thicknessMm": 8
+          },
+          "precision": "derived",
+          "slabAreaM2": 0.196
+        },
+        {
+          "id": "cl-post",
+          "parts": [
+            "post-fl",
+            "post-fr"
+          ],
+          "qty": 2,
+          "name": "Foot post ×2",
+          "slot": "wood-primary",
+          "stock": "lumber",
+          "grain": "length",
+          "finished": {
+            "lengthMm": 650,
+            "widthMm": 76,
+            "thicknessMm": 76
+          },
+          "precision": "derived",
+          "rough": {
+            "lengthMm": 675,
+            "widthMm": 82,
+            "thicknessMm": 82.55,
+            "nominal": "13/4"
+          },
+          "boardFeet": 3.87
+        },
+        {
+          "id": "cl-post-fl-clad-x",
+          "parts": [
+            "post-fl-clad-x",
+            "post-fr-clad-x"
+          ],
+          "qty": 2,
+          "name": "Foot post left stone face (side) ×2",
+          "slot": "stone",
+          "stock": "slab",
+          "grain": "none",
+          "finished": {
+            "lengthMm": 650,
+            "widthMm": 76,
+            "thicknessMm": 8
+          },
+          "precision": "derived",
+          "slabAreaM2": 0.099
+        },
+        {
+          "id": "cl-post-fl-clad-z",
+          "parts": [
+            "post-fl-clad-z",
+            "post-fr-clad-z"
+          ],
+          "qty": 2,
+          "name": "Foot post left stone face (front) ×2",
+          "slot": "stone",
+          "stock": "slab",
+          "grain": "none",
+          "finished": {
+            "lengthMm": 650,
+            "widthMm": 84,
+            "thicknessMm": 8
+          },
+          "precision": "derived",
+          "slabAreaM2": 0.109
+        },
+        {
+          "id": "cl-rail",
+          "parts": [
+            "rail-left",
+            "rail-right"
+          ],
+          "qty": 2,
+          "name": "Side rail ×2",
+          "slot": "wood-primary",
+          "stock": "lumber",
+          "grain": "length",
+          "finished": {
+            "lengthMm": 2057,
+            "widthMm": 152,
+            "thicknessMm": 32
+          },
+          "precision": "derived",
+          "rough": {
+            "lengthMm": 2082,
+            "widthMm": 158,
+            "thicknessMm": 38.1,
+            "nominal": "6/4"
+          },
+          "boardFeet": 10.62
+        },
+        {
+          "id": "cl-rail-head",
+          "parts": [
+            "rail-head",
+            "rail-foot"
+          ],
+          "qty": 2,
+          "name": "Head end rail ×2",
+          "slot": "wood-primary",
+          "stock": "lumber",
+          "grain": "length",
+          "finished": {
+            "lengthMm": 1955,
+            "widthMm": 152,
+            "thicknessMm": 32
+          },
+          "precision": "derived",
+          "rough": {
+            "lengthMm": 1980,
+            "widthMm": 158,
+            "thicknessMm": 38.1,
+            "nominal": "6/4"
+          },
+          "boardFeet": 10.1
+        },
+        {
+          "id": "cl-rail-left-inlay",
+          "parts": [
+            "rail-left-inlay",
+            "rail-right-inlay"
+          ],
+          "qty": 2,
+          "name": "Side rail left stone strip ×2",
+          "slot": "stone",
+          "stock": "slab",
+          "grain": "none",
+          "finished": {
+            "lengthMm": 1957,
+            "widthMm": 102,
+            "thicknessMm": 8
+          },
+          "precision": "derived",
+          "slabAreaM2": 0.399
+        },
+        {
+          "id": "cl-cleat",
+          "parts": [
+            "cleat-left",
+            "cleat-right"
+          ],
+          "qty": 2,
+          "name": "Slat cleat ×2",
+          "slot": "wood-primary",
+          "stock": "lumber",
+          "grain": "length",
+          "finished": {
+            "lengthMm": 2057,
+            "widthMm": 38,
+            "thicknessMm": 25
+          },
+          "precision": "derived",
+          "rough": {
+            "lengthMm": 2082,
+            "widthMm": 44,
+            "thicknessMm": 31.75,
+            "nominal": "5/4"
+          },
+          "boardFeet": 2.47
+        },
+        {
+          "id": "cl-slat",
+          "parts": [
+            "slat-1",
+            "slat-2",
+            "slat-3",
+            "slat-4",
+            "slat-5",
+            "slat-6",
+            "slat-7",
+            "slat-8",
+            "slat-9",
+            "slat-10",
+            "slat-11",
+            "slat-12"
+          ],
+          "qty": 12,
+          "name": "Deck slat 1 ×12",
+          "slot": "wood-primary",
+          "stock": "lumber",
+          "grain": "length",
+          "finished": {
+            "lengthMm": 1993,
+            "widthMm": 75,
+            "thicknessMm": 19
+          },
+          "precision": "derived",
+          "rough": {
+            "lengthMm": 2018,
+            "widthMm": 81,
+            "thicknessMm": 25.4,
+            "nominal": "4/4"
+          },
+          "boardFeet": 21.11,
+          "notes": "length includes 38 mm of tenons"
+        },
+        {
+          "id": "cl-head-rail-low",
+          "parts": [
+            "head-rail-low"
+          ],
+          "qty": 1,
+          "name": "Headboard bottom rail",
+          "slot": "wood-primary",
+          "stock": "lumber",
+          "grain": "length",
+          "finished": {
+            "lengthMm": 2031,
+            "widthMm": 102,
+            "thicknessMm": 32
+          },
+          "precision": "derived",
+          "rough": {
+            "lengthMm": 2056,
+            "widthMm": 108,
+            "thicknessMm": 38.1,
+            "nominal": "6/4"
+          },
+          "boardFeet": 3.59,
+          "notes": "length includes 76 mm of tenons"
+        },
+        {
+          "id": "cl-head-crest",
+          "parts": [
+            "head-crest"
+          ],
+          "qty": 1,
+          "name": "Headboard crest",
+          "slot": "wood-primary",
+          "stock": "lumber",
+          "grain": "length",
+          "finished": {
+            "lengthMm": 2107,
+            "widthMm": 102,
+            "thicknessMm": 76
+          },
+          "precision": "derived",
+          "rough": {
+            "lengthMm": 2132,
+            "widthMm": 108,
+            "thicknessMm": 82.55,
+            "nominal": "13/4"
+          },
+          "boardFeet": 8.05
+        },
+        {
+          "id": "cl-headboard",
+          "parts": [
+            "headboard"
+          ],
+          "qty": 1,
+          "name": "Headboard panel",
+          "slot": "wood-primary",
+          "stock": "lumber",
+          "grain": "length",
+          "finished": {
+            "lengthMm": 1955,
+            "widthMm": 736,
+            "thicknessMm": 8
+          },
+          "precision": "derived",
+          "rough": {
+            "lengthMm": 1980,
+            "widthMm": 742,
+            "thicknessMm": 25.4,
+            "nominal": "4/4"
+          },
+          "boardFeet": 15.81
+        },
+        {
+          "id": "cl-headboard-face",
+          "parts": [
+            "headboard-face"
+          ],
+          "qty": 1,
+          "name": "Headboard panel stone facing",
+          "slot": "stone",
+          "stock": "slab",
+          "grain": "none",
+          "finished": {
+            "lengthMm": 1955,
+            "widthMm": 736,
+            "thicknessMm": 8
+          },
+          "precision": "derived",
+          "slabAreaM2": 1.439
+        },
+        {
+          "id": "cl-foot-rail-low",
+          "parts": [
+            "foot-rail-low",
+            "foot-rail-top"
+          ],
+          "qty": 2,
+          "name": "Footboard bottom rail ×2",
+          "slot": "wood-primary",
+          "stock": "lumber",
+          "grain": "length",
+          "finished": {
+            "lengthMm": 2031,
+            "widthMm": 100,
+            "thicknessMm": 32
+          },
+          "precision": "derived",
+          "rough": {
+            "lengthMm": 2056,
+            "widthMm": 106,
+            "thicknessMm": 38.1,
+            "nominal": "6/4"
+          },
+          "boardFeet": 7.04,
+          "notes": "length includes 76 mm of tenons"
+        },
+        {
+          "id": "cl-footboard",
+          "parts": [
+            "footboard"
+          ],
+          "qty": 1,
+          "name": "Footboard panel",
+          "slot": "wood-primary",
+          "stock": "lumber",
+          "grain": "length",
+          "finished": {
+            "lengthMm": 1955,
+            "widthMm": 120,
+            "thicknessMm": 16
+          },
+          "precision": "derived",
+          "rough": {
+            "lengthMm": 1980,
+            "widthMm": 126,
+            "thicknessMm": 25.4,
+            "nominal": "4/4"
+          },
+          "boardFeet": 2.69
+        }
+      ],
+      "bom": [
+        {
+          "id": "bom-wood-primary",
+          "kind": "lumber",
+          "slot": "wood-primary",
+          "catalogId": "wood:hickory.rift",
+          "description": "Hickory FAS, 13/4 + 4/4 + 5/4 + 6/4 (net 92.41 bf + 30 %)",
+          "quantity": 120.1,
+          "unit": "bf",
+          "wastePct": 30,
+          "fromCutList": [
+            "cl-post-hl",
+            "cl-post",
+            "cl-rail",
+            "cl-rail-head",
+            "cl-cleat",
+            "cl-slat",
+            "cl-head-rail-low",
+            "cl-head-crest",
+            "cl-headboard",
+            "cl-foot-rail-low",
+            "cl-footboard"
+          ]
+        },
+        {
+          "id": "bom-stone",
+          "kind": "slab",
+          "slot": "stone",
+          "catalogId": "stone:thinslabz.stone-quartzite-dark",
+          "description": "Dark quartzite, ThinSlabz 8 mm honed (net 2.42 m² + 20 %)",
+          "quantity": 2.904,
+          "unit": "m2",
+          "wastePct": 20,
+          "fromCutList": [
+            "cl-post-hl-clad-x",
+            "cl-post-hl-clad-z",
+            "cl-post-fl-clad-x",
+            "cl-post-fl-clad-z",
+            "cl-rail-left-inlay",
+            "cl-headboard-face"
+          ]
+        },
+        {
+          "id": "bom-kit-bed-bolts",
+          "kind": "hardware",
+          "kitId": "bed-bolts",
+          "description": "Bed bolts",
+          "quantity": 1,
+          "unit": "kit"
+        },
+        {
+          "id": "bom-kit-screws",
+          "kind": "hardware",
+          "kitId": "screws",
+          "description": "Shop screws",
+          "quantity": 1,
+          "unit": "kit"
+        },
+        {
+          "id": "bom-finish",
+          "kind": "finish",
+          "description": "hardwax-oil, 3 coats over 15.08 m² (≈ 10 m²/l per coat)",
+          "quantity": 4.52,
+          "unit": "l",
+          "notes": [
+            "all wood surfaces incl. hidden faces (balanced finish)"
+          ]
+        },
+        {
+          "id": "bom-epoxy",
+          "kind": "consumable",
+          "description": "Flexible two-part epoxy (stone / metal bonding)",
+          "quantity": 0.5,
+          "unit": "kg"
+        }
+      ],
+      "derivedFrom": "live-c-bed-mission-walnut-6-mv8x9yry-v3",
+      "status": "current"
+    },
+    "renders": [
+      {
+        "id": "render-v3",
+        "url": "/uploads/studio/lineup/bench-edit-mvaf4thp.jpg",
+        "revisionId": null,
+        "promptHash": null,
+        "status": "legacy",
+        "notes": [
+          "Rendered before prompt hashes were stored (or by an edit prompt); reference only."
+        ]
+      }
+    ],
+    "promptContract": {
+      "version": "tcf-prompt-1",
+      "canonicalization": "tcf-canonical-json-1",
+      "hash": "sha256",
+      "inputs": [
+        "piece.category",
+        "piece.title (carries variant, form, seat, special construction)",
+        "overall (rounded to 10 mm)",
+        "@tcf.slots → @tcf.catalog (kind,name,cut,finish,fume,color,colorHex,grade)",
+        "@tcf.features (type, accent.kind/level/treatment/surface, slot)",
+        "@tcf.design.origin.answers.style"
+      ],
+      "template": "src/lib/prompts.ts renderPrompt(promptInputs(file), view): the text is rendered from the design (construction, features, excludes, rails, seat, pulls); the hash covers the tcf-prompt-1 projection"
+    }
+  }
+}

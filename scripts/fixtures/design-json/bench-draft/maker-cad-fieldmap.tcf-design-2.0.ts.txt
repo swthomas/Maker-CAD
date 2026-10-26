@@ -1,0 +1,43 @@
+/**
+ * PROPOSED FieldMap for Maker CAD (src/importFormat/extensions.ts → EXTENSION_MAPS) to read tcf.design 2.0.
+ * Bench (tcf-site) owns this wire schema; Mill owns the importer — this file is a suggestion, not a dependency.
+ * Tested read-only by tcf-site/scripts/design-json/check-design-json.mjs against a copy of Maker CAD's importFormat.
+ *
+ * What it maps today with zero importer changes: profile library, accents (features) with drives/offValue,
+ * cut list, hardware kits, relations as structured constraints, per-part precision/grain/process/profileId/kit.
+ * What needs importer work is listed in docs/design-json-schema.md §12 ("Changes requested of Maker CAD").
+ */
+import type { FieldMap } from './extensions';
+
+export const TCF_DESIGN_2_0: FieldMap = {
+  id: 'tcf-design-2.0',
+  block: 'tcf',
+  schema: 'format',
+  version: 'formatVersion',
+  piece: {
+    precision: 'precision',
+    notes: 'notes',
+    profiles: 'profiles',
+    materials: 'slots', // keyed by materials[] id; vendor data sits one hop away in tcf.catalog (see §12 #2)
+    accents: 'features',
+    cutList: 'manufacturing.cutList',
+    hardware: 'hardware',
+    constraints: 'relations',
+    parts: 'parts',
+  },
+  // precision values are identical (estimated | derived | precise) since Maker CAD model.ts 22:15 — no translation needed.
+  profile: { id: 'id', label: 'label', outer: 'outer', radii: 'radii', holes: 'holes', notes: 'notes' },
+  material: { notes: 'notes' },
+  vendor: { id: 'vendor', productId: 'productId', name: 'name' },
+  accent: {
+    id: 'id', label: 'label', materialId: 'slot', kind: 'accent.kind', treatment: 'accent.treatment', parts: 'parts', enabled: 'enabled',
+    drives: 'drives', notes: 'notes', driveValue: 'value', driveExpression: 'expression', driveOffValue: 'offValue', driveReason: 'reason',
+  },
+  part: { precision: 'precision', profileId: 'profileId', grain: 'grain', process: 'process', finish: 'finish', hardwareKit: 'hardwareKit', notes: 'notes' },
+  cut: {
+    label: 'name', parts: 'parts', qty: 'qty', materialId: 'slot', finished: 'finished', rough: 'rough', stock: 'stock', precision: 'precision', notes: 'notes',
+    length: 'lengthMm', width: 'widthMm', thickness: 'thicknessMm',
+  },
+  kit: { id: 'id', name: 'name', vendor: 'vendor', qty: 'qty', items: 'items', parts: 'parts', notes: 'notes' },
+  constraint: { id: 'id', type: 'type', parts: 'parts', refs: 'refs', value: 'value', unit: 'unit', text: 'text', source: 'source' },
+};

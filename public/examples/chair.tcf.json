@@ -1,0 +1,2871 @@
+{
+  "format": "maker-cad.import",
+  "formatVersion": "1.0",
+  "units": "mm",
+  "axes": "x-right,y-up,z-front",
+  "piece": {
+    "id": "tcf-example-1b-chair-live-example-chair-1-mgx1b00",
+    "title": "Chair, 19 in seat height, 36 in tall — straight slat back · straight · seat 3 in cognac leather",
+    "category": "chair",
+    "source": {
+      "app": "tcf-design-studio",
+      "url": "http://localhost:3000/exports/cad/example-1b-chair-v1-20261018T052822465Z-z44h.tcf.json",
+      "sessionId": "example-1b-chair",
+      "version": "live-example-chair-1-mgx1b00-v1",
+      "exportedAt": "2026-10-18T05:28:22.465Z"
+    },
+    "brief": "Piece: chair · Style: mcm · Form: straight · Material: all wood · Wood: walnut · Seat: leather · Leather color: cognac · Cushion thickness: medium · Size: dining std · Material mode: single wood · Single material: hardwood · Cover: leather · Fume: no fume · Stain: clear only · Wood finish: hardwax natural · Hardware finish: hand rubbed · Cushion core: foam down · Leather grade: full grain semi",
+    "imageUrls": [
+      "http://localhost:3000/concepts/c-diningchair-steambent-walnut.jpg"
+    ],
+    "estimated": true,
+    "notes": [
+      "Dining chair for a walnut table",
+      "Estimated from the interview answers and size option, not measured from the render. Check every dimension before cutting.",
+      "Exported by TCF Design Studio (tcf-design-exporter-1b, tcf.design 2.0.0)."
+    ]
+  },
+  "overall": {
+    "width": 483,
+    "height": 914,
+    "depth": 533
+  },
+  "materials": [
+    {
+      "id": "wood-primary",
+      "name": "Black walnut (plain-sawn)",
+      "kind": "wood",
+      "species": "Juglans nigra",
+      "finish": "hardwax-oil, satin",
+      "color": "#5c3a24"
+    },
+    {
+      "id": "upholstery",
+      "name": "Cognac leather",
+      "kind": "upholstery",
+      "finish": "Leather",
+      "color": "#9a4f24"
+    }
+  ],
+  "parameters": {
+    "width": {
+      "value": 483,
+      "unit": "mm",
+      "min": 400,
+      "max": 650,
+      "label": "Width"
+    },
+    "depth": {
+      "value": 533,
+      "unit": "mm",
+      "min": 420,
+      "max": 650,
+      "label": "Depth"
+    },
+    "height": {
+      "value": 914,
+      "unit": "mm",
+      "min": 700,
+      "max": 1100,
+      "label": "Height"
+    },
+    "seatHeight": {
+      "value": 470,
+      "unit": "mm",
+      "min": 380,
+      "max": 520,
+      "label": "Seat height"
+    },
+    "legSection": {
+      "value": 32,
+      "unit": "mm",
+      "min": 28,
+      "max": 70,
+      "label": "Leg section"
+    },
+    "seatRailHeight": {
+      "value": 75,
+      "unit": "mm",
+      "min": 50,
+      "max": 110,
+      "label": "Seat rail height"
+    },
+    "seatRailThickness": {
+      "value": 22,
+      "unit": "mm",
+      "min": 19,
+      "max": 32,
+      "label": "Seat rail thickness"
+    },
+    "crestHeight": {
+      "value": 75,
+      "unit": "mm",
+      "min": 50,
+      "max": 140,
+      "label": "Crest rail height"
+    },
+    "backRailHeight": {
+      "value": 50,
+      "unit": "mm",
+      "min": 40,
+      "max": 110,
+      "label": "Lower back rail height"
+    },
+    "backRailThickness": {
+      "value": 22,
+      "unit": "mm",
+      "min": 19,
+      "max": 38,
+      "label": "Back rail thickness"
+    },
+    "backPanelThickness": {
+      "value": 16,
+      "unit": "mm",
+      "min": 12,
+      "max": 25,
+      "label": "Back panel thickness"
+    },
+    "seatBoardThickness": {
+      "value": 19,
+      "unit": "mm",
+      "min": 16,
+      "max": 50,
+      "label": "Seat board thickness"
+    },
+    "cushionThickness": {
+      "value": 75,
+      "unit": "mm",
+      "min": 0,
+      "max": 150,
+      "label": "Cushion thickness"
+    },
+    "slatCount": {
+      "value": 3,
+      "unit": "count",
+      "min": 3,
+      "max": 9,
+      "label": "Back slats"
+    },
+    "slatWidth": {
+      "value": 45,
+      "unit": "mm",
+      "min": 12,
+      "max": 90,
+      "label": "Slat width"
+    }
+  },
+  "parts": [
+    {
+      "id": "leg-fl",
+      "name": "Front leg left",
+      "group": "Legs",
+      "kind": "cylinder",
+      "dimensions": {
+        "diameter": 32,
+        "length": 376,
+        "axis": "y"
+      },
+      "transform": {
+        "position": {
+          "x": -225.5,
+          "y": 188,
+          "z": 250.5
+        },
+        "rotation": {
+          "x": 0,
+          "y": 0,
+          "z": 0
+        }
+      },
+      "materialId": "wood-primary",
+      "grain": "y",
+      "edges": [
+        {
+          "type": "chamfer",
+          "size": 2,
+          "edges": "bottom"
+        }
+      ],
+      "bind": {
+        "dimensions.diameter": "legSection",
+        "dimensions.length": "seatHeight - cushionThickness - seatBoardThickness",
+        "transform.position.x": "-(width / 2 - legSection / 2)",
+        "transform.position.y": "0 + (seatHeight - cushionThickness - seatBoardThickness) / 2",
+        "transform.position.z": "depth / 2 - legSection / 2"
+      },
+      "joinery": [
+        {
+          "type": "mortise-tenon",
+          "with": "rail-front",
+          "role": "female",
+          "params": {
+            "tenonLengthMm": 19,
+            "tenonThicknessMm": 7,
+            "tenonWidthMm": 63,
+            "shoulderMm": 6
+          },
+          "notes": "tcf joint j-rail-front-leg-fl"
+        },
+        {
+          "type": "mortise-tenon",
+          "with": "rail-left",
+          "role": "female",
+          "params": {
+            "tenonLengthMm": 19,
+            "tenonThicknessMm": 7,
+            "tenonWidthMm": 63,
+            "shoulderMm": 6
+          },
+          "notes": "tcf joint j-rail-left-leg-fl"
+        },
+        {
+          "type": "screw",
+          "with": "seat-board",
+          "role": "female",
+          "notes": "tcf joint j-seat-board-leg-fl"
+        }
+      ],
+      "estimated": true
+    },
+    {
+      "id": "leg-fr",
+      "name": "Front leg right",
+      "group": "Legs",
+      "kind": "cylinder",
+      "dimensions": {
+        "diameter": 32,
+        "length": 376,
+        "axis": "y"
+      },
+      "transform": {
+        "position": {
+          "x": 225.5,
+          "y": 188,
+          "z": 250.5
+        },
+        "rotation": {
+          "x": 0,
+          "y": 0,
+          "z": 0
+        }
+      },
+      "materialId": "wood-primary",
+      "grain": "y",
+      "edges": [
+        {
+          "type": "chamfer",
+          "size": 2,
+          "edges": "bottom"
+        }
+      ],
+      "bind": {
+        "dimensions.diameter": "legSection",
+        "dimensions.length": "seatHeight - cushionThickness - seatBoardThickness",
+        "transform.position.x": "width / 2 - legSection / 2",
+        "transform.position.y": "0 + (seatHeight - cushionThickness - seatBoardThickness) / 2",
+        "transform.position.z": "depth / 2 - legSection / 2"
+      },
+      "joinery": [
+        {
+          "type": "mortise-tenon",
+          "with": "rail-front",
+          "role": "female",
+          "params": {
+            "tenonLengthMm": 19,
+            "tenonThicknessMm": 7,
+            "tenonWidthMm": 63,
+            "shoulderMm": 6
+          },
+          "notes": "tcf joint j-rail-front-leg-fr"
+        },
+        {
+          "type": "mortise-tenon",
+          "with": "rail-right",
+          "role": "female",
+          "params": {
+            "tenonLengthMm": 19,
+            "tenonThicknessMm": 7,
+            "tenonWidthMm": 63,
+            "shoulderMm": 6
+          },
+          "notes": "tcf joint j-rail-right-leg-fr"
+        },
+        {
+          "type": "screw",
+          "with": "seat-board",
+          "role": "female",
+          "notes": "tcf joint j-seat-board-leg-fr"
+        }
+      ],
+      "estimated": true
+    },
+    {
+      "id": "leg-bl",
+      "name": "Back post left",
+      "group": "Legs",
+      "kind": "box",
+      "dimensions": {
+        "width": 32,
+        "height": 914,
+        "depth": 32
+      },
+      "transform": {
+        "position": {
+          "x": -225.5,
+          "y": 457,
+          "z": -250.5
+        },
+        "rotation": {
+          "x": 0,
+          "y": 0,
+          "z": 0
+        }
+      },
+      "materialId": "wood-primary",
+      "grain": "y",
+      "edges": [
+        {
+          "type": "chamfer",
+          "size": 3,
+          "edges": "bottom"
+        },
+        {
+          "type": "roundover",
+          "radius": 2,
+          "edges": [
+            "front-left",
+            "front-right",
+            "back-left",
+            "back-right"
+          ]
+        }
+      ],
+      "bind": {
+        "dimensions.width": "legSection",
+        "dimensions.height": "height",
+        "dimensions.depth": "legSection",
+        "transform.position.x": "-(width / 2 - legSection / 2)",
+        "transform.position.y": "0 + (height) / 2",
+        "transform.position.z": "-(depth / 2 - legSection / 2)"
+      },
+      "joinery": [
+        {
+          "type": "through-tenon",
+          "with": "rail-back",
+          "role": "female",
+          "params": {
+            "tenonLengthMm": 19,
+            "tenonThicknessMm": 7,
+            "tenonWidthMm": 63,
+            "shoulderMm": 6,
+            "drawbore": true,
+            "pegDiaMm": 8
+          },
+          "notes": "tcf joint j-rail-back-leg-bl"
+        },
+        {
+          "type": "through-tenon",
+          "with": "rail-left",
+          "role": "female",
+          "params": {
+            "tenonLengthMm": 19,
+            "tenonThicknessMm": 7,
+            "tenonWidthMm": 63,
+            "shoulderMm": 6,
+            "drawbore": true,
+            "pegDiaMm": 8
+          },
+          "notes": "tcf joint j-rail-left-leg-bl"
+        },
+        {
+          "type": "mortise-tenon",
+          "with": "back-rail-low",
+          "role": "female",
+          "params": {
+            "tenonLengthMm": 19,
+            "tenonThicknessMm": 7,
+            "tenonWidthMm": 38,
+            "shoulderMm": 6
+          },
+          "notes": "tcf joint j-back-rail-low-leg-bl"
+        },
+        {
+          "type": "mortise-tenon",
+          "with": "crest-rail",
+          "role": "female",
+          "params": {
+            "tenonLengthMm": 19,
+            "tenonThicknessMm": 7,
+            "tenonWidthMm": 63,
+            "shoulderMm": 6
+          },
+          "notes": "tcf joint j-crest-rail-leg-bl"
+        }
+      ],
+      "estimated": true
+    },
+    {
+      "id": "leg-br",
+      "name": "Back post right",
+      "group": "Legs",
+      "kind": "box",
+      "dimensions": {
+        "width": 32,
+        "height": 914,
+        "depth": 32
+      },
+      "transform": {
+        "position": {
+          "x": 225.5,
+          "y": 457,
+          "z": -250.5
+        },
+        "rotation": {
+          "x": 0,
+          "y": 0,
+          "z": 0
+        }
+      },
+      "materialId": "wood-primary",
+      "grain": "y",
+      "edges": [
+        {
+          "type": "chamfer",
+          "size": 3,
+          "edges": "bottom"
+        },
+        {
+          "type": "roundover",
+          "radius": 2,
+          "edges": [
+            "front-left",
+            "front-right",
+            "back-left",
+            "back-right"
+          ]
+        }
+      ],
+      "bind": {
+        "dimensions.width": "legSection",
+        "dimensions.height": "height",
+        "dimensions.depth": "legSection",
+        "transform.position.x": "width / 2 - legSection / 2",
+        "transform.position.y": "0 + (height) / 2",
+        "transform.position.z": "-(depth / 2 - legSection / 2)"
+      },
+      "joinery": [
+        {
+          "type": "through-tenon",
+          "with": "rail-back",
+          "role": "female",
+          "params": {
+            "tenonLengthMm": 19,
+            "tenonThicknessMm": 7,
+            "tenonWidthMm": 63,
+            "shoulderMm": 6,
+            "drawbore": true,
+            "pegDiaMm": 8
+          },
+          "notes": "tcf joint j-rail-back-leg-br"
+        },
+        {
+          "type": "through-tenon",
+          "with": "rail-right",
+          "role": "female",
+          "params": {
+            "tenonLengthMm": 19,
+            "tenonThicknessMm": 7,
+            "tenonWidthMm": 63,
+            "shoulderMm": 6,
+            "drawbore": true,
+            "pegDiaMm": 8
+          },
+          "notes": "tcf joint j-rail-right-leg-br"
+        },
+        {
+          "type": "mortise-tenon",
+          "with": "back-rail-low",
+          "role": "female",
+          "params": {
+            "tenonLengthMm": 19,
+            "tenonThicknessMm": 7,
+            "tenonWidthMm": 38,
+            "shoulderMm": 6
+          },
+          "notes": "tcf joint j-back-rail-low-leg-br"
+        },
+        {
+          "type": "mortise-tenon",
+          "with": "crest-rail",
+          "role": "female",
+          "params": {
+            "tenonLengthMm": 19,
+            "tenonThicknessMm": 7,
+            "tenonWidthMm": 63,
+            "shoulderMm": 6
+          },
+          "notes": "tcf joint j-crest-rail-leg-br"
+        }
+      ],
+      "estimated": true
+    },
+    {
+      "id": "rail-front",
+      "name": "Front seat rail",
+      "group": "Frame",
+      "kind": "box",
+      "dimensions": {
+        "width": 419,
+        "height": 75,
+        "depth": 22
+      },
+      "transform": {
+        "position": {
+          "x": 0,
+          "y": 338.5,
+          "z": 255.5
+        },
+        "rotation": {
+          "x": 0,
+          "y": 0,
+          "z": 0
+        }
+      },
+      "materialId": "wood-primary",
+      "grain": "x",
+      "bind": {
+        "dimensions.width": "width - 2 * legSection",
+        "dimensions.height": "seatRailHeight",
+        "dimensions.depth": "seatRailThickness",
+        "transform.position.y": "seatHeight - cushionThickness - seatBoardThickness - seatRailHeight / 2",
+        "transform.position.z": "depth / 2 - seatRailThickness / 2"
+      },
+      "joinery": [
+        {
+          "type": "mortise-tenon",
+          "with": "leg-fl",
+          "role": "male",
+          "params": {
+            "tenonLengthMm": 19,
+            "tenonThicknessMm": 7,
+            "tenonWidthMm": 63,
+            "shoulderMm": 6
+          },
+          "notes": "tcf joint j-rail-front-leg-fl"
+        },
+        {
+          "type": "mortise-tenon",
+          "with": "leg-fr",
+          "role": "male",
+          "params": {
+            "tenonLengthMm": 19,
+            "tenonThicknessMm": 7,
+            "tenonWidthMm": 63,
+            "shoulderMm": 6
+          },
+          "notes": "tcf joint j-rail-front-leg-fr"
+        },
+        {
+          "type": "screw",
+          "with": "seat-board",
+          "role": "female",
+          "notes": "tcf joint j-seat-board-rail-front"
+        }
+      ],
+      "estimated": true
+    },
+    {
+      "id": "rail-back",
+      "name": "Back seat rail",
+      "group": "Frame",
+      "kind": "box",
+      "dimensions": {
+        "width": 419,
+        "height": 75,
+        "depth": 22
+      },
+      "transform": {
+        "position": {
+          "x": 0,
+          "y": 338.5,
+          "z": -255.5
+        },
+        "rotation": {
+          "x": 0,
+          "y": 0,
+          "z": 0
+        }
+      },
+      "materialId": "wood-primary",
+      "grain": "x",
+      "bind": {
+        "dimensions.width": "width - 2 * legSection",
+        "dimensions.height": "seatRailHeight",
+        "dimensions.depth": "seatRailThickness",
+        "transform.position.y": "seatHeight - cushionThickness - seatBoardThickness - seatRailHeight / 2",
+        "transform.position.z": "-(depth / 2 - seatRailThickness / 2)"
+      },
+      "joinery": [
+        {
+          "type": "through-tenon",
+          "with": "leg-bl",
+          "role": "male",
+          "params": {
+            "tenonLengthMm": 19,
+            "tenonThicknessMm": 7,
+            "tenonWidthMm": 63,
+            "shoulderMm": 6,
+            "drawbore": true,
+            "pegDiaMm": 8
+          },
+          "notes": "tcf joint j-rail-back-leg-bl"
+        },
+        {
+          "type": "through-tenon",
+          "with": "leg-br",
+          "role": "male",
+          "params": {
+            "tenonLengthMm": 19,
+            "tenonThicknessMm": 7,
+            "tenonWidthMm": 63,
+            "shoulderMm": 6,
+            "drawbore": true,
+            "pegDiaMm": 8
+          },
+          "notes": "tcf joint j-rail-back-leg-br"
+        }
+      ],
+      "estimated": true
+    },
+    {
+      "id": "rail-left",
+      "name": "Side seat rail left",
+      "group": "Frame",
+      "kind": "box",
+      "dimensions": {
+        "width": 22,
+        "height": 75,
+        "depth": 469
+      },
+      "transform": {
+        "position": {
+          "x": -230.5,
+          "y": 338.5,
+          "z": 0
+        },
+        "rotation": {
+          "x": 0,
+          "y": 0,
+          "z": 0
+        }
+      },
+      "materialId": "wood-primary",
+      "grain": "z",
+      "bind": {
+        "dimensions.width": "seatRailThickness",
+        "dimensions.height": "seatRailHeight",
+        "dimensions.depth": "depth - 2 * legSection",
+        "transform.position.x": "-(width / 2 - seatRailThickness / 2)",
+        "transform.position.y": "seatHeight - cushionThickness - seatBoardThickness - seatRailHeight / 2"
+      },
+      "joinery": [
+        {
+          "type": "mortise-tenon",
+          "with": "leg-fl",
+          "role": "male",
+          "params": {
+            "tenonLengthMm": 19,
+            "tenonThicknessMm": 7,
+            "tenonWidthMm": 63,
+            "shoulderMm": 6
+          },
+          "notes": "tcf joint j-rail-left-leg-fl"
+        },
+        {
+          "type": "through-tenon",
+          "with": "leg-bl",
+          "role": "male",
+          "params": {
+            "tenonLengthMm": 19,
+            "tenonThicknessMm": 7,
+            "tenonWidthMm": 63,
+            "shoulderMm": 6,
+            "drawbore": true,
+            "pegDiaMm": 8
+          },
+          "notes": "tcf joint j-rail-left-leg-bl"
+        },
+        {
+          "type": "screw",
+          "with": "seat-board",
+          "role": "female",
+          "notes": "tcf joint j-seat-board-rail-left"
+        }
+      ],
+      "estimated": true
+    },
+    {
+      "id": "rail-right",
+      "name": "Side seat rail right",
+      "group": "Frame",
+      "kind": "box",
+      "dimensions": {
+        "width": 22,
+        "height": 75,
+        "depth": 469
+      },
+      "transform": {
+        "position": {
+          "x": 230.5,
+          "y": 338.5,
+          "z": 0
+        },
+        "rotation": {
+          "x": 0,
+          "y": 0,
+          "z": 0
+        }
+      },
+      "materialId": "wood-primary",
+      "grain": "z",
+      "bind": {
+        "dimensions.width": "seatRailThickness",
+        "dimensions.height": "seatRailHeight",
+        "dimensions.depth": "depth - 2 * legSection",
+        "transform.position.x": "width / 2 - seatRailThickness / 2",
+        "transform.position.y": "seatHeight - cushionThickness - seatBoardThickness - seatRailHeight / 2"
+      },
+      "joinery": [
+        {
+          "type": "mortise-tenon",
+          "with": "leg-fr",
+          "role": "male",
+          "params": {
+            "tenonLengthMm": 19,
+            "tenonThicknessMm": 7,
+            "tenonWidthMm": 63,
+            "shoulderMm": 6
+          },
+          "notes": "tcf joint j-rail-right-leg-fr"
+        },
+        {
+          "type": "through-tenon",
+          "with": "leg-br",
+          "role": "male",
+          "params": {
+            "tenonLengthMm": 19,
+            "tenonThicknessMm": 7,
+            "tenonWidthMm": 63,
+            "shoulderMm": 6,
+            "drawbore": true,
+            "pegDiaMm": 8
+          },
+          "notes": "tcf joint j-rail-right-leg-br"
+        },
+        {
+          "type": "screw",
+          "with": "seat-board",
+          "role": "female",
+          "notes": "tcf joint j-seat-board-rail-right"
+        }
+      ],
+      "estimated": true
+    },
+    {
+      "id": "seat-board",
+      "name": "Seat",
+      "group": "Seat",
+      "kind": "box",
+      "dimensions": {
+        "width": 483,
+        "height": 19,
+        "depth": 501
+      },
+      "transform": {
+        "position": {
+          "x": 0,
+          "y": 385.5,
+          "z": 16
+        },
+        "rotation": {
+          "x": 0,
+          "y": 0,
+          "z": 0
+        }
+      },
+      "materialId": "wood-primary",
+      "grain": "z",
+      "edges": [
+        {
+          "type": "roundover",
+          "radius": 6,
+          "edges": [
+            "top-front",
+            "top-left",
+            "top-right"
+          ]
+        }
+      ],
+      "bind": {
+        "dimensions.width": "width",
+        "dimensions.height": "seatBoardThickness",
+        "dimensions.depth": "depth - legSection",
+        "transform.position.y": "seatHeight - cushionThickness - seatBoardThickness + seatBoardThickness / 2",
+        "transform.position.z": "legSection / 2"
+      },
+      "joinery": [
+        {
+          "type": "screw",
+          "with": "leg-fl",
+          "role": "male",
+          "notes": "tcf joint j-seat-board-leg-fl"
+        },
+        {
+          "type": "screw",
+          "with": "leg-fr",
+          "role": "male",
+          "notes": "tcf joint j-seat-board-leg-fr"
+        },
+        {
+          "type": "screw",
+          "with": "rail-front",
+          "role": "male",
+          "notes": "tcf joint j-seat-board-rail-front"
+        },
+        {
+          "type": "screw",
+          "with": "rail-left",
+          "role": "male",
+          "notes": "tcf joint j-seat-board-rail-left"
+        },
+        {
+          "type": "screw",
+          "with": "rail-right",
+          "role": "male",
+          "notes": "tcf joint j-seat-board-rail-right"
+        }
+      ],
+      "estimated": true
+    },
+    {
+      "id": "seat-cushion",
+      "name": "Seat cushion",
+      "group": "Seat",
+      "kind": "box",
+      "dimensions": {
+        "width": 483,
+        "height": 75,
+        "depth": 501
+      },
+      "transform": {
+        "position": {
+          "x": 0,
+          "y": 432.5,
+          "z": 16
+        },
+        "rotation": {
+          "x": 0,
+          "y": 0,
+          "z": 0
+        }
+      },
+      "materialId": "upholstery",
+      "bind": {
+        "dimensions.width": "width",
+        "dimensions.height": "cushionThickness",
+        "dimensions.depth": "depth - legSection",
+        "transform.position.y": "(seatHeight - cushionThickness) + cushionThickness / 2",
+        "transform.position.z": "legSection / 2"
+      },
+      "estimated": true
+    },
+    {
+      "id": "back-rail-low",
+      "name": "Lower back rail",
+      "group": "Back",
+      "kind": "box",
+      "dimensions": {
+        "width": 419,
+        "height": 50,
+        "depth": 22
+      },
+      "transform": {
+        "position": {
+          "x": 0,
+          "y": 520,
+          "z": -250.5
+        },
+        "rotation": {
+          "x": 0,
+          "y": 0,
+          "z": 0
+        }
+      },
+      "materialId": "wood-primary",
+      "grain": "x",
+      "bind": {
+        "dimensions.width": "width - 2 * legSection",
+        "dimensions.height": "backRailHeight",
+        "dimensions.depth": "backRailThickness",
+        "transform.position.y": "seatHeight + 25 + backRailHeight / 2",
+        "transform.position.z": "-(depth / 2 - legSection / 2)"
+      },
+      "joinery": [
+        {
+          "type": "mortise-tenon",
+          "with": "leg-bl",
+          "role": "male",
+          "params": {
+            "tenonLengthMm": 19,
+            "tenonThicknessMm": 7,
+            "tenonWidthMm": 38,
+            "shoulderMm": 6
+          },
+          "notes": "tcf joint j-back-rail-low-leg-bl"
+        },
+        {
+          "type": "mortise-tenon",
+          "with": "leg-br",
+          "role": "male",
+          "params": {
+            "tenonLengthMm": 19,
+            "tenonThicknessMm": 7,
+            "tenonWidthMm": 38,
+            "shoulderMm": 6
+          },
+          "notes": "tcf joint j-back-rail-low-leg-br"
+        },
+        {
+          "type": "mortise-tenon",
+          "with": "slat-1",
+          "role": "female",
+          "params": {
+            "tenonLengthMm": 13,
+            "tenonThicknessMm": 6,
+            "tenonWidthMm": 33,
+            "shoulderMm": 6
+          },
+          "notes": "tcf joint j-slat-1-back-rail-low"
+        },
+        {
+          "type": "mortise-tenon",
+          "with": "slat-2",
+          "role": "female",
+          "params": {
+            "tenonLengthMm": 13,
+            "tenonThicknessMm": 6,
+            "tenonWidthMm": 33,
+            "shoulderMm": 6
+          },
+          "notes": "tcf joint j-slat-2-back-rail-low"
+        },
+        {
+          "type": "mortise-tenon",
+          "with": "slat-3",
+          "role": "female",
+          "params": {
+            "tenonLengthMm": 13,
+            "tenonThicknessMm": 6,
+            "tenonWidthMm": 33,
+            "shoulderMm": 6
+          },
+          "notes": "tcf joint j-slat-3-back-rail-low"
+        }
+      ],
+      "estimated": true
+    },
+    {
+      "id": "crest-rail",
+      "name": "Crest rail",
+      "group": "Back",
+      "kind": "box",
+      "dimensions": {
+        "width": 419,
+        "height": 75,
+        "depth": 22
+      },
+      "transform": {
+        "position": {
+          "x": 0,
+          "y": 876.5,
+          "z": -250.5
+        },
+        "rotation": {
+          "x": 0,
+          "y": 0,
+          "z": 0
+        }
+      },
+      "materialId": "wood-primary",
+      "grain": "x",
+      "bind": {
+        "dimensions.width": "width - 2 * legSection",
+        "dimensions.height": "crestHeight",
+        "dimensions.depth": "backRailThickness",
+        "transform.position.y": "height - crestHeight / 2",
+        "transform.position.z": "-(depth / 2 - legSection / 2)"
+      },
+      "joinery": [
+        {
+          "type": "mortise-tenon",
+          "with": "leg-bl",
+          "role": "male",
+          "params": {
+            "tenonLengthMm": 19,
+            "tenonThicknessMm": 7,
+            "tenonWidthMm": 63,
+            "shoulderMm": 6
+          },
+          "notes": "tcf joint j-crest-rail-leg-bl"
+        },
+        {
+          "type": "mortise-tenon",
+          "with": "leg-br",
+          "role": "male",
+          "params": {
+            "tenonLengthMm": 19,
+            "tenonThicknessMm": 7,
+            "tenonWidthMm": 63,
+            "shoulderMm": 6
+          },
+          "notes": "tcf joint j-crest-rail-leg-br"
+        },
+        {
+          "type": "mortise-tenon",
+          "with": "slat-1",
+          "role": "female",
+          "params": {
+            "tenonLengthMm": 13,
+            "tenonThicknessMm": 6,
+            "tenonWidthMm": 33,
+            "shoulderMm": 6
+          },
+          "notes": "tcf joint j-slat-1-crest-rail"
+        },
+        {
+          "type": "mortise-tenon",
+          "with": "slat-2",
+          "role": "female",
+          "params": {
+            "tenonLengthMm": 13,
+            "tenonThicknessMm": 6,
+            "tenonWidthMm": 33,
+            "shoulderMm": 6
+          },
+          "notes": "tcf joint j-slat-2-crest-rail"
+        },
+        {
+          "type": "mortise-tenon",
+          "with": "slat-3",
+          "role": "female",
+          "params": {
+            "tenonLengthMm": 13,
+            "tenonThicknessMm": 6,
+            "tenonWidthMm": 33,
+            "shoulderMm": 6
+          },
+          "notes": "tcf joint j-slat-3-crest-rail"
+        }
+      ],
+      "estimated": true
+    },
+    {
+      "id": "slat-1",
+      "name": "Back slat 1",
+      "group": "Back",
+      "kind": "box",
+      "dimensions": {
+        "width": 45,
+        "height": 294,
+        "depth": 12
+      },
+      "transform": {
+        "position": {
+          "x": -116,
+          "y": 692,
+          "z": -250.5
+        },
+        "rotation": {
+          "x": 0,
+          "y": 0,
+          "z": 0
+        }
+      },
+      "materialId": "wood-primary",
+      "grain": "y",
+      "bind": {
+        "dimensions.width": "slatWidth",
+        "dimensions.height": "height - crestHeight - (seatHeight + 25 + backRailHeight)",
+        "transform.position.x": "-(width - 2 * legSection) / 2 + (width - 2 * legSection - 3 * slatWidth) / 4 * 1 + slatWidth * 0.5",
+        "transform.position.y": "seatHeight + 25 + backRailHeight + (height - crestHeight - (seatHeight + 25 + backRailHeight)) / 2",
+        "transform.position.z": "-(depth / 2 - legSection / 2)"
+      },
+      "joinery": [
+        {
+          "type": "mortise-tenon",
+          "with": "back-rail-low",
+          "role": "male",
+          "params": {
+            "tenonLengthMm": 13,
+            "tenonThicknessMm": 6,
+            "tenonWidthMm": 33,
+            "shoulderMm": 6
+          },
+          "notes": "tcf joint j-slat-1-back-rail-low"
+        },
+        {
+          "type": "mortise-tenon",
+          "with": "crest-rail",
+          "role": "male",
+          "params": {
+            "tenonLengthMm": 13,
+            "tenonThicknessMm": 6,
+            "tenonWidthMm": 33,
+            "shoulderMm": 6
+          },
+          "notes": "tcf joint j-slat-1-crest-rail"
+        }
+      ],
+      "estimated": true
+    },
+    {
+      "id": "slat-2",
+      "name": "Back slat 2",
+      "group": "Back",
+      "kind": "box",
+      "dimensions": {
+        "width": 45,
+        "height": 294,
+        "depth": 12
+      },
+      "transform": {
+        "position": {
+          "x": 0,
+          "y": 692,
+          "z": -250.5
+        },
+        "rotation": {
+          "x": 0,
+          "y": 0,
+          "z": 0
+        }
+      },
+      "materialId": "wood-primary",
+      "grain": "y",
+      "bind": {
+        "dimensions.width": "slatWidth",
+        "dimensions.height": "height - crestHeight - (seatHeight + 25 + backRailHeight)",
+        "transform.position.x": "-(width - 2 * legSection) / 2 + (width - 2 * legSection - 3 * slatWidth) / 4 * 2 + slatWidth * 1.5",
+        "transform.position.y": "seatHeight + 25 + backRailHeight + (height - crestHeight - (seatHeight + 25 + backRailHeight)) / 2",
+        "transform.position.z": "-(depth / 2 - legSection / 2)"
+      },
+      "joinery": [
+        {
+          "type": "mortise-tenon",
+          "with": "back-rail-low",
+          "role": "male",
+          "params": {
+            "tenonLengthMm": 13,
+            "tenonThicknessMm": 6,
+            "tenonWidthMm": 33,
+            "shoulderMm": 6
+          },
+          "notes": "tcf joint j-slat-2-back-rail-low"
+        },
+        {
+          "type": "mortise-tenon",
+          "with": "crest-rail",
+          "role": "male",
+          "params": {
+            "tenonLengthMm": 13,
+            "tenonThicknessMm": 6,
+            "tenonWidthMm": 33,
+            "shoulderMm": 6
+          },
+          "notes": "tcf joint j-slat-2-crest-rail"
+        }
+      ],
+      "estimated": true
+    },
+    {
+      "id": "slat-3",
+      "name": "Back slat 3",
+      "group": "Back",
+      "kind": "box",
+      "dimensions": {
+        "width": 45,
+        "height": 294,
+        "depth": 12
+      },
+      "transform": {
+        "position": {
+          "x": 116,
+          "y": 692,
+          "z": -250.5
+        },
+        "rotation": {
+          "x": 0,
+          "y": 0,
+          "z": 0
+        }
+      },
+      "materialId": "wood-primary",
+      "grain": "y",
+      "bind": {
+        "dimensions.width": "slatWidth",
+        "dimensions.height": "height - crestHeight - (seatHeight + 25 + backRailHeight)",
+        "transform.position.x": "-(width - 2 * legSection) / 2 + (width - 2 * legSection - 3 * slatWidth) / 4 * 3 + slatWidth * 2.5",
+        "transform.position.y": "seatHeight + 25 + backRailHeight + (height - crestHeight - (seatHeight + 25 + backRailHeight)) / 2",
+        "transform.position.z": "-(depth / 2 - legSection / 2)"
+      },
+      "joinery": [
+        {
+          "type": "mortise-tenon",
+          "with": "back-rail-low",
+          "role": "male",
+          "params": {
+            "tenonLengthMm": 13,
+            "tenonThicknessMm": 6,
+            "tenonWidthMm": 33,
+            "shoulderMm": 6
+          },
+          "notes": "tcf joint j-slat-3-back-rail-low"
+        },
+        {
+          "type": "mortise-tenon",
+          "with": "crest-rail",
+          "role": "male",
+          "params": {
+            "tenonLengthMm": 13,
+            "tenonThicknessMm": 6,
+            "tenonWidthMm": 33,
+            "shoulderMm": 6
+          },
+          "notes": "tcf joint j-slat-3-crest-rail"
+        }
+      ],
+      "estimated": true
+    }
+  ],
+  "constraints": [
+    {
+      "type": "on-top-of",
+      "parts": [
+        "seat-board",
+        "leg-fl",
+        "leg-fr",
+        "rail-front",
+        "rail-left",
+        "rail-right"
+      ],
+      "text": "rests-on (r-rests-seat)"
+    },
+    {
+      "type": "on-top-of",
+      "parts": [
+        "seat-cushion",
+        "seat-board"
+      ],
+      "text": "rests-on (r-rests-cushion)"
+    },
+    {
+      "type": "equal",
+      "parts": [
+        "slat-1",
+        "slat-2",
+        "slat-3"
+      ],
+      "text": "equal-spacing (r-slat-spacing)"
+    },
+    {
+      "type": "symmetric",
+      "parts": [
+        "leg-fl",
+        "leg-fr",
+        "leg-bl",
+        "leg-br",
+        "rail-front",
+        "rail-back",
+        "rail-left",
+        "rail-right",
+        "seat-board",
+        "seat-cushion",
+        "back-rail-low",
+        "crest-rail",
+        "slat-1",
+        "slat-2",
+        "slat-3"
+      ],
+      "text": "symmetric (r-sym-x)"
+    },
+    {
+      "type": "symmetric",
+      "parts": [
+        "leg-fl",
+        "leg-fr"
+      ],
+      "text": "mirror (r-mirror-leg-fl)"
+    },
+    {
+      "type": "symmetric",
+      "parts": [
+        "leg-bl",
+        "leg-br"
+      ],
+      "text": "mirror (r-mirror-leg-bl)"
+    },
+    {
+      "type": "symmetric",
+      "parts": [
+        "rail-left",
+        "rail-right"
+      ],
+      "text": "mirror (r-mirror-rail-left)"
+    },
+    {
+      "type": "on-top-of",
+      "parts": [
+        "seat-board",
+        "leg-fl",
+        "leg-fr",
+        "rail-front",
+        "rail-left",
+        "rail-right"
+      ],
+      "text": "rests-on (r-rests-seat-board)"
+    }
+  ],
+  "tcf": {
+    "format": "tcf.design",
+    "formatVersion": "2.0.0",
+    "units": "mm",
+    "precision": "estimated",
+    "design": {
+      "id": "tcf-example-1b-chair-live-example-chair-1-mgx1b00",
+      "status": "proposed",
+      "piece": "chair",
+      "construction": {
+        "variant": "chair-straight",
+        "label": "straight slat back",
+        "opener": "A chair with a seat, a straight back, and four straight legs",
+        "silhouette": "no arms; a straight back; four straight legs; a seat between the back and the legs",
+        "detail": "pegged through-tenons where the side seat rails meet the back posts",
+        "form": "straight",
+        "sizeText": "19 in seat height, 36 in tall",
+        "camera": "three-quarter view"
+      },
+      "revision": {
+        "id": "live-example-chair-1-mgx1b00-v1",
+        "parent": null,
+        "createdAt": "2026-10-17T22:41:00-06:00",
+        "author": {
+          "kind": "system",
+          "name": "tcf design studio"
+        },
+        "summary": "v1 original"
+      },
+      "history": [],
+      "origin": {
+        "app": "tcf-design-studio",
+        "sessionId": "example-1b-chair",
+        "conceptId": "live-example-chair-1-mgx1b00",
+        "versionId": "v1",
+        "answers": {
+          "piece": "chair",
+          "style": "mcm",
+          "form": "straight",
+          "material": "all_wood",
+          "wood": "walnut",
+          "seat": "leather",
+          "leather_color": "cognac",
+          "cushion_thickness": "medium",
+          "size": "dining_std",
+          "material_mode": "single_wood",
+          "single_material": "hardwood",
+          "cover": "leather",
+          "fume": "no_fume",
+          "stain": "clear_only",
+          "wood_finish": "hardwax_natural",
+          "hardware_finish": "hand_rubbed",
+          "cushion_core": "foam_down",
+          "leather_grade": "full_grain_semi"
+        },
+        "lineup": {
+          "index": 0,
+          "variant": "chair-straight",
+          "figure": "plain-sawn cathedral grain",
+          "seat": "leather:cognac:75",
+          "camera": "three-quarter view",
+          "species": "walnut"
+        },
+        "exporter": {
+          "version": "tcf-design-exporter-1b",
+          "emitProfileShape": false
+        }
+      }
+    },
+    "migration": {
+      "from": "none",
+      "tool": "tcf-design-exporter-1b",
+      "at": "2026-10-18T05:28:22.465Z"
+    },
+    "notes": [
+      "Built by tcf-design-exporter-1b from the interview answers; variant chair-straight."
+    ],
+    "provenance": {
+      "defaults": {
+        "precision": "derived",
+        "source": "rule"
+      },
+      "entries": {
+        "overall": {
+          "precision": "estimated",
+          "source": "size-table",
+          "ref": "SIZE_OPTION_IN.dining_std"
+        },
+        "parameters.width": {
+          "precision": "estimated",
+          "source": "size-table",
+          "ref": "SIZE_OPTION_IN.dining_std.w"
+        },
+        "parameters.depth": {
+          "precision": "estimated",
+          "source": "size-table",
+          "ref": "SIZE_OPTION_IN.dining_std.d"
+        },
+        "parameters.height": {
+          "precision": "estimated",
+          "source": "size-table",
+          "ref": "SIZE_OPTION_IN.dining_std.h"
+        },
+        "parameters.seatHeight": {
+          "precision": "estimated",
+          "source": "size-table",
+          "ref": "SIZE_OPTION_IN.dining_std.seat"
+        },
+        "parameters.legSection": {
+          "precision": "derived",
+          "source": "rule",
+          "ref": "STYLE_MODS.mcm.leg"
+        },
+        "parameters.seatRailHeight": {
+          "precision": "derived",
+          "source": "rule",
+          "ref": "template.chair.seatRail"
+        },
+        "parameters.seatRailThickness": {
+          "precision": "derived",
+          "source": "rule",
+          "ref": "template.chair.seatRail"
+        },
+        "parameters.crestHeight": {
+          "precision": "derived",
+          "source": "rule",
+          "ref": "template.chair.crest"
+        },
+        "parameters.backRailHeight": {
+          "precision": "derived",
+          "source": "rule",
+          "ref": "template.chair.lowerBackRail"
+        },
+        "parameters.backRailThickness": {
+          "precision": "derived",
+          "source": "rule",
+          "ref": "template.chair.backRail"
+        },
+        "parameters.backPanelThickness": {
+          "precision": "derived",
+          "source": "rule",
+          "ref": "template.chair.backPanel"
+        },
+        "parameters.seatBoardThickness": {
+          "precision": "derived",
+          "source": "rule",
+          "ref": "feature:upholstered-seat"
+        },
+        "parameters.cushionThickness": {
+          "precision": "estimated",
+          "source": "brief",
+          "ref": "cushion_thickness"
+        },
+        "parameters.slatCount": {
+          "precision": "derived",
+          "source": "rule",
+          "ref": "STYLE_MODS.mcm.slats"
+        },
+        "parameters.slatWidth": {
+          "precision": "derived",
+          "source": "rule",
+          "ref": "template.chair.slat"
+        }
+      }
+    },
+    "catalog": {
+      "wood:walnut.flat": {
+        "kind": "wood",
+        "name": "Black walnut",
+        "speciesId": "walnut",
+        "species": "Juglans nigra",
+        "grade": "FAS",
+        "cut": "flat",
+        "finish": {
+          "system": "hardwax-oil",
+          "sheen": "satin",
+          "productId": "hardwax_natural"
+        },
+        "fume": "none",
+        "stain": null,
+        "color": "#5c3a24",
+        "figure": "plain-sawn cathedral grain",
+        "notes": [
+          "plain-sawn cathedral grain"
+        ]
+      },
+      "leather:cognac.full-grain-semi": {
+        "kind": "leather",
+        "name": "Cognac leather",
+        "vendor": "unspecified",
+        "productId": "cognac",
+        "color": "cognac",
+        "colorHex": "#9a4f24",
+        "grade": "full_grain_semi",
+        "foam": {
+          "type": "HR foam",
+          "thickMm": 75
+        }
+      }
+    },
+    "slots": {
+      "wood-primary": {
+        "catalogId": "wood:walnut.flat",
+        "label": "Primary wood",
+        "usage": "frame, legs, top, panels",
+        "customerSelectable": true
+      },
+      "upholstery": {
+        "catalogId": "leather:cognac.full-grain-semi",
+        "label": "Seat leather",
+        "usage": "cushions, upholstered arms and back",
+        "customerSelectable": true
+      }
+    },
+    "hardware": {
+      "screws": {
+        "name": "Shop screws",
+        "vendor": "shop",
+        "items": [
+          {
+            "name": "#10 × 1-1/2\" screw",
+            "qty": 4
+          }
+        ],
+        "parts": [
+          "seat-board"
+        ]
+      }
+    },
+    "profiles": {},
+    "assemblies": [
+      {
+        "id": "chair",
+        "name": "Chair",
+        "parent": null
+      },
+      {
+        "id": "side-frames",
+        "name": "Side frames (front leg + back post + side rail)",
+        "parent": "chair",
+        "glueUp": 1
+      },
+      {
+        "id": "front-rail",
+        "name": "Front and back rails",
+        "parent": "chair",
+        "glueUp": 2
+      },
+      {
+        "id": "back",
+        "name": "Back (crest, rails, slats / panel)",
+        "parent": "chair",
+        "glueUp": 2
+      },
+      {
+        "id": "seat",
+        "name": "Seat",
+        "parent": "chair",
+        "glueUp": 3
+      }
+    ],
+    "parts": {
+      "leg-fl": {
+        "role": "leg",
+        "assembly": "side-frames",
+        "slot": "wood-primary",
+        "precision": "estimated",
+        "grain": {
+          "axis": "y",
+          "figure": "plain-sawn cathedral grain"
+        }
+      },
+      "leg-fr": {
+        "role": "leg",
+        "assembly": "side-frames",
+        "slot": "wood-primary",
+        "mirrorOf": "leg-fl",
+        "precision": "estimated",
+        "grain": {
+          "axis": "y",
+          "figure": "plain-sawn cathedral grain"
+        }
+      },
+      "leg-bl": {
+        "role": "post",
+        "assembly": "side-frames",
+        "slot": "wood-primary",
+        "precision": "estimated",
+        "grain": {
+          "axis": "y",
+          "figure": "plain-sawn cathedral grain"
+        }
+      },
+      "leg-br": {
+        "role": "post",
+        "assembly": "side-frames",
+        "slot": "wood-primary",
+        "mirrorOf": "leg-bl",
+        "precision": "estimated",
+        "grain": {
+          "axis": "y",
+          "figure": "plain-sawn cathedral grain"
+        }
+      },
+      "rail-front": {
+        "role": "rail",
+        "assembly": "front-rail",
+        "slot": "wood-primary",
+        "precision": "estimated",
+        "grain": {
+          "axis": "x",
+          "figure": "plain-sawn cathedral grain"
+        }
+      },
+      "rail-back": {
+        "role": "rail",
+        "assembly": "front-rail",
+        "slot": "wood-primary",
+        "precision": "estimated",
+        "grain": {
+          "axis": "x",
+          "figure": "plain-sawn cathedral grain"
+        }
+      },
+      "rail-left": {
+        "role": "rail",
+        "assembly": "side-frames",
+        "slot": "wood-primary",
+        "precision": "estimated",
+        "grain": {
+          "axis": "z",
+          "figure": "plain-sawn cathedral grain"
+        }
+      },
+      "rail-right": {
+        "role": "rail",
+        "assembly": "side-frames",
+        "slot": "wood-primary",
+        "mirrorOf": "rail-left",
+        "precision": "estimated",
+        "grain": {
+          "axis": "z",
+          "figure": "plain-sawn cathedral grain"
+        }
+      },
+      "seat-board": {
+        "role": "seat-board",
+        "assembly": "seat",
+        "slot": "wood-primary",
+        "precision": "estimated",
+        "grain": {
+          "axis": "z",
+          "figure": "plain-sawn cathedral grain"
+        }
+      },
+      "seat-cushion": {
+        "role": "cushion",
+        "assembly": "seat",
+        "slot": "upholstery",
+        "featureOwned": "upholstered-seat",
+        "precision": "estimated",
+        "process": [
+          "foam + wrap per the cushion spec, upholstered to the seat pan"
+        ]
+      },
+      "back-rail-low": {
+        "role": "back-rail",
+        "assembly": "back",
+        "slot": "wood-primary",
+        "precision": "estimated",
+        "grain": {
+          "axis": "x",
+          "figure": "plain-sawn cathedral grain"
+        }
+      },
+      "crest-rail": {
+        "role": "crest-rail",
+        "assembly": "back",
+        "slot": "wood-primary",
+        "precision": "estimated",
+        "grain": {
+          "axis": "x",
+          "figure": "plain-sawn cathedral grain"
+        }
+      },
+      "slat-1": {
+        "role": "slat",
+        "assembly": "back",
+        "slot": "wood-primary",
+        "precision": "estimated",
+        "grain": {
+          "axis": "y",
+          "figure": "plain-sawn cathedral grain"
+        }
+      },
+      "slat-2": {
+        "role": "slat",
+        "assembly": "back",
+        "slot": "wood-primary",
+        "precision": "estimated",
+        "grain": {
+          "axis": "y",
+          "figure": "plain-sawn cathedral grain"
+        }
+      },
+      "slat-3": {
+        "role": "slat",
+        "assembly": "back",
+        "slot": "wood-primary",
+        "precision": "estimated",
+        "grain": {
+          "axis": "y",
+          "figure": "plain-sawn cathedral grain"
+        }
+      }
+    },
+    "parameters": {
+      "width": {
+        "default": 483,
+        "step": 5,
+        "group": "Overall",
+        "editableBy": [
+          "customer",
+          "designer",
+          "maker"
+        ]
+      },
+      "depth": {
+        "default": 533,
+        "step": 5,
+        "group": "Overall",
+        "editableBy": [
+          "customer",
+          "designer",
+          "maker"
+        ]
+      },
+      "height": {
+        "default": 914,
+        "step": 5,
+        "group": "Overall",
+        "editableBy": [
+          "designer",
+          "maker"
+        ]
+      },
+      "seatHeight": {
+        "default": 470,
+        "step": 5,
+        "group": "Overall",
+        "editableBy": [
+          "customer",
+          "designer",
+          "maker"
+        ]
+      },
+      "legSection": {
+        "default": 32,
+        "step": 1,
+        "group": "Frame",
+        "editableBy": [
+          "designer",
+          "maker"
+        ]
+      },
+      "seatRailHeight": {
+        "default": 75,
+        "step": 1,
+        "group": "Frame",
+        "editableBy": [
+          "designer",
+          "maker"
+        ]
+      },
+      "seatRailThickness": {
+        "default": 22,
+        "step": 1,
+        "group": "Frame",
+        "editableBy": [
+          "maker"
+        ]
+      },
+      "crestHeight": {
+        "default": 75,
+        "step": 1,
+        "group": "Back",
+        "editableBy": [
+          "designer",
+          "maker"
+        ]
+      },
+      "backRailHeight": {
+        "default": 50,
+        "step": 1,
+        "group": "Back",
+        "editableBy": [
+          "designer",
+          "maker"
+        ]
+      },
+      "backRailThickness": {
+        "default": 22,
+        "step": 1,
+        "group": "Back",
+        "editableBy": [
+          "maker"
+        ]
+      },
+      "backPanelThickness": {
+        "default": 16,
+        "step": 1,
+        "group": "Back",
+        "editableBy": [
+          "maker"
+        ]
+      },
+      "seatBoardThickness": {
+        "default": 19,
+        "step": 1,
+        "group": "Seat",
+        "editableBy": [
+          "designer",
+          "maker"
+        ],
+        "ownedBy": "feature:upholstered-seat"
+      },
+      "cushionThickness": {
+        "default": 75,
+        "step": 5,
+        "group": "Seat",
+        "editableBy": [
+          "customer",
+          "designer",
+          "maker"
+        ],
+        "ownedBy": "feature:upholstered-seat"
+      },
+      "slatCount": {
+        "default": 3,
+        "step": 1,
+        "group": "Back",
+        "editableBy": [
+          "designer",
+          "maker"
+        ]
+      },
+      "slatWidth": {
+        "default": 45,
+        "step": 1,
+        "group": "Back",
+        "editableBy": [
+          "designer",
+          "maker"
+        ]
+      }
+    },
+    "relations": [
+      {
+        "id": "r-rests-seat",
+        "type": "rests-on",
+        "parts": [
+          "seat-board",
+          "leg-fl",
+          "leg-fr",
+          "rail-front",
+          "rail-left",
+          "rail-right"
+        ]
+      },
+      {
+        "id": "r-rests-cushion",
+        "type": "rests-on",
+        "parts": [
+          "seat-cushion",
+          "seat-board"
+        ]
+      },
+      {
+        "id": "r-slat-spacing",
+        "type": "equal-spacing",
+        "axis": "x",
+        "parts": [
+          "slat-1",
+          "slat-2",
+          "slat-3"
+        ],
+        "between": [
+          "leg-bl",
+          "leg-br"
+        ]
+      },
+      {
+        "id": "r-sym-x",
+        "type": "symmetric",
+        "plane": "yz",
+        "parts": [
+          "leg-fl",
+          "leg-fr",
+          "leg-bl",
+          "leg-br",
+          "rail-front",
+          "rail-back",
+          "rail-left",
+          "rail-right",
+          "seat-board",
+          "seat-cushion",
+          "back-rail-low",
+          "crest-rail",
+          "slat-1",
+          "slat-2",
+          "slat-3"
+        ]
+      },
+      {
+        "id": "r-mirror-leg-fl",
+        "type": "mirror",
+        "plane": "yz",
+        "parts": [
+          "leg-fl",
+          "leg-fr"
+        ]
+      },
+      {
+        "id": "r-mirror-leg-bl",
+        "type": "mirror",
+        "plane": "yz",
+        "parts": [
+          "leg-bl",
+          "leg-br"
+        ]
+      },
+      {
+        "id": "r-mirror-rail-left",
+        "type": "mirror",
+        "plane": "yz",
+        "parts": [
+          "rail-left",
+          "rail-right"
+        ]
+      },
+      {
+        "id": "r-rests-seat-board",
+        "type": "rests-on",
+        "parts": [
+          "seat-board",
+          "leg-fl",
+          "leg-fr",
+          "rail-front",
+          "rail-left",
+          "rail-right"
+        ]
+      }
+    ],
+    "features": [
+      {
+        "id": "upholstered-seat",
+        "type": "upholstered-seat",
+        "label": "Upholstered seat (75 mm cushion)",
+        "enabled": true,
+        "slot": "upholstery",
+        "parts": [
+          "seat-cushion",
+          "seat-board"
+        ],
+        "creates": [
+          "seat-cushion"
+        ],
+        "drives": {
+          "cushionThickness": {
+            "value": 75,
+            "offValue": 0,
+            "reason": "cushion from the brief (cushion_thickness); off = no cushion"
+          },
+          "seatBoardThickness": {
+            "value": 19,
+            "offValue": 22,
+            "reason": "19 mm solid seat pan under the cushion; off = 22 mm solid wood seat (style top)"
+          }
+        },
+        "owns": [
+          "cushionThickness",
+          "seatBoardThickness",
+          "seat-cushion"
+        ],
+        "rules": [
+          {
+            "ref": "template.seat",
+            "requires": "seat height kept: legs lengthen by the cushion when it is off",
+            "satisfied": true
+          }
+        ],
+        "notes": [
+          "Off: the cushion is removed and the seat board thickens to a solid wood seat; seatHeight is unchanged (legs follow)."
+        ]
+      }
+    ],
+    "manufacturing": {
+      "allowances": {
+        "lengthMm": 25,
+        "widthMm": 6,
+        "thicknessRule": "next nominal quarter with ≥ 4.8 mm to mill"
+      },
+      "joints": [
+        {
+          "id": "j-rail-front-leg-fl",
+          "type": "mortise-tenon",
+          "parts": [
+            {
+              "part": "rail-front",
+              "role": "male"
+            },
+            {
+              "part": "leg-fl",
+              "role": "female"
+            }
+          ],
+          "params": {
+            "tenonLengthMm": 19,
+            "tenonThicknessMm": 7,
+            "tenonWidthMm": 63,
+            "shoulderMm": 6
+          },
+          "glue": "pva",
+          "makerCadType": "mortise-tenon"
+        },
+        {
+          "id": "j-rail-left-leg-fl",
+          "type": "mortise-tenon",
+          "parts": [
+            {
+              "part": "rail-left",
+              "role": "male"
+            },
+            {
+              "part": "leg-fl",
+              "role": "female"
+            }
+          ],
+          "params": {
+            "tenonLengthMm": 19,
+            "tenonThicknessMm": 7,
+            "tenonWidthMm": 63,
+            "shoulderMm": 6
+          },
+          "glue": "pva",
+          "makerCadType": "mortise-tenon"
+        },
+        {
+          "id": "j-seat-board-leg-fl",
+          "type": "metal-fastener",
+          "parts": [
+            {
+              "part": "seat-board",
+              "role": "male"
+            },
+            {
+              "part": "leg-fl",
+              "role": "female"
+            }
+          ],
+          "fastener": {
+            "kitId": "screws",
+            "spec": "screwed up through the rails / corner blocks",
+            "qty": 2
+          },
+          "glue": "none",
+          "makerCadType": "screw"
+        },
+        {
+          "id": "j-rail-front-leg-fr",
+          "type": "mortise-tenon",
+          "parts": [
+            {
+              "part": "rail-front",
+              "role": "male"
+            },
+            {
+              "part": "leg-fr",
+              "role": "female"
+            }
+          ],
+          "params": {
+            "tenonLengthMm": 19,
+            "tenonThicknessMm": 7,
+            "tenonWidthMm": 63,
+            "shoulderMm": 6
+          },
+          "glue": "pva",
+          "makerCadType": "mortise-tenon"
+        },
+        {
+          "id": "j-rail-right-leg-fr",
+          "type": "mortise-tenon",
+          "parts": [
+            {
+              "part": "rail-right",
+              "role": "male"
+            },
+            {
+              "part": "leg-fr",
+              "role": "female"
+            }
+          ],
+          "params": {
+            "tenonLengthMm": 19,
+            "tenonThicknessMm": 7,
+            "tenonWidthMm": 63,
+            "shoulderMm": 6
+          },
+          "glue": "pva",
+          "makerCadType": "mortise-tenon"
+        },
+        {
+          "id": "j-seat-board-leg-fr",
+          "type": "metal-fastener",
+          "parts": [
+            {
+              "part": "seat-board",
+              "role": "male"
+            },
+            {
+              "part": "leg-fr",
+              "role": "female"
+            }
+          ],
+          "fastener": {
+            "kitId": "screws",
+            "spec": "screwed up through the rails / corner blocks",
+            "qty": 2
+          },
+          "glue": "none",
+          "makerCadType": "screw"
+        },
+        {
+          "id": "j-rail-back-leg-bl",
+          "type": "through-tenon",
+          "parts": [
+            {
+              "part": "rail-back",
+              "role": "male"
+            },
+            {
+              "part": "leg-bl",
+              "role": "female"
+            }
+          ],
+          "params": {
+            "tenonLengthMm": 19,
+            "tenonThicknessMm": 7,
+            "tenonWidthMm": 63,
+            "shoulderMm": 6,
+            "drawbore": true,
+            "pegDiaMm": 8
+          },
+          "glue": "pva",
+          "notes": [
+            "lineup variant chair-straight: pegged through-tenons where the side seat rails meet the back posts"
+          ],
+          "makerCadType": "through-tenon"
+        },
+        {
+          "id": "j-rail-left-leg-bl",
+          "type": "through-tenon",
+          "parts": [
+            {
+              "part": "rail-left",
+              "role": "male"
+            },
+            {
+              "part": "leg-bl",
+              "role": "female"
+            }
+          ],
+          "params": {
+            "tenonLengthMm": 19,
+            "tenonThicknessMm": 7,
+            "tenonWidthMm": 63,
+            "shoulderMm": 6,
+            "drawbore": true,
+            "pegDiaMm": 8
+          },
+          "glue": "pva",
+          "notes": [
+            "lineup variant chair-straight: pegged through-tenons where the side seat rails meet the back posts"
+          ],
+          "makerCadType": "through-tenon"
+        },
+        {
+          "id": "j-back-rail-low-leg-bl",
+          "type": "mortise-tenon",
+          "parts": [
+            {
+              "part": "back-rail-low",
+              "role": "male"
+            },
+            {
+              "part": "leg-bl",
+              "role": "female"
+            }
+          ],
+          "params": {
+            "tenonLengthMm": 19,
+            "tenonThicknessMm": 7,
+            "tenonWidthMm": 38,
+            "shoulderMm": 6
+          },
+          "glue": "pva",
+          "makerCadType": "mortise-tenon"
+        },
+        {
+          "id": "j-crest-rail-leg-bl",
+          "type": "mortise-tenon",
+          "parts": [
+            {
+              "part": "crest-rail",
+              "role": "male"
+            },
+            {
+              "part": "leg-bl",
+              "role": "female"
+            }
+          ],
+          "params": {
+            "tenonLengthMm": 19,
+            "tenonThicknessMm": 7,
+            "tenonWidthMm": 63,
+            "shoulderMm": 6
+          },
+          "glue": "pva",
+          "makerCadType": "mortise-tenon"
+        },
+        {
+          "id": "j-rail-back-leg-br",
+          "type": "through-tenon",
+          "parts": [
+            {
+              "part": "rail-back",
+              "role": "male"
+            },
+            {
+              "part": "leg-br",
+              "role": "female"
+            }
+          ],
+          "params": {
+            "tenonLengthMm": 19,
+            "tenonThicknessMm": 7,
+            "tenonWidthMm": 63,
+            "shoulderMm": 6,
+            "drawbore": true,
+            "pegDiaMm": 8
+          },
+          "glue": "pva",
+          "notes": [
+            "lineup variant chair-straight: pegged through-tenons where the side seat rails meet the back posts"
+          ],
+          "makerCadType": "through-tenon"
+        },
+        {
+          "id": "j-rail-right-leg-br",
+          "type": "through-tenon",
+          "parts": [
+            {
+              "part": "rail-right",
+              "role": "male"
+            },
+            {
+              "part": "leg-br",
+              "role": "female"
+            }
+          ],
+          "params": {
+            "tenonLengthMm": 19,
+            "tenonThicknessMm": 7,
+            "tenonWidthMm": 63,
+            "shoulderMm": 6,
+            "drawbore": true,
+            "pegDiaMm": 8
+          },
+          "glue": "pva",
+          "notes": [
+            "lineup variant chair-straight: pegged through-tenons where the side seat rails meet the back posts"
+          ],
+          "makerCadType": "through-tenon"
+        },
+        {
+          "id": "j-back-rail-low-leg-br",
+          "type": "mortise-tenon",
+          "parts": [
+            {
+              "part": "back-rail-low",
+              "role": "male"
+            },
+            {
+              "part": "leg-br",
+              "role": "female"
+            }
+          ],
+          "params": {
+            "tenonLengthMm": 19,
+            "tenonThicknessMm": 7,
+            "tenonWidthMm": 38,
+            "shoulderMm": 6
+          },
+          "glue": "pva",
+          "makerCadType": "mortise-tenon"
+        },
+        {
+          "id": "j-crest-rail-leg-br",
+          "type": "mortise-tenon",
+          "parts": [
+            {
+              "part": "crest-rail",
+              "role": "male"
+            },
+            {
+              "part": "leg-br",
+              "role": "female"
+            }
+          ],
+          "params": {
+            "tenonLengthMm": 19,
+            "tenonThicknessMm": 7,
+            "tenonWidthMm": 63,
+            "shoulderMm": 6
+          },
+          "glue": "pva",
+          "makerCadType": "mortise-tenon"
+        },
+        {
+          "id": "j-seat-board-rail-front",
+          "type": "metal-fastener",
+          "parts": [
+            {
+              "part": "seat-board",
+              "role": "male"
+            },
+            {
+              "part": "rail-front",
+              "role": "female"
+            }
+          ],
+          "fastener": {
+            "kitId": "screws",
+            "spec": "screwed up through the rails / corner blocks",
+            "qty": 2
+          },
+          "glue": "none",
+          "makerCadType": "screw"
+        },
+        {
+          "id": "j-seat-board-rail-left",
+          "type": "metal-fastener",
+          "parts": [
+            {
+              "part": "seat-board",
+              "role": "male"
+            },
+            {
+              "part": "rail-left",
+              "role": "female"
+            }
+          ],
+          "fastener": {
+            "kitId": "screws",
+            "spec": "screwed up through the rails / corner blocks",
+            "qty": 2
+          },
+          "glue": "none",
+          "makerCadType": "screw"
+        },
+        {
+          "id": "j-seat-board-rail-right",
+          "type": "metal-fastener",
+          "parts": [
+            {
+              "part": "seat-board",
+              "role": "male"
+            },
+            {
+              "part": "rail-right",
+              "role": "female"
+            }
+          ],
+          "fastener": {
+            "kitId": "screws",
+            "spec": "screwed up through the rails / corner blocks",
+            "qty": 2
+          },
+          "glue": "none",
+          "makerCadType": "screw"
+        },
+        {
+          "id": "j-slat-1-back-rail-low",
+          "type": "mortise-tenon",
+          "parts": [
+            {
+              "part": "slat-1",
+              "role": "male"
+            },
+            {
+              "part": "back-rail-low",
+              "role": "female"
+            }
+          ],
+          "params": {
+            "tenonLengthMm": 13,
+            "tenonThicknessMm": 6,
+            "tenonWidthMm": 33,
+            "shoulderMm": 6
+          },
+          "glue": "pva",
+          "makerCadType": "mortise-tenon"
+        },
+        {
+          "id": "j-slat-2-back-rail-low",
+          "type": "mortise-tenon",
+          "parts": [
+            {
+              "part": "slat-2",
+              "role": "male"
+            },
+            {
+              "part": "back-rail-low",
+              "role": "female"
+            }
+          ],
+          "params": {
+            "tenonLengthMm": 13,
+            "tenonThicknessMm": 6,
+            "tenonWidthMm": 33,
+            "shoulderMm": 6
+          },
+          "glue": "pva",
+          "makerCadType": "mortise-tenon"
+        },
+        {
+          "id": "j-slat-3-back-rail-low",
+          "type": "mortise-tenon",
+          "parts": [
+            {
+              "part": "slat-3",
+              "role": "male"
+            },
+            {
+              "part": "back-rail-low",
+              "role": "female"
+            }
+          ],
+          "params": {
+            "tenonLengthMm": 13,
+            "tenonThicknessMm": 6,
+            "tenonWidthMm": 33,
+            "shoulderMm": 6
+          },
+          "glue": "pva",
+          "makerCadType": "mortise-tenon"
+        },
+        {
+          "id": "j-slat-1-crest-rail",
+          "type": "mortise-tenon",
+          "parts": [
+            {
+              "part": "slat-1",
+              "role": "male"
+            },
+            {
+              "part": "crest-rail",
+              "role": "female"
+            }
+          ],
+          "params": {
+            "tenonLengthMm": 13,
+            "tenonThicknessMm": 6,
+            "tenonWidthMm": 33,
+            "shoulderMm": 6
+          },
+          "glue": "pva",
+          "makerCadType": "mortise-tenon"
+        },
+        {
+          "id": "j-slat-2-crest-rail",
+          "type": "mortise-tenon",
+          "parts": [
+            {
+              "part": "slat-2",
+              "role": "male"
+            },
+            {
+              "part": "crest-rail",
+              "role": "female"
+            }
+          ],
+          "params": {
+            "tenonLengthMm": 13,
+            "tenonThicknessMm": 6,
+            "tenonWidthMm": 33,
+            "shoulderMm": 6
+          },
+          "glue": "pva",
+          "makerCadType": "mortise-tenon"
+        },
+        {
+          "id": "j-slat-3-crest-rail",
+          "type": "mortise-tenon",
+          "parts": [
+            {
+              "part": "slat-3",
+              "role": "male"
+            },
+            {
+              "part": "crest-rail",
+              "role": "female"
+            }
+          ],
+          "params": {
+            "tenonLengthMm": 13,
+            "tenonThicknessMm": 6,
+            "tenonWidthMm": 33,
+            "shoulderMm": 6
+          },
+          "glue": "pva",
+          "makerCadType": "mortise-tenon"
+        }
+      ],
+      "cutList": [
+        {
+          "id": "cl-leg",
+          "parts": [
+            "leg-fl",
+            "leg-fr"
+          ],
+          "qty": 2,
+          "name": "Front leg ×2",
+          "slot": "wood-primary",
+          "stock": "lumber",
+          "grain": "length",
+          "finished": {
+            "lengthMm": 376,
+            "widthMm": 32,
+            "thicknessMm": 32
+          },
+          "precision": "derived",
+          "rough": {
+            "lengthMm": 401,
+            "widthMm": 38,
+            "thicknessMm": 38.1,
+            "nominal": "6/4"
+          },
+          "boardFeet": 0.49
+        },
+        {
+          "id": "cl-leg-2",
+          "parts": [
+            "leg-bl",
+            "leg-br"
+          ],
+          "qty": 2,
+          "name": "Back post ×2",
+          "slot": "wood-primary",
+          "stock": "lumber",
+          "grain": "length",
+          "finished": {
+            "lengthMm": 914,
+            "widthMm": 32,
+            "thicknessMm": 32
+          },
+          "precision": "derived",
+          "rough": {
+            "lengthMm": 939,
+            "widthMm": 38,
+            "thicknessMm": 38.1,
+            "nominal": "6/4"
+          },
+          "boardFeet": 1.15
+        },
+        {
+          "id": "cl-rail",
+          "parts": [
+            "rail-front",
+            "rail-back"
+          ],
+          "qty": 2,
+          "name": "Front seat rail ×2",
+          "slot": "wood-primary",
+          "stock": "lumber",
+          "grain": "length",
+          "finished": {
+            "lengthMm": 457,
+            "widthMm": 75,
+            "thicknessMm": 22
+          },
+          "precision": "derived",
+          "rough": {
+            "lengthMm": 482,
+            "widthMm": 81,
+            "thicknessMm": 31.75,
+            "nominal": "5/4"
+          },
+          "boardFeet": 1.05,
+          "notes": "length includes 38 mm of tenons"
+        },
+        {
+          "id": "cl-rail-2",
+          "parts": [
+            "rail-left",
+            "rail-right"
+          ],
+          "qty": 2,
+          "name": "Side seat rail ×2",
+          "slot": "wood-primary",
+          "stock": "lumber",
+          "grain": "length",
+          "finished": {
+            "lengthMm": 507,
+            "widthMm": 75,
+            "thicknessMm": 22
+          },
+          "precision": "derived",
+          "rough": {
+            "lengthMm": 532,
+            "widthMm": 81,
+            "thicknessMm": 31.75,
+            "nominal": "5/4"
+          },
+          "boardFeet": 1.16,
+          "notes": "length includes 38 mm of tenons"
+        },
+        {
+          "id": "cl-seat-board",
+          "parts": [
+            "seat-board"
+          ],
+          "qty": 1,
+          "name": "Seat",
+          "slot": "wood-primary",
+          "stock": "lumber",
+          "grain": "length",
+          "finished": {
+            "lengthMm": 501,
+            "widthMm": 483,
+            "thicknessMm": 19
+          },
+          "precision": "derived",
+          "rough": {
+            "lengthMm": 526,
+            "widthMm": 489,
+            "thicknessMm": 25.4,
+            "nominal": "4/4"
+          },
+          "boardFeet": 2.77
+        },
+        {
+          "id": "cl-seat-cushion",
+          "parts": [
+            "seat-cushion"
+          ],
+          "qty": 1,
+          "name": "Seat cushion",
+          "slot": "upholstery",
+          "stock": "upholstery",
+          "grain": "none",
+          "finished": {
+            "lengthMm": 501,
+            "widthMm": 483,
+            "thicknessMm": 75
+          },
+          "precision": "derived"
+        },
+        {
+          "id": "cl-back-rail-low",
+          "parts": [
+            "back-rail-low"
+          ],
+          "qty": 1,
+          "name": "Lower back rail",
+          "slot": "wood-primary",
+          "stock": "lumber",
+          "grain": "length",
+          "finished": {
+            "lengthMm": 457,
+            "widthMm": 50,
+            "thicknessMm": 22
+          },
+          "precision": "derived",
+          "rough": {
+            "lengthMm": 482,
+            "widthMm": 56,
+            "thicknessMm": 31.75,
+            "nominal": "5/4"
+          },
+          "boardFeet": 0.36,
+          "notes": "length includes 38 mm of tenons"
+        },
+        {
+          "id": "cl-crest-rail",
+          "parts": [
+            "crest-rail"
+          ],
+          "qty": 1,
+          "name": "Crest rail",
+          "slot": "wood-primary",
+          "stock": "lumber",
+          "grain": "length",
+          "finished": {
+            "lengthMm": 457,
+            "widthMm": 75,
+            "thicknessMm": 22
+          },
+          "precision": "derived",
+          "rough": {
+            "lengthMm": 482,
+            "widthMm": 81,
+            "thicknessMm": 31.75,
+            "nominal": "5/4"
+          },
+          "boardFeet": 0.53,
+          "notes": "length includes 38 mm of tenons"
+        },
+        {
+          "id": "cl-slat",
+          "parts": [
+            "slat-1",
+            "slat-2",
+            "slat-3"
+          ],
+          "qty": 3,
+          "name": "Back slat 1 ×3",
+          "slot": "wood-primary",
+          "stock": "lumber",
+          "grain": "length",
+          "finished": {
+            "lengthMm": 320,
+            "widthMm": 45,
+            "thicknessMm": 12
+          },
+          "precision": "derived",
+          "rough": {
+            "lengthMm": 345,
+            "widthMm": 51,
+            "thicknessMm": 25.4,
+            "nominal": "4/4"
+          },
+          "boardFeet": 0.57,
+          "notes": "length includes 26 mm of tenons"
+        }
+      ],
+      "bom": [
+        {
+          "id": "bom-wood-primary",
+          "kind": "lumber",
+          "slot": "wood-primary",
+          "catalogId": "wood:walnut.flat",
+          "description": "Black walnut FAS, 4/4 + 5/4 + 6/4 (net 8.08 bf + 30 %)",
+          "quantity": 10.5,
+          "unit": "bf",
+          "wastePct": 30,
+          "fromCutList": [
+            "cl-leg",
+            "cl-leg-2",
+            "cl-rail",
+            "cl-rail-2",
+            "cl-seat-board",
+            "cl-back-rail-low",
+            "cl-crest-rail",
+            "cl-slat"
+          ]
+        },
+        {
+          "id": "bom-upholstery",
+          "kind": "upholstery",
+          "slot": "upholstery",
+          "catalogId": "leather:cognac.full-grain-semi",
+          "description": "Cognac leather (cover area 0.63 m² + 25 %)",
+          "quantity": 0.79,
+          "unit": "m2",
+          "wastePct": 25,
+          "fromCutList": [
+            "cl-seat-cushion"
+          ],
+          "notes": [
+            "cover area from the part boxes; foam and wrap per the catalog entry"
+          ]
+        },
+        {
+          "id": "bom-kit-screws",
+          "kind": "hardware",
+          "kitId": "screws",
+          "description": "Shop screws",
+          "quantity": 1,
+          "unit": "kit"
+        },
+        {
+          "id": "bom-finish",
+          "kind": "finish",
+          "description": "hardwax-oil, 3 coats over 1.52 m² (≈ 10 m²/l per coat)",
+          "quantity": 0.46,
+          "unit": "l",
+          "notes": [
+            "all wood surfaces incl. hidden faces (balanced finish)"
+          ]
+        }
+      ],
+      "derivedFrom": "live-example-chair-1-mgx1b00-v1",
+      "status": "current"
+    },
+    "renders": [
+      {
+        "id": "render-v1",
+        "url": "/concepts/c-diningchair-steambent-walnut.jpg",
+        "revisionId": "live-example-chair-1-mgx1b00-v1",
+        "promptHash": "sha256:f1c58bceec47383ccb9c78a7b971015552b8214382d5ea640ae5c883dd59d55e",
+        "contractVersion": "tcf-prompt-1",
+        "view": "three-quarter view",
+        "generator": "imagine",
+        "status": "current"
+      }
+    ],
+    "promptContract": {
+      "version": "tcf-prompt-1",
+      "canonicalization": "tcf-canonical-json-1",
+      "hash": "sha256",
+      "inputs": [
+        "piece.category",
+        "piece.title (carries variant, form, seat, special construction)",
+        "overall (rounded to 10 mm)",
+        "@tcf.slots → @tcf.catalog (kind,name,cut,finish,fume,color,colorHex,grade)",
+        "@tcf.features (type, accent.kind/level/treatment/surface, slot)",
+        "@tcf.design.origin.answers.style"
+      ],
+      "template": "src/lib/prompts.ts renderPrompt(promptInputs(file), view): the text is rendered from the design (construction, features, excludes, rails, seat, pulls); the hash covers the tcf-prompt-1 projection"
+    }
+  }
+}

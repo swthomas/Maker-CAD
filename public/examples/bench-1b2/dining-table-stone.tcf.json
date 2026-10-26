@@ -1,0 +1,4104 @@
+{
+ "format": "maker-cad.import",
+ "formatVersion": "1.0",
+ "units": "mm",
+ "axes": "x-right,y-up,z-front",
+ "piece": {
+  "id": "tcf-example-1b-table-stone-live-example-dining_table-1-mgx1b00",
+  "title": "Dining table, 78 in long — four tapered legs · straight",
+  "category": "table",
+  "source": {
+   "app": "tcf-design-studio",
+   "sessionId": "example-1b-table-stone",
+   "version": "live-example-dining_table-1-mgx1b00-v1",
+   "exportedAt": "2026-10-18T00:30:00-06:00"
+  },
+  "brief": "Piece: dining table · Style: modern · Form: straight · Material: wood accent · Wood: white oak · Secondary: stone · Accent level: throughout · Stone: nero marquina · Stone family: marble · Stone finish: honed · Size: six seat 72 84 · Material mode: multi · Fume: no fume · Stain: clear only · Wood finish: hardwax natural · Bookmatch: none · Backlight: no light · Hardware finish: hand rubbed",
+  "imageUrls": [
+   "/concepts/c-table-oak-stone.jpg"
+  ],
+  "estimated": true,
+  "notes": [
+   "Stone top, inset aprons",
+   "Estimated from the interview answers and size option, not measured from the render. Check every dimension before cutting.",
+   "Exported by TCF Design Studio (tcf-design-exporter-1b, tcf.design 2.0.0)."
+  ]
+ },
+ "overall": {
+  "width": 1981,
+  "height": 762,
+  "depth": 1016
+ },
+ "materials": [
+  {
+   "id": "wood-primary",
+   "name": "White oak (plain-sawn)",
+   "kind": "wood",
+   "species": "Quercus alba",
+   "finish": "hardwax-oil, satin",
+   "color": "#b08d5e"
+  },
+  {
+   "id": "stone",
+   "name": "Nero Marquina marble (ThinSlabz 8 mm)",
+   "kind": "stone",
+   "finish": "honed",
+   "color": "#1f1f22"
+  }
+ ],
+ "parameters": {
+  "width": {
+   "value": 1981,
+   "unit": "mm",
+   "min": 1070,
+   "max": 3050,
+   "label": "Length"
+  },
+  "depth": {
+   "value": 1016,
+   "unit": "mm",
+   "min": 760,
+   "max": 1220,
+   "label": "Depth"
+  },
+  "height": {
+   "value": 762,
+   "unit": "mm",
+   "min": 700,
+   "max": 790,
+   "label": "Height"
+  },
+  "topThickness": {
+   "value": 38,
+   "unit": "mm",
+   "min": 19,
+   "max": 76,
+   "label": "Top thickness"
+  },
+  "legSection": {
+   "value": 64,
+   "unit": "mm",
+   "min": 28,
+   "max": 110,
+   "label": "Leg section"
+  },
+  "legInset": {
+   "value": 50,
+   "unit": "mm",
+   "min": 0,
+   "max": 200,
+   "label": "Leg inset from the top edge"
+  },
+  "apronHeight": {
+   "value": 102,
+   "unit": "mm",
+   "min": 50,
+   "max": 160,
+   "label": "Apron height"
+  },
+  "apronThickness": {
+   "value": 38,
+   "unit": "mm",
+   "min": 19,
+   "max": 45,
+   "label": "Apron thickness"
+  },
+  "apronSetback": {
+   "value": 6,
+   "unit": "mm",
+   "min": 0,
+   "max": 20,
+   "label": "Apron setback from the leg face"
+  },
+  "topRecess": {
+   "value": 8,
+   "unit": "mm",
+   "min": 0,
+   "max": 32,
+   "label": "tabletop: recess"
+  },
+  "apronsRecess": {
+   "value": 8,
+   "unit": "mm",
+   "min": 0,
+   "max": 32,
+   "label": "aprons: recess"
+  }
+ },
+ "parts": [
+  {
+   "id": "top",
+   "name": "Top (wood core)",
+   "group": "Top",
+   "kind": "box",
+   "dimensions": {
+    "width": 1981,
+    "height": 30,
+    "depth": 1016
+   },
+   "transform": {
+    "position": {
+     "x": 0,
+     "y": 739,
+     "z": 0
+    },
+    "rotation": {
+     "x": 0,
+     "y": 0,
+     "z": 0
+    }
+   },
+   "materialId": "wood-primary",
+   "grain": "x",
+   "bind": {
+    "dimensions.width": "width",
+    "dimensions.height": "topThickness - topRecess",
+    "dimensions.depth": "depth",
+    "transform.position.y": "((height) - topThickness) + (topThickness - topRecess) / 2"
+   },
+   "joinery": [
+    {
+     "type": "glue",
+     "with": "top-stone",
+     "role": "female",
+     "notes": "tcf joint j-top-stone-top"
+    },
+    {
+     "type": "screw",
+     "with": "leg-fl",
+     "role": "male",
+     "notes": "tcf joint j-top-leg-fl"
+    },
+    {
+     "type": "screw",
+     "with": "leg-fr",
+     "role": "male",
+     "notes": "tcf joint j-top-leg-fr"
+    },
+    {
+     "type": "screw",
+     "with": "leg-bl",
+     "role": "male",
+     "notes": "tcf joint j-top-leg-bl"
+    },
+    {
+     "type": "screw",
+     "with": "leg-br",
+     "role": "male",
+     "notes": "tcf joint j-top-leg-br"
+    },
+    {
+     "type": "screw",
+     "with": "apron-front",
+     "role": "male",
+     "notes": "tcf joint j-top-apron-front"
+    },
+    {
+     "type": "screw",
+     "with": "apron-back",
+     "role": "male",
+     "notes": "tcf joint j-top-apron-back"
+    },
+    {
+     "type": "screw",
+     "with": "apron-left",
+     "role": "male",
+     "notes": "tcf joint j-top-apron-left"
+    },
+    {
+     "type": "screw",
+     "with": "apron-right",
+     "role": "male",
+     "notes": "tcf joint j-top-apron-right"
+    }
+   ],
+   "estimated": true,
+   "notes": [
+    "edge-glued rift / quartersawn core, sealed all faces before the stone is bonded"
+   ]
+  },
+  {
+   "id": "top-stone",
+   "name": "Top stone surface",
+   "group": "Top",
+   "kind": "box",
+   "dimensions": {
+    "width": 1981,
+    "height": 8,
+    "depth": 1016
+   },
+   "transform": {
+    "position": {
+     "x": 0,
+     "y": 758,
+     "z": 0
+    },
+    "rotation": {
+     "x": 0,
+     "y": 0,
+     "z": 0
+    }
+   },
+   "materialId": "stone",
+   "bind": {
+    "dimensions.width": "width",
+    "dimensions.height": "topRecess",
+    "dimensions.depth": "depth",
+    "transform.position.y": "((height) - topRecess) + (topRecess) / 2"
+   },
+   "joinery": [
+    {
+     "type": "glue",
+     "with": "top",
+     "role": "male",
+     "notes": "tcf joint j-top-stone-top"
+    }
+   ],
+   "estimated": true
+  },
+  {
+   "id": "leg-fl",
+   "name": "Leg front left",
+   "group": "Legs",
+   "kind": "box",
+   "dimensions": {
+    "width": 64,
+    "height": 724,
+    "depth": 64
+   },
+   "transform": {
+    "position": {
+     "x": -908.5,
+     "y": 362,
+     "z": 426
+    },
+    "rotation": {
+     "x": 0,
+     "y": 0,
+     "z": 0
+    }
+   },
+   "materialId": "wood-primary",
+   "grain": "y",
+   "edges": [
+    {
+     "type": "chamfer",
+     "size": 2,
+     "edges": "bottom"
+    }
+   ],
+   "bind": {
+    "dimensions.width": "legSection",
+    "dimensions.height": "((height) - topThickness)",
+    "dimensions.depth": "legSection",
+    "transform.position.x": "-(width / 2 - legInset - legSection / 2)",
+    "transform.position.y": "0 + (((height) - topThickness)) / 2",
+    "transform.position.z": "depth / 2 - legInset - legSection / 2"
+   },
+   "joinery": [
+    {
+     "type": "screw",
+     "with": "top",
+     "role": "female",
+     "notes": "tcf joint j-top-leg-fl"
+    },
+    {
+     "type": "mortise-tenon",
+     "with": "apron-front",
+     "role": "female",
+     "params": {
+      "tenonLengthMm": 38,
+      "tenonThicknessMm": 13,
+      "tenonWidthMm": 90,
+      "shoulderMm": 6,
+      "haunchMm": 12,
+      "drawbore": false
+     },
+     "notes": "tcf joint j-apron-front-leg-fl"
+    },
+    {
+     "type": "mortise-tenon",
+     "with": "apron-left",
+     "role": "female",
+     "params": {
+      "tenonLengthMm": 38,
+      "tenonThicknessMm": 13,
+      "tenonWidthMm": 90,
+      "shoulderMm": 6,
+      "haunchMm": 12,
+      "drawbore": false
+     },
+     "notes": "tcf joint j-apron-left-leg-fl"
+    }
+   ],
+   "estimated": true,
+   "notes": [
+    "tapered in the shop; the CAD box is the blank (straight-line taper, inside faces)"
+   ]
+  },
+  {
+   "id": "leg-fr",
+   "name": "Leg front right",
+   "group": "Legs",
+   "kind": "box",
+   "dimensions": {
+    "width": 64,
+    "height": 724,
+    "depth": 64
+   },
+   "transform": {
+    "position": {
+     "x": 908.5,
+     "y": 362,
+     "z": 426
+    },
+    "rotation": {
+     "x": 0,
+     "y": 0,
+     "z": 0
+    }
+   },
+   "materialId": "wood-primary",
+   "grain": "y",
+   "edges": [
+    {
+     "type": "chamfer",
+     "size": 2,
+     "edges": "bottom"
+    }
+   ],
+   "bind": {
+    "dimensions.width": "legSection",
+    "dimensions.height": "((height) - topThickness)",
+    "dimensions.depth": "legSection",
+    "transform.position.x": "width / 2 - legInset - legSection / 2",
+    "transform.position.y": "0 + (((height) - topThickness)) / 2",
+    "transform.position.z": "depth / 2 - legInset - legSection / 2"
+   },
+   "joinery": [
+    {
+     "type": "screw",
+     "with": "top",
+     "role": "female",
+     "notes": "tcf joint j-top-leg-fr"
+    },
+    {
+     "type": "mortise-tenon",
+     "with": "apron-front",
+     "role": "female",
+     "params": {
+      "tenonLengthMm": 38,
+      "tenonThicknessMm": 13,
+      "tenonWidthMm": 90,
+      "shoulderMm": 6,
+      "haunchMm": 12,
+      "drawbore": false
+     },
+     "notes": "tcf joint j-apron-front-leg-fr"
+    },
+    {
+     "type": "mortise-tenon",
+     "with": "apron-right",
+     "role": "female",
+     "params": {
+      "tenonLengthMm": 38,
+      "tenonThicknessMm": 13,
+      "tenonWidthMm": 90,
+      "shoulderMm": 6,
+      "haunchMm": 12,
+      "drawbore": false
+     },
+     "notes": "tcf joint j-apron-right-leg-fr"
+    }
+   ],
+   "estimated": true,
+   "notes": [
+    "tapered in the shop; the CAD box is the blank (straight-line taper, inside faces)"
+   ]
+  },
+  {
+   "id": "leg-bl",
+   "name": "Leg back left",
+   "group": "Legs",
+   "kind": "box",
+   "dimensions": {
+    "width": 64,
+    "height": 724,
+    "depth": 64
+   },
+   "transform": {
+    "position": {
+     "x": -908.5,
+     "y": 362,
+     "z": -426
+    },
+    "rotation": {
+     "x": 0,
+     "y": 0,
+     "z": 0
+    }
+   },
+   "materialId": "wood-primary",
+   "grain": "y",
+   "edges": [
+    {
+     "type": "chamfer",
+     "size": 2,
+     "edges": "bottom"
+    }
+   ],
+   "bind": {
+    "dimensions.width": "legSection",
+    "dimensions.height": "((height) - topThickness)",
+    "dimensions.depth": "legSection",
+    "transform.position.x": "-(width / 2 - legInset - legSection / 2)",
+    "transform.position.y": "0 + (((height) - topThickness)) / 2",
+    "transform.position.z": "-(depth / 2 - legInset - legSection / 2)"
+   },
+   "joinery": [
+    {
+     "type": "screw",
+     "with": "top",
+     "role": "female",
+     "notes": "tcf joint j-top-leg-bl"
+    },
+    {
+     "type": "mortise-tenon",
+     "with": "apron-back",
+     "role": "female",
+     "params": {
+      "tenonLengthMm": 38,
+      "tenonThicknessMm": 13,
+      "tenonWidthMm": 90,
+      "shoulderMm": 6,
+      "haunchMm": 12,
+      "drawbore": false
+     },
+     "notes": "tcf joint j-apron-back-leg-bl"
+    },
+    {
+     "type": "mortise-tenon",
+     "with": "apron-left",
+     "role": "female",
+     "params": {
+      "tenonLengthMm": 38,
+      "tenonThicknessMm": 13,
+      "tenonWidthMm": 90,
+      "shoulderMm": 6,
+      "haunchMm": 12,
+      "drawbore": false
+     },
+     "notes": "tcf joint j-apron-left-leg-bl"
+    }
+   ],
+   "estimated": true,
+   "notes": [
+    "tapered in the shop; the CAD box is the blank (straight-line taper, inside faces)"
+   ]
+  },
+  {
+   "id": "leg-br",
+   "name": "Leg back right",
+   "group": "Legs",
+   "kind": "box",
+   "dimensions": {
+    "width": 64,
+    "height": 724,
+    "depth": 64
+   },
+   "transform": {
+    "position": {
+     "x": 908.5,
+     "y": 362,
+     "z": -426
+    },
+    "rotation": {
+     "x": 0,
+     "y": 0,
+     "z": 0
+    }
+   },
+   "materialId": "wood-primary",
+   "grain": "y",
+   "edges": [
+    {
+     "type": "chamfer",
+     "size": 2,
+     "edges": "bottom"
+    }
+   ],
+   "bind": {
+    "dimensions.width": "legSection",
+    "dimensions.height": "((height) - topThickness)",
+    "dimensions.depth": "legSection",
+    "transform.position.x": "width / 2 - legInset - legSection / 2",
+    "transform.position.y": "0 + (((height) - topThickness)) / 2",
+    "transform.position.z": "-(depth / 2 - legInset - legSection / 2)"
+   },
+   "joinery": [
+    {
+     "type": "screw",
+     "with": "top",
+     "role": "female",
+     "notes": "tcf joint j-top-leg-br"
+    },
+    {
+     "type": "mortise-tenon",
+     "with": "apron-back",
+     "role": "female",
+     "params": {
+      "tenonLengthMm": 38,
+      "tenonThicknessMm": 13,
+      "tenonWidthMm": 90,
+      "shoulderMm": 6,
+      "haunchMm": 12,
+      "drawbore": false
+     },
+     "notes": "tcf joint j-apron-back-leg-br"
+    },
+    {
+     "type": "mortise-tenon",
+     "with": "apron-right",
+     "role": "female",
+     "params": {
+      "tenonLengthMm": 38,
+      "tenonThicknessMm": 13,
+      "tenonWidthMm": 90,
+      "shoulderMm": 6,
+      "haunchMm": 12,
+      "drawbore": false
+     },
+     "notes": "tcf joint j-apron-right-leg-br"
+    }
+   ],
+   "estimated": true,
+   "notes": [
+    "tapered in the shop; the CAD box is the blank (straight-line taper, inside faces)"
+   ]
+  },
+  {
+   "id": "apron-front",
+   "name": "Apron front",
+   "group": "Apron",
+   "kind": "box",
+   "dimensions": {
+    "width": 1753,
+    "height": 102,
+    "depth": 38
+   },
+   "transform": {
+    "position": {
+     "x": 0,
+     "y": 673,
+     "z": 433
+    },
+    "rotation": {
+     "x": 0,
+     "y": 0,
+     "z": 0
+    }
+   },
+   "materialId": "wood-primary",
+   "grain": "x",
+   "edges": [
+    {
+     "type": "break",
+     "size": 1,
+     "edges": "bottom"
+    }
+   ],
+   "bind": {
+    "dimensions.width": "2 * (width / 2 - legInset - legSection / 2) - legSection",
+    "dimensions.height": "apronHeight",
+    "dimensions.depth": "apronThickness",
+    "transform.position.y": "(((height) - topThickness)) - apronHeight / 2",
+    "transform.position.z": "1 * (depth / 2 - legInset - legSection / 2 + legSection / 2 - apronSetback - apronThickness / 2)"
+   },
+   "joinery": [
+    {
+     "type": "screw",
+     "with": "top",
+     "role": "female",
+     "notes": "tcf joint j-top-apron-front"
+    },
+    {
+     "type": "mortise-tenon",
+     "with": "leg-fl",
+     "role": "male",
+     "params": {
+      "tenonLengthMm": 38,
+      "tenonThicknessMm": 13,
+      "tenonWidthMm": 90,
+      "shoulderMm": 6,
+      "haunchMm": 12,
+      "drawbore": false
+     },
+     "notes": "tcf joint j-apron-front-leg-fl"
+    },
+    {
+     "type": "mortise-tenon",
+     "with": "leg-fr",
+     "role": "male",
+     "params": {
+      "tenonLengthMm": 38,
+      "tenonThicknessMm": 13,
+      "tenonWidthMm": 90,
+      "shoulderMm": 6,
+      "haunchMm": 12,
+      "drawbore": false
+     },
+     "notes": "tcf joint j-apron-front-leg-fr"
+    },
+    {
+     "type": "glue",
+     "with": "apron-front-inlay",
+     "role": "female",
+     "notes": "tcf joint j-apron-front-inlay-apron-front"
+    }
+   ],
+   "estimated": true
+  },
+  {
+   "id": "apron-back",
+   "name": "Apron back",
+   "group": "Apron",
+   "kind": "box",
+   "dimensions": {
+    "width": 1753,
+    "height": 102,
+    "depth": 38
+   },
+   "transform": {
+    "position": {
+     "x": 0,
+     "y": 673,
+     "z": -433
+    },
+    "rotation": {
+     "x": 0,
+     "y": 0,
+     "z": 0
+    }
+   },
+   "materialId": "wood-primary",
+   "grain": "x",
+   "edges": [
+    {
+     "type": "break",
+     "size": 1,
+     "edges": "bottom"
+    }
+   ],
+   "bind": {
+    "dimensions.width": "2 * (width / 2 - legInset - legSection / 2) - legSection",
+    "dimensions.height": "apronHeight",
+    "dimensions.depth": "apronThickness",
+    "transform.position.y": "(((height) - topThickness)) - apronHeight / 2",
+    "transform.position.z": "-1 * (depth / 2 - legInset - legSection / 2 + legSection / 2 - apronSetback - apronThickness / 2)"
+   },
+   "joinery": [
+    {
+     "type": "screw",
+     "with": "top",
+     "role": "female",
+     "notes": "tcf joint j-top-apron-back"
+    },
+    {
+     "type": "mortise-tenon",
+     "with": "leg-bl",
+     "role": "male",
+     "params": {
+      "tenonLengthMm": 38,
+      "tenonThicknessMm": 13,
+      "tenonWidthMm": 90,
+      "shoulderMm": 6,
+      "haunchMm": 12,
+      "drawbore": false
+     },
+     "notes": "tcf joint j-apron-back-leg-bl"
+    },
+    {
+     "type": "mortise-tenon",
+     "with": "leg-br",
+     "role": "male",
+     "params": {
+      "tenonLengthMm": 38,
+      "tenonThicknessMm": 13,
+      "tenonWidthMm": 90,
+      "shoulderMm": 6,
+      "haunchMm": 12,
+      "drawbore": false
+     },
+     "notes": "tcf joint j-apron-back-leg-br"
+    },
+    {
+     "type": "glue",
+     "with": "apron-back-inlay",
+     "role": "female",
+     "notes": "tcf joint j-apron-back-inlay-apron-back"
+    }
+   ],
+   "estimated": true
+  },
+  {
+   "id": "apron-left",
+   "name": "Apron left",
+   "group": "Apron",
+   "kind": "box",
+   "dimensions": {
+    "width": 38,
+    "height": 102,
+    "depth": 788
+   },
+   "transform": {
+    "position": {
+     "x": -915.5,
+     "y": 673,
+     "z": 0
+    },
+    "rotation": {
+     "x": 0,
+     "y": 0,
+     "z": 0
+    }
+   },
+   "materialId": "wood-primary",
+   "grain": "z",
+   "edges": [
+    {
+     "type": "break",
+     "size": 1,
+     "edges": "bottom"
+    }
+   ],
+   "bind": {
+    "dimensions.width": "apronThickness",
+    "dimensions.height": "apronHeight",
+    "dimensions.depth": "2 * (depth / 2 - legInset - legSection / 2) - legSection",
+    "transform.position.x": "-1 * (width / 2 - legInset - legSection / 2 + legSection / 2 - apronSetback - apronThickness / 2)",
+    "transform.position.y": "(((height) - topThickness)) - apronHeight / 2"
+   },
+   "joinery": [
+    {
+     "type": "screw",
+     "with": "top",
+     "role": "female",
+     "notes": "tcf joint j-top-apron-left"
+    },
+    {
+     "type": "mortise-tenon",
+     "with": "leg-fl",
+     "role": "male",
+     "params": {
+      "tenonLengthMm": 38,
+      "tenonThicknessMm": 13,
+      "tenonWidthMm": 90,
+      "shoulderMm": 6,
+      "haunchMm": 12,
+      "drawbore": false
+     },
+     "notes": "tcf joint j-apron-left-leg-fl"
+    },
+    {
+     "type": "mortise-tenon",
+     "with": "leg-bl",
+     "role": "male",
+     "params": {
+      "tenonLengthMm": 38,
+      "tenonThicknessMm": 13,
+      "tenonWidthMm": 90,
+      "shoulderMm": 6,
+      "haunchMm": 12,
+      "drawbore": false
+     },
+     "notes": "tcf joint j-apron-left-leg-bl"
+    },
+    {
+     "type": "glue",
+     "with": "apron-left-inlay",
+     "role": "female",
+     "notes": "tcf joint j-apron-left-inlay-apron-left"
+    }
+   ],
+   "estimated": true
+  },
+  {
+   "id": "apron-right",
+   "name": "Apron right",
+   "group": "Apron",
+   "kind": "box",
+   "dimensions": {
+    "width": 38,
+    "height": 102,
+    "depth": 788
+   },
+   "transform": {
+    "position": {
+     "x": 915.5,
+     "y": 673,
+     "z": 0
+    },
+    "rotation": {
+     "x": 0,
+     "y": 0,
+     "z": 0
+    }
+   },
+   "materialId": "wood-primary",
+   "grain": "z",
+   "edges": [
+    {
+     "type": "break",
+     "size": 1,
+     "edges": "bottom"
+    }
+   ],
+   "bind": {
+    "dimensions.width": "apronThickness",
+    "dimensions.height": "apronHeight",
+    "dimensions.depth": "2 * (depth / 2 - legInset - legSection / 2) - legSection",
+    "transform.position.x": "1 * (width / 2 - legInset - legSection / 2 + legSection / 2 - apronSetback - apronThickness / 2)",
+    "transform.position.y": "(((height) - topThickness)) - apronHeight / 2"
+   },
+   "joinery": [
+    {
+     "type": "screw",
+     "with": "top",
+     "role": "female",
+     "notes": "tcf joint j-top-apron-right"
+    },
+    {
+     "type": "mortise-tenon",
+     "with": "leg-fr",
+     "role": "male",
+     "params": {
+      "tenonLengthMm": 38,
+      "tenonThicknessMm": 13,
+      "tenonWidthMm": 90,
+      "shoulderMm": 6,
+      "haunchMm": 12,
+      "drawbore": false
+     },
+     "notes": "tcf joint j-apron-right-leg-fr"
+    },
+    {
+     "type": "mortise-tenon",
+     "with": "leg-br",
+     "role": "male",
+     "params": {
+      "tenonLengthMm": 38,
+      "tenonThicknessMm": 13,
+      "tenonWidthMm": 90,
+      "shoulderMm": 6,
+      "haunchMm": 12,
+      "drawbore": false
+     },
+     "notes": "tcf joint j-apron-right-leg-br"
+    },
+    {
+     "type": "glue",
+     "with": "apron-right-inlay",
+     "role": "female",
+     "notes": "tcf joint j-apron-right-inlay-apron-right"
+    }
+   ],
+   "estimated": true
+  },
+  {
+   "id": "apron-front-inlay",
+   "name": "Apron front stone strip",
+   "group": "Apron",
+   "kind": "box",
+   "dimensions": {
+    "width": 1703,
+    "height": 62,
+    "depth": 8
+   },
+   "transform": {
+    "position": {
+     "x": 0,
+     "y": 673,
+     "z": 448
+    },
+    "rotation": {
+     "x": 0,
+     "y": 0,
+     "z": 0
+    }
+   },
+   "materialId": "stone",
+   "bind": {
+    "dimensions.width": "2 * (width / 2 - legInset - legSection / 2) - legSection - 50",
+    "dimensions.height": "apronHeight - 40",
+    "dimensions.depth": "apronsRecess",
+    "transform.position.x": "0",
+    "transform.position.y": "(((height) - topThickness)) - apronHeight / 2",
+    "transform.position.z": "(1 * (depth / 2 - legInset - legSection / 2 + legSection / 2 - apronSetback - apronThickness / 2)) + 1 * ((apronThickness) / 2 - apronsRecess / 2)"
+   },
+   "joinery": [
+    {
+     "type": "glue",
+     "with": "apron-front",
+     "role": "male",
+     "notes": "tcf joint j-apron-front-inlay-apron-front"
+    }
+   ],
+   "estimated": true
+  },
+  {
+   "id": "apron-back-inlay",
+   "name": "Apron back stone strip",
+   "group": "Apron",
+   "kind": "box",
+   "dimensions": {
+    "width": 1703,
+    "height": 62,
+    "depth": 8
+   },
+   "transform": {
+    "position": {
+     "x": 0,
+     "y": 673,
+     "z": -448
+    },
+    "rotation": {
+     "x": 0,
+     "y": 0,
+     "z": 0
+    }
+   },
+   "materialId": "stone",
+   "bind": {
+    "dimensions.width": "2 * (width / 2 - legInset - legSection / 2) - legSection - 50",
+    "dimensions.height": "apronHeight - 40",
+    "dimensions.depth": "apronsRecess",
+    "transform.position.x": "0",
+    "transform.position.y": "(((height) - topThickness)) - apronHeight / 2",
+    "transform.position.z": "(-1 * (depth / 2 - legInset - legSection / 2 + legSection / 2 - apronSetback - apronThickness / 2)) + -1 * ((apronThickness) / 2 - apronsRecess / 2)"
+   },
+   "joinery": [
+    {
+     "type": "glue",
+     "with": "apron-back",
+     "role": "male",
+     "notes": "tcf joint j-apron-back-inlay-apron-back"
+    }
+   ],
+   "estimated": true
+  },
+  {
+   "id": "apron-left-inlay",
+   "name": "Apron left stone strip",
+   "group": "Apron",
+   "kind": "box",
+   "dimensions": {
+    "width": 8,
+    "height": 62,
+    "depth": 738
+   },
+   "transform": {
+    "position": {
+     "x": -930.5,
+     "y": 673,
+     "z": 0
+    },
+    "rotation": {
+     "x": 0,
+     "y": 0,
+     "z": 0
+    }
+   },
+   "materialId": "stone",
+   "bind": {
+    "dimensions.width": "apronsRecess",
+    "dimensions.height": "apronHeight - 40",
+    "dimensions.depth": "2 * (depth / 2 - legInset - legSection / 2) - legSection - 50",
+    "transform.position.x": "(-1 * (width / 2 - legInset - legSection / 2 + legSection / 2 - apronSetback - apronThickness / 2)) + -1 * ((apronThickness) / 2 - apronsRecess / 2)",
+    "transform.position.y": "(((height) - topThickness)) - apronHeight / 2",
+    "transform.position.z": "0"
+   },
+   "joinery": [
+    {
+     "type": "glue",
+     "with": "apron-left",
+     "role": "male",
+     "notes": "tcf joint j-apron-left-inlay-apron-left"
+    }
+   ],
+   "estimated": true
+  },
+  {
+   "id": "apron-right-inlay",
+   "name": "Apron right stone strip",
+   "group": "Apron",
+   "kind": "box",
+   "dimensions": {
+    "width": 8,
+    "height": 62,
+    "depth": 738
+   },
+   "transform": {
+    "position": {
+     "x": 930.5,
+     "y": 673,
+     "z": 0
+    },
+    "rotation": {
+     "x": 0,
+     "y": 0,
+     "z": 0
+    }
+   },
+   "materialId": "stone",
+   "bind": {
+    "dimensions.width": "apronsRecess",
+    "dimensions.height": "apronHeight - 40",
+    "dimensions.depth": "2 * (depth / 2 - legInset - legSection / 2) - legSection - 50",
+    "transform.position.x": "(1 * (width / 2 - legInset - legSection / 2 + legSection / 2 - apronSetback - apronThickness / 2)) + 1 * ((apronThickness) / 2 - apronsRecess / 2)",
+    "transform.position.y": "(((height) - topThickness)) - apronHeight / 2",
+    "transform.position.z": "0"
+   },
+   "joinery": [
+    {
+     "type": "glue",
+     "with": "apron-right",
+     "role": "male",
+     "notes": "tcf joint j-apron-right-inlay-apron-right"
+    }
+   ],
+   "estimated": true
+  }
+ ],
+ "constraints": [
+  {
+   "type": "on-top-of",
+   "parts": [
+    "top-stone",
+    "top"
+   ],
+   "text": "rests-on (r-rests-top-stone)"
+  },
+  {
+   "type": "on-top-of",
+   "parts": [
+    "top",
+    "leg-fl",
+    "leg-fr",
+    "leg-bl",
+    "leg-br"
+   ],
+   "text": "rests-on (r-top-on-base)"
+  },
+  {
+   "type": "symmetric",
+   "parts": [
+    "top",
+    "top-stone",
+    "leg-fl",
+    "leg-fr",
+    "leg-bl",
+    "leg-br",
+    "apron-front",
+    "apron-back",
+    "apron-left",
+    "apron-right",
+    "apron-front-inlay",
+    "apron-back-inlay",
+    "apron-left-inlay",
+    "apron-right-inlay"
+   ],
+   "text": "symmetric (r-sym-x)"
+  },
+  {
+   "type": "symmetric",
+   "parts": [
+    "top",
+    "top-stone",
+    "leg-fl",
+    "leg-fr",
+    "leg-bl",
+    "leg-br",
+    "apron-front",
+    "apron-back",
+    "apron-left",
+    "apron-right",
+    "apron-front-inlay",
+    "apron-back-inlay",
+    "apron-left-inlay",
+    "apron-right-inlay"
+   ],
+   "text": "symmetric (r-sym-z)"
+  },
+  {
+   "type": "symmetric",
+   "parts": [
+    "leg-fl",
+    "leg-fr"
+   ],
+   "text": "mirror (r-mirror-leg-fl)"
+  },
+  {
+   "type": "symmetric",
+   "parts": [
+    "leg-bl",
+    "leg-br"
+   ],
+   "text": "mirror (r-mirror-leg-bl)"
+  },
+  {
+   "type": "symmetric",
+   "parts": [
+    "apron-left",
+    "apron-right"
+   ],
+   "text": "mirror (r-mirror-apron-left)"
+  }
+ ],
+ "tcf": {
+  "format": "tcf.design",
+  "formatVersion": "2.0.0",
+  "units": "mm",
+  "precision": "estimated",
+  "design": {
+   "id": "tcf-example-1b-table-stone-live-example-dining_table-1-mgx1b00",
+   "status": "proposed",
+   "piece": "dining_table",
+   "construction": {
+    "variant": "table-tapered",
+    "label": "four tapered legs",
+    "silhouette": "legs: four square legs and a thin apron",
+    "detail": "apron mortised over the legs",
+    "form": "straight",
+    "sizeText": "78 in long",
+    "camera": "three-quarter view",
+    "traits": {},
+    "built": []
+   },
+   "answerMap": [
+    {
+     "answer": "piece",
+     "value": "dining_table",
+     "use": "geometry",
+     "effect": "template"
+    },
+    {
+     "answer": "style",
+     "value": "modern",
+     "use": "geometry",
+     "effect": "style proportions (leg section, top thickness, slat count, stretchers) from style-mods"
+    },
+    {
+     "answer": "form",
+     "value": "straight",
+     "use": "geometry",
+     "effect": "straight members"
+    },
+    {
+     "answer": "material",
+     "value": "wood_accent",
+     "use": "material",
+     "effect": "frame material mode (wood / metal / other / wood + accent)"
+    },
+    {
+     "answer": "wood",
+     "value": "white_oak",
+     "use": "material",
+     "effect": "wood-primary slot (species)"
+    },
+    {
+     "answer": "secondary",
+     "value": "stone",
+     "use": "accent",
+     "effect": "stone accent features / slots"
+    },
+    {
+     "answer": "accent_level",
+     "value": "throughout",
+     "use": "accent",
+     "effect": "accent plan level throughout: top, aprons"
+    },
+    {
+     "answer": "stone",
+     "value": "nero_marquina",
+     "use": "material",
+     "effect": "stone slot (ThinSlabz product)"
+    },
+    {
+     "answer": "stone_family",
+     "value": "marble",
+     "use": "material",
+     "effect": "stone catalog family"
+    },
+    {
+     "answer": "stone_finish",
+     "value": "honed",
+     "use": "finish",
+     "effect": "stone catalog finish"
+    },
+    {
+     "answer": "size",
+     "value": "six_seat_72_84",
+     "use": "size",
+     "effect": "overall width / depth / height (size table)"
+    },
+    {
+     "answer": "material_mode",
+     "value": "multi",
+     "use": "material",
+     "effect": "single vs multi material (merged into material)"
+    },
+    {
+     "answer": "fume",
+     "value": "no_fume",
+     "use": "finish",
+     "effect": "wood catalog fume"
+    },
+    {
+     "answer": "stain",
+     "value": "clear_only",
+     "use": "finish",
+     "effect": "wood catalog stain"
+    },
+    {
+     "answer": "wood_finish",
+     "value": "hardwax_natural",
+     "use": "finish",
+     "effect": "wood catalog finish system"
+    },
+    {
+     "answer": "bookmatch",
+     "value": "none",
+     "use": "finish",
+     "effect": "no bookmatch"
+    },
+    {
+     "answer": "backlight",
+     "value": "no_light",
+     "use": "finish",
+     "effect": "no backlight"
+    },
+    {
+     "answer": "hardware_finish",
+     "value": "hand_rubbed",
+     "use": "finish",
+     "effect": "hardware catalog finish"
+    }
+   ],
+   "revision": {
+    "id": "live-example-dining_table-1-mgx1b00-v1",
+    "parent": null,
+    "createdAt": "2026-10-17T22:41:00-06:00",
+    "author": {
+     "kind": "system",
+     "name": "tcf design studio"
+    },
+    "summary": "v1 original"
+   },
+   "history": [],
+   "origin": {
+    "app": "tcf-design-studio",
+    "sessionId": "example-1b-table-stone",
+    "conceptId": "live-example-dining_table-1-mgx1b00",
+    "versionId": "v1",
+    "answers": {
+     "piece": "dining_table",
+     "style": "modern",
+     "form": "straight",
+     "material": "wood_accent",
+     "wood": "white_oak",
+     "secondary": "stone",
+     "accent_level": "throughout",
+     "stone": "nero_marquina",
+     "stone_family": "marble",
+     "stone_finish": "honed",
+     "size": "six_seat_72_84",
+     "material_mode": "multi",
+     "fume": "no_fume",
+     "stain": "clear_only",
+     "wood_finish": "hardwax_natural",
+     "bookmatch": "none",
+     "backlight": "no_light",
+     "hardware_finish": "hand_rubbed"
+    },
+    "lineup": {
+     "index": 0,
+     "variant": "table-tapered",
+     "figure": "plain-sawn cathedral grain",
+     "seat": "bare",
+     "camera": "three-quarter view",
+     "species": "white_oak"
+    },
+    "exporter": {
+     "version": "tcf-design-exporter-1b",
+     "emitProfileShape": true
+    }
+   }
+  },
+  "migration": {
+   "from": "none",
+   "tool": "tcf-design-exporter-1b",
+   "at": "2026-10-18T00:30:00-06:00"
+  },
+  "notes": [
+   "Built by tcf-design-exporter-1b from the interview answers; variant table-tapered."
+  ],
+  "provenance": {
+   "defaults": {
+    "precision": "derived",
+    "source": "rule"
+   },
+   "entries": {
+    "overall": {
+     "precision": "estimated",
+     "source": "size-table",
+     "ref": "SIZE_OPTION_IN.six_seat_72_84"
+    },
+    "parameters.width": {
+     "precision": "estimated",
+     "source": "size-table",
+     "ref": "SIZE_OPTION_IN.six_seat_72_84.w"
+    },
+    "parameters.depth": {
+     "precision": "estimated",
+     "source": "size-table",
+     "ref": "SIZE_OPTION_IN.six_seat_72_84.d"
+    },
+    "parameters.height": {
+     "precision": "estimated",
+     "source": "size-table",
+     "ref": "SIZE_OPTION_IN.six_seat_72_84.h"
+    },
+    "parameters.topThickness": {
+     "precision": "derived",
+     "source": "rule",
+     "ref": "STYLE_MODS.modern.top"
+    },
+    "parameters.legSection": {
+     "precision": "derived",
+     "source": "rule",
+     "ref": "STYLE_MODS.modern.leg"
+    },
+    "parameters.legInset": {
+     "precision": "derived",
+     "source": "rule",
+     "ref": "template.dining_table.legInset"
+    },
+    "parameters.apronHeight": {
+     "precision": "derived",
+     "source": "rule",
+     "ref": "template.dining_table.apron"
+    },
+    "parameters.apronThickness": {
+     "precision": "derived",
+     "source": "rule",
+     "ref": "template.dining_table.apron"
+    },
+    "parameters.apronSetback": {
+     "precision": "derived",
+     "source": "rule",
+     "ref": "template.dining_table.apron"
+    },
+    "parameters.topRecess": {
+     "precision": "derived",
+     "source": "rule",
+     "ref": "feature:stone-top-full-top"
+    },
+    "parameters.apronsRecess": {
+     "precision": "derived",
+     "source": "rule",
+     "ref": "feature:stone-aprons-inset-panel"
+    }
+   }
+  },
+  "catalog": {
+   "wood:white-oak.flat": {
+    "kind": "wood",
+    "name": "White oak",
+    "speciesId": "white_oak",
+    "species": "Quercus alba",
+    "grade": "FAS",
+    "cut": "flat",
+    "finish": {
+     "system": "hardwax-oil",
+     "sheen": "satin",
+     "productId": "hardwax_natural"
+    },
+    "fume": "none",
+    "stain": null,
+    "color": "#b08d5e",
+    "figure": "plain-sawn cathedral grain",
+    "notes": [
+     "plain-sawn cathedral grain"
+    ]
+   },
+   "stone:thinslabz.stone-nero": {
+    "kind": "stone",
+    "name": "Nero Marquina marble",
+    "vendor": "thinslabz",
+    "productId": "stone-nero",
+    "thickMm": 8,
+    "finish": "honed",
+    "tier": "launch",
+    "bookmatch": false,
+    "color": "#1f1f22"
+   },
+   "stone:thinslabz.stone-carrara": {
+    "kind": "stone",
+    "name": "Carrara Marble",
+    "vendor": "thinslabz",
+    "productId": "stone-carrara",
+    "thickMm": 8,
+    "finish": "honed",
+    "tier": "launch",
+    "bookmatch": false,
+    "color": "#1f1f22",
+    "notes": [
+     "alternate offered on the Materials page"
+    ]
+   },
+   "stone:thinslabz.stone-calacatta-gold": {
+    "kind": "stone",
+    "name": "Calacatta Gold Marble",
+    "vendor": "thinslabz",
+    "productId": "stone-calacatta-gold",
+    "thickMm": 8,
+    "finish": "honed",
+    "tier": "launch",
+    "bookmatch": false,
+    "color": "#1f1f22",
+    "notes": [
+     "alternate offered on the Materials page"
+    ]
+   },
+   "stone:thinslabz.stone-antique-wood": {
+    "kind": "stone",
+    "name": "Antique Wood Marble",
+    "vendor": "thinslabz",
+    "productId": "stone-antique-wood",
+    "thickMm": 8,
+    "finish": "honed",
+    "tier": "launch",
+    "bookmatch": false,
+    "color": "#1f1f22",
+    "notes": [
+     "alternate offered on the Materials page"
+    ]
+   }
+  },
+  "slots": {
+   "wood-primary": {
+    "catalogId": "wood:white-oak.flat",
+    "label": "Primary wood",
+    "usage": "frame, legs, top, panels",
+    "customerSelectable": true
+   },
+   "stone": {
+    "catalogId": "stone:thinslabz.stone-nero",
+    "label": "Stone",
+    "usage": "accent surfaces (ThinSlabz)",
+    "customerSelectable": true,
+    "alternates": [
+     "stone:thinslabz.stone-carrara",
+     "stone:thinslabz.stone-calacatta-gold",
+     "stone:thinslabz.stone-antique-wood"
+    ]
+   }
+  },
+  "hardware": {
+   "tabletop-fasteners": {
+    "name": "Tabletop fasteners",
+    "vendor": "shop",
+    "items": [
+     {
+      "name": "Figure-8 desktop fastener",
+      "qty": 1
+     },
+     {
+      "name": "#10 × 3/4\" flat-head screw",
+      "qty": 2
+     }
+    ],
+    "parts": [
+     "top"
+    ]
+   }
+  },
+  "profiles": {},
+  "assemblies": [
+   {
+    "id": "table",
+    "name": "Dining table",
+    "parent": null
+   },
+   {
+    "id": "base",
+    "name": "Base",
+    "parent": "table",
+    "glueUp": 1
+   },
+   {
+    "id": "top-asm",
+    "name": "Top",
+    "parent": "table",
+    "glueUp": 2
+   }
+  ],
+  "parts": {
+   "top": {
+    "role": "top",
+    "assembly": "top-asm",
+    "slot": "wood-primary",
+    "featureOwned": "stone-top-full-top",
+    "precision": "estimated",
+    "grain": {
+     "axis": "x",
+     "figure": "plain-sawn cathedral grain"
+    }
+   },
+   "top-stone": {
+    "role": "inlay-field",
+    "assembly": "top-asm",
+    "slot": "stone",
+    "featureOwned": "stone-top-full-top",
+    "precision": "estimated",
+    "process": [
+     "ThinSlabz slab(s) bonded with flexible epoxy, seams book-matched, edges eased 1 mm"
+    ]
+   },
+   "leg-fl": {
+    "role": "leg",
+    "assembly": "base",
+    "slot": "wood-primary",
+    "precision": "estimated",
+    "process": [
+     "taper both inside faces from 64 mm to 40 mm at the foot, starting 109 mm below the top (taper jig)"
+    ],
+    "grain": {
+     "axis": "y",
+     "figure": "plain-sawn cathedral grain"
+    }
+   },
+   "leg-fr": {
+    "role": "leg",
+    "assembly": "base",
+    "slot": "wood-primary",
+    "mirrorOf": "leg-fl",
+    "precision": "estimated",
+    "process": [
+     "taper both inside faces from 64 mm to 40 mm at the foot, starting 109 mm below the top (taper jig)"
+    ],
+    "grain": {
+     "axis": "y",
+     "figure": "plain-sawn cathedral grain"
+    }
+   },
+   "leg-bl": {
+    "role": "leg",
+    "assembly": "base",
+    "slot": "wood-primary",
+    "precision": "estimated",
+    "process": [
+     "taper both inside faces from 64 mm to 40 mm at the foot, starting 109 mm below the top (taper jig)"
+    ],
+    "grain": {
+     "axis": "y",
+     "figure": "plain-sawn cathedral grain"
+    }
+   },
+   "leg-br": {
+    "role": "leg",
+    "assembly": "base",
+    "slot": "wood-primary",
+    "mirrorOf": "leg-bl",
+    "precision": "estimated",
+    "process": [
+     "taper both inside faces from 64 mm to 40 mm at the foot, starting 109 mm below the top (taper jig)"
+    ],
+    "grain": {
+     "axis": "y",
+     "figure": "plain-sawn cathedral grain"
+    }
+   },
+   "apron-front": {
+    "role": "apron",
+    "assembly": "base",
+    "slot": "wood-primary",
+    "precision": "estimated",
+    "grain": {
+     "axis": "x",
+     "figure": "plain-sawn cathedral grain"
+    },
+    "recess": [
+     {
+      "inlay": "apron-front-inlay",
+      "face": "+z",
+      "depth": 8,
+      "outline": {
+       "kind": "rect",
+       "width": 1703,
+       "height": 62,
+       "cx": 0,
+       "cy": 0
+      },
+      "bind": {
+       "depth": "apronsRecess",
+       "outline.width": "2 * (width / 2 - legInset - legSection / 2) - legSection - 50",
+       "outline.height": "apronHeight - 40"
+      }
+     }
+    ]
+   },
+   "apron-back": {
+    "role": "apron",
+    "assembly": "base",
+    "slot": "wood-primary",
+    "precision": "estimated",
+    "grain": {
+     "axis": "x",
+     "figure": "plain-sawn cathedral grain"
+    },
+    "recess": [
+     {
+      "inlay": "apron-back-inlay",
+      "face": "-z",
+      "depth": 8,
+      "outline": {
+       "kind": "rect",
+       "width": 1703,
+       "height": 62,
+       "cx": 0,
+       "cy": 0
+      },
+      "bind": {
+       "depth": "apronsRecess",
+       "outline.width": "2 * (width / 2 - legInset - legSection / 2) - legSection - 50",
+       "outline.height": "apronHeight - 40"
+      }
+     }
+    ]
+   },
+   "apron-left": {
+    "role": "apron",
+    "assembly": "base",
+    "slot": "wood-primary",
+    "precision": "estimated",
+    "grain": {
+     "axis": "z",
+     "figure": "plain-sawn cathedral grain"
+    },
+    "recess": [
+     {
+      "inlay": "apron-left-inlay",
+      "face": "-x",
+      "depth": 8,
+      "outline": {
+       "kind": "rect",
+       "width": 738,
+       "height": 62,
+       "cx": 0,
+       "cy": 0
+      },
+      "bind": {
+       "depth": "apronsRecess",
+       "outline.width": "2 * (depth / 2 - legInset - legSection / 2) - legSection - 50",
+       "outline.height": "apronHeight - 40"
+      }
+     }
+    ]
+   },
+   "apron-right": {
+    "role": "apron",
+    "assembly": "base",
+    "slot": "wood-primary",
+    "mirrorOf": "apron-left",
+    "precision": "estimated",
+    "grain": {
+     "axis": "z",
+     "figure": "plain-sawn cathedral grain"
+    },
+    "recess": [
+     {
+      "inlay": "apron-right-inlay",
+      "face": "+x",
+      "depth": 8,
+      "outline": {
+       "kind": "rect",
+       "width": 738,
+       "height": 62,
+       "cx": 0,
+       "cy": 0
+      },
+      "bind": {
+       "depth": "apronsRecess",
+       "outline.width": "2 * (depth / 2 - legInset - legSection / 2) - legSection - 50",
+       "outline.height": "apronHeight - 40"
+      }
+     }
+    ]
+   },
+   "apron-front-inlay": {
+    "role": "inlay-field",
+    "assembly": "base",
+    "slot": "stone",
+    "featureOwned": "stone-aprons-inset-panel",
+    "inlaidIn": "apron-front",
+    "precision": "estimated",
+    "process": [
+     "rout a pocket its own depth into the rail face, bond the ThinSlabz strip with epoxy"
+    ]
+   },
+   "apron-back-inlay": {
+    "role": "inlay-field",
+    "assembly": "base",
+    "slot": "stone",
+    "featureOwned": "stone-aprons-inset-panel",
+    "inlaidIn": "apron-back",
+    "precision": "estimated",
+    "process": [
+     "rout a pocket its own depth into the rail face, bond the ThinSlabz strip with epoxy"
+    ]
+   },
+   "apron-left-inlay": {
+    "role": "inlay-field",
+    "assembly": "base",
+    "slot": "stone",
+    "featureOwned": "stone-aprons-inset-panel",
+    "inlaidIn": "apron-left",
+    "precision": "estimated",
+    "process": [
+     "rout a pocket its own depth into the rail face, bond the ThinSlabz strip with epoxy"
+    ]
+   },
+   "apron-right-inlay": {
+    "role": "inlay-field",
+    "assembly": "base",
+    "slot": "stone",
+    "featureOwned": "stone-aprons-inset-panel",
+    "inlaidIn": "apron-right",
+    "precision": "estimated",
+    "process": [
+     "rout a pocket its own depth into the rail face, bond the ThinSlabz strip with epoxy"
+    ]
+   }
+  },
+  "parameters": {
+   "width": {
+    "default": 1981,
+    "step": 5,
+    "group": "Overall",
+    "editableBy": [
+     "customer",
+     "designer",
+     "maker"
+    ]
+   },
+   "depth": {
+    "default": 1016,
+    "step": 5,
+    "group": "Overall",
+    "editableBy": [
+     "customer",
+     "designer",
+     "maker"
+    ]
+   },
+   "height": {
+    "default": 762,
+    "step": 5,
+    "group": "Overall",
+    "editableBy": [
+     "designer",
+     "maker"
+    ]
+   },
+   "topThickness": {
+    "default": 38,
+    "step": 1,
+    "group": "Top",
+    "editableBy": [
+     "designer",
+     "maker"
+    ],
+    "ownedBy": "feature:stone-top-full-top"
+   },
+   "legSection": {
+    "default": 64,
+    "step": 1,
+    "group": "Base",
+    "editableBy": [
+     "designer",
+     "maker"
+    ]
+   },
+   "legInset": {
+    "default": 50,
+    "step": 5,
+    "group": "Base",
+    "editableBy": [
+     "designer",
+     "maker"
+    ]
+   },
+   "apronHeight": {
+    "default": 102,
+    "step": 1,
+    "group": "Base",
+    "editableBy": [
+     "designer",
+     "maker"
+    ],
+    "ownedBy": "feature:stone-aprons-inset-panel"
+   },
+   "apronThickness": {
+    "default": 38,
+    "step": 1,
+    "group": "Base",
+    "editableBy": [
+     "maker"
+    ],
+    "ownedBy": "feature:stone-aprons-inset-panel"
+   },
+   "apronSetback": {
+    "default": 6,
+    "step": 1,
+    "group": "Base",
+    "editableBy": [
+     "maker"
+    ]
+   },
+   "topRecess": {
+    "default": 8,
+    "step": 0.5,
+    "group": "Accent",
+    "editableBy": [
+     "maker"
+    ],
+    "ownedBy": "feature:stone-top-full-top"
+   },
+   "apronsRecess": {
+    "default": 8,
+    "step": 0.5,
+    "group": "Accent",
+    "editableBy": [
+     "maker"
+    ],
+    "ownedBy": "feature:stone-aprons-inset-panel"
+   }
+  },
+  "relations": [
+   {
+    "id": "r-rests-top-stone",
+    "type": "rests-on",
+    "parts": [
+     "top-stone",
+     "top"
+    ]
+   },
+   {
+    "id": "r-top-on-base",
+    "type": "rests-on",
+    "parts": [
+     "top",
+     "leg-fl",
+     "leg-fr",
+     "leg-bl",
+     "leg-br"
+    ]
+   },
+   {
+    "id": "r-sym-x",
+    "type": "symmetric",
+    "plane": "yz",
+    "parts": [
+     "top",
+     "top-stone",
+     "leg-fl",
+     "leg-fr",
+     "leg-bl",
+     "leg-br",
+     "apron-front",
+     "apron-back",
+     "apron-left",
+     "apron-right",
+     "apron-front-inlay",
+     "apron-back-inlay",
+     "apron-left-inlay",
+     "apron-right-inlay"
+    ]
+   },
+   {
+    "id": "r-sym-z",
+    "type": "symmetric",
+    "plane": "xy",
+    "parts": [
+     "top",
+     "top-stone",
+     "leg-fl",
+     "leg-fr",
+     "leg-bl",
+     "leg-br",
+     "apron-front",
+     "apron-back",
+     "apron-left",
+     "apron-right",
+     "apron-front-inlay",
+     "apron-back-inlay",
+     "apron-left-inlay",
+     "apron-right-inlay"
+    ]
+   },
+   {
+    "id": "r-mirror-leg-fl",
+    "type": "mirror",
+    "plane": "yz",
+    "parts": [
+     "leg-fl",
+     "leg-fr"
+    ]
+   },
+   {
+    "id": "r-mirror-leg-bl",
+    "type": "mirror",
+    "plane": "yz",
+    "parts": [
+     "leg-bl",
+     "leg-br"
+    ]
+   },
+   {
+    "id": "r-mirror-apron-left",
+    "type": "mirror",
+    "plane": "yz",
+    "parts": [
+     "apron-left",
+     "apron-right"
+    ]
+   }
+  ],
+  "features": [
+   {
+    "id": "stone-top-full-top",
+    "type": "stone-full-top",
+    "label": "Stone full top: tabletop (throughout)",
+    "enabled": true,
+    "accent": {
+     "kind": "stone",
+     "level": "throughout",
+     "treatment": "full_top",
+     "surface": "top",
+     "where": "the tabletop",
+     "rulesRef": "ACCENT_RULES.dining_table.stone.throughout:top"
+    },
+    "slot": "stone",
+    "parts": [
+     "top",
+     "top-stone"
+    ],
+    "creates": [
+     "top-stone"
+    ],
+    "drives": {
+     "topThickness": {
+      "value": 38,
+      "offValue": 32,
+      "reason": "LIMITS.stoneTopMinMm: a top carrying stone is at least 1.5 in thick"
+     },
+     "topRecess": {
+      "value": 8,
+      "offValue": 0,
+      "reason": "materials-launch.stone.thickMm: stone layer over the wood frame"
+     }
+    },
+    "owns": [
+     "topThickness",
+     "topRecess",
+     "top-stone"
+    ],
+    "rules": [
+     {
+      "ref": "accent-rules.LIMITS.stoneTopMinMm",
+      "requires": "topThickness = 38",
+      "satisfied": true
+     },
+     {
+      "ref": "accent-rules.materials-launch.stone.thickMm",
+      "requires": "topRecess = 8",
+      "satisfied": true
+     }
+    ],
+    "excludes": [
+     "thin legs",
+     "stretchers",
+     "the legs"
+    ],
+    "offState": {
+     "parts": [
+      {
+       "id": "top",
+       "name": "Top (wood core)",
+       "group": "Top",
+       "kind": "box",
+       "dimensions": {
+        "width": 1981,
+        "height": 32,
+        "depth": 1016
+       },
+       "transform": {
+        "position": {
+         "x": 0,
+         "y": 746,
+         "z": 0
+        },
+        "rotation": {
+         "x": 0,
+         "y": 0,
+         "z": 0
+        }
+       },
+       "materialId": "wood-primary",
+       "grain": "x",
+       "bind": {
+        "dimensions.width": "width",
+        "dimensions.height": "topThickness - topRecess",
+        "dimensions.depth": "depth",
+        "transform.position.y": "((height) - topThickness) + (topThickness - topRecess) / 2"
+       },
+       "joinery": [
+        {
+         "type": "screw",
+         "with": "leg-fl",
+         "role": "male",
+         "notes": "tcf joint j-top-leg-fl"
+        },
+        {
+         "type": "screw",
+         "with": "leg-fr",
+         "role": "male",
+         "notes": "tcf joint j-top-leg-fr"
+        },
+        {
+         "type": "screw",
+         "with": "leg-bl",
+         "role": "male",
+         "notes": "tcf joint j-top-leg-bl"
+        },
+        {
+         "type": "screw",
+         "with": "leg-br",
+         "role": "male",
+         "notes": "tcf joint j-top-leg-br"
+        },
+        {
+         "type": "screw",
+         "with": "apron-front",
+         "role": "male",
+         "notes": "tcf joint j-top-apron-front"
+        },
+        {
+         "type": "screw",
+         "with": "apron-back",
+         "role": "male",
+         "notes": "tcf joint j-top-apron-back"
+        },
+        {
+         "type": "screw",
+         "with": "apron-left",
+         "role": "male",
+         "notes": "tcf joint j-top-apron-left"
+        },
+        {
+         "type": "screw",
+         "with": "apron-right",
+         "role": "male",
+         "notes": "tcf joint j-top-apron-right"
+        }
+       ],
+       "estimated": true,
+       "notes": [
+        "edge-glued rift / quartersawn core, sealed all faces before the stone is bonded"
+       ]
+      },
+      {
+       "id": "leg-fl",
+       "name": "Leg front left",
+       "group": "Legs",
+       "kind": "box",
+       "dimensions": {
+        "width": 64,
+        "height": 730,
+        "depth": 64
+       },
+       "transform": {
+        "position": {
+         "x": -908.5,
+         "y": 365,
+         "z": 426
+        },
+        "rotation": {
+         "x": 0,
+         "y": 0,
+         "z": 0
+        }
+       },
+       "materialId": "wood-primary",
+       "grain": "y",
+       "edges": [
+        {
+         "type": "chamfer",
+         "size": 2,
+         "edges": "bottom"
+        }
+       ],
+       "bind": {
+        "dimensions.width": "legSection",
+        "dimensions.height": "((height) - topThickness)",
+        "dimensions.depth": "legSection",
+        "transform.position.x": "-(width / 2 - legInset - legSection / 2)",
+        "transform.position.y": "0 + (((height) - topThickness)) / 2",
+        "transform.position.z": "depth / 2 - legInset - legSection / 2"
+       },
+       "joinery": [
+        {
+         "type": "screw",
+         "with": "top",
+         "role": "female",
+         "notes": "tcf joint j-top-leg-fl"
+        },
+        {
+         "type": "mortise-tenon",
+         "with": "apron-front",
+         "role": "female",
+         "params": {
+          "tenonLengthMm": 38,
+          "tenonThicknessMm": 13,
+          "tenonWidthMm": 90,
+          "shoulderMm": 6,
+          "haunchMm": 12,
+          "drawbore": false
+         },
+         "notes": "tcf joint j-apron-front-leg-fl"
+        },
+        {
+         "type": "mortise-tenon",
+         "with": "apron-left",
+         "role": "female",
+         "params": {
+          "tenonLengthMm": 38,
+          "tenonThicknessMm": 13,
+          "tenonWidthMm": 90,
+          "shoulderMm": 6,
+          "haunchMm": 12,
+          "drawbore": false
+         },
+         "notes": "tcf joint j-apron-left-leg-fl"
+        }
+       ],
+       "estimated": true,
+       "notes": [
+        "tapered in the shop; the CAD box is the blank (straight-line taper, inside faces)"
+       ]
+      },
+      {
+       "id": "leg-fr",
+       "name": "Leg front right",
+       "group": "Legs",
+       "kind": "box",
+       "dimensions": {
+        "width": 64,
+        "height": 730,
+        "depth": 64
+       },
+       "transform": {
+        "position": {
+         "x": 908.5,
+         "y": 365,
+         "z": 426
+        },
+        "rotation": {
+         "x": 0,
+         "y": 0,
+         "z": 0
+        }
+       },
+       "materialId": "wood-primary",
+       "grain": "y",
+       "edges": [
+        {
+         "type": "chamfer",
+         "size": 2,
+         "edges": "bottom"
+        }
+       ],
+       "bind": {
+        "dimensions.width": "legSection",
+        "dimensions.height": "((height) - topThickness)",
+        "dimensions.depth": "legSection",
+        "transform.position.x": "width / 2 - legInset - legSection / 2",
+        "transform.position.y": "0 + (((height) - topThickness)) / 2",
+        "transform.position.z": "depth / 2 - legInset - legSection / 2"
+       },
+       "joinery": [
+        {
+         "type": "screw",
+         "with": "top",
+         "role": "female",
+         "notes": "tcf joint j-top-leg-fr"
+        },
+        {
+         "type": "mortise-tenon",
+         "with": "apron-front",
+         "role": "female",
+         "params": {
+          "tenonLengthMm": 38,
+          "tenonThicknessMm": 13,
+          "tenonWidthMm": 90,
+          "shoulderMm": 6,
+          "haunchMm": 12,
+          "drawbore": false
+         },
+         "notes": "tcf joint j-apron-front-leg-fr"
+        },
+        {
+         "type": "mortise-tenon",
+         "with": "apron-right",
+         "role": "female",
+         "params": {
+          "tenonLengthMm": 38,
+          "tenonThicknessMm": 13,
+          "tenonWidthMm": 90,
+          "shoulderMm": 6,
+          "haunchMm": 12,
+          "drawbore": false
+         },
+         "notes": "tcf joint j-apron-right-leg-fr"
+        }
+       ],
+       "estimated": true,
+       "notes": [
+        "tapered in the shop; the CAD box is the blank (straight-line taper, inside faces)"
+       ]
+      },
+      {
+       "id": "leg-bl",
+       "name": "Leg back left",
+       "group": "Legs",
+       "kind": "box",
+       "dimensions": {
+        "width": 64,
+        "height": 730,
+        "depth": 64
+       },
+       "transform": {
+        "position": {
+         "x": -908.5,
+         "y": 365,
+         "z": -426
+        },
+        "rotation": {
+         "x": 0,
+         "y": 0,
+         "z": 0
+        }
+       },
+       "materialId": "wood-primary",
+       "grain": "y",
+       "edges": [
+        {
+         "type": "chamfer",
+         "size": 2,
+         "edges": "bottom"
+        }
+       ],
+       "bind": {
+        "dimensions.width": "legSection",
+        "dimensions.height": "((height) - topThickness)",
+        "dimensions.depth": "legSection",
+        "transform.position.x": "-(width / 2 - legInset - legSection / 2)",
+        "transform.position.y": "0 + (((height) - topThickness)) / 2",
+        "transform.position.z": "-(depth / 2 - legInset - legSection / 2)"
+       },
+       "joinery": [
+        {
+         "type": "screw",
+         "with": "top",
+         "role": "female",
+         "notes": "tcf joint j-top-leg-bl"
+        },
+        {
+         "type": "mortise-tenon",
+         "with": "apron-back",
+         "role": "female",
+         "params": {
+          "tenonLengthMm": 38,
+          "tenonThicknessMm": 13,
+          "tenonWidthMm": 90,
+          "shoulderMm": 6,
+          "haunchMm": 12,
+          "drawbore": false
+         },
+         "notes": "tcf joint j-apron-back-leg-bl"
+        },
+        {
+         "type": "mortise-tenon",
+         "with": "apron-left",
+         "role": "female",
+         "params": {
+          "tenonLengthMm": 38,
+          "tenonThicknessMm": 13,
+          "tenonWidthMm": 90,
+          "shoulderMm": 6,
+          "haunchMm": 12,
+          "drawbore": false
+         },
+         "notes": "tcf joint j-apron-left-leg-bl"
+        }
+       ],
+       "estimated": true,
+       "notes": [
+        "tapered in the shop; the CAD box is the blank (straight-line taper, inside faces)"
+       ]
+      },
+      {
+       "id": "leg-br",
+       "name": "Leg back right",
+       "group": "Legs",
+       "kind": "box",
+       "dimensions": {
+        "width": 64,
+        "height": 730,
+        "depth": 64
+       },
+       "transform": {
+        "position": {
+         "x": 908.5,
+         "y": 365,
+         "z": -426
+        },
+        "rotation": {
+         "x": 0,
+         "y": 0,
+         "z": 0
+        }
+       },
+       "materialId": "wood-primary",
+       "grain": "y",
+       "edges": [
+        {
+         "type": "chamfer",
+         "size": 2,
+         "edges": "bottom"
+        }
+       ],
+       "bind": {
+        "dimensions.width": "legSection",
+        "dimensions.height": "((height) - topThickness)",
+        "dimensions.depth": "legSection",
+        "transform.position.x": "width / 2 - legInset - legSection / 2",
+        "transform.position.y": "0 + (((height) - topThickness)) / 2",
+        "transform.position.z": "-(depth / 2 - legInset - legSection / 2)"
+       },
+       "joinery": [
+        {
+         "type": "screw",
+         "with": "top",
+         "role": "female",
+         "notes": "tcf joint j-top-leg-br"
+        },
+        {
+         "type": "mortise-tenon",
+         "with": "apron-back",
+         "role": "female",
+         "params": {
+          "tenonLengthMm": 38,
+          "tenonThicknessMm": 13,
+          "tenonWidthMm": 90,
+          "shoulderMm": 6,
+          "haunchMm": 12,
+          "drawbore": false
+         },
+         "notes": "tcf joint j-apron-back-leg-br"
+        },
+        {
+         "type": "mortise-tenon",
+         "with": "apron-right",
+         "role": "female",
+         "params": {
+          "tenonLengthMm": 38,
+          "tenonThicknessMm": 13,
+          "tenonWidthMm": 90,
+          "shoulderMm": 6,
+          "haunchMm": 12,
+          "drawbore": false
+         },
+         "notes": "tcf joint j-apron-right-leg-br"
+        }
+       ],
+       "estimated": true,
+       "notes": [
+        "tapered in the shop; the CAD box is the blank (straight-line taper, inside faces)"
+       ]
+      },
+      {
+       "id": "apron-front",
+       "name": "Apron front",
+       "group": "Apron",
+       "kind": "box",
+       "dimensions": {
+        "width": 1753,
+        "height": 102,
+        "depth": 38
+       },
+       "transform": {
+        "position": {
+         "x": 0,
+         "y": 679,
+         "z": 433
+        },
+        "rotation": {
+         "x": 0,
+         "y": 0,
+         "z": 0
+        }
+       },
+       "materialId": "wood-primary",
+       "grain": "x",
+       "edges": [
+        {
+         "type": "break",
+         "size": 1,
+         "edges": "bottom"
+        }
+       ],
+       "bind": {
+        "dimensions.width": "2 * (width / 2 - legInset - legSection / 2) - legSection",
+        "dimensions.height": "apronHeight",
+        "dimensions.depth": "apronThickness",
+        "transform.position.y": "(((height) - topThickness)) - apronHeight / 2",
+        "transform.position.z": "1 * (depth / 2 - legInset - legSection / 2 + legSection / 2 - apronSetback - apronThickness / 2)"
+       },
+       "joinery": [
+        {
+         "type": "screw",
+         "with": "top",
+         "role": "female",
+         "notes": "tcf joint j-top-apron-front"
+        },
+        {
+         "type": "mortise-tenon",
+         "with": "leg-fl",
+         "role": "male",
+         "params": {
+          "tenonLengthMm": 38,
+          "tenonThicknessMm": 13,
+          "tenonWidthMm": 90,
+          "shoulderMm": 6,
+          "haunchMm": 12,
+          "drawbore": false
+         },
+         "notes": "tcf joint j-apron-front-leg-fl"
+        },
+        {
+         "type": "mortise-tenon",
+         "with": "leg-fr",
+         "role": "male",
+         "params": {
+          "tenonLengthMm": 38,
+          "tenonThicknessMm": 13,
+          "tenonWidthMm": 90,
+          "shoulderMm": 6,
+          "haunchMm": 12,
+          "drawbore": false
+         },
+         "notes": "tcf joint j-apron-front-leg-fr"
+        },
+        {
+         "type": "glue",
+         "with": "apron-front-inlay",
+         "role": "female",
+         "notes": "tcf joint j-apron-front-inlay-apron-front"
+        }
+       ],
+       "estimated": true
+      },
+      {
+       "id": "apron-back",
+       "name": "Apron back",
+       "group": "Apron",
+       "kind": "box",
+       "dimensions": {
+        "width": 1753,
+        "height": 102,
+        "depth": 38
+       },
+       "transform": {
+        "position": {
+         "x": 0,
+         "y": 679,
+         "z": -433
+        },
+        "rotation": {
+         "x": 0,
+         "y": 0,
+         "z": 0
+        }
+       },
+       "materialId": "wood-primary",
+       "grain": "x",
+       "edges": [
+        {
+         "type": "break",
+         "size": 1,
+         "edges": "bottom"
+        }
+       ],
+       "bind": {
+        "dimensions.width": "2 * (width / 2 - legInset - legSection / 2) - legSection",
+        "dimensions.height": "apronHeight",
+        "dimensions.depth": "apronThickness",
+        "transform.position.y": "(((height) - topThickness)) - apronHeight / 2",
+        "transform.position.z": "-1 * (depth / 2 - legInset - legSection / 2 + legSection / 2 - apronSetback - apronThickness / 2)"
+       },
+       "joinery": [
+        {
+         "type": "screw",
+         "with": "top",
+         "role": "female",
+         "notes": "tcf joint j-top-apron-back"
+        },
+        {
+         "type": "mortise-tenon",
+         "with": "leg-bl",
+         "role": "male",
+         "params": {
+          "tenonLengthMm": 38,
+          "tenonThicknessMm": 13,
+          "tenonWidthMm": 90,
+          "shoulderMm": 6,
+          "haunchMm": 12,
+          "drawbore": false
+         },
+         "notes": "tcf joint j-apron-back-leg-bl"
+        },
+        {
+         "type": "mortise-tenon",
+         "with": "leg-br",
+         "role": "male",
+         "params": {
+          "tenonLengthMm": 38,
+          "tenonThicknessMm": 13,
+          "tenonWidthMm": 90,
+          "shoulderMm": 6,
+          "haunchMm": 12,
+          "drawbore": false
+         },
+         "notes": "tcf joint j-apron-back-leg-br"
+        },
+        {
+         "type": "glue",
+         "with": "apron-back-inlay",
+         "role": "female",
+         "notes": "tcf joint j-apron-back-inlay-apron-back"
+        }
+       ],
+       "estimated": true
+      },
+      {
+       "id": "apron-left",
+       "name": "Apron left",
+       "group": "Apron",
+       "kind": "box",
+       "dimensions": {
+        "width": 38,
+        "height": 102,
+        "depth": 788
+       },
+       "transform": {
+        "position": {
+         "x": -915.5,
+         "y": 679,
+         "z": 0
+        },
+        "rotation": {
+         "x": 0,
+         "y": 0,
+         "z": 0
+        }
+       },
+       "materialId": "wood-primary",
+       "grain": "z",
+       "edges": [
+        {
+         "type": "break",
+         "size": 1,
+         "edges": "bottom"
+        }
+       ],
+       "bind": {
+        "dimensions.width": "apronThickness",
+        "dimensions.height": "apronHeight",
+        "dimensions.depth": "2 * (depth / 2 - legInset - legSection / 2) - legSection",
+        "transform.position.x": "-1 * (width / 2 - legInset - legSection / 2 + legSection / 2 - apronSetback - apronThickness / 2)",
+        "transform.position.y": "(((height) - topThickness)) - apronHeight / 2"
+       },
+       "joinery": [
+        {
+         "type": "screw",
+         "with": "top",
+         "role": "female",
+         "notes": "tcf joint j-top-apron-left"
+        },
+        {
+         "type": "mortise-tenon",
+         "with": "leg-fl",
+         "role": "male",
+         "params": {
+          "tenonLengthMm": 38,
+          "tenonThicknessMm": 13,
+          "tenonWidthMm": 90,
+          "shoulderMm": 6,
+          "haunchMm": 12,
+          "drawbore": false
+         },
+         "notes": "tcf joint j-apron-left-leg-fl"
+        },
+        {
+         "type": "mortise-tenon",
+         "with": "leg-bl",
+         "role": "male",
+         "params": {
+          "tenonLengthMm": 38,
+          "tenonThicknessMm": 13,
+          "tenonWidthMm": 90,
+          "shoulderMm": 6,
+          "haunchMm": 12,
+          "drawbore": false
+         },
+         "notes": "tcf joint j-apron-left-leg-bl"
+        },
+        {
+         "type": "glue",
+         "with": "apron-left-inlay",
+         "role": "female",
+         "notes": "tcf joint j-apron-left-inlay-apron-left"
+        }
+       ],
+       "estimated": true
+      },
+      {
+       "id": "apron-right",
+       "name": "Apron right",
+       "group": "Apron",
+       "kind": "box",
+       "dimensions": {
+        "width": 38,
+        "height": 102,
+        "depth": 788
+       },
+       "transform": {
+        "position": {
+         "x": 915.5,
+         "y": 679,
+         "z": 0
+        },
+        "rotation": {
+         "x": 0,
+         "y": 0,
+         "z": 0
+        }
+       },
+       "materialId": "wood-primary",
+       "grain": "z",
+       "edges": [
+        {
+         "type": "break",
+         "size": 1,
+         "edges": "bottom"
+        }
+       ],
+       "bind": {
+        "dimensions.width": "apronThickness",
+        "dimensions.height": "apronHeight",
+        "dimensions.depth": "2 * (depth / 2 - legInset - legSection / 2) - legSection",
+        "transform.position.x": "1 * (width / 2 - legInset - legSection / 2 + legSection / 2 - apronSetback - apronThickness / 2)",
+        "transform.position.y": "(((height) - topThickness)) - apronHeight / 2"
+       },
+       "joinery": [
+        {
+         "type": "screw",
+         "with": "top",
+         "role": "female",
+         "notes": "tcf joint j-top-apron-right"
+        },
+        {
+         "type": "mortise-tenon",
+         "with": "leg-fr",
+         "role": "male",
+         "params": {
+          "tenonLengthMm": 38,
+          "tenonThicknessMm": 13,
+          "tenonWidthMm": 90,
+          "shoulderMm": 6,
+          "haunchMm": 12,
+          "drawbore": false
+         },
+         "notes": "tcf joint j-apron-right-leg-fr"
+        },
+        {
+         "type": "mortise-tenon",
+         "with": "leg-br",
+         "role": "male",
+         "params": {
+          "tenonLengthMm": 38,
+          "tenonThicknessMm": 13,
+          "tenonWidthMm": 90,
+          "shoulderMm": 6,
+          "haunchMm": 12,
+          "drawbore": false
+         },
+         "notes": "tcf joint j-apron-right-leg-br"
+        },
+        {
+         "type": "glue",
+         "with": "apron-right-inlay",
+         "role": "female",
+         "notes": "tcf joint j-apron-right-inlay-apron-right"
+        }
+       ],
+       "estimated": true
+      },
+      {
+       "id": "apron-front-inlay",
+       "name": "Apron front stone strip",
+       "group": "Apron",
+       "kind": "box",
+       "dimensions": {
+        "width": 1703,
+        "height": 62,
+        "depth": 8
+       },
+       "transform": {
+        "position": {
+         "x": 0,
+         "y": 679,
+         "z": 448
+        },
+        "rotation": {
+         "x": 0,
+         "y": 0,
+         "z": 0
+        }
+       },
+       "materialId": "stone",
+       "bind": {
+        "dimensions.width": "2 * (width / 2 - legInset - legSection / 2) - legSection - 50",
+        "dimensions.height": "apronHeight - 40",
+        "dimensions.depth": "apronsRecess",
+        "transform.position.x": "0",
+        "transform.position.y": "(((height) - topThickness)) - apronHeight / 2",
+        "transform.position.z": "(1 * (depth / 2 - legInset - legSection / 2 + legSection / 2 - apronSetback - apronThickness / 2)) + 1 * ((apronThickness) / 2 - apronsRecess / 2)"
+       },
+       "joinery": [
+        {
+         "type": "glue",
+         "with": "apron-front",
+         "role": "male",
+         "notes": "tcf joint j-apron-front-inlay-apron-front"
+        }
+       ],
+       "estimated": true
+      },
+      {
+       "id": "apron-back-inlay",
+       "name": "Apron back stone strip",
+       "group": "Apron",
+       "kind": "box",
+       "dimensions": {
+        "width": 1703,
+        "height": 62,
+        "depth": 8
+       },
+       "transform": {
+        "position": {
+         "x": 0,
+         "y": 679,
+         "z": -448
+        },
+        "rotation": {
+         "x": 0,
+         "y": 0,
+         "z": 0
+        }
+       },
+       "materialId": "stone",
+       "bind": {
+        "dimensions.width": "2 * (width / 2 - legInset - legSection / 2) - legSection - 50",
+        "dimensions.height": "apronHeight - 40",
+        "dimensions.depth": "apronsRecess",
+        "transform.position.x": "0",
+        "transform.position.y": "(((height) - topThickness)) - apronHeight / 2",
+        "transform.position.z": "(-1 * (depth / 2 - legInset - legSection / 2 + legSection / 2 - apronSetback - apronThickness / 2)) + -1 * ((apronThickness) / 2 - apronsRecess / 2)"
+       },
+       "joinery": [
+        {
+         "type": "glue",
+         "with": "apron-back",
+         "role": "male",
+         "notes": "tcf joint j-apron-back-inlay-apron-back"
+        }
+       ],
+       "estimated": true
+      },
+      {
+       "id": "apron-left-inlay",
+       "name": "Apron left stone strip",
+       "group": "Apron",
+       "kind": "box",
+       "dimensions": {
+        "width": 8,
+        "height": 62,
+        "depth": 738
+       },
+       "transform": {
+        "position": {
+         "x": -930.5,
+         "y": 679,
+         "z": 0
+        },
+        "rotation": {
+         "x": 0,
+         "y": 0,
+         "z": 0
+        }
+       },
+       "materialId": "stone",
+       "bind": {
+        "dimensions.width": "apronsRecess",
+        "dimensions.height": "apronHeight - 40",
+        "dimensions.depth": "2 * (depth / 2 - legInset - legSection / 2) - legSection - 50",
+        "transform.position.x": "(-1 * (width / 2 - legInset - legSection / 2 + legSection / 2 - apronSetback - apronThickness / 2)) + -1 * ((apronThickness) / 2 - apronsRecess / 2)",
+        "transform.position.y": "(((height) - topThickness)) - apronHeight / 2",
+        "transform.position.z": "0"
+       },
+       "joinery": [
+        {
+         "type": "glue",
+         "with": "apron-left",
+         "role": "male",
+         "notes": "tcf joint j-apron-left-inlay-apron-left"
+        }
+       ],
+       "estimated": true
+      },
+      {
+       "id": "apron-right-inlay",
+       "name": "Apron right stone strip",
+       "group": "Apron",
+       "kind": "box",
+       "dimensions": {
+        "width": 8,
+        "height": 62,
+        "depth": 738
+       },
+       "transform": {
+        "position": {
+         "x": 930.5,
+         "y": 679,
+         "z": 0
+        },
+        "rotation": {
+         "x": 0,
+         "y": 0,
+         "z": 0
+        }
+       },
+       "materialId": "stone",
+       "bind": {
+        "dimensions.width": "apronsRecess",
+        "dimensions.height": "apronHeight - 40",
+        "dimensions.depth": "2 * (depth / 2 - legInset - legSection / 2) - legSection - 50",
+        "transform.position.x": "(1 * (width / 2 - legInset - legSection / 2 + legSection / 2 - apronSetback - apronThickness / 2)) + 1 * ((apronThickness) / 2 - apronsRecess / 2)",
+        "transform.position.y": "(((height) - topThickness)) - apronHeight / 2",
+        "transform.position.z": "0"
+       },
+       "joinery": [
+        {
+         "type": "glue",
+         "with": "apron-right",
+         "role": "male",
+         "notes": "tcf joint j-apron-right-inlay-apron-right"
+        }
+       ],
+       "estimated": true
+      }
+     ],
+     "removes": [
+      "top-stone"
+     ]
+    }
+   },
+   {
+    "id": "stone-aprons-inset-panel",
+    "type": "stone-panel-frame",
+    "label": "Stone inset panel: aprons (throughout)",
+    "enabled": true,
+    "accent": {
+     "kind": "stone",
+     "level": "throughout",
+     "treatment": "inset_panel",
+     "surface": "aprons",
+     "where": "the aprons",
+     "rulesRef": "ACCENT_RULES.dining_table.stone.throughout:aprons"
+    },
+    "slot": "stone",
+    "parts": [
+     "apron-front-inlay",
+     "apron-front",
+     "apron-back-inlay",
+     "apron-back",
+     "apron-left-inlay",
+     "apron-left",
+     "apron-right-inlay",
+     "apron-right"
+    ],
+    "creates": [
+     "apron-front-inlay",
+     "apron-back-inlay",
+     "apron-left-inlay",
+     "apron-right-inlay"
+    ],
+    "drives": {
+     "apronHeight": {
+      "value": 102,
+      "offValue": 89,
+      "reason": "LIMITS.stoneRailMm: rails framing stone are 4 in deep"
+     },
+     "apronThickness": {
+      "value": 38,
+      "offValue": 22,
+      "reason": "LIMITS.stoneRailThickMm: rails framing stone are 1.5 in thick (clamped only by the post / leg they tenon into)"
+     },
+     "apronsRecess": {
+      "value": 8,
+      "offValue": 0,
+      "reason": "materials-launch.stone.thickMm: the ThinSlabz panel sits its own thickness into the frame"
+     }
+    },
+    "owns": [
+     "apronHeight",
+     "apronThickness",
+     "apronsRecess",
+     "apron-front-inlay",
+     "apron-back-inlay",
+     "apron-left-inlay",
+     "apron-right-inlay"
+    ],
+    "rules": [
+     {
+      "ref": "accent-rules.LIMITS.stoneRailMm",
+      "requires": "apronHeight = 102",
+      "satisfied": true
+     },
+     {
+      "ref": "accent-rules.LIMITS.stoneRailThickMm",
+      "requires": "apronThickness = 38",
+      "satisfied": true
+     },
+     {
+      "ref": "accent-rules.materials-launch.stone.thickMm",
+      "requires": "apronsRecess = 8",
+      "satisfied": true
+     }
+    ],
+    "offState": {
+     "parts": [
+      {
+       "id": "apron-front",
+       "name": "Apron front",
+       "group": "Apron",
+       "kind": "box",
+       "dimensions": {
+        "width": 1753,
+        "height": 89,
+        "depth": 22
+       },
+       "transform": {
+        "position": {
+         "x": 0,
+         "y": 679.5,
+         "z": 441
+        },
+        "rotation": {
+         "x": 0,
+         "y": 0,
+         "z": 0
+        }
+       },
+       "materialId": "wood-primary",
+       "grain": "x",
+       "edges": [
+        {
+         "type": "break",
+         "size": 1,
+         "edges": "bottom"
+        }
+       ],
+       "bind": {
+        "dimensions.width": "2 * (width / 2 - legInset - legSection / 2) - legSection",
+        "dimensions.height": "apronHeight",
+        "dimensions.depth": "apronThickness",
+        "transform.position.y": "(((height) - topThickness)) - apronHeight / 2",
+        "transform.position.z": "1 * (depth / 2 - legInset - legSection / 2 + legSection / 2 - apronSetback - apronThickness / 2)"
+       },
+       "joinery": [
+        {
+         "type": "screw",
+         "with": "top",
+         "role": "female",
+         "notes": "tcf joint j-top-apron-front"
+        },
+        {
+         "type": "mortise-tenon",
+         "with": "leg-fl",
+         "role": "male",
+         "params": {
+          "tenonLengthMm": 38,
+          "tenonThicknessMm": 7,
+          "tenonWidthMm": 77,
+          "shoulderMm": 6,
+          "haunchMm": 12,
+          "drawbore": false
+         },
+         "notes": "tcf joint j-apron-front-leg-fl"
+        },
+        {
+         "type": "mortise-tenon",
+         "with": "leg-fr",
+         "role": "male",
+         "params": {
+          "tenonLengthMm": 38,
+          "tenonThicknessMm": 7,
+          "tenonWidthMm": 77,
+          "shoulderMm": 6,
+          "haunchMm": 12,
+          "drawbore": false
+         },
+         "notes": "tcf joint j-apron-front-leg-fr"
+        }
+       ],
+       "estimated": true
+      },
+      {
+       "id": "apron-back",
+       "name": "Apron back",
+       "group": "Apron",
+       "kind": "box",
+       "dimensions": {
+        "width": 1753,
+        "height": 89,
+        "depth": 22
+       },
+       "transform": {
+        "position": {
+         "x": 0,
+         "y": 679.5,
+         "z": -441
+        },
+        "rotation": {
+         "x": 0,
+         "y": 0,
+         "z": 0
+        }
+       },
+       "materialId": "wood-primary",
+       "grain": "x",
+       "edges": [
+        {
+         "type": "break",
+         "size": 1,
+         "edges": "bottom"
+        }
+       ],
+       "bind": {
+        "dimensions.width": "2 * (width / 2 - legInset - legSection / 2) - legSection",
+        "dimensions.height": "apronHeight",
+        "dimensions.depth": "apronThickness",
+        "transform.position.y": "(((height) - topThickness)) - apronHeight / 2",
+        "transform.position.z": "-1 * (depth / 2 - legInset - legSection / 2 + legSection / 2 - apronSetback - apronThickness / 2)"
+       },
+       "joinery": [
+        {
+         "type": "screw",
+         "with": "top",
+         "role": "female",
+         "notes": "tcf joint j-top-apron-back"
+        },
+        {
+         "type": "mortise-tenon",
+         "with": "leg-bl",
+         "role": "male",
+         "params": {
+          "tenonLengthMm": 38,
+          "tenonThicknessMm": 7,
+          "tenonWidthMm": 77,
+          "shoulderMm": 6,
+          "haunchMm": 12,
+          "drawbore": false
+         },
+         "notes": "tcf joint j-apron-back-leg-bl"
+        },
+        {
+         "type": "mortise-tenon",
+         "with": "leg-br",
+         "role": "male",
+         "params": {
+          "tenonLengthMm": 38,
+          "tenonThicknessMm": 7,
+          "tenonWidthMm": 77,
+          "shoulderMm": 6,
+          "haunchMm": 12,
+          "drawbore": false
+         },
+         "notes": "tcf joint j-apron-back-leg-br"
+        }
+       ],
+       "estimated": true
+      },
+      {
+       "id": "apron-left",
+       "name": "Apron left",
+       "group": "Apron",
+       "kind": "box",
+       "dimensions": {
+        "width": 22,
+        "height": 89,
+        "depth": 788
+       },
+       "transform": {
+        "position": {
+         "x": -923.5,
+         "y": 679.5,
+         "z": 0
+        },
+        "rotation": {
+         "x": 0,
+         "y": 0,
+         "z": 0
+        }
+       },
+       "materialId": "wood-primary",
+       "grain": "z",
+       "edges": [
+        {
+         "type": "break",
+         "size": 1,
+         "edges": "bottom"
+        }
+       ],
+       "bind": {
+        "dimensions.width": "apronThickness",
+        "dimensions.height": "apronHeight",
+        "dimensions.depth": "2 * (depth / 2 - legInset - legSection / 2) - legSection",
+        "transform.position.x": "-1 * (width / 2 - legInset - legSection / 2 + legSection / 2 - apronSetback - apronThickness / 2)",
+        "transform.position.y": "(((height) - topThickness)) - apronHeight / 2"
+       },
+       "joinery": [
+        {
+         "type": "screw",
+         "with": "top",
+         "role": "female",
+         "notes": "tcf joint j-top-apron-left"
+        },
+        {
+         "type": "mortise-tenon",
+         "with": "leg-fl",
+         "role": "male",
+         "params": {
+          "tenonLengthMm": 38,
+          "tenonThicknessMm": 7,
+          "tenonWidthMm": 77,
+          "shoulderMm": 6,
+          "haunchMm": 12,
+          "drawbore": false
+         },
+         "notes": "tcf joint j-apron-left-leg-fl"
+        },
+        {
+         "type": "mortise-tenon",
+         "with": "leg-bl",
+         "role": "male",
+         "params": {
+          "tenonLengthMm": 38,
+          "tenonThicknessMm": 7,
+          "tenonWidthMm": 77,
+          "shoulderMm": 6,
+          "haunchMm": 12,
+          "drawbore": false
+         },
+         "notes": "tcf joint j-apron-left-leg-bl"
+        }
+       ],
+       "estimated": true
+      },
+      {
+       "id": "apron-right",
+       "name": "Apron right",
+       "group": "Apron",
+       "kind": "box",
+       "dimensions": {
+        "width": 22,
+        "height": 89,
+        "depth": 788
+       },
+       "transform": {
+        "position": {
+         "x": 923.5,
+         "y": 679.5,
+         "z": 0
+        },
+        "rotation": {
+         "x": 0,
+         "y": 0,
+         "z": 0
+        }
+       },
+       "materialId": "wood-primary",
+       "grain": "z",
+       "edges": [
+        {
+         "type": "break",
+         "size": 1,
+         "edges": "bottom"
+        }
+       ],
+       "bind": {
+        "dimensions.width": "apronThickness",
+        "dimensions.height": "apronHeight",
+        "dimensions.depth": "2 * (depth / 2 - legInset - legSection / 2) - legSection",
+        "transform.position.x": "1 * (width / 2 - legInset - legSection / 2 + legSection / 2 - apronSetback - apronThickness / 2)",
+        "transform.position.y": "(((height) - topThickness)) - apronHeight / 2"
+       },
+       "joinery": [
+        {
+         "type": "screw",
+         "with": "top",
+         "role": "female",
+         "notes": "tcf joint j-top-apron-right"
+        },
+        {
+         "type": "mortise-tenon",
+         "with": "leg-fr",
+         "role": "male",
+         "params": {
+          "tenonLengthMm": 38,
+          "tenonThicknessMm": 7,
+          "tenonWidthMm": 77,
+          "shoulderMm": 6,
+          "haunchMm": 12,
+          "drawbore": false
+         },
+         "notes": "tcf joint j-apron-right-leg-fr"
+        },
+        {
+         "type": "mortise-tenon",
+         "with": "leg-br",
+         "role": "male",
+         "params": {
+          "tenonLengthMm": 38,
+          "tenonThicknessMm": 7,
+          "tenonWidthMm": 77,
+          "shoulderMm": 6,
+          "haunchMm": 12,
+          "drawbore": false
+         },
+         "notes": "tcf joint j-apron-right-leg-br"
+        }
+       ],
+       "estimated": true
+      }
+     ],
+     "removes": [
+      "apron-front-inlay",
+      "apron-back-inlay",
+      "apron-left-inlay",
+      "apron-right-inlay"
+     ]
+    }
+   }
+  ],
+  "manufacturing": {
+   "allowances": {
+    "lengthMm": 25,
+    "widthMm": 6,
+    "thicknessRule": "next nominal quarter with ≥ 4.8 mm to mill"
+   },
+   "joints": [
+    {
+     "id": "j-top-stone-top",
+     "type": "glue",
+     "parts": [
+      {
+       "part": "top-stone",
+       "role": "male"
+      },
+      {
+       "part": "top",
+       "role": "female"
+      }
+     ],
+     "glue": "epoxy",
+     "notes": [
+      "bonded with flexible epoxy"
+     ],
+     "makerCadType": "glue"
+    },
+    {
+     "id": "j-top-leg-fl",
+     "type": "metal-fastener",
+     "parts": [
+      {
+       "part": "top",
+       "role": "male"
+      },
+      {
+       "part": "leg-fl",
+       "role": "female"
+      }
+     ],
+     "fastener": {
+      "kitId": "tabletop-fasteners",
+      "spec": "figure-8 fasteners (allow seasonal movement)",
+      "qty": 2
+     },
+     "glue": "none",
+     "makerCadType": "screw"
+    },
+    {
+     "id": "j-top-leg-fr",
+     "type": "metal-fastener",
+     "parts": [
+      {
+       "part": "top",
+       "role": "male"
+      },
+      {
+       "part": "leg-fr",
+       "role": "female"
+      }
+     ],
+     "fastener": {
+      "kitId": "tabletop-fasteners",
+      "spec": "figure-8 fasteners (allow seasonal movement)",
+      "qty": 2
+     },
+     "glue": "none",
+     "makerCadType": "screw"
+    },
+    {
+     "id": "j-top-leg-bl",
+     "type": "metal-fastener",
+     "parts": [
+      {
+       "part": "top",
+       "role": "male"
+      },
+      {
+       "part": "leg-bl",
+       "role": "female"
+      }
+     ],
+     "fastener": {
+      "kitId": "tabletop-fasteners",
+      "spec": "figure-8 fasteners (allow seasonal movement)",
+      "qty": 2
+     },
+     "glue": "none",
+     "makerCadType": "screw"
+    },
+    {
+     "id": "j-top-leg-br",
+     "type": "metal-fastener",
+     "parts": [
+      {
+       "part": "top",
+       "role": "male"
+      },
+      {
+       "part": "leg-br",
+       "role": "female"
+      }
+     ],
+     "fastener": {
+      "kitId": "tabletop-fasteners",
+      "spec": "figure-8 fasteners (allow seasonal movement)",
+      "qty": 2
+     },
+     "glue": "none",
+     "makerCadType": "screw"
+    },
+    {
+     "id": "j-top-apron-front",
+     "type": "metal-fastener",
+     "parts": [
+      {
+       "part": "top",
+       "role": "male"
+      },
+      {
+       "part": "apron-front",
+       "role": "female"
+      }
+     ],
+     "fastener": {
+      "kitId": "tabletop-fasteners",
+      "spec": "figure-8 fasteners (allow seasonal movement)",
+      "qty": 2
+     },
+     "glue": "none",
+     "makerCadType": "screw"
+    },
+    {
+     "id": "j-top-apron-back",
+     "type": "metal-fastener",
+     "parts": [
+      {
+       "part": "top",
+       "role": "male"
+      },
+      {
+       "part": "apron-back",
+       "role": "female"
+      }
+     ],
+     "fastener": {
+      "kitId": "tabletop-fasteners",
+      "spec": "figure-8 fasteners (allow seasonal movement)",
+      "qty": 2
+     },
+     "glue": "none",
+     "makerCadType": "screw"
+    },
+    {
+     "id": "j-top-apron-left",
+     "type": "metal-fastener",
+     "parts": [
+      {
+       "part": "top",
+       "role": "male"
+      },
+      {
+       "part": "apron-left",
+       "role": "female"
+      }
+     ],
+     "fastener": {
+      "kitId": "tabletop-fasteners",
+      "spec": "figure-8 fasteners (allow seasonal movement)",
+      "qty": 2
+     },
+     "glue": "none",
+     "makerCadType": "screw"
+    },
+    {
+     "id": "j-top-apron-right",
+     "type": "metal-fastener",
+     "parts": [
+      {
+       "part": "top",
+       "role": "male"
+      },
+      {
+       "part": "apron-right",
+       "role": "female"
+      }
+     ],
+     "fastener": {
+      "kitId": "tabletop-fasteners",
+      "spec": "figure-8 fasteners (allow seasonal movement)",
+      "qty": 2
+     },
+     "glue": "none",
+     "makerCadType": "screw"
+    },
+    {
+     "id": "j-apron-front-leg-fl",
+     "type": "haunched-tenon",
+     "parts": [
+      {
+       "part": "apron-front",
+       "role": "male"
+      },
+      {
+       "part": "leg-fl",
+       "role": "female"
+      }
+     ],
+     "params": {
+      "tenonLengthMm": 38,
+      "tenonThicknessMm": 13,
+      "tenonWidthMm": 90,
+      "shoulderMm": 6,
+      "haunchMm": 12,
+      "drawbore": false
+     },
+     "glue": "pva",
+     "notes": [
+      "lineup variant table-tapered: apron mortised over the legs"
+     ],
+     "makerCadType": "mortise-tenon"
+    },
+    {
+     "id": "j-apron-left-leg-fl",
+     "type": "haunched-tenon",
+     "parts": [
+      {
+       "part": "apron-left",
+       "role": "male"
+      },
+      {
+       "part": "leg-fl",
+       "role": "female"
+      }
+     ],
+     "params": {
+      "tenonLengthMm": 38,
+      "tenonThicknessMm": 13,
+      "tenonWidthMm": 90,
+      "shoulderMm": 6,
+      "haunchMm": 12,
+      "drawbore": false
+     },
+     "glue": "pva",
+     "notes": [
+      "lineup variant table-tapered: apron mortised over the legs"
+     ],
+     "makerCadType": "mortise-tenon"
+    },
+    {
+     "id": "j-apron-front-leg-fr",
+     "type": "haunched-tenon",
+     "parts": [
+      {
+       "part": "apron-front",
+       "role": "male"
+      },
+      {
+       "part": "leg-fr",
+       "role": "female"
+      }
+     ],
+     "params": {
+      "tenonLengthMm": 38,
+      "tenonThicknessMm": 13,
+      "tenonWidthMm": 90,
+      "shoulderMm": 6,
+      "haunchMm": 12,
+      "drawbore": false
+     },
+     "glue": "pva",
+     "notes": [
+      "lineup variant table-tapered: apron mortised over the legs"
+     ],
+     "makerCadType": "mortise-tenon"
+    },
+    {
+     "id": "j-apron-right-leg-fr",
+     "type": "haunched-tenon",
+     "parts": [
+      {
+       "part": "apron-right",
+       "role": "male"
+      },
+      {
+       "part": "leg-fr",
+       "role": "female"
+      }
+     ],
+     "params": {
+      "tenonLengthMm": 38,
+      "tenonThicknessMm": 13,
+      "tenonWidthMm": 90,
+      "shoulderMm": 6,
+      "haunchMm": 12,
+      "drawbore": false
+     },
+     "glue": "pva",
+     "notes": [
+      "lineup variant table-tapered: apron mortised over the legs"
+     ],
+     "makerCadType": "mortise-tenon"
+    },
+    {
+     "id": "j-apron-back-leg-bl",
+     "type": "haunched-tenon",
+     "parts": [
+      {
+       "part": "apron-back",
+       "role": "male"
+      },
+      {
+       "part": "leg-bl",
+       "role": "female"
+      }
+     ],
+     "params": {
+      "tenonLengthMm": 38,
+      "tenonThicknessMm": 13,
+      "tenonWidthMm": 90,
+      "shoulderMm": 6,
+      "haunchMm": 12,
+      "drawbore": false
+     },
+     "glue": "pva",
+     "notes": [
+      "lineup variant table-tapered: apron mortised over the legs"
+     ],
+     "makerCadType": "mortise-tenon"
+    },
+    {
+     "id": "j-apron-left-leg-bl",
+     "type": "haunched-tenon",
+     "parts": [
+      {
+       "part": "apron-left",
+       "role": "male"
+      },
+      {
+       "part": "leg-bl",
+       "role": "female"
+      }
+     ],
+     "params": {
+      "tenonLengthMm": 38,
+      "tenonThicknessMm": 13,
+      "tenonWidthMm": 90,
+      "shoulderMm": 6,
+      "haunchMm": 12,
+      "drawbore": false
+     },
+     "glue": "pva",
+     "notes": [
+      "lineup variant table-tapered: apron mortised over the legs"
+     ],
+     "makerCadType": "mortise-tenon"
+    },
+    {
+     "id": "j-apron-back-leg-br",
+     "type": "haunched-tenon",
+     "parts": [
+      {
+       "part": "apron-back",
+       "role": "male"
+      },
+      {
+       "part": "leg-br",
+       "role": "female"
+      }
+     ],
+     "params": {
+      "tenonLengthMm": 38,
+      "tenonThicknessMm": 13,
+      "tenonWidthMm": 90,
+      "shoulderMm": 6,
+      "haunchMm": 12,
+      "drawbore": false
+     },
+     "glue": "pva",
+     "notes": [
+      "lineup variant table-tapered: apron mortised over the legs"
+     ],
+     "makerCadType": "mortise-tenon"
+    },
+    {
+     "id": "j-apron-right-leg-br",
+     "type": "haunched-tenon",
+     "parts": [
+      {
+       "part": "apron-right",
+       "role": "male"
+      },
+      {
+       "part": "leg-br",
+       "role": "female"
+      }
+     ],
+     "params": {
+      "tenonLengthMm": 38,
+      "tenonThicknessMm": 13,
+      "tenonWidthMm": 90,
+      "shoulderMm": 6,
+      "haunchMm": 12,
+      "drawbore": false
+     },
+     "glue": "pva",
+     "notes": [
+      "lineup variant table-tapered: apron mortised over the legs"
+     ],
+     "makerCadType": "mortise-tenon"
+    },
+    {
+     "id": "j-apron-front-inlay-apron-front",
+     "type": "glue",
+     "parts": [
+      {
+       "part": "apron-front-inlay",
+       "role": "male"
+      },
+      {
+       "part": "apron-front",
+       "role": "female"
+      }
+     ],
+     "glue": "epoxy",
+     "notes": [
+      "let into a routed pocket / groove its own depth"
+     ],
+     "makerCadType": "glue"
+    },
+    {
+     "id": "j-apron-back-inlay-apron-back",
+     "type": "glue",
+     "parts": [
+      {
+       "part": "apron-back-inlay",
+       "role": "male"
+      },
+      {
+       "part": "apron-back",
+       "role": "female"
+      }
+     ],
+     "glue": "epoxy",
+     "notes": [
+      "let into a routed pocket / groove its own depth"
+     ],
+     "makerCadType": "glue"
+    },
+    {
+     "id": "j-apron-left-inlay-apron-left",
+     "type": "glue",
+     "parts": [
+      {
+       "part": "apron-left-inlay",
+       "role": "male"
+      },
+      {
+       "part": "apron-left",
+       "role": "female"
+      }
+     ],
+     "glue": "epoxy",
+     "notes": [
+      "let into a routed pocket / groove its own depth"
+     ],
+     "makerCadType": "glue"
+    },
+    {
+     "id": "j-apron-right-inlay-apron-right",
+     "type": "glue",
+     "parts": [
+      {
+       "part": "apron-right-inlay",
+       "role": "male"
+      },
+      {
+       "part": "apron-right",
+       "role": "female"
+      }
+     ],
+     "glue": "epoxy",
+     "notes": [
+      "let into a routed pocket / groove its own depth"
+     ],
+     "makerCadType": "glue"
+    }
+   ],
+   "cutList": [
+    {
+     "id": "cl-top",
+     "parts": [
+      "top"
+     ],
+     "qty": 1,
+     "name": "Top (wood core)",
+     "slot": "wood-primary",
+     "stock": "lumber",
+     "grain": "length",
+     "finished": {
+      "lengthMm": 1981,
+      "widthMm": 1016,
+      "thicknessMm": 30
+     },
+     "precision": "derived",
+     "rough": {
+      "lengthMm": 2006,
+      "widthMm": 1022,
+      "thicknessMm": 38.1,
+      "nominal": "6/4"
+     },
+     "boardFeet": 33.1
+    },
+    {
+     "id": "cl-top-stone",
+     "parts": [
+      "top-stone"
+     ],
+     "qty": 1,
+     "name": "Top stone surface",
+     "slot": "stone",
+     "stock": "slab",
+     "grain": "none",
+     "finished": {
+      "lengthMm": 1981,
+      "widthMm": 1016,
+      "thicknessMm": 8
+     },
+     "precision": "derived",
+     "slabAreaM2": 2.013
+    },
+    {
+     "id": "cl-leg",
+     "parts": [
+      "leg-fl",
+      "leg-fr",
+      "leg-bl",
+      "leg-br"
+     ],
+     "qty": 4,
+     "name": "Leg ×4",
+     "slot": "wood-primary",
+     "stock": "lumber",
+     "grain": "length",
+     "finished": {
+      "lengthMm": 724,
+      "widthMm": 64,
+      "thicknessMm": 64
+     },
+     "precision": "derived",
+     "rough": {
+      "lengthMm": 749,
+      "widthMm": 70,
+      "thicknessMm": 69.85,
+      "nominal": "11/4"
+     },
+     "boardFeet": 6.21
+    },
+    {
+     "id": "cl-apron",
+     "parts": [
+      "apron-front",
+      "apron-back"
+     ],
+     "qty": 2,
+     "name": "Apron front ×2",
+     "slot": "wood-primary",
+     "stock": "lumber",
+     "grain": "length",
+     "finished": {
+      "lengthMm": 1829,
+      "widthMm": 102,
+      "thicknessMm": 38
+     },
+     "precision": "derived",
+     "rough": {
+      "lengthMm": 1854,
+      "widthMm": 108,
+      "thicknessMm": 44.45,
+      "nominal": "7/4"
+     },
+     "boardFeet": 7.54,
+     "notes": "length includes 76 mm of tenons",
+     "pockets": [
+      {
+       "part": "apron-front",
+       "inlay": "apron-front-inlay",
+       "face": "+z",
+       "depth": 8,
+       "shape": "rect",
+       "width": 1703,
+       "height": 62
+      },
+      {
+       "part": "apron-back",
+       "inlay": "apron-back-inlay",
+       "face": "-z",
+       "depth": 8,
+       "shape": "rect",
+       "width": 1703,
+       "height": 62
+      }
+     ]
+    },
+    {
+     "id": "cl-apron-2",
+     "parts": [
+      "apron-left",
+      "apron-right"
+     ],
+     "qty": 2,
+     "name": "Apron ×2",
+     "slot": "wood-primary",
+     "stock": "lumber",
+     "grain": "length",
+     "finished": {
+      "lengthMm": 864,
+      "widthMm": 102,
+      "thicknessMm": 38
+     },
+     "precision": "derived",
+     "rough": {
+      "lengthMm": 889,
+      "widthMm": 108,
+      "thicknessMm": 44.45,
+      "nominal": "7/4"
+     },
+     "boardFeet": 3.62,
+     "notes": "length includes 76 mm of tenons",
+     "pockets": [
+      {
+       "part": "apron-left",
+       "inlay": "apron-left-inlay",
+       "face": "-x",
+       "depth": 8,
+       "shape": "rect",
+       "width": 738,
+       "height": 62
+      },
+      {
+       "part": "apron-right",
+       "inlay": "apron-right-inlay",
+       "face": "+x",
+       "depth": 8,
+       "shape": "rect",
+       "width": 738,
+       "height": 62
+      }
+     ]
+    },
+    {
+     "id": "cl-apron-front-inlay",
+     "parts": [
+      "apron-front-inlay",
+      "apron-back-inlay"
+     ],
+     "qty": 2,
+     "name": "Apron front stone strip ×2",
+     "slot": "stone",
+     "stock": "slab",
+     "grain": "none",
+     "finished": {
+      "lengthMm": 1703,
+      "widthMm": 62,
+      "thicknessMm": 8
+     },
+     "precision": "derived",
+     "slabAreaM2": 0.211
+    },
+    {
+     "id": "cl-apron-left-inlay",
+     "parts": [
+      "apron-left-inlay",
+      "apron-right-inlay"
+     ],
+     "qty": 2,
+     "name": "Apron left stone strip ×2",
+     "slot": "stone",
+     "stock": "slab",
+     "grain": "none",
+     "finished": {
+      "lengthMm": 738,
+      "widthMm": 62,
+      "thicknessMm": 8
+     },
+     "precision": "derived",
+     "slabAreaM2": 0.092
+    }
+   ],
+   "bom": [
+    {
+     "id": "bom-wood-primary",
+     "kind": "lumber",
+     "slot": "wood-primary",
+     "catalogId": "wood:white-oak.flat",
+     "description": "White oak FAS, 11/4 + 6/4 + 7/4 (net 50.47 bf + 30 %)",
+     "quantity": 65.6,
+     "unit": "bf",
+     "wastePct": 30,
+     "fromCutList": [
+      "cl-top",
+      "cl-leg",
+      "cl-apron",
+      "cl-apron-2"
+     ]
+    },
+    {
+     "id": "bom-stone",
+     "kind": "slab",
+     "slot": "stone",
+     "catalogId": "stone:thinslabz.stone-nero",
+     "description": "Nero Marquina marble, ThinSlabz 8 mm honed (net 2.316 m² + 20 %)",
+     "quantity": 2.779,
+     "unit": "m2",
+     "wastePct": 20,
+     "fromCutList": [
+      "cl-top-stone",
+      "cl-apron-front-inlay",
+      "cl-apron-left-inlay"
+     ]
+    },
+    {
+     "id": "bom-kit-tabletop-fasteners",
+     "kind": "hardware",
+     "kitId": "tabletop-fasteners",
+     "description": "Tabletop fasteners",
+     "quantity": 1,
+     "unit": "kit"
+    },
+    {
+     "id": "bom-finish",
+     "kind": "finish",
+     "description": "hardwax-oil, 3 coats over 6.52 m² (≈ 10 m²/l per coat)",
+     "quantity": 1.96,
+     "unit": "l",
+     "notes": [
+      "all wood surfaces incl. hidden faces (balanced finish)"
+     ]
+    },
+    {
+     "id": "bom-epoxy",
+     "kind": "consumable",
+     "description": "Flexible two-part epoxy (stone / metal bonding)",
+     "quantity": 0.5,
+     "unit": "kg"
+    }
+   ],
+   "derivedFrom": "live-example-dining_table-1-mgx1b00-v1",
+   "status": "current"
+  },
+  "renders": [
+   {
+    "id": "render-v1",
+    "url": "/concepts/c-table-oak-stone.jpg",
+    "revisionId": "live-example-dining_table-1-mgx1b00-v1",
+    "promptHash": "sha256:6058c0b2744f30587afccc3a8c0a0e8adbf4aeb18ffcc6d1c999fda0eca88b15",
+    "contractVersion": "tcf-prompt-1",
+    "view": "three-quarter view",
+    "generator": "imagine",
+    "status": "current"
+   }
+  ],
+  "promptContract": {
+   "version": "tcf-prompt-1",
+   "canonicalization": "tcf-canonical-json-1",
+   "hash": "sha256",
+   "inputs": [
+    "piece.category",
+    "piece.title (carries variant, form, seat, special construction)",
+    "overall (rounded to 10 mm)",
+    "@tcf.slots → @tcf.catalog (kind,name,cut,finish,fume,color,colorHex,grade)",
+    "@tcf.features (type, accent.kind/level/treatment/surface, slot)",
+    "@tcf.design.origin.answers.style"
+   ],
+   "template": "src/lib/prompts.ts renderPrompt(promptInputs(file), view): the text is rendered from the design (construction, features, excludes, rails, seat, pulls); the hash covers the tcf-prompt-1 projection"
+  }
+ }
+}

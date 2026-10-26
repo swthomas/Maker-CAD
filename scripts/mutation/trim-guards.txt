@@ -1,0 +1,7 @@
+M36-trim-ignore-opaque|src/extrudeView.ts|s/const f = h && hostOpaque\(h\) \? buriedInlayFaces/const f = h ? buriedInlayFaces/
+M38-trim-bevelled|src/extrudeView.ts|s/const trim = bev \? '' : inlays.has/const trim = inlays.has/
+M41-trim-any-host|src/parts3d.ts|s/if \(host.kind !== 'box' \|\| inlay.kind !== 'box'\) return null;/if (inlay.kind !== 'box') return null;/
+M42-slope-clamp89|src/clipPlanes.ts|s/Math.min\(Math.abs\(tilt\), \(85 \* Math.PI\) \/ 180\)/Math.min(Math.abs(tilt), (89.9 * Math.PI) \/ 180)/
+M56g-region-ignored|src/buriedEdges.ts|s/q.every\(\(w\) => ins\(w\)\) && \(!reg \|\| reg\(/q.every((w) => ins(w)) \&\& (true || reg(/
+M58g-union-thin-skip|src/innerParts.ts|s/if \(!near.some\(\(s\) => s.closed\(w\)\)\) return null; \}/}/
+M62g-inner-trim-transparent-cover|src/extrudeView.ts|s/parts.filter\(\(p\) => !inlays.has\(p.id\) && hostOpaque\(p\)\).map\(\(p\) => solidOf\(p\)\)/parts.filter((p) => !inlays.has(p.id)).map((p) => solidOf(p))/

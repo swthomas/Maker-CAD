@@ -1,0 +1,5339 @@
+{
+  "format": "maker-cad.import",
+  "formatVersion": "1.1",
+  "units": "mm",
+  "axes": "x-right,y-up,z-front",
+  "piece": {
+    "id": "tcf-qa-rb1-live-c-table-oak-stone",
+    "title": "Dining table, 96 in long — four round legs · curved",
+    "category": "dining_table",
+    "source": {
+      "app": "tcf-design-studio",
+      "url": "local:qa-rb1",
+      "sessionId": "qa-rb1",
+      "version": "live-c-table-oak-stone-v1",
+      "exportedAt": "2026-10-19T00:00:00-06:00"
+    },
+    "brief": "Piece: dining table · Size: eight seat 96 · Style: organic modern · Material mode: multi · Wood: walnut · Fume: no fume · Stain: clear only · Wood finish: hardwax natural · Secondary: metal · Hardware metal: copper · Hardware finish: hand rubbed · Material: wood accent · Accent level: throughout · Metal finish: copper brown · Form: curved · Metal family: aged copper · Metal color: antique brown · Metal texture: brushed hairline",
+    "imageUrls": [
+      "/uploads/studio/lineup/rb1-table-metal-throughout-ref-10-mvetyqpf.jpg"
+    ],
+    "estimated": true,
+    "notes": [
+      "Estimated from the interview answers and size option, not measured from the render. Check every dimension before cutting.",
+      "Exported by TCF Design Studio (tcf-design-exporter-1b, tcf.design 2.0.0)."
+    ]
+  },
+  "overall": {
+    "width": 2438,
+    "height": 762,
+    "depth": 1067
+  },
+  "materials": [
+    {
+      "id": "wood-primary",
+      "name": "Black walnut (plain-sawn)",
+      "kind": "wood",
+      "species": "Juglans nigra",
+      "finish": "hardwax-oil, satin",
+      "color": "#5c3a24"
+    },
+    {
+      "id": "metal-solid",
+      "name": "Copper, brown patina (solid)",
+      "kind": "metal",
+      "finish": "copper_brown",
+      "color": "#7d4a2a"
+    }
+  ],
+  "parameters": {
+    "width": {
+      "value": 2438,
+      "unit": "mm",
+      "min": 1070,
+      "max": 3050,
+      "label": "Length"
+    },
+    "depth": {
+      "value": 1067,
+      "unit": "mm",
+      "min": 760,
+      "max": 1220,
+      "label": "Depth"
+    },
+    "height": {
+      "value": 762,
+      "unit": "mm",
+      "min": 700,
+      "max": 790,
+      "label": "Height"
+    },
+    "topThickness": {
+      "value": 51,
+      "unit": "mm",
+      "min": 19,
+      "max": 76,
+      "label": "Top thickness"
+    },
+    "legSection": {
+      "value": 32,
+      "unit": "mm",
+      "min": 28,
+      "max": 110,
+      "label": "Leg section"
+    },
+    "legInset": {
+      "value": 50,
+      "unit": "mm",
+      "min": 0,
+      "max": 200,
+      "label": "Leg inset from the top edge"
+    },
+    "apronHeight": {
+      "value": 89,
+      "unit": "mm",
+      "min": 50,
+      "max": 160,
+      "label": "Apron height"
+    },
+    "apronThickness": {
+      "value": 22,
+      "unit": "mm",
+      "min": 19,
+      "max": 45,
+      "label": "Apron thickness"
+    },
+    "apronSetback": {
+      "value": 6,
+      "unit": "mm",
+      "min": 0,
+      "max": 20,
+      "label": "Apron setback from the leg face"
+    },
+    "cornerRadius": {
+      "value": 75,
+      "unit": "mm",
+      "min": 0,
+      "max": 300,
+      "label": "Top corner radius"
+    },
+    "apronsInlayWidth": {
+      "value": 12,
+      "unit": "mm",
+      "min": 0,
+      "max": 48,
+      "label": "aprons: inlayWidth"
+    },
+    "apronsInlayDepth": {
+      "value": 3,
+      "unit": "mm",
+      "min": 0,
+      "max": 12,
+      "label": "aprons: inlayDepth"
+    },
+    "topBandThickness": {
+      "value": 3,
+      "unit": "mm",
+      "min": 0,
+      "max": 12,
+      "label": "tabletop: bandThickness"
+    }
+  },
+  "parts": [
+    {
+      "id": "top",
+      "name": "Top (wood core)",
+      "group": "Top",
+      "kind": "extrusion",
+      "dimensions": {
+        "depth": 51
+      },
+      "profile": {
+        "outer": [
+          [
+            -1216,
+            -455.5
+          ],
+          [
+            -1215.237,
+            -466.174
+          ],
+          [
+            -1212.962,
+            -476.63
+          ],
+          [
+            -1209.222,
+            -486.656
+          ],
+          [
+            -1204.094,
+            -496.048
+          ],
+          [
+            -1197.681,
+            -504.615
+          ],
+          [
+            -1190.115,
+            -512.181
+          ],
+          [
+            -1181.548,
+            -518.594
+          ],
+          [
+            -1172.156,
+            -523.722
+          ],
+          [
+            -1162.13,
+            -527.462
+          ],
+          [
+            -1151.674,
+            -529.737
+          ],
+          [
+            -1141,
+            -530.5
+          ],
+          [
+            1141,
+            -530.5
+          ],
+          [
+            1151.674,
+            -529.737
+          ],
+          [
+            1162.13,
+            -527.462
+          ],
+          [
+            1172.156,
+            -523.722
+          ],
+          [
+            1181.548,
+            -518.594
+          ],
+          [
+            1190.115,
+            -512.181
+          ],
+          [
+            1197.681,
+            -504.615
+          ],
+          [
+            1204.094,
+            -496.048
+          ],
+          [
+            1209.222,
+            -486.656
+          ],
+          [
+            1212.962,
+            -476.63
+          ],
+          [
+            1215.237,
+            -466.174
+          ],
+          [
+            1216,
+            -455.5
+          ],
+          [
+            1216,
+            455.5
+          ],
+          [
+            1215.237,
+            466.174
+          ],
+          [
+            1212.962,
+            476.63
+          ],
+          [
+            1209.222,
+            486.656
+          ],
+          [
+            1204.094,
+            496.048
+          ],
+          [
+            1197.681,
+            504.615
+          ],
+          [
+            1190.115,
+            512.181
+          ],
+          [
+            1181.548,
+            518.594
+          ],
+          [
+            1172.156,
+            523.722
+          ],
+          [
+            1162.13,
+            527.462
+          ],
+          [
+            1151.674,
+            529.737
+          ],
+          [
+            1141,
+            530.5
+          ],
+          [
+            -1141,
+            530.5
+          ],
+          [
+            -1151.674,
+            529.737
+          ],
+          [
+            -1162.13,
+            527.462
+          ],
+          [
+            -1172.156,
+            523.722
+          ],
+          [
+            -1181.548,
+            518.594
+          ],
+          [
+            -1190.115,
+            512.181
+          ],
+          [
+            -1197.681,
+            504.615
+          ],
+          [
+            -1204.094,
+            496.048
+          ],
+          [
+            -1209.222,
+            486.656
+          ],
+          [
+            -1212.962,
+            476.63
+          ],
+          [
+            -1215.237,
+            466.174
+          ],
+          [
+            -1216,
+            455.5
+          ]
+        ],
+        "shape": {
+          "kind": "rounded-rect",
+          "width": 2432,
+          "height": 1061,
+          "radius": 75
+        }
+      },
+      "transform": {
+        "position": {
+          "x": 0,
+          "y": 736.5,
+          "z": 0
+        },
+        "rotation": {
+          "x": 90,
+          "y": 0,
+          "z": 0
+        }
+      },
+      "materialId": "wood-primary",
+      "grain": "x",
+      "bind": {
+        "dimensions.depth": "topThickness",
+        "transform.position.y": "((height) - topThickness) + (topThickness) / 2",
+        "profile.shape.width": "(width) - 2 * topBandThickness",
+        "profile.shape.height": "(depth) - 2 * topBandThickness",
+        "profile.shape.radius": "min(cornerRadius, min((width) - 2 * topBandThickness, (depth) - 2 * topBandThickness) / 2)"
+      },
+      "joinery": [
+        {
+          "type": "screw",
+          "with": "leg-fl",
+          "role": "male",
+          "notes": "tcf joint j-top-leg-fl"
+        },
+        {
+          "type": "screw",
+          "with": "leg-fr",
+          "role": "male",
+          "notes": "tcf joint j-top-leg-fr"
+        },
+        {
+          "type": "screw",
+          "with": "leg-bl",
+          "role": "male",
+          "notes": "tcf joint j-top-leg-bl"
+        },
+        {
+          "type": "screw",
+          "with": "leg-br",
+          "role": "male",
+          "notes": "tcf joint j-top-leg-br"
+        },
+        {
+          "type": "screw",
+          "with": "apron-front",
+          "role": "male",
+          "notes": "tcf joint j-top-apron-front"
+        },
+        {
+          "type": "screw",
+          "with": "apron-back",
+          "role": "male",
+          "notes": "tcf joint j-top-apron-back"
+        },
+        {
+          "type": "screw",
+          "with": "apron-left",
+          "role": "male",
+          "notes": "tcf joint j-top-apron-left"
+        },
+        {
+          "type": "screw",
+          "with": "apron-right",
+          "role": "male",
+          "notes": "tcf joint j-top-apron-right"
+        }
+      ],
+      "estimated": true,
+      "notes": [
+        "edges wrapped by the metal band: no edge profile on the core"
+      ]
+    },
+    {
+      "id": "top-band",
+      "name": "Top metal edge band",
+      "group": "Top",
+      "kind": "extrusion",
+      "dimensions": {
+        "depth": 51
+      },
+      "profile": {
+        "outer": [
+          [
+            -1219,
+            -455.5
+          ],
+          [
+            -1218.206,
+            -466.601
+          ],
+          [
+            -1215.84,
+            -477.475
+          ],
+          [
+            -1211.951,
+            -487.902
+          ],
+          [
+            -1206.618,
+            -497.67
+          ],
+          [
+            -1199.948,
+            -506.579
+          ],
+          [
+            -1192.079,
+            -514.448
+          ],
+          [
+            -1183.17,
+            -521.118
+          ],
+          [
+            -1173.402,
+            -526.451
+          ],
+          [
+            -1162.975,
+            -530.34
+          ],
+          [
+            -1152.101,
+            -532.706
+          ],
+          [
+            -1141,
+            -533.5
+          ],
+          [
+            1141,
+            -533.5
+          ],
+          [
+            1152.101,
+            -532.706
+          ],
+          [
+            1162.975,
+            -530.34
+          ],
+          [
+            1173.402,
+            -526.451
+          ],
+          [
+            1183.17,
+            -521.118
+          ],
+          [
+            1192.079,
+            -514.448
+          ],
+          [
+            1199.948,
+            -506.579
+          ],
+          [
+            1206.618,
+            -497.67
+          ],
+          [
+            1211.951,
+            -487.902
+          ],
+          [
+            1215.84,
+            -477.475
+          ],
+          [
+            1218.206,
+            -466.601
+          ],
+          [
+            1219,
+            -455.5
+          ],
+          [
+            1219,
+            455.5
+          ],
+          [
+            1218.206,
+            466.601
+          ],
+          [
+            1215.84,
+            477.475
+          ],
+          [
+            1211.951,
+            487.902
+          ],
+          [
+            1206.618,
+            497.67
+          ],
+          [
+            1199.948,
+            506.579
+          ],
+          [
+            1192.079,
+            514.448
+          ],
+          [
+            1183.17,
+            521.118
+          ],
+          [
+            1173.402,
+            526.451
+          ],
+          [
+            1162.975,
+            530.34
+          ],
+          [
+            1152.101,
+            532.706
+          ],
+          [
+            1141,
+            533.5
+          ],
+          [
+            -1141,
+            533.5
+          ],
+          [
+            -1152.101,
+            532.706
+          ],
+          [
+            -1162.975,
+            530.34
+          ],
+          [
+            -1173.402,
+            526.451
+          ],
+          [
+            -1183.17,
+            521.118
+          ],
+          [
+            -1192.079,
+            514.448
+          ],
+          [
+            -1199.948,
+            506.579
+          ],
+          [
+            -1206.618,
+            497.67
+          ],
+          [
+            -1211.951,
+            487.902
+          ],
+          [
+            -1215.84,
+            477.475
+          ],
+          [
+            -1218.206,
+            466.601
+          ],
+          [
+            -1219,
+            455.5
+          ]
+        ],
+        "holes": [
+          [
+            [
+              -1216,
+              -455.5
+            ],
+            [
+              -1215.237,
+              -466.174
+            ],
+            [
+              -1212.962,
+              -476.63
+            ],
+            [
+              -1209.222,
+              -486.656
+            ],
+            [
+              -1204.094,
+              -496.048
+            ],
+            [
+              -1197.681,
+              -504.615
+            ],
+            [
+              -1190.115,
+              -512.181
+            ],
+            [
+              -1181.548,
+              -518.594
+            ],
+            [
+              -1172.156,
+              -523.722
+            ],
+            [
+              -1162.13,
+              -527.462
+            ],
+            [
+              -1151.674,
+              -529.737
+            ],
+            [
+              -1141,
+              -530.5
+            ],
+            [
+              1141,
+              -530.5
+            ],
+            [
+              1151.674,
+              -529.737
+            ],
+            [
+              1162.13,
+              -527.462
+            ],
+            [
+              1172.156,
+              -523.722
+            ],
+            [
+              1181.548,
+              -518.594
+            ],
+            [
+              1190.115,
+              -512.181
+            ],
+            [
+              1197.681,
+              -504.615
+            ],
+            [
+              1204.094,
+              -496.048
+            ],
+            [
+              1209.222,
+              -486.656
+            ],
+            [
+              1212.962,
+              -476.63
+            ],
+            [
+              1215.237,
+              -466.174
+            ],
+            [
+              1216,
+              -455.5
+            ],
+            [
+              1216,
+              455.5
+            ],
+            [
+              1215.237,
+              466.174
+            ],
+            [
+              1212.962,
+              476.63
+            ],
+            [
+              1209.222,
+              486.656
+            ],
+            [
+              1204.094,
+              496.048
+            ],
+            [
+              1197.681,
+              504.615
+            ],
+            [
+              1190.115,
+              512.181
+            ],
+            [
+              1181.548,
+              518.594
+            ],
+            [
+              1172.156,
+              523.722
+            ],
+            [
+              1162.13,
+              527.462
+            ],
+            [
+              1151.674,
+              529.737
+            ],
+            [
+              1141,
+              530.5
+            ],
+            [
+              -1141,
+              530.5
+            ],
+            [
+              -1151.674,
+              529.737
+            ],
+            [
+              -1162.13,
+              527.462
+            ],
+            [
+              -1172.156,
+              523.722
+            ],
+            [
+              -1181.548,
+              518.594
+            ],
+            [
+              -1190.115,
+              512.181
+            ],
+            [
+              -1197.681,
+              504.615
+            ],
+            [
+              -1204.094,
+              496.048
+            ],
+            [
+              -1209.222,
+              486.656
+            ],
+            [
+              -1212.962,
+              476.63
+            ],
+            [
+              -1215.237,
+              466.174
+            ],
+            [
+              -1216,
+              455.5
+            ]
+          ]
+        ],
+        "shape": {
+          "kind": "rounded-rect",
+          "width": 2438,
+          "height": 1067,
+          "radius": 78,
+          "holes": [
+            {
+              "kind": "rounded-rect",
+              "width": 2432,
+              "height": 1061,
+              "radius": 75
+            }
+          ]
+        }
+      },
+      "transform": {
+        "position": {
+          "x": 0,
+          "y": 736.5,
+          "z": 0
+        },
+        "rotation": {
+          "x": 90,
+          "y": 0,
+          "z": 0
+        }
+      },
+      "materialId": "metal-solid",
+      "edges": [
+        {
+          "type": "roundover",
+          "radius": 1.5,
+          "edges": "top"
+        }
+      ],
+      "bind": {
+        "dimensions.depth": "topThickness",
+        "transform.position.y": "(height) - topThickness + topThickness / 2",
+        "profile.shape.width": "width",
+        "profile.shape.height": "depth",
+        "profile.shape.radius": "(cornerRadius) + topBandThickness",
+        "profile.shape.holes.0.width": "(width) - 2 * topBandThickness",
+        "profile.shape.holes.0.height": "(depth) - 2 * topBandThickness",
+        "profile.shape.holes.0.radius": "(cornerRadius)"
+      },
+      "joinery": [
+        {
+          "type": "glue",
+          "with": "leg-fl",
+          "role": "male",
+          "notes": "tcf joint j-top-band-leg-fl"
+        },
+        {
+          "type": "glue",
+          "with": "leg-fr",
+          "role": "male",
+          "notes": "tcf joint j-top-band-leg-fr"
+        },
+        {
+          "type": "glue",
+          "with": "leg-bl",
+          "role": "male",
+          "notes": "tcf joint j-top-band-leg-bl"
+        },
+        {
+          "type": "glue",
+          "with": "leg-br",
+          "role": "male",
+          "notes": "tcf joint j-top-band-leg-br"
+        },
+        {
+          "type": "glue",
+          "with": "apron-front",
+          "role": "male",
+          "notes": "tcf joint j-top-band-apron-front"
+        },
+        {
+          "type": "glue",
+          "with": "apron-back",
+          "role": "male",
+          "notes": "tcf joint j-top-band-apron-back"
+        },
+        {
+          "type": "glue",
+          "with": "apron-left",
+          "role": "male",
+          "notes": "tcf joint j-top-band-apron-left"
+        },
+        {
+          "type": "glue",
+          "with": "apron-right",
+          "role": "male",
+          "notes": "tcf joint j-top-band-apron-right"
+        }
+      ],
+      "estimated": true,
+      "notes": [
+        "outer top edge eased 1.5 mm (the inner edge meets the core flush); corner radius 78 outside / 75 inside = the core's 75"
+      ]
+    },
+    {
+      "id": "leg-fl",
+      "name": "Leg front left",
+      "group": "Legs",
+      "kind": "cylinder",
+      "dimensions": {
+        "diameter": 32,
+        "length": 711,
+        "axis": "y"
+      },
+      "transform": {
+        "position": {
+          "x": -1153,
+          "y": 355.5,
+          "z": 467.5
+        },
+        "rotation": {
+          "x": 0,
+          "y": 0,
+          "z": 0
+        }
+      },
+      "materialId": "metal-solid",
+      "edges": [
+        {
+          "type": "chamfer",
+          "size": 2,
+          "edges": "bottom"
+        }
+      ],
+      "bind": {
+        "dimensions.diameter": "legSection",
+        "dimensions.length": "((height) - topThickness)",
+        "transform.position.x": "-(width / 2 - legInset - legSection / 2)",
+        "transform.position.y": "0 + (((height) - topThickness)) / 2",
+        "transform.position.z": "depth / 2 - legInset - legSection / 2"
+      },
+      "joinery": [
+        {
+          "type": "screw",
+          "with": "top",
+          "role": "female",
+          "notes": "tcf joint j-top-leg-fl"
+        },
+        {
+          "type": "glue",
+          "with": "top-band",
+          "role": "female",
+          "notes": "tcf joint j-top-band-leg-fl"
+        },
+        {
+          "type": "mortise-tenon",
+          "with": "apron-front",
+          "role": "female",
+          "params": {
+            "tenonLengthMm": 19,
+            "tenonThicknessMm": 7,
+            "tenonWidthMm": 77,
+            "shoulderMm": 6,
+            "haunchMm": 12,
+            "drawbore": false
+          },
+          "notes": "tcf joint j-apron-front-leg-fl"
+        },
+        {
+          "type": "mortise-tenon",
+          "with": "apron-left",
+          "role": "female",
+          "params": {
+            "tenonLengthMm": 19,
+            "tenonThicknessMm": 7,
+            "tenonWidthMm": 77,
+            "shoulderMm": 6,
+            "haunchMm": 12,
+            "drawbore": false
+          },
+          "notes": "tcf joint j-apron-left-leg-fl"
+        }
+      ],
+      "estimated": true
+    },
+    {
+      "id": "leg-fr",
+      "name": "Leg front right",
+      "group": "Legs",
+      "kind": "cylinder",
+      "dimensions": {
+        "diameter": 32,
+        "length": 711,
+        "axis": "y"
+      },
+      "transform": {
+        "position": {
+          "x": 1153,
+          "y": 355.5,
+          "z": 467.5
+        },
+        "rotation": {
+          "x": 0,
+          "y": 0,
+          "z": 0
+        }
+      },
+      "materialId": "metal-solid",
+      "edges": [
+        {
+          "type": "chamfer",
+          "size": 2,
+          "edges": "bottom"
+        }
+      ],
+      "bind": {
+        "dimensions.diameter": "legSection",
+        "dimensions.length": "((height) - topThickness)",
+        "transform.position.x": "width / 2 - legInset - legSection / 2",
+        "transform.position.y": "0 + (((height) - topThickness)) / 2",
+        "transform.position.z": "depth / 2 - legInset - legSection / 2"
+      },
+      "joinery": [
+        {
+          "type": "screw",
+          "with": "top",
+          "role": "female",
+          "notes": "tcf joint j-top-leg-fr"
+        },
+        {
+          "type": "glue",
+          "with": "top-band",
+          "role": "female",
+          "notes": "tcf joint j-top-band-leg-fr"
+        },
+        {
+          "type": "mortise-tenon",
+          "with": "apron-front",
+          "role": "female",
+          "params": {
+            "tenonLengthMm": 19,
+            "tenonThicknessMm": 7,
+            "tenonWidthMm": 77,
+            "shoulderMm": 6,
+            "haunchMm": 12,
+            "drawbore": false
+          },
+          "notes": "tcf joint j-apron-front-leg-fr"
+        },
+        {
+          "type": "mortise-tenon",
+          "with": "apron-right",
+          "role": "female",
+          "params": {
+            "tenonLengthMm": 19,
+            "tenonThicknessMm": 7,
+            "tenonWidthMm": 77,
+            "shoulderMm": 6,
+            "haunchMm": 12,
+            "drawbore": false
+          },
+          "notes": "tcf joint j-apron-right-leg-fr"
+        }
+      ],
+      "estimated": true
+    },
+    {
+      "id": "leg-bl",
+      "name": "Leg back left",
+      "group": "Legs",
+      "kind": "cylinder",
+      "dimensions": {
+        "diameter": 32,
+        "length": 711,
+        "axis": "y"
+      },
+      "transform": {
+        "position": {
+          "x": -1153,
+          "y": 355.5,
+          "z": -467.5
+        },
+        "rotation": {
+          "x": 0,
+          "y": 0,
+          "z": 0
+        }
+      },
+      "materialId": "metal-solid",
+      "edges": [
+        {
+          "type": "chamfer",
+          "size": 2,
+          "edges": "bottom"
+        }
+      ],
+      "bind": {
+        "dimensions.diameter": "legSection",
+        "dimensions.length": "((height) - topThickness)",
+        "transform.position.x": "-(width / 2 - legInset - legSection / 2)",
+        "transform.position.y": "0 + (((height) - topThickness)) / 2",
+        "transform.position.z": "-(depth / 2 - legInset - legSection / 2)"
+      },
+      "joinery": [
+        {
+          "type": "screw",
+          "with": "top",
+          "role": "female",
+          "notes": "tcf joint j-top-leg-bl"
+        },
+        {
+          "type": "glue",
+          "with": "top-band",
+          "role": "female",
+          "notes": "tcf joint j-top-band-leg-bl"
+        },
+        {
+          "type": "mortise-tenon",
+          "with": "apron-back",
+          "role": "female",
+          "params": {
+            "tenonLengthMm": 19,
+            "tenonThicknessMm": 7,
+            "tenonWidthMm": 77,
+            "shoulderMm": 6,
+            "haunchMm": 12,
+            "drawbore": false
+          },
+          "notes": "tcf joint j-apron-back-leg-bl"
+        },
+        {
+          "type": "mortise-tenon",
+          "with": "apron-left",
+          "role": "female",
+          "params": {
+            "tenonLengthMm": 19,
+            "tenonThicknessMm": 7,
+            "tenonWidthMm": 77,
+            "shoulderMm": 6,
+            "haunchMm": 12,
+            "drawbore": false
+          },
+          "notes": "tcf joint j-apron-left-leg-bl"
+        }
+      ],
+      "estimated": true
+    },
+    {
+      "id": "leg-br",
+      "name": "Leg back right",
+      "group": "Legs",
+      "kind": "cylinder",
+      "dimensions": {
+        "diameter": 32,
+        "length": 711,
+        "axis": "y"
+      },
+      "transform": {
+        "position": {
+          "x": 1153,
+          "y": 355.5,
+          "z": -467.5
+        },
+        "rotation": {
+          "x": 0,
+          "y": 0,
+          "z": 0
+        }
+      },
+      "materialId": "metal-solid",
+      "edges": [
+        {
+          "type": "chamfer",
+          "size": 2,
+          "edges": "bottom"
+        }
+      ],
+      "bind": {
+        "dimensions.diameter": "legSection",
+        "dimensions.length": "((height) - topThickness)",
+        "transform.position.x": "width / 2 - legInset - legSection / 2",
+        "transform.position.y": "0 + (((height) - topThickness)) / 2",
+        "transform.position.z": "-(depth / 2 - legInset - legSection / 2)"
+      },
+      "joinery": [
+        {
+          "type": "screw",
+          "with": "top",
+          "role": "female",
+          "notes": "tcf joint j-top-leg-br"
+        },
+        {
+          "type": "glue",
+          "with": "top-band",
+          "role": "female",
+          "notes": "tcf joint j-top-band-leg-br"
+        },
+        {
+          "type": "mortise-tenon",
+          "with": "apron-back",
+          "role": "female",
+          "params": {
+            "tenonLengthMm": 19,
+            "tenonThicknessMm": 7,
+            "tenonWidthMm": 77,
+            "shoulderMm": 6,
+            "haunchMm": 12,
+            "drawbore": false
+          },
+          "notes": "tcf joint j-apron-back-leg-br"
+        },
+        {
+          "type": "mortise-tenon",
+          "with": "apron-right",
+          "role": "female",
+          "params": {
+            "tenonLengthMm": 19,
+            "tenonThicknessMm": 7,
+            "tenonWidthMm": 77,
+            "shoulderMm": 6,
+            "haunchMm": 12,
+            "drawbore": false
+          },
+          "notes": "tcf joint j-apron-right-leg-br"
+        }
+      ],
+      "estimated": true
+    },
+    {
+      "id": "apron-front",
+      "name": "Apron front",
+      "group": "Apron",
+      "kind": "box",
+      "dimensions": {
+        "width": 2274,
+        "height": 89,
+        "depth": 22
+      },
+      "transform": {
+        "position": {
+          "x": 0,
+          "y": 666.5,
+          "z": 466.5
+        },
+        "rotation": {
+          "x": 0,
+          "y": 0,
+          "z": 0
+        }
+      },
+      "materialId": "wood-primary",
+      "grain": "x",
+      "edges": [
+        {
+          "type": "break",
+          "size": 1,
+          "edges": "bottom"
+        }
+      ],
+      "bind": {
+        "dimensions.width": "2 * (width / 2 - legInset - legSection / 2) - legSection",
+        "dimensions.height": "apronHeight",
+        "dimensions.depth": "apronThickness",
+        "transform.position.y": "(((height) - topThickness)) - apronHeight / 2",
+        "transform.position.z": "1 * (depth / 2 - legInset - legSection / 2 + legSection / 2 - apronSetback - apronThickness / 2)"
+      },
+      "joinery": [
+        {
+          "type": "screw",
+          "with": "top",
+          "role": "female",
+          "notes": "tcf joint j-top-apron-front"
+        },
+        {
+          "type": "glue",
+          "with": "top-band",
+          "role": "female",
+          "notes": "tcf joint j-top-band-apron-front"
+        },
+        {
+          "type": "mortise-tenon",
+          "with": "leg-fl",
+          "role": "male",
+          "params": {
+            "tenonLengthMm": 19,
+            "tenonThicknessMm": 7,
+            "tenonWidthMm": 77,
+            "shoulderMm": 6,
+            "haunchMm": 12,
+            "drawbore": false
+          },
+          "notes": "tcf joint j-apron-front-leg-fl"
+        },
+        {
+          "type": "mortise-tenon",
+          "with": "leg-fr",
+          "role": "male",
+          "params": {
+            "tenonLengthMm": 19,
+            "tenonThicknessMm": 7,
+            "tenonWidthMm": 77,
+            "shoulderMm": 6,
+            "haunchMm": 12,
+            "drawbore": false
+          },
+          "notes": "tcf joint j-apron-front-leg-fr"
+        },
+        {
+          "type": "glue",
+          "with": "apron-front-inlay",
+          "role": "female",
+          "notes": "tcf joint j-apron-front-inlay-apron-front"
+        }
+      ],
+      "estimated": true
+    },
+    {
+      "id": "apron-back",
+      "name": "Apron back",
+      "group": "Apron",
+      "kind": "box",
+      "dimensions": {
+        "width": 2274,
+        "height": 89,
+        "depth": 22
+      },
+      "transform": {
+        "position": {
+          "x": 0,
+          "y": 666.5,
+          "z": -466.5
+        },
+        "rotation": {
+          "x": 0,
+          "y": 0,
+          "z": 0
+        }
+      },
+      "materialId": "wood-primary",
+      "grain": "x",
+      "edges": [
+        {
+          "type": "break",
+          "size": 1,
+          "edges": "bottom"
+        }
+      ],
+      "bind": {
+        "dimensions.width": "2 * (width / 2 - legInset - legSection / 2) - legSection",
+        "dimensions.height": "apronHeight",
+        "dimensions.depth": "apronThickness",
+        "transform.position.y": "(((height) - topThickness)) - apronHeight / 2",
+        "transform.position.z": "-1 * (depth / 2 - legInset - legSection / 2 + legSection / 2 - apronSetback - apronThickness / 2)"
+      },
+      "joinery": [
+        {
+          "type": "screw",
+          "with": "top",
+          "role": "female",
+          "notes": "tcf joint j-top-apron-back"
+        },
+        {
+          "type": "glue",
+          "with": "top-band",
+          "role": "female",
+          "notes": "tcf joint j-top-band-apron-back"
+        },
+        {
+          "type": "mortise-tenon",
+          "with": "leg-bl",
+          "role": "male",
+          "params": {
+            "tenonLengthMm": 19,
+            "tenonThicknessMm": 7,
+            "tenonWidthMm": 77,
+            "shoulderMm": 6,
+            "haunchMm": 12,
+            "drawbore": false
+          },
+          "notes": "tcf joint j-apron-back-leg-bl"
+        },
+        {
+          "type": "mortise-tenon",
+          "with": "leg-br",
+          "role": "male",
+          "params": {
+            "tenonLengthMm": 19,
+            "tenonThicknessMm": 7,
+            "tenonWidthMm": 77,
+            "shoulderMm": 6,
+            "haunchMm": 12,
+            "drawbore": false
+          },
+          "notes": "tcf joint j-apron-back-leg-br"
+        },
+        {
+          "type": "glue",
+          "with": "apron-back-inlay",
+          "role": "female",
+          "notes": "tcf joint j-apron-back-inlay-apron-back"
+        }
+      ],
+      "estimated": true
+    },
+    {
+      "id": "apron-left",
+      "name": "Apron left",
+      "group": "Apron",
+      "kind": "box",
+      "dimensions": {
+        "width": 22,
+        "height": 89,
+        "depth": 903
+      },
+      "transform": {
+        "position": {
+          "x": -1152,
+          "y": 666.5,
+          "z": 0
+        },
+        "rotation": {
+          "x": 0,
+          "y": 0,
+          "z": 0
+        }
+      },
+      "materialId": "wood-primary",
+      "grain": "z",
+      "edges": [
+        {
+          "type": "break",
+          "size": 1,
+          "edges": "bottom"
+        }
+      ],
+      "bind": {
+        "dimensions.width": "apronThickness",
+        "dimensions.height": "apronHeight",
+        "dimensions.depth": "2 * (depth / 2 - legInset - legSection / 2) - legSection",
+        "transform.position.x": "-1 * (width / 2 - legInset - legSection / 2 + legSection / 2 - apronSetback - apronThickness / 2)",
+        "transform.position.y": "(((height) - topThickness)) - apronHeight / 2"
+      },
+      "joinery": [
+        {
+          "type": "screw",
+          "with": "top",
+          "role": "female",
+          "notes": "tcf joint j-top-apron-left"
+        },
+        {
+          "type": "glue",
+          "with": "top-band",
+          "role": "female",
+          "notes": "tcf joint j-top-band-apron-left"
+        },
+        {
+          "type": "mortise-tenon",
+          "with": "leg-fl",
+          "role": "male",
+          "params": {
+            "tenonLengthMm": 19,
+            "tenonThicknessMm": 7,
+            "tenonWidthMm": 77,
+            "shoulderMm": 6,
+            "haunchMm": 12,
+            "drawbore": false
+          },
+          "notes": "tcf joint j-apron-left-leg-fl"
+        },
+        {
+          "type": "mortise-tenon",
+          "with": "leg-bl",
+          "role": "male",
+          "params": {
+            "tenonLengthMm": 19,
+            "tenonThicknessMm": 7,
+            "tenonWidthMm": 77,
+            "shoulderMm": 6,
+            "haunchMm": 12,
+            "drawbore": false
+          },
+          "notes": "tcf joint j-apron-left-leg-bl"
+        },
+        {
+          "type": "glue",
+          "with": "apron-left-inlay",
+          "role": "female",
+          "notes": "tcf joint j-apron-left-inlay-apron-left"
+        }
+      ],
+      "estimated": true
+    },
+    {
+      "id": "apron-right",
+      "name": "Apron right",
+      "group": "Apron",
+      "kind": "box",
+      "dimensions": {
+        "width": 22,
+        "height": 89,
+        "depth": 903
+      },
+      "transform": {
+        "position": {
+          "x": 1152,
+          "y": 666.5,
+          "z": 0
+        },
+        "rotation": {
+          "x": 0,
+          "y": 0,
+          "z": 0
+        }
+      },
+      "materialId": "wood-primary",
+      "grain": "z",
+      "edges": [
+        {
+          "type": "break",
+          "size": 1,
+          "edges": "bottom"
+        }
+      ],
+      "bind": {
+        "dimensions.width": "apronThickness",
+        "dimensions.height": "apronHeight",
+        "dimensions.depth": "2 * (depth / 2 - legInset - legSection / 2) - legSection",
+        "transform.position.x": "1 * (width / 2 - legInset - legSection / 2 + legSection / 2 - apronSetback - apronThickness / 2)",
+        "transform.position.y": "(((height) - topThickness)) - apronHeight / 2"
+      },
+      "joinery": [
+        {
+          "type": "screw",
+          "with": "top",
+          "role": "female",
+          "notes": "tcf joint j-top-apron-right"
+        },
+        {
+          "type": "glue",
+          "with": "top-band",
+          "role": "female",
+          "notes": "tcf joint j-top-band-apron-right"
+        },
+        {
+          "type": "mortise-tenon",
+          "with": "leg-fr",
+          "role": "male",
+          "params": {
+            "tenonLengthMm": 19,
+            "tenonThicknessMm": 7,
+            "tenonWidthMm": 77,
+            "shoulderMm": 6,
+            "haunchMm": 12,
+            "drawbore": false
+          },
+          "notes": "tcf joint j-apron-right-leg-fr"
+        },
+        {
+          "type": "mortise-tenon",
+          "with": "leg-br",
+          "role": "male",
+          "params": {
+            "tenonLengthMm": 19,
+            "tenonThicknessMm": 7,
+            "tenonWidthMm": 77,
+            "shoulderMm": 6,
+            "haunchMm": 12,
+            "drawbore": false
+          },
+          "notes": "tcf joint j-apron-right-leg-br"
+        },
+        {
+          "type": "glue",
+          "with": "apron-right-inlay",
+          "role": "female",
+          "notes": "tcf joint j-apron-right-inlay-apron-right"
+        }
+      ],
+      "estimated": true
+    },
+    {
+      "id": "apron-front-inlay",
+      "name": "Apron front metal inlay",
+      "group": "Apron",
+      "kind": "box",
+      "dimensions": {
+        "width": 2224,
+        "height": 12,
+        "depth": 3
+      },
+      "transform": {
+        "position": {
+          "x": 0,
+          "y": 666.5,
+          "z": 476
+        },
+        "rotation": {
+          "x": 0,
+          "y": 0,
+          "z": 0
+        }
+      },
+      "materialId": "metal-solid",
+      "bind": {
+        "dimensions.width": "2 * (width / 2 - legInset - legSection / 2) - legSection - 50",
+        "dimensions.height": "apronsInlayWidth",
+        "dimensions.depth": "apronsInlayDepth",
+        "transform.position.x": "0",
+        "transform.position.y": "(((height) - topThickness)) - apronHeight / 2",
+        "transform.position.z": "(1 * (depth / 2 - legInset - legSection / 2 + legSection / 2 - apronSetback - apronThickness / 2)) + 1 * ((apronThickness) / 2 - apronsInlayDepth / 2)"
+      },
+      "joinery": [
+        {
+          "type": "glue",
+          "with": "apron-front",
+          "role": "male",
+          "notes": "tcf joint j-apron-front-inlay-apron-front"
+        }
+      ],
+      "estimated": true
+    },
+    {
+      "id": "apron-back-inlay",
+      "name": "Apron back metal inlay",
+      "group": "Apron",
+      "kind": "box",
+      "dimensions": {
+        "width": 2224,
+        "height": 12,
+        "depth": 3
+      },
+      "transform": {
+        "position": {
+          "x": 0,
+          "y": 666.5,
+          "z": -476
+        },
+        "rotation": {
+          "x": 0,
+          "y": 0,
+          "z": 0
+        }
+      },
+      "materialId": "metal-solid",
+      "bind": {
+        "dimensions.width": "2 * (width / 2 - legInset - legSection / 2) - legSection - 50",
+        "dimensions.height": "apronsInlayWidth",
+        "dimensions.depth": "apronsInlayDepth",
+        "transform.position.x": "0",
+        "transform.position.y": "(((height) - topThickness)) - apronHeight / 2",
+        "transform.position.z": "(-1 * (depth / 2 - legInset - legSection / 2 + legSection / 2 - apronSetback - apronThickness / 2)) + -1 * ((apronThickness) / 2 - apronsInlayDepth / 2)"
+      },
+      "joinery": [
+        {
+          "type": "glue",
+          "with": "apron-back",
+          "role": "male",
+          "notes": "tcf joint j-apron-back-inlay-apron-back"
+        }
+      ],
+      "estimated": true
+    },
+    {
+      "id": "apron-left-inlay",
+      "name": "Apron left metal inlay",
+      "group": "Apron",
+      "kind": "box",
+      "dimensions": {
+        "width": 3,
+        "height": 12,
+        "depth": 853
+      },
+      "transform": {
+        "position": {
+          "x": -1161.5,
+          "y": 666.5,
+          "z": 0
+        },
+        "rotation": {
+          "x": 0,
+          "y": 0,
+          "z": 0
+        }
+      },
+      "materialId": "metal-solid",
+      "bind": {
+        "dimensions.width": "apronsInlayDepth",
+        "dimensions.height": "apronsInlayWidth",
+        "dimensions.depth": "2 * (depth / 2 - legInset - legSection / 2) - legSection - 50",
+        "transform.position.x": "(-1 * (width / 2 - legInset - legSection / 2 + legSection / 2 - apronSetback - apronThickness / 2)) + -1 * ((apronThickness) / 2 - apronsInlayDepth / 2)",
+        "transform.position.y": "(((height) - topThickness)) - apronHeight / 2",
+        "transform.position.z": "0"
+      },
+      "joinery": [
+        {
+          "type": "glue",
+          "with": "apron-left",
+          "role": "male",
+          "notes": "tcf joint j-apron-left-inlay-apron-left"
+        }
+      ],
+      "estimated": true
+    },
+    {
+      "id": "apron-right-inlay",
+      "name": "Apron right metal inlay",
+      "group": "Apron",
+      "kind": "box",
+      "dimensions": {
+        "width": 3,
+        "height": 12,
+        "depth": 853
+      },
+      "transform": {
+        "position": {
+          "x": 1161.5,
+          "y": 666.5,
+          "z": 0
+        },
+        "rotation": {
+          "x": 0,
+          "y": 0,
+          "z": 0
+        }
+      },
+      "materialId": "metal-solid",
+      "bind": {
+        "dimensions.width": "apronsInlayDepth",
+        "dimensions.height": "apronsInlayWidth",
+        "dimensions.depth": "2 * (depth / 2 - legInset - legSection / 2) - legSection - 50",
+        "transform.position.x": "(1 * (width / 2 - legInset - legSection / 2 + legSection / 2 - apronSetback - apronThickness / 2)) + 1 * ((apronThickness) / 2 - apronsInlayDepth / 2)",
+        "transform.position.y": "(((height) - topThickness)) - apronHeight / 2",
+        "transform.position.z": "0"
+      },
+      "joinery": [
+        {
+          "type": "glue",
+          "with": "apron-right",
+          "role": "male",
+          "notes": "tcf joint j-apron-right-inlay-apron-right"
+        }
+      ],
+      "estimated": true
+    }
+  ],
+  "constraints": [
+    {
+      "type": "on-top-of",
+      "parts": [
+        "top",
+        "leg-fl",
+        "leg-fr",
+        "leg-bl",
+        "leg-br"
+      ],
+      "text": "rests-on (r-top-on-base)"
+    },
+    {
+      "type": "symmetric",
+      "parts": [
+        "top",
+        "top-band",
+        "leg-fl",
+        "leg-fr",
+        "leg-bl",
+        "leg-br",
+        "apron-front",
+        "apron-back",
+        "apron-left",
+        "apron-right",
+        "apron-front-inlay",
+        "apron-back-inlay",
+        "apron-left-inlay",
+        "apron-right-inlay"
+      ],
+      "text": "symmetric (r-sym-x)"
+    },
+    {
+      "type": "symmetric",
+      "parts": [
+        "top",
+        "top-band",
+        "leg-fl",
+        "leg-fr",
+        "leg-bl",
+        "leg-br",
+        "apron-front",
+        "apron-back",
+        "apron-left",
+        "apron-right",
+        "apron-front-inlay",
+        "apron-back-inlay",
+        "apron-left-inlay",
+        "apron-right-inlay"
+      ],
+      "text": "symmetric (r-sym-z)"
+    },
+    {
+      "type": "symmetric",
+      "parts": [
+        "leg-fl",
+        "leg-fr"
+      ],
+      "text": "mirror (r-mirror-leg-fl)"
+    },
+    {
+      "type": "symmetric",
+      "parts": [
+        "leg-bl",
+        "leg-br"
+      ],
+      "text": "mirror (r-mirror-leg-bl)"
+    },
+    {
+      "type": "symmetric",
+      "parts": [
+        "apron-left",
+        "apron-right"
+      ],
+      "text": "mirror (r-mirror-apron-left)"
+    }
+  ],
+  "tcf": {
+    "format": "tcf.design",
+    "formatVersion": "2.0.0",
+    "units": "mm",
+    "precision": "estimated",
+    "design": {
+      "id": "tcf-qa-rb1-live-c-table-oak-stone",
+      "status": "proposed",
+      "piece": "dining_table",
+      "construction": {
+        "variant": "table-tapered",
+        "label": "four tapered legs",
+        "silhouette": "legs: four round legs and a thin apron; a top with rounded corners",
+        "detail": "apron mortised over the legs",
+        "form": "curved",
+        "sizeText": "96 in long",
+        "camera": "three-quarter view",
+        "traits": {
+          "legs": "heavy-round",
+          "roundedCorners": true
+        },
+        "built": [
+          "legs",
+          "roundedCorners"
+        ]
+      },
+      "answerMap": [
+        {
+          "answer": "piece",
+          "value": "dining_table",
+          "use": "geometry",
+          "effect": "template"
+        },
+        {
+          "answer": "size",
+          "value": "eight_seat_96",
+          "use": "size",
+          "effect": "overall width / depth / height (size table)"
+        },
+        {
+          "answer": "style",
+          "value": "organic_modern",
+          "use": "geometry",
+          "effect": "organic modern: soft rounded corners, thick round legs: heavy-round legs, rounded corners"
+        },
+        {
+          "answer": "material_mode",
+          "value": "multi",
+          "use": "material",
+          "effect": "single vs multi material (merged into material)"
+        },
+        {
+          "answer": "wood",
+          "value": "walnut",
+          "use": "material",
+          "effect": "wood-primary slot (species)"
+        },
+        {
+          "answer": "fume",
+          "value": "no_fume",
+          "use": "finish",
+          "effect": "wood catalog fume"
+        },
+        {
+          "answer": "stain",
+          "value": "clear_only",
+          "use": "finish",
+          "effect": "wood catalog stain"
+        },
+        {
+          "answer": "wood_finish",
+          "value": "hardwax_natural",
+          "use": "finish",
+          "effect": "wood catalog finish system"
+        },
+        {
+          "answer": "secondary",
+          "value": "metal",
+          "use": "accent",
+          "effect": "metal accent features / slots"
+        },
+        {
+          "answer": "hardware_metal",
+          "value": "copper",
+          "use": "material",
+          "effect": "hardware slot (pulls / visible fittings)"
+        },
+        {
+          "answer": "hardware_finish",
+          "value": "hand_rubbed",
+          "use": "finish",
+          "effect": "hardware catalog finish"
+        },
+        {
+          "answer": "material",
+          "value": "wood_accent",
+          "use": "material",
+          "effect": "frame material mode (wood / metal / other / wood + accent)"
+        },
+        {
+          "answer": "accent_level",
+          "value": "throughout",
+          "use": "accent",
+          "effect": "accent plan level throughout: aprons, top, legs"
+        },
+        {
+          "answer": "metal_finish",
+          "value": "copper_brown",
+          "use": "material",
+          "effect": "metal catalog finish"
+        },
+        {
+          "answer": "form",
+          "value": "curved",
+          "use": "geometry",
+          "effect": "rounded corners (bindable: 1.1 rounded-rect tops, 1.2 top-rounded arches)"
+        },
+        {
+          "answer": "metal_family",
+          "value": "aged_copper",
+          "use": "material",
+          "effect": "metal catalog family"
+        },
+        {
+          "answer": "metal_color",
+          "value": "antique_brown",
+          "use": "material",
+          "effect": "metal catalog colour"
+        },
+        {
+          "answer": "metal_texture",
+          "value": "brushed_hairline",
+          "use": "finish",
+          "effect": "metal sheet texture"
+        }
+      ],
+      "revision": {
+        "id": "live-c-table-oak-stone-v1",
+        "parent": null,
+        "createdAt": "2026-10-19T05:55:30.060Z",
+        "author": {
+          "kind": "system",
+          "name": "tcf design studio"
+        },
+        "summary": "v1 original"
+      },
+      "history": [],
+      "origin": {
+        "app": "tcf-design-studio",
+        "sessionId": "qa-rb1",
+        "conceptId": "live-c-table-oak-stone",
+        "conceptSeed": "c-table-oak-stone",
+        "conceptNote": "card id carries the library seed concept c-table-oak-stone (lineup scoring only); woods, accents and shape come from the brief",
+        "versionId": "v1",
+        "answers": {
+          "piece": "dining_table",
+          "size": "eight_seat_96",
+          "style": "organic_modern",
+          "material_mode": "multi",
+          "wood": "walnut",
+          "fume": "no_fume",
+          "stain": "clear_only",
+          "wood_finish": "hardwax_natural",
+          "secondary": "metal",
+          "hardware_metal": "copper",
+          "hardware_finish": "hand_rubbed",
+          "material": "wood_accent",
+          "accent_level": "throughout",
+          "metal_finish": "copper_brown",
+          "form": "curved",
+          "metal_family": "aged_copper",
+          "metal_color": "antique_brown",
+          "metal_texture": "brushed_hairline"
+        },
+        "lineup": {
+          "index": 0,
+          "variant": "table-tapered",
+          "figure": "plain-sawn cathedral grain",
+          "seat": "bare",
+          "camera": "three-quarter view",
+          "species": "walnut"
+        },
+        "exporter": {
+          "version": "tcf-design-exporter-1b",
+          "emitProfileShape": true
+        }
+      }
+    },
+    "migration": {
+      "from": "none",
+      "tool": "tcf-design-exporter-1b",
+      "at": "2026-10-19T00:00:00-06:00"
+    },
+    "notes": [
+      "Built by tcf-design-exporter-1b from the interview answers; variant table-tapered."
+    ],
+    "provenance": {
+      "defaults": {
+        "precision": "derived",
+        "source": "rule"
+      },
+      "entries": {
+        "overall": {
+          "precision": "estimated",
+          "source": "size-table",
+          "ref": "SIZE_OPTION_IN.eight_seat_96"
+        },
+        "parameters.width": {
+          "precision": "estimated",
+          "source": "size-table",
+          "ref": "SIZE_OPTION_IN.eight_seat_96.w"
+        },
+        "parameters.depth": {
+          "precision": "estimated",
+          "source": "size-table",
+          "ref": "SIZE_OPTION_IN.eight_seat_96.d"
+        },
+        "parameters.height": {
+          "precision": "estimated",
+          "source": "size-table",
+          "ref": "SIZE_OPTION_IN.eight_seat_96.h"
+        },
+        "parameters.topThickness": {
+          "precision": "derived",
+          "source": "rule",
+          "ref": "STYLE_MODS.organic_modern.top"
+        },
+        "parameters.legSection": {
+          "precision": "derived",
+          "source": "rule",
+          "ref": "STYLE_MODS.organic_modern.leg"
+        },
+        "parameters.legInset": {
+          "precision": "derived",
+          "source": "rule",
+          "ref": "template.dining_table.legInset"
+        },
+        "parameters.apronHeight": {
+          "precision": "derived",
+          "source": "rule",
+          "ref": "template.dining_table.apron"
+        },
+        "parameters.apronThickness": {
+          "precision": "derived",
+          "source": "rule",
+          "ref": "template.dining_table.apron"
+        },
+        "parameters.apronSetback": {
+          "precision": "derived",
+          "source": "rule",
+          "ref": "template.dining_table.apron"
+        },
+        "parameters.cornerRadius": {
+          "precision": "derived",
+          "source": "rule",
+          "ref": "template.dining_table.curvedForm"
+        },
+        "parameters.apronsInlayWidth": {
+          "precision": "derived",
+          "source": "rule",
+          "ref": "feature:metal-aprons-inlay-band"
+        },
+        "parameters.apronsInlayDepth": {
+          "precision": "derived",
+          "source": "rule",
+          "ref": "feature:metal-aprons-inlay-band"
+        },
+        "parameters.topBandThickness": {
+          "precision": "derived",
+          "source": "rule",
+          "ref": "feature:metal-top-edge-band"
+        }
+      }
+    },
+    "catalog": {
+      "wood:walnut.flat": {
+        "kind": "wood",
+        "name": "Black walnut",
+        "speciesId": "walnut",
+        "species": "Juglans nigra",
+        "grade": "FAS",
+        "cut": "flat",
+        "finish": {
+          "system": "hardwax-oil",
+          "sheen": "satin",
+          "productId": "hardwax_natural"
+        },
+        "fume": "none",
+        "stain": null,
+        "color": "#5c3a24",
+        "figure": "plain-sawn cathedral grain",
+        "notes": [
+          "plain-sawn cathedral grain"
+        ]
+      },
+      "metal:shop.copper-bar.copper-brown": {
+        "kind": "metal",
+        "name": "Copper, brown patina",
+        "vendor": "shop",
+        "productId": "copper-bar",
+        "alloy": "copper",
+        "finish": "copper_brown",
+        "form": "bar",
+        "sealed": true,
+        "color": "#7d4a2a",
+        "notes": [
+          "solid bar / tube, shop-fabricated, finish matched to the panel sheet"
+        ]
+      }
+    },
+    "slots": {
+      "wood-primary": {
+        "catalogId": "wood:walnut.flat",
+        "label": "Primary wood",
+        "usage": "frame, legs, top, panels",
+        "customerSelectable": true
+      },
+      "metal-solid": {
+        "catalogId": "metal:shop.copper-bar.copper-brown",
+        "label": "Solid accent metal",
+        "usage": "metal legs, sabots, bands, inlay strips",
+        "customerSelectable": false
+      }
+    },
+    "hardware": {
+      "tabletop-fasteners": {
+        "name": "Tabletop fasteners",
+        "vendor": "shop",
+        "items": [
+          {
+            "name": "Figure-8 desktop fastener",
+            "qty": 1
+          },
+          {
+            "name": "#10 × 3/4\" flat-head screw",
+            "qty": 2
+          }
+        ],
+        "parts": [
+          "top"
+        ]
+      }
+    },
+    "profiles": {
+      "top-outline": {
+        "label": "Top (wood core) outline (rounded rectangle)",
+        "outer": [
+          [
+            -1216,
+            -530.5
+          ],
+          [
+            1216,
+            -530.5
+          ],
+          [
+            1216,
+            530.5
+          ],
+          [
+            -1216,
+            530.5
+          ]
+        ],
+        "radii": [
+          75,
+          75,
+          75,
+          75
+        ],
+        "exact": {
+          "outer": {
+            "start": [
+              -1141,
+              -530.5
+            ],
+            "segments": [
+              {
+                "line": [
+                  1141,
+                  -530.5
+                ]
+              },
+              {
+                "arc": {
+                  "to": [
+                    1216,
+                    -455.5
+                  ],
+                  "center": [
+                    1141,
+                    -455.5
+                  ]
+                }
+              },
+              {
+                "line": [
+                  1216,
+                  455.5
+                ]
+              },
+              {
+                "arc": {
+                  "to": [
+                    1141,
+                    530.5
+                  ],
+                  "center": [
+                    1141,
+                    455.5
+                  ]
+                }
+              },
+              {
+                "line": [
+                  -1141,
+                  530.5
+                ]
+              },
+              {
+                "arc": {
+                  "to": [
+                    -1216,
+                    455.5
+                  ],
+                  "center": [
+                    -1141,
+                    455.5
+                  ]
+                }
+              },
+              {
+                "line": [
+                  -1216,
+                  -455.5
+                ]
+              },
+              {
+                "arc": {
+                  "to": [
+                    -1141,
+                    -530.5
+                  ],
+                  "center": [
+                    -1141,
+                    -455.5
+                  ]
+                }
+              }
+            ]
+          }
+        }
+      },
+      "top-band-outline": {
+        "label": "Top band (continuous ring, R 78 / 75)",
+        "outer": [
+          [
+            -1219,
+            -533.5
+          ],
+          [
+            1219,
+            -533.5
+          ],
+          [
+            1219,
+            533.5
+          ],
+          [
+            -1219,
+            533.5
+          ]
+        ],
+        "radii": [
+          78,
+          78,
+          78,
+          78
+        ],
+        "holes": [
+          [
+            [
+              -1216,
+              -455.5
+            ],
+            [
+              -1215.237,
+              -466.174
+            ],
+            [
+              -1212.962,
+              -476.63
+            ],
+            [
+              -1209.222,
+              -486.656
+            ],
+            [
+              -1204.094,
+              -496.048
+            ],
+            [
+              -1197.681,
+              -504.615
+            ],
+            [
+              -1190.115,
+              -512.181
+            ],
+            [
+              -1181.548,
+              -518.594
+            ],
+            [
+              -1172.156,
+              -523.722
+            ],
+            [
+              -1162.13,
+              -527.462
+            ],
+            [
+              -1151.674,
+              -529.737
+            ],
+            [
+              -1141,
+              -530.5
+            ],
+            [
+              1141,
+              -530.5
+            ],
+            [
+              1151.674,
+              -529.737
+            ],
+            [
+              1162.13,
+              -527.462
+            ],
+            [
+              1172.156,
+              -523.722
+            ],
+            [
+              1181.548,
+              -518.594
+            ],
+            [
+              1190.115,
+              -512.181
+            ],
+            [
+              1197.681,
+              -504.615
+            ],
+            [
+              1204.094,
+              -496.048
+            ],
+            [
+              1209.222,
+              -486.656
+            ],
+            [
+              1212.962,
+              -476.63
+            ],
+            [
+              1215.237,
+              -466.174
+            ],
+            [
+              1216,
+              -455.5
+            ],
+            [
+              1216,
+              455.5
+            ],
+            [
+              1215.237,
+              466.174
+            ],
+            [
+              1212.962,
+              476.63
+            ],
+            [
+              1209.222,
+              486.656
+            ],
+            [
+              1204.094,
+              496.048
+            ],
+            [
+              1197.681,
+              504.615
+            ],
+            [
+              1190.115,
+              512.181
+            ],
+            [
+              1181.548,
+              518.594
+            ],
+            [
+              1172.156,
+              523.722
+            ],
+            [
+              1162.13,
+              527.462
+            ],
+            [
+              1151.674,
+              529.737
+            ],
+            [
+              1141,
+              530.5
+            ],
+            [
+              -1141,
+              530.5
+            ],
+            [
+              -1151.674,
+              529.737
+            ],
+            [
+              -1162.13,
+              527.462
+            ],
+            [
+              -1172.156,
+              523.722
+            ],
+            [
+              -1181.548,
+              518.594
+            ],
+            [
+              -1190.115,
+              512.181
+            ],
+            [
+              -1197.681,
+              504.615
+            ],
+            [
+              -1204.094,
+              496.048
+            ],
+            [
+              -1209.222,
+              486.656
+            ],
+            [
+              -1212.962,
+              476.63
+            ],
+            [
+              -1215.237,
+              466.174
+            ],
+            [
+              -1216,
+              455.5
+            ]
+          ]
+        ],
+        "exact": {
+          "outer": {
+            "start": [
+              -1141,
+              -533.5
+            ],
+            "segments": [
+              {
+                "line": [
+                  1141,
+                  -533.5
+                ]
+              },
+              {
+                "arc": {
+                  "to": [
+                    1219,
+                    -455.5
+                  ],
+                  "center": [
+                    1141,
+                    -455.5
+                  ]
+                }
+              },
+              {
+                "line": [
+                  1219,
+                  455.5
+                ]
+              },
+              {
+                "arc": {
+                  "to": [
+                    1141,
+                    533.5
+                  ],
+                  "center": [
+                    1141,
+                    455.5
+                  ]
+                }
+              },
+              {
+                "line": [
+                  -1141,
+                  533.5
+                ]
+              },
+              {
+                "arc": {
+                  "to": [
+                    -1219,
+                    455.5
+                  ],
+                  "center": [
+                    -1141,
+                    455.5
+                  ]
+                }
+              },
+              {
+                "line": [
+                  -1219,
+                  -455.5
+                ]
+              },
+              {
+                "arc": {
+                  "to": [
+                    -1141,
+                    -533.5
+                  ],
+                  "center": [
+                    -1141,
+                    -455.5
+                  ]
+                }
+              }
+            ]
+          },
+          "holes": [
+            {
+              "start": [
+                -1141,
+                -530.5
+              ],
+              "segments": [
+                {
+                  "line": [
+                    1141,
+                    -530.5
+                  ]
+                },
+                {
+                  "arc": {
+                    "to": [
+                      1216,
+                      -455.5
+                    ],
+                    "center": [
+                      1141,
+                      -455.5
+                    ]
+                  }
+                },
+                {
+                  "line": [
+                    1216,
+                    455.5
+                  ]
+                },
+                {
+                  "arc": {
+                    "to": [
+                      1141,
+                      530.5
+                    ],
+                    "center": [
+                      1141,
+                      455.5
+                    ]
+                  }
+                },
+                {
+                  "line": [
+                    -1141,
+                    530.5
+                  ]
+                },
+                {
+                  "arc": {
+                    "to": [
+                      -1216,
+                      455.5
+                    ],
+                    "center": [
+                      -1141,
+                      455.5
+                    ]
+                  }
+                },
+                {
+                  "line": [
+                    -1216,
+                    -455.5
+                  ]
+                },
+                {
+                  "arc": {
+                    "to": [
+                      -1141,
+                      -530.5
+                    ],
+                    "center": [
+                      -1141,
+                      -455.5
+                    ]
+                  }
+                }
+              ]
+            }
+          ]
+        },
+        "notes": [
+          "flat bar rolled at the corners to the core radius, welded and ground, epoxied to the core edge"
+        ]
+      }
+    },
+    "assemblies": [
+      {
+        "id": "table",
+        "name": "Dining table",
+        "parent": null
+      },
+      {
+        "id": "base",
+        "name": "Base",
+        "parent": "table",
+        "glueUp": 1
+      },
+      {
+        "id": "top-asm",
+        "name": "Top",
+        "parent": "table",
+        "glueUp": 2
+      }
+    ],
+    "parts": {
+      "top": {
+        "role": "top",
+        "assembly": "top-asm",
+        "slot": "wood-primary",
+        "featureOwned": "metal-top-edge-band",
+        "precision": "estimated",
+        "profileId": "top-outline",
+        "grain": {
+          "axis": "x",
+          "figure": "plain-sawn cathedral grain"
+        }
+      },
+      "top-band": {
+        "role": "edge-band",
+        "assembly": "top-asm",
+        "slot": "metal-solid",
+        "featureOwned": "metal-top-edge-band",
+        "precision": "estimated",
+        "profileId": "top-band-outline"
+      },
+      "leg-fl": {
+        "role": "leg",
+        "assembly": "base",
+        "slot": "metal-solid",
+        "featureOwned": "metal-legs-metal-legs",
+        "precision": "estimated"
+      },
+      "leg-fr": {
+        "role": "leg",
+        "assembly": "base",
+        "slot": "metal-solid",
+        "mirrorOf": "leg-fl",
+        "featureOwned": "metal-legs-metal-legs",
+        "precision": "estimated"
+      },
+      "leg-bl": {
+        "role": "leg",
+        "assembly": "base",
+        "slot": "metal-solid",
+        "featureOwned": "metal-legs-metal-legs",
+        "precision": "estimated"
+      },
+      "leg-br": {
+        "role": "leg",
+        "assembly": "base",
+        "slot": "metal-solid",
+        "mirrorOf": "leg-bl",
+        "featureOwned": "metal-legs-metal-legs",
+        "precision": "estimated"
+      },
+      "apron-front": {
+        "role": "apron",
+        "assembly": "base",
+        "slot": "wood-primary",
+        "precision": "estimated",
+        "grain": {
+          "axis": "x",
+          "figure": "plain-sawn cathedral grain"
+        },
+        "recess": [
+          {
+            "inlay": "apron-front-inlay",
+            "face": "+z",
+            "depth": 3,
+            "outline": {
+              "kind": "rect",
+              "width": 2224,
+              "height": 12,
+              "cx": 0,
+              "cy": 0
+            },
+            "bind": {
+              "depth": "apronsInlayDepth",
+              "outline.width": "2 * (width / 2 - legInset - legSection / 2) - legSection - 50",
+              "outline.height": "apronsInlayWidth"
+            }
+          }
+        ]
+      },
+      "apron-back": {
+        "role": "apron",
+        "assembly": "base",
+        "slot": "wood-primary",
+        "precision": "estimated",
+        "grain": {
+          "axis": "x",
+          "figure": "plain-sawn cathedral grain"
+        },
+        "recess": [
+          {
+            "inlay": "apron-back-inlay",
+            "face": "-z",
+            "depth": 3,
+            "outline": {
+              "kind": "rect",
+              "width": 2224,
+              "height": 12,
+              "cx": 0,
+              "cy": 0
+            },
+            "bind": {
+              "depth": "apronsInlayDepth",
+              "outline.width": "2 * (width / 2 - legInset - legSection / 2) - legSection - 50",
+              "outline.height": "apronsInlayWidth"
+            }
+          }
+        ]
+      },
+      "apron-left": {
+        "role": "apron",
+        "assembly": "base",
+        "slot": "wood-primary",
+        "precision": "estimated",
+        "grain": {
+          "axis": "z",
+          "figure": "plain-sawn cathedral grain"
+        },
+        "recess": [
+          {
+            "inlay": "apron-left-inlay",
+            "face": "-x",
+            "depth": 3,
+            "outline": {
+              "kind": "rect",
+              "width": 853,
+              "height": 12,
+              "cx": 0,
+              "cy": 0
+            },
+            "bind": {
+              "depth": "apronsInlayDepth",
+              "outline.width": "2 * (depth / 2 - legInset - legSection / 2) - legSection - 50",
+              "outline.height": "apronsInlayWidth"
+            }
+          }
+        ]
+      },
+      "apron-right": {
+        "role": "apron",
+        "assembly": "base",
+        "slot": "wood-primary",
+        "mirrorOf": "apron-left",
+        "precision": "estimated",
+        "grain": {
+          "axis": "z",
+          "figure": "plain-sawn cathedral grain"
+        },
+        "recess": [
+          {
+            "inlay": "apron-right-inlay",
+            "face": "+x",
+            "depth": 3,
+            "outline": {
+              "kind": "rect",
+              "width": 853,
+              "height": 12,
+              "cx": 0,
+              "cy": 0
+            },
+            "bind": {
+              "depth": "apronsInlayDepth",
+              "outline.width": "2 * (depth / 2 - legInset - legSection / 2) - legSection - 50",
+              "outline.height": "apronsInlayWidth"
+            }
+          }
+        ]
+      },
+      "apron-front-inlay": {
+        "role": "inlay-field",
+        "assembly": "base",
+        "slot": "metal-solid",
+        "featureOwned": "metal-aprons-inlay-band",
+        "inlaidIn": "apron-front",
+        "precision": "estimated",
+        "process": [
+          "rout a 3 mm groove, bed the bar in epoxy, flush and finish"
+        ]
+      },
+      "apron-back-inlay": {
+        "role": "inlay-field",
+        "assembly": "base",
+        "slot": "metal-solid",
+        "featureOwned": "metal-aprons-inlay-band",
+        "inlaidIn": "apron-back",
+        "precision": "estimated",
+        "process": [
+          "rout a 3 mm groove, bed the bar in epoxy, flush and finish"
+        ]
+      },
+      "apron-left-inlay": {
+        "role": "inlay-field",
+        "assembly": "base",
+        "slot": "metal-solid",
+        "featureOwned": "metal-aprons-inlay-band",
+        "inlaidIn": "apron-left",
+        "precision": "estimated",
+        "process": [
+          "rout a 3 mm groove, bed the bar in epoxy, flush and finish"
+        ]
+      },
+      "apron-right-inlay": {
+        "role": "inlay-field",
+        "assembly": "base",
+        "slot": "metal-solid",
+        "featureOwned": "metal-aprons-inlay-band",
+        "inlaidIn": "apron-right",
+        "precision": "estimated",
+        "process": [
+          "rout a 3 mm groove, bed the bar in epoxy, flush and finish"
+        ]
+      }
+    },
+    "parameters": {
+      "width": {
+        "default": 2438,
+        "step": 5,
+        "group": "Overall",
+        "editableBy": [
+          "customer",
+          "designer",
+          "maker"
+        ]
+      },
+      "depth": {
+        "default": 1067,
+        "step": 5,
+        "group": "Overall",
+        "editableBy": [
+          "customer",
+          "designer",
+          "maker"
+        ]
+      },
+      "height": {
+        "default": 762,
+        "step": 5,
+        "group": "Overall",
+        "editableBy": [
+          "designer",
+          "maker"
+        ]
+      },
+      "topThickness": {
+        "default": 51,
+        "step": 1,
+        "group": "Top",
+        "editableBy": [
+          "designer",
+          "maker"
+        ]
+      },
+      "legSection": {
+        "default": 32,
+        "step": 1,
+        "group": "Base",
+        "editableBy": [
+          "designer",
+          "maker"
+        ],
+        "ownedBy": "feature:metal-legs-metal-legs"
+      },
+      "legInset": {
+        "default": 50,
+        "step": 5,
+        "group": "Base",
+        "editableBy": [
+          "designer",
+          "maker"
+        ]
+      },
+      "apronHeight": {
+        "default": 89,
+        "step": 1,
+        "group": "Base",
+        "editableBy": [
+          "designer",
+          "maker"
+        ]
+      },
+      "apronThickness": {
+        "default": 22,
+        "step": 1,
+        "group": "Base",
+        "editableBy": [
+          "maker"
+        ]
+      },
+      "apronSetback": {
+        "default": 6,
+        "step": 1,
+        "group": "Base",
+        "editableBy": [
+          "maker"
+        ]
+      },
+      "cornerRadius": {
+        "default": 75,
+        "step": 5,
+        "group": "Top",
+        "editableBy": [
+          "customer",
+          "designer",
+          "maker"
+        ]
+      },
+      "apronsInlayWidth": {
+        "default": 12,
+        "step": 0.5,
+        "group": "Accent",
+        "editableBy": [
+          "maker"
+        ],
+        "ownedBy": "feature:metal-aprons-inlay-band"
+      },
+      "apronsInlayDepth": {
+        "default": 3,
+        "step": 0.5,
+        "group": "Accent",
+        "editableBy": [
+          "maker"
+        ],
+        "ownedBy": "feature:metal-aprons-inlay-band"
+      },
+      "topBandThickness": {
+        "default": 3,
+        "step": 0.5,
+        "group": "Accent",
+        "editableBy": [
+          "maker"
+        ],
+        "ownedBy": "feature:metal-top-edge-band"
+      }
+    },
+    "relations": [
+      {
+        "id": "r-top-on-base",
+        "type": "rests-on",
+        "parts": [
+          "top",
+          "leg-fl",
+          "leg-fr",
+          "leg-bl",
+          "leg-br"
+        ]
+      },
+      {
+        "id": "r-sym-x",
+        "type": "symmetric",
+        "plane": "yz",
+        "parts": [
+          "top",
+          "top-band",
+          "leg-fl",
+          "leg-fr",
+          "leg-bl",
+          "leg-br",
+          "apron-front",
+          "apron-back",
+          "apron-left",
+          "apron-right",
+          "apron-front-inlay",
+          "apron-back-inlay",
+          "apron-left-inlay",
+          "apron-right-inlay"
+        ]
+      },
+      {
+        "id": "r-sym-z",
+        "type": "symmetric",
+        "plane": "xy",
+        "parts": [
+          "top",
+          "top-band",
+          "leg-fl",
+          "leg-fr",
+          "leg-bl",
+          "leg-br",
+          "apron-front",
+          "apron-back",
+          "apron-left",
+          "apron-right",
+          "apron-front-inlay",
+          "apron-back-inlay",
+          "apron-left-inlay",
+          "apron-right-inlay"
+        ]
+      },
+      {
+        "id": "r-mirror-leg-fl",
+        "type": "mirror",
+        "plane": "yz",
+        "parts": [
+          "leg-fl",
+          "leg-fr"
+        ]
+      },
+      {
+        "id": "r-mirror-leg-bl",
+        "type": "mirror",
+        "plane": "yz",
+        "parts": [
+          "leg-bl",
+          "leg-br"
+        ]
+      },
+      {
+        "id": "r-mirror-apron-left",
+        "type": "mirror",
+        "plane": "yz",
+        "parts": [
+          "apron-left",
+          "apron-right"
+        ]
+      }
+    ],
+    "features": [
+      {
+        "id": "metal-aprons-inlay-band",
+        "type": "metal-inlay-band",
+        "label": "Metal inlay band: aprons (throughout)",
+        "enabled": true,
+        "accent": {
+          "kind": "metal",
+          "level": "throughout",
+          "treatment": "inlay_band",
+          "surface": "aprons",
+          "where": "the aprons",
+          "rulesRef": "ACCENT_RULES.dining_table.metal.throughout:aprons"
+        },
+        "slot": "metal-solid",
+        "parts": [
+          "apron-front-inlay",
+          "apron-front",
+          "apron-back-inlay",
+          "apron-back",
+          "apron-left-inlay",
+          "apron-left",
+          "apron-right-inlay",
+          "apron-right"
+        ],
+        "creates": [
+          "apron-front-inlay",
+          "apron-back-inlay",
+          "apron-left-inlay",
+          "apron-right-inlay"
+        ],
+        "drives": {
+          "apronsInlayWidth": {
+            "value": 12,
+            "reason": "accent-rules.inlay_band: narrow strip, 1/2 in"
+          },
+          "apronsInlayDepth": {
+            "value": 3,
+            "reason": "accent-rules.inlay_band: 3 mm strip let into the face"
+          }
+        },
+        "owns": [
+          "apronsInlayWidth",
+          "apronsInlayDepth",
+          "apron-front-inlay",
+          "apron-back-inlay",
+          "apron-left-inlay",
+          "apron-right-inlay"
+        ],
+        "rules": [
+          {
+            "ref": "accent-rules.inlay_band",
+            "requires": "apronsInlayWidth = 12",
+            "satisfied": true
+          },
+          {
+            "ref": "accent-rules.inlay_band",
+            "requires": "apronsInlayDepth = 3",
+            "satisfied": true
+          }
+        ],
+        "excludes": [
+          "the top surface (no full metal top)",
+          "stretchers"
+        ],
+        "offState": {
+          "parts": [],
+          "removes": [
+            "apron-front-inlay",
+            "apron-back-inlay",
+            "apron-left-inlay",
+            "apron-right-inlay"
+          ]
+        }
+      },
+      {
+        "id": "metal-top-edge-band",
+        "type": "metal-edge-band",
+        "label": "Metal edge band: tabletop (throughout)",
+        "enabled": true,
+        "accent": {
+          "kind": "metal",
+          "level": "throughout",
+          "treatment": "edge_band",
+          "surface": "top",
+          "where": "the tabletop",
+          "rulesRef": "ACCENT_RULES.dining_table.metal.throughout:top"
+        },
+        "slot": "metal-solid",
+        "parts": [
+          "top",
+          "top-band"
+        ],
+        "creates": [
+          "top-band"
+        ],
+        "drives": {
+          "topBandThickness": {
+            "value": 3,
+            "offValue": 0,
+            "reason": "accent-rules.edge_band: 3 mm solid band let into the top edge (top core shrinks to keep the size)"
+          }
+        },
+        "owns": [
+          "topBandThickness",
+          "top-band"
+        ],
+        "rules": [
+          {
+            "ref": "accent-rules.edge_band",
+            "requires": "topBandThickness = 3",
+            "satisfied": true
+          }
+        ],
+        "offState": {
+          "parts": [
+            {
+              "id": "top",
+              "name": "Top (wood core)",
+              "group": "Top",
+              "kind": "extrusion",
+              "dimensions": {
+                "depth": 51
+              },
+              "profile": {
+                "outer": [
+                  [
+                    -1219,
+                    -458.5
+                  ],
+                  [
+                    -1218.237,
+                    -469.174
+                  ],
+                  [
+                    -1215.962,
+                    -479.63
+                  ],
+                  [
+                    -1212.222,
+                    -489.656
+                  ],
+                  [
+                    -1207.094,
+                    -499.048
+                  ],
+                  [
+                    -1200.681,
+                    -507.615
+                  ],
+                  [
+                    -1193.115,
+                    -515.181
+                  ],
+                  [
+                    -1184.548,
+                    -521.594
+                  ],
+                  [
+                    -1175.156,
+                    -526.722
+                  ],
+                  [
+                    -1165.13,
+                    -530.462
+                  ],
+                  [
+                    -1154.674,
+                    -532.737
+                  ],
+                  [
+                    -1144,
+                    -533.5
+                  ],
+                  [
+                    1144,
+                    -533.5
+                  ],
+                  [
+                    1154.674,
+                    -532.737
+                  ],
+                  [
+                    1165.13,
+                    -530.462
+                  ],
+                  [
+                    1175.156,
+                    -526.722
+                  ],
+                  [
+                    1184.548,
+                    -521.594
+                  ],
+                  [
+                    1193.115,
+                    -515.181
+                  ],
+                  [
+                    1200.681,
+                    -507.615
+                  ],
+                  [
+                    1207.094,
+                    -499.048
+                  ],
+                  [
+                    1212.222,
+                    -489.656
+                  ],
+                  [
+                    1215.962,
+                    -479.63
+                  ],
+                  [
+                    1218.237,
+                    -469.174
+                  ],
+                  [
+                    1219,
+                    -458.5
+                  ],
+                  [
+                    1219,
+                    458.5
+                  ],
+                  [
+                    1218.237,
+                    469.174
+                  ],
+                  [
+                    1215.962,
+                    479.63
+                  ],
+                  [
+                    1212.222,
+                    489.656
+                  ],
+                  [
+                    1207.094,
+                    499.048
+                  ],
+                  [
+                    1200.681,
+                    507.615
+                  ],
+                  [
+                    1193.115,
+                    515.181
+                  ],
+                  [
+                    1184.548,
+                    521.594
+                  ],
+                  [
+                    1175.156,
+                    526.722
+                  ],
+                  [
+                    1165.13,
+                    530.462
+                  ],
+                  [
+                    1154.674,
+                    532.737
+                  ],
+                  [
+                    1144,
+                    533.5
+                  ],
+                  [
+                    -1144,
+                    533.5
+                  ],
+                  [
+                    -1154.674,
+                    532.737
+                  ],
+                  [
+                    -1165.13,
+                    530.462
+                  ],
+                  [
+                    -1175.156,
+                    526.722
+                  ],
+                  [
+                    -1184.548,
+                    521.594
+                  ],
+                  [
+                    -1193.115,
+                    515.181
+                  ],
+                  [
+                    -1200.681,
+                    507.615
+                  ],
+                  [
+                    -1207.094,
+                    499.048
+                  ],
+                  [
+                    -1212.222,
+                    489.656
+                  ],
+                  [
+                    -1215.962,
+                    479.63
+                  ],
+                  [
+                    -1218.237,
+                    469.174
+                  ],
+                  [
+                    -1219,
+                    458.5
+                  ]
+                ],
+                "shape": {
+                  "kind": "rounded-rect",
+                  "width": 2438,
+                  "height": 1067,
+                  "radius": 75
+                }
+              },
+              "transform": {
+                "position": {
+                  "x": 0,
+                  "y": 736.5,
+                  "z": 0
+                },
+                "rotation": {
+                  "x": 90,
+                  "y": 0,
+                  "z": 0
+                }
+              },
+              "materialId": "wood-primary",
+              "grain": "x",
+              "bind": {
+                "dimensions.depth": "topThickness",
+                "transform.position.y": "((height) - topThickness) + (topThickness) / 2",
+                "profile.shape.width": "(width) - 2 * topBandThickness",
+                "profile.shape.height": "(depth) - 2 * topBandThickness",
+                "profile.shape.radius": "min(cornerRadius, min((width) - 2 * topBandThickness, (depth) - 2 * topBandThickness) / 2)"
+              },
+              "joinery": [
+                {
+                  "type": "screw",
+                  "with": "leg-fl",
+                  "role": "male",
+                  "notes": "tcf joint j-top-leg-fl"
+                },
+                {
+                  "type": "screw",
+                  "with": "leg-fr",
+                  "role": "male",
+                  "notes": "tcf joint j-top-leg-fr"
+                },
+                {
+                  "type": "screw",
+                  "with": "leg-bl",
+                  "role": "male",
+                  "notes": "tcf joint j-top-leg-bl"
+                },
+                {
+                  "type": "screw",
+                  "with": "leg-br",
+                  "role": "male",
+                  "notes": "tcf joint j-top-leg-br"
+                },
+                {
+                  "type": "screw",
+                  "with": "apron-front",
+                  "role": "male",
+                  "notes": "tcf joint j-top-apron-front"
+                },
+                {
+                  "type": "screw",
+                  "with": "apron-back",
+                  "role": "male",
+                  "notes": "tcf joint j-top-apron-back"
+                },
+                {
+                  "type": "screw",
+                  "with": "apron-left",
+                  "role": "male",
+                  "notes": "tcf joint j-top-apron-left"
+                },
+                {
+                  "type": "screw",
+                  "with": "apron-right",
+                  "role": "male",
+                  "notes": "tcf joint j-top-apron-right"
+                }
+              ],
+              "estimated": true,
+              "notes": [
+                "edges wrapped by the metal band: no edge profile on the core"
+              ]
+            }
+          ],
+          "removes": [
+            "top-band"
+          ]
+        }
+      },
+      {
+        "id": "metal-legs-metal-legs",
+        "type": "metal-legs",
+        "label": "Metal metal legs: legs (throughout)",
+        "enabled": true,
+        "accent": {
+          "kind": "metal",
+          "level": "throughout",
+          "treatment": "metal_legs",
+          "surface": "legs",
+          "where": "the legs",
+          "rulesRef": "ACCENT_RULES.dining_table.metal.throughout:legs"
+        },
+        "slot": "metal-solid",
+        "parts": [
+          "leg-fl",
+          "leg-fr",
+          "leg-bl",
+          "leg-br"
+        ],
+        "creates": [],
+        "drives": {
+          "legSection": {
+            "value": 32,
+            "offValue": 76,
+            "reason": "accent-rules.metal_legs: solid metal legs are 32 mm (1.25 in) square bar, never larger than the wood leg they replace"
+          }
+        },
+        "owns": [
+          "legSection"
+        ],
+        "rules": [
+          {
+            "ref": "accent-rules.metal_legs",
+            "requires": "legSection = 32",
+            "satisfied": true
+          }
+        ],
+        "slotSwap": {
+          "parts": [
+            "leg-fl",
+            "leg-fr",
+            "leg-bl",
+            "leg-br"
+          ],
+          "slot": "metal-solid",
+          "offSlot": "wood-primary",
+          "rule": "parts = every part present both with the feature on and off whose materialId differs (slot when on, offSlot when off)"
+        },
+        "offState": {
+          "parts": [
+            {
+              "id": "leg-fl",
+              "name": "Leg front left",
+              "group": "Legs",
+              "kind": "cylinder",
+              "dimensions": {
+                "diameter": 76,
+                "length": 711,
+                "axis": "y"
+              },
+              "transform": {
+                "position": {
+                  "x": -1131,
+                  "y": 355.5,
+                  "z": 445.5
+                },
+                "rotation": {
+                  "x": 0,
+                  "y": 0,
+                  "z": 0
+                }
+              },
+              "materialId": "wood-primary",
+              "grain": "y",
+              "edges": [
+                {
+                  "type": "chamfer",
+                  "size": 2,
+                  "edges": "bottom"
+                }
+              ],
+              "bind": {
+                "dimensions.diameter": "legSection",
+                "dimensions.length": "((height) - topThickness)",
+                "transform.position.x": "-(width / 2 - legInset - legSection / 2)",
+                "transform.position.y": "0 + (((height) - topThickness)) / 2",
+                "transform.position.z": "depth / 2 - legInset - legSection / 2"
+              },
+              "joinery": [
+                {
+                  "type": "screw",
+                  "with": "top",
+                  "role": "female",
+                  "notes": "tcf joint j-top-leg-fl"
+                },
+                {
+                  "type": "glue",
+                  "with": "top-band",
+                  "role": "female",
+                  "notes": "tcf joint j-top-band-leg-fl"
+                },
+                {
+                  "type": "mortise-tenon",
+                  "with": "apron-front",
+                  "role": "female",
+                  "params": {
+                    "tenonLengthMm": 38,
+                    "tenonThicknessMm": 7,
+                    "tenonWidthMm": 77,
+                    "shoulderMm": 6,
+                    "haunchMm": 12,
+                    "drawbore": false
+                  },
+                  "notes": "tcf joint j-apron-front-leg-fl"
+                },
+                {
+                  "type": "mortise-tenon",
+                  "with": "apron-left",
+                  "role": "female",
+                  "params": {
+                    "tenonLengthMm": 38,
+                    "tenonThicknessMm": 7,
+                    "tenonWidthMm": 77,
+                    "shoulderMm": 6,
+                    "haunchMm": 12,
+                    "drawbore": false
+                  },
+                  "notes": "tcf joint j-apron-left-leg-fl"
+                }
+              ],
+              "estimated": true
+            },
+            {
+              "id": "leg-fr",
+              "name": "Leg front right",
+              "group": "Legs",
+              "kind": "cylinder",
+              "dimensions": {
+                "diameter": 76,
+                "length": 711,
+                "axis": "y"
+              },
+              "transform": {
+                "position": {
+                  "x": 1131,
+                  "y": 355.5,
+                  "z": 445.5
+                },
+                "rotation": {
+                  "x": 0,
+                  "y": 0,
+                  "z": 0
+                }
+              },
+              "materialId": "wood-primary",
+              "grain": "y",
+              "edges": [
+                {
+                  "type": "chamfer",
+                  "size": 2,
+                  "edges": "bottom"
+                }
+              ],
+              "bind": {
+                "dimensions.diameter": "legSection",
+                "dimensions.length": "((height) - topThickness)",
+                "transform.position.x": "width / 2 - legInset - legSection / 2",
+                "transform.position.y": "0 + (((height) - topThickness)) / 2",
+                "transform.position.z": "depth / 2 - legInset - legSection / 2"
+              },
+              "joinery": [
+                {
+                  "type": "screw",
+                  "with": "top",
+                  "role": "female",
+                  "notes": "tcf joint j-top-leg-fr"
+                },
+                {
+                  "type": "glue",
+                  "with": "top-band",
+                  "role": "female",
+                  "notes": "tcf joint j-top-band-leg-fr"
+                },
+                {
+                  "type": "mortise-tenon",
+                  "with": "apron-front",
+                  "role": "female",
+                  "params": {
+                    "tenonLengthMm": 38,
+                    "tenonThicknessMm": 7,
+                    "tenonWidthMm": 77,
+                    "shoulderMm": 6,
+                    "haunchMm": 12,
+                    "drawbore": false
+                  },
+                  "notes": "tcf joint j-apron-front-leg-fr"
+                },
+                {
+                  "type": "mortise-tenon",
+                  "with": "apron-right",
+                  "role": "female",
+                  "params": {
+                    "tenonLengthMm": 38,
+                    "tenonThicknessMm": 7,
+                    "tenonWidthMm": 77,
+                    "shoulderMm": 6,
+                    "haunchMm": 12,
+                    "drawbore": false
+                  },
+                  "notes": "tcf joint j-apron-right-leg-fr"
+                }
+              ],
+              "estimated": true
+            },
+            {
+              "id": "leg-bl",
+              "name": "Leg back left",
+              "group": "Legs",
+              "kind": "cylinder",
+              "dimensions": {
+                "diameter": 76,
+                "length": 711,
+                "axis": "y"
+              },
+              "transform": {
+                "position": {
+                  "x": -1131,
+                  "y": 355.5,
+                  "z": -445.5
+                },
+                "rotation": {
+                  "x": 0,
+                  "y": 0,
+                  "z": 0
+                }
+              },
+              "materialId": "wood-primary",
+              "grain": "y",
+              "edges": [
+                {
+                  "type": "chamfer",
+                  "size": 2,
+                  "edges": "bottom"
+                }
+              ],
+              "bind": {
+                "dimensions.diameter": "legSection",
+                "dimensions.length": "((height) - topThickness)",
+                "transform.position.x": "-(width / 2 - legInset - legSection / 2)",
+                "transform.position.y": "0 + (((height) - topThickness)) / 2",
+                "transform.position.z": "-(depth / 2 - legInset - legSection / 2)"
+              },
+              "joinery": [
+                {
+                  "type": "screw",
+                  "with": "top",
+                  "role": "female",
+                  "notes": "tcf joint j-top-leg-bl"
+                },
+                {
+                  "type": "glue",
+                  "with": "top-band",
+                  "role": "female",
+                  "notes": "tcf joint j-top-band-leg-bl"
+                },
+                {
+                  "type": "mortise-tenon",
+                  "with": "apron-back",
+                  "role": "female",
+                  "params": {
+                    "tenonLengthMm": 38,
+                    "tenonThicknessMm": 7,
+                    "tenonWidthMm": 77,
+                    "shoulderMm": 6,
+                    "haunchMm": 12,
+                    "drawbore": false
+                  },
+                  "notes": "tcf joint j-apron-back-leg-bl"
+                },
+                {
+                  "type": "mortise-tenon",
+                  "with": "apron-left",
+                  "role": "female",
+                  "params": {
+                    "tenonLengthMm": 38,
+                    "tenonThicknessMm": 7,
+                    "tenonWidthMm": 77,
+                    "shoulderMm": 6,
+                    "haunchMm": 12,
+                    "drawbore": false
+                  },
+                  "notes": "tcf joint j-apron-left-leg-bl"
+                }
+              ],
+              "estimated": true
+            },
+            {
+              "id": "leg-br",
+              "name": "Leg back right",
+              "group": "Legs",
+              "kind": "cylinder",
+              "dimensions": {
+                "diameter": 76,
+                "length": 711,
+                "axis": "y"
+              },
+              "transform": {
+                "position": {
+                  "x": 1131,
+                  "y": 355.5,
+                  "z": -445.5
+                },
+                "rotation": {
+                  "x": 0,
+                  "y": 0,
+                  "z": 0
+                }
+              },
+              "materialId": "wood-primary",
+              "grain": "y",
+              "edges": [
+                {
+                  "type": "chamfer",
+                  "size": 2,
+                  "edges": "bottom"
+                }
+              ],
+              "bind": {
+                "dimensions.diameter": "legSection",
+                "dimensions.length": "((height) - topThickness)",
+                "transform.position.x": "width / 2 - legInset - legSection / 2",
+                "transform.position.y": "0 + (((height) - topThickness)) / 2",
+                "transform.position.z": "-(depth / 2 - legInset - legSection / 2)"
+              },
+              "joinery": [
+                {
+                  "type": "screw",
+                  "with": "top",
+                  "role": "female",
+                  "notes": "tcf joint j-top-leg-br"
+                },
+                {
+                  "type": "glue",
+                  "with": "top-band",
+                  "role": "female",
+                  "notes": "tcf joint j-top-band-leg-br"
+                },
+                {
+                  "type": "mortise-tenon",
+                  "with": "apron-back",
+                  "role": "female",
+                  "params": {
+                    "tenonLengthMm": 38,
+                    "tenonThicknessMm": 7,
+                    "tenonWidthMm": 77,
+                    "shoulderMm": 6,
+                    "haunchMm": 12,
+                    "drawbore": false
+                  },
+                  "notes": "tcf joint j-apron-back-leg-br"
+                },
+                {
+                  "type": "mortise-tenon",
+                  "with": "apron-right",
+                  "role": "female",
+                  "params": {
+                    "tenonLengthMm": 38,
+                    "tenonThicknessMm": 7,
+                    "tenonWidthMm": 77,
+                    "shoulderMm": 6,
+                    "haunchMm": 12,
+                    "drawbore": false
+                  },
+                  "notes": "tcf joint j-apron-right-leg-br"
+                }
+              ],
+              "estimated": true
+            },
+            {
+              "id": "apron-front",
+              "name": "Apron front",
+              "group": "Apron",
+              "kind": "box",
+              "dimensions": {
+                "width": 2186,
+                "height": 89,
+                "depth": 22
+              },
+              "transform": {
+                "position": {
+                  "x": 0,
+                  "y": 666.5,
+                  "z": 466.5
+                },
+                "rotation": {
+                  "x": 0,
+                  "y": 0,
+                  "z": 0
+                }
+              },
+              "materialId": "wood-primary",
+              "grain": "x",
+              "edges": [
+                {
+                  "type": "break",
+                  "size": 1,
+                  "edges": "bottom"
+                }
+              ],
+              "bind": {
+                "dimensions.width": "2 * (width / 2 - legInset - legSection / 2) - legSection",
+                "dimensions.height": "apronHeight",
+                "dimensions.depth": "apronThickness",
+                "transform.position.y": "(((height) - topThickness)) - apronHeight / 2",
+                "transform.position.z": "1 * (depth / 2 - legInset - legSection / 2 + legSection / 2 - apronSetback - apronThickness / 2)"
+              },
+              "joinery": [
+                {
+                  "type": "screw",
+                  "with": "top",
+                  "role": "female",
+                  "notes": "tcf joint j-top-apron-front"
+                },
+                {
+                  "type": "glue",
+                  "with": "top-band",
+                  "role": "female",
+                  "notes": "tcf joint j-top-band-apron-front"
+                },
+                {
+                  "type": "mortise-tenon",
+                  "with": "leg-fl",
+                  "role": "male",
+                  "params": {
+                    "tenonLengthMm": 38,
+                    "tenonThicknessMm": 7,
+                    "tenonWidthMm": 77,
+                    "shoulderMm": 6,
+                    "haunchMm": 12,
+                    "drawbore": false
+                  },
+                  "notes": "tcf joint j-apron-front-leg-fl"
+                },
+                {
+                  "type": "mortise-tenon",
+                  "with": "leg-fr",
+                  "role": "male",
+                  "params": {
+                    "tenonLengthMm": 38,
+                    "tenonThicknessMm": 7,
+                    "tenonWidthMm": 77,
+                    "shoulderMm": 6,
+                    "haunchMm": 12,
+                    "drawbore": false
+                  },
+                  "notes": "tcf joint j-apron-front-leg-fr"
+                },
+                {
+                  "type": "glue",
+                  "with": "apron-front-inlay",
+                  "role": "female",
+                  "notes": "tcf joint j-apron-front-inlay-apron-front"
+                }
+              ],
+              "estimated": true
+            },
+            {
+              "id": "apron-back",
+              "name": "Apron back",
+              "group": "Apron",
+              "kind": "box",
+              "dimensions": {
+                "width": 2186,
+                "height": 89,
+                "depth": 22
+              },
+              "transform": {
+                "position": {
+                  "x": 0,
+                  "y": 666.5,
+                  "z": -466.5
+                },
+                "rotation": {
+                  "x": 0,
+                  "y": 0,
+                  "z": 0
+                }
+              },
+              "materialId": "wood-primary",
+              "grain": "x",
+              "edges": [
+                {
+                  "type": "break",
+                  "size": 1,
+                  "edges": "bottom"
+                }
+              ],
+              "bind": {
+                "dimensions.width": "2 * (width / 2 - legInset - legSection / 2) - legSection",
+                "dimensions.height": "apronHeight",
+                "dimensions.depth": "apronThickness",
+                "transform.position.y": "(((height) - topThickness)) - apronHeight / 2",
+                "transform.position.z": "-1 * (depth / 2 - legInset - legSection / 2 + legSection / 2 - apronSetback - apronThickness / 2)"
+              },
+              "joinery": [
+                {
+                  "type": "screw",
+                  "with": "top",
+                  "role": "female",
+                  "notes": "tcf joint j-top-apron-back"
+                },
+                {
+                  "type": "glue",
+                  "with": "top-band",
+                  "role": "female",
+                  "notes": "tcf joint j-top-band-apron-back"
+                },
+                {
+                  "type": "mortise-tenon",
+                  "with": "leg-bl",
+                  "role": "male",
+                  "params": {
+                    "tenonLengthMm": 38,
+                    "tenonThicknessMm": 7,
+                    "tenonWidthMm": 77,
+                    "shoulderMm": 6,
+                    "haunchMm": 12,
+                    "drawbore": false
+                  },
+                  "notes": "tcf joint j-apron-back-leg-bl"
+                },
+                {
+                  "type": "mortise-tenon",
+                  "with": "leg-br",
+                  "role": "male",
+                  "params": {
+                    "tenonLengthMm": 38,
+                    "tenonThicknessMm": 7,
+                    "tenonWidthMm": 77,
+                    "shoulderMm": 6,
+                    "haunchMm": 12,
+                    "drawbore": false
+                  },
+                  "notes": "tcf joint j-apron-back-leg-br"
+                },
+                {
+                  "type": "glue",
+                  "with": "apron-back-inlay",
+                  "role": "female",
+                  "notes": "tcf joint j-apron-back-inlay-apron-back"
+                }
+              ],
+              "estimated": true
+            },
+            {
+              "id": "apron-left",
+              "name": "Apron left",
+              "group": "Apron",
+              "kind": "box",
+              "dimensions": {
+                "width": 22,
+                "height": 89,
+                "depth": 815
+              },
+              "transform": {
+                "position": {
+                  "x": -1152,
+                  "y": 666.5,
+                  "z": 0
+                },
+                "rotation": {
+                  "x": 0,
+                  "y": 0,
+                  "z": 0
+                }
+              },
+              "materialId": "wood-primary",
+              "grain": "z",
+              "edges": [
+                {
+                  "type": "break",
+                  "size": 1,
+                  "edges": "bottom"
+                }
+              ],
+              "bind": {
+                "dimensions.width": "apronThickness",
+                "dimensions.height": "apronHeight",
+                "dimensions.depth": "2 * (depth / 2 - legInset - legSection / 2) - legSection",
+                "transform.position.x": "-1 * (width / 2 - legInset - legSection / 2 + legSection / 2 - apronSetback - apronThickness / 2)",
+                "transform.position.y": "(((height) - topThickness)) - apronHeight / 2"
+              },
+              "joinery": [
+                {
+                  "type": "screw",
+                  "with": "top",
+                  "role": "female",
+                  "notes": "tcf joint j-top-apron-left"
+                },
+                {
+                  "type": "glue",
+                  "with": "top-band",
+                  "role": "female",
+                  "notes": "tcf joint j-top-band-apron-left"
+                },
+                {
+                  "type": "mortise-tenon",
+                  "with": "leg-fl",
+                  "role": "male",
+                  "params": {
+                    "tenonLengthMm": 38,
+                    "tenonThicknessMm": 7,
+                    "tenonWidthMm": 77,
+                    "shoulderMm": 6,
+                    "haunchMm": 12,
+                    "drawbore": false
+                  },
+                  "notes": "tcf joint j-apron-left-leg-fl"
+                },
+                {
+                  "type": "mortise-tenon",
+                  "with": "leg-bl",
+                  "role": "male",
+                  "params": {
+                    "tenonLengthMm": 38,
+                    "tenonThicknessMm": 7,
+                    "tenonWidthMm": 77,
+                    "shoulderMm": 6,
+                    "haunchMm": 12,
+                    "drawbore": false
+                  },
+                  "notes": "tcf joint j-apron-left-leg-bl"
+                },
+                {
+                  "type": "glue",
+                  "with": "apron-left-inlay",
+                  "role": "female",
+                  "notes": "tcf joint j-apron-left-inlay-apron-left"
+                }
+              ],
+              "estimated": true
+            },
+            {
+              "id": "apron-right",
+              "name": "Apron right",
+              "group": "Apron",
+              "kind": "box",
+              "dimensions": {
+                "width": 22,
+                "height": 89,
+                "depth": 815
+              },
+              "transform": {
+                "position": {
+                  "x": 1152,
+                  "y": 666.5,
+                  "z": 0
+                },
+                "rotation": {
+                  "x": 0,
+                  "y": 0,
+                  "z": 0
+                }
+              },
+              "materialId": "wood-primary",
+              "grain": "z",
+              "edges": [
+                {
+                  "type": "break",
+                  "size": 1,
+                  "edges": "bottom"
+                }
+              ],
+              "bind": {
+                "dimensions.width": "apronThickness",
+                "dimensions.height": "apronHeight",
+                "dimensions.depth": "2 * (depth / 2 - legInset - legSection / 2) - legSection",
+                "transform.position.x": "1 * (width / 2 - legInset - legSection / 2 + legSection / 2 - apronSetback - apronThickness / 2)",
+                "transform.position.y": "(((height) - topThickness)) - apronHeight / 2"
+              },
+              "joinery": [
+                {
+                  "type": "screw",
+                  "with": "top",
+                  "role": "female",
+                  "notes": "tcf joint j-top-apron-right"
+                },
+                {
+                  "type": "glue",
+                  "with": "top-band",
+                  "role": "female",
+                  "notes": "tcf joint j-top-band-apron-right"
+                },
+                {
+                  "type": "mortise-tenon",
+                  "with": "leg-fr",
+                  "role": "male",
+                  "params": {
+                    "tenonLengthMm": 38,
+                    "tenonThicknessMm": 7,
+                    "tenonWidthMm": 77,
+                    "shoulderMm": 6,
+                    "haunchMm": 12,
+                    "drawbore": false
+                  },
+                  "notes": "tcf joint j-apron-right-leg-fr"
+                },
+                {
+                  "type": "mortise-tenon",
+                  "with": "leg-br",
+                  "role": "male",
+                  "params": {
+                    "tenonLengthMm": 38,
+                    "tenonThicknessMm": 7,
+                    "tenonWidthMm": 77,
+                    "shoulderMm": 6,
+                    "haunchMm": 12,
+                    "drawbore": false
+                  },
+                  "notes": "tcf joint j-apron-right-leg-br"
+                },
+                {
+                  "type": "glue",
+                  "with": "apron-right-inlay",
+                  "role": "female",
+                  "notes": "tcf joint j-apron-right-inlay-apron-right"
+                }
+              ],
+              "estimated": true
+            },
+            {
+              "id": "apron-front-inlay",
+              "name": "Apron front metal inlay",
+              "group": "Apron",
+              "kind": "box",
+              "dimensions": {
+                "width": 2136,
+                "height": 12,
+                "depth": 3
+              },
+              "transform": {
+                "position": {
+                  "x": 0,
+                  "y": 666.5,
+                  "z": 476
+                },
+                "rotation": {
+                  "x": 0,
+                  "y": 0,
+                  "z": 0
+                }
+              },
+              "materialId": "metal-solid",
+              "bind": {
+                "dimensions.width": "2 * (width / 2 - legInset - legSection / 2) - legSection - 50",
+                "dimensions.height": "apronsInlayWidth",
+                "dimensions.depth": "apronsInlayDepth",
+                "transform.position.x": "0",
+                "transform.position.y": "(((height) - topThickness)) - apronHeight / 2",
+                "transform.position.z": "(1 * (depth / 2 - legInset - legSection / 2 + legSection / 2 - apronSetback - apronThickness / 2)) + 1 * ((apronThickness) / 2 - apronsInlayDepth / 2)"
+              },
+              "joinery": [
+                {
+                  "type": "glue",
+                  "with": "apron-front",
+                  "role": "male",
+                  "notes": "tcf joint j-apron-front-inlay-apron-front"
+                }
+              ],
+              "estimated": true
+            },
+            {
+              "id": "apron-back-inlay",
+              "name": "Apron back metal inlay",
+              "group": "Apron",
+              "kind": "box",
+              "dimensions": {
+                "width": 2136,
+                "height": 12,
+                "depth": 3
+              },
+              "transform": {
+                "position": {
+                  "x": 0,
+                  "y": 666.5,
+                  "z": -476
+                },
+                "rotation": {
+                  "x": 0,
+                  "y": 0,
+                  "z": 0
+                }
+              },
+              "materialId": "metal-solid",
+              "bind": {
+                "dimensions.width": "2 * (width / 2 - legInset - legSection / 2) - legSection - 50",
+                "dimensions.height": "apronsInlayWidth",
+                "dimensions.depth": "apronsInlayDepth",
+                "transform.position.x": "0",
+                "transform.position.y": "(((height) - topThickness)) - apronHeight / 2",
+                "transform.position.z": "(-1 * (depth / 2 - legInset - legSection / 2 + legSection / 2 - apronSetback - apronThickness / 2)) + -1 * ((apronThickness) / 2 - apronsInlayDepth / 2)"
+              },
+              "joinery": [
+                {
+                  "type": "glue",
+                  "with": "apron-back",
+                  "role": "male",
+                  "notes": "tcf joint j-apron-back-inlay-apron-back"
+                }
+              ],
+              "estimated": true
+            },
+            {
+              "id": "apron-left-inlay",
+              "name": "Apron left metal inlay",
+              "group": "Apron",
+              "kind": "box",
+              "dimensions": {
+                "width": 3,
+                "height": 12,
+                "depth": 765
+              },
+              "transform": {
+                "position": {
+                  "x": -1161.5,
+                  "y": 666.5,
+                  "z": 0
+                },
+                "rotation": {
+                  "x": 0,
+                  "y": 0,
+                  "z": 0
+                }
+              },
+              "materialId": "metal-solid",
+              "bind": {
+                "dimensions.width": "apronsInlayDepth",
+                "dimensions.height": "apronsInlayWidth",
+                "dimensions.depth": "2 * (depth / 2 - legInset - legSection / 2) - legSection - 50",
+                "transform.position.x": "(-1 * (width / 2 - legInset - legSection / 2 + legSection / 2 - apronSetback - apronThickness / 2)) + -1 * ((apronThickness) / 2 - apronsInlayDepth / 2)",
+                "transform.position.y": "(((height) - topThickness)) - apronHeight / 2",
+                "transform.position.z": "0"
+              },
+              "joinery": [
+                {
+                  "type": "glue",
+                  "with": "apron-left",
+                  "role": "male",
+                  "notes": "tcf joint j-apron-left-inlay-apron-left"
+                }
+              ],
+              "estimated": true
+            },
+            {
+              "id": "apron-right-inlay",
+              "name": "Apron right metal inlay",
+              "group": "Apron",
+              "kind": "box",
+              "dimensions": {
+                "width": 3,
+                "height": 12,
+                "depth": 765
+              },
+              "transform": {
+                "position": {
+                  "x": 1161.5,
+                  "y": 666.5,
+                  "z": 0
+                },
+                "rotation": {
+                  "x": 0,
+                  "y": 0,
+                  "z": 0
+                }
+              },
+              "materialId": "metal-solid",
+              "bind": {
+                "dimensions.width": "apronsInlayDepth",
+                "dimensions.height": "apronsInlayWidth",
+                "dimensions.depth": "2 * (depth / 2 - legInset - legSection / 2) - legSection - 50",
+                "transform.position.x": "(1 * (width / 2 - legInset - legSection / 2 + legSection / 2 - apronSetback - apronThickness / 2)) + 1 * ((apronThickness) / 2 - apronsInlayDepth / 2)",
+                "transform.position.y": "(((height) - topThickness)) - apronHeight / 2",
+                "transform.position.z": "0"
+              },
+              "joinery": [
+                {
+                  "type": "glue",
+                  "with": "apron-right",
+                  "role": "male",
+                  "notes": "tcf joint j-apron-right-inlay-apron-right"
+                }
+              ],
+              "estimated": true
+            }
+          ],
+          "removes": []
+        }
+      }
+    ],
+    "manufacturing": {
+      "allowances": {
+        "lengthMm": 25,
+        "widthMm": 6,
+        "thicknessRule": "next nominal quarter with ≥ 4.8 mm to mill"
+      },
+      "joints": [
+        {
+          "id": "j-top-leg-fl",
+          "type": "metal-fastener",
+          "parts": [
+            {
+              "part": "top",
+              "role": "male"
+            },
+            {
+              "part": "leg-fl",
+              "role": "female"
+            }
+          ],
+          "fastener": {
+            "kitId": "tabletop-fasteners",
+            "spec": "figure-8 fasteners (allow seasonal movement)",
+            "qty": 2
+          },
+          "glue": "none",
+          "makerCadType": "screw"
+        },
+        {
+          "id": "j-top-leg-fr",
+          "type": "metal-fastener",
+          "parts": [
+            {
+              "part": "top",
+              "role": "male"
+            },
+            {
+              "part": "leg-fr",
+              "role": "female"
+            }
+          ],
+          "fastener": {
+            "kitId": "tabletop-fasteners",
+            "spec": "figure-8 fasteners (allow seasonal movement)",
+            "qty": 2
+          },
+          "glue": "none",
+          "makerCadType": "screw"
+        },
+        {
+          "id": "j-top-leg-bl",
+          "type": "metal-fastener",
+          "parts": [
+            {
+              "part": "top",
+              "role": "male"
+            },
+            {
+              "part": "leg-bl",
+              "role": "female"
+            }
+          ],
+          "fastener": {
+            "kitId": "tabletop-fasteners",
+            "spec": "figure-8 fasteners (allow seasonal movement)",
+            "qty": 2
+          },
+          "glue": "none",
+          "makerCadType": "screw"
+        },
+        {
+          "id": "j-top-leg-br",
+          "type": "metal-fastener",
+          "parts": [
+            {
+              "part": "top",
+              "role": "male"
+            },
+            {
+              "part": "leg-br",
+              "role": "female"
+            }
+          ],
+          "fastener": {
+            "kitId": "tabletop-fasteners",
+            "spec": "figure-8 fasteners (allow seasonal movement)",
+            "qty": 2
+          },
+          "glue": "none",
+          "makerCadType": "screw"
+        },
+        {
+          "id": "j-top-apron-front",
+          "type": "metal-fastener",
+          "parts": [
+            {
+              "part": "top",
+              "role": "male"
+            },
+            {
+              "part": "apron-front",
+              "role": "female"
+            }
+          ],
+          "fastener": {
+            "kitId": "tabletop-fasteners",
+            "spec": "figure-8 fasteners (allow seasonal movement)",
+            "qty": 2
+          },
+          "glue": "none",
+          "makerCadType": "screw"
+        },
+        {
+          "id": "j-top-apron-back",
+          "type": "metal-fastener",
+          "parts": [
+            {
+              "part": "top",
+              "role": "male"
+            },
+            {
+              "part": "apron-back",
+              "role": "female"
+            }
+          ],
+          "fastener": {
+            "kitId": "tabletop-fasteners",
+            "spec": "figure-8 fasteners (allow seasonal movement)",
+            "qty": 2
+          },
+          "glue": "none",
+          "makerCadType": "screw"
+        },
+        {
+          "id": "j-top-apron-left",
+          "type": "metal-fastener",
+          "parts": [
+            {
+              "part": "top",
+              "role": "male"
+            },
+            {
+              "part": "apron-left",
+              "role": "female"
+            }
+          ],
+          "fastener": {
+            "kitId": "tabletop-fasteners",
+            "spec": "figure-8 fasteners (allow seasonal movement)",
+            "qty": 2
+          },
+          "glue": "none",
+          "makerCadType": "screw"
+        },
+        {
+          "id": "j-top-apron-right",
+          "type": "metal-fastener",
+          "parts": [
+            {
+              "part": "top",
+              "role": "male"
+            },
+            {
+              "part": "apron-right",
+              "role": "female"
+            }
+          ],
+          "fastener": {
+            "kitId": "tabletop-fasteners",
+            "spec": "figure-8 fasteners (allow seasonal movement)",
+            "qty": 2
+          },
+          "glue": "none",
+          "makerCadType": "screw"
+        },
+        {
+          "id": "j-top-band-leg-fl",
+          "type": "glue",
+          "parts": [
+            {
+              "part": "top-band",
+              "role": "male"
+            },
+            {
+              "part": "leg-fl",
+              "role": "female"
+            }
+          ],
+          "glue": "epoxy",
+          "notes": [
+            "bonded with flexible epoxy"
+          ],
+          "makerCadType": "glue"
+        },
+        {
+          "id": "j-top-band-leg-fr",
+          "type": "glue",
+          "parts": [
+            {
+              "part": "top-band",
+              "role": "male"
+            },
+            {
+              "part": "leg-fr",
+              "role": "female"
+            }
+          ],
+          "glue": "epoxy",
+          "notes": [
+            "bonded with flexible epoxy"
+          ],
+          "makerCadType": "glue"
+        },
+        {
+          "id": "j-top-band-leg-bl",
+          "type": "glue",
+          "parts": [
+            {
+              "part": "top-band",
+              "role": "male"
+            },
+            {
+              "part": "leg-bl",
+              "role": "female"
+            }
+          ],
+          "glue": "epoxy",
+          "notes": [
+            "bonded with flexible epoxy"
+          ],
+          "makerCadType": "glue"
+        },
+        {
+          "id": "j-top-band-leg-br",
+          "type": "glue",
+          "parts": [
+            {
+              "part": "top-band",
+              "role": "male"
+            },
+            {
+              "part": "leg-br",
+              "role": "female"
+            }
+          ],
+          "glue": "epoxy",
+          "notes": [
+            "bonded with flexible epoxy"
+          ],
+          "makerCadType": "glue"
+        },
+        {
+          "id": "j-top-band-apron-front",
+          "type": "glue",
+          "parts": [
+            {
+              "part": "top-band",
+              "role": "male"
+            },
+            {
+              "part": "apron-front",
+              "role": "female"
+            }
+          ],
+          "glue": "epoxy",
+          "notes": [
+            "bonded with flexible epoxy"
+          ],
+          "makerCadType": "glue"
+        },
+        {
+          "id": "j-top-band-apron-back",
+          "type": "glue",
+          "parts": [
+            {
+              "part": "top-band",
+              "role": "male"
+            },
+            {
+              "part": "apron-back",
+              "role": "female"
+            }
+          ],
+          "glue": "epoxy",
+          "notes": [
+            "bonded with flexible epoxy"
+          ],
+          "makerCadType": "glue"
+        },
+        {
+          "id": "j-top-band-apron-left",
+          "type": "glue",
+          "parts": [
+            {
+              "part": "top-band",
+              "role": "male"
+            },
+            {
+              "part": "apron-left",
+              "role": "female"
+            }
+          ],
+          "glue": "epoxy",
+          "notes": [
+            "bonded with flexible epoxy"
+          ],
+          "makerCadType": "glue"
+        },
+        {
+          "id": "j-top-band-apron-right",
+          "type": "glue",
+          "parts": [
+            {
+              "part": "top-band",
+              "role": "male"
+            },
+            {
+              "part": "apron-right",
+              "role": "female"
+            }
+          ],
+          "glue": "epoxy",
+          "notes": [
+            "bonded with flexible epoxy"
+          ],
+          "makerCadType": "glue"
+        },
+        {
+          "id": "j-apron-front-leg-fl",
+          "type": "haunched-tenon",
+          "parts": [
+            {
+              "part": "apron-front",
+              "role": "male"
+            },
+            {
+              "part": "leg-fl",
+              "role": "female"
+            }
+          ],
+          "params": {
+            "tenonLengthMm": 19,
+            "tenonThicknessMm": 7,
+            "tenonWidthMm": 77,
+            "shoulderMm": 6,
+            "haunchMm": 12,
+            "drawbore": false
+          },
+          "glue": "pva",
+          "notes": [
+            "lineup variant table-tapered: apron mortised over the legs"
+          ],
+          "makerCadType": "mortise-tenon"
+        },
+        {
+          "id": "j-apron-left-leg-fl",
+          "type": "haunched-tenon",
+          "parts": [
+            {
+              "part": "apron-left",
+              "role": "male"
+            },
+            {
+              "part": "leg-fl",
+              "role": "female"
+            }
+          ],
+          "params": {
+            "tenonLengthMm": 19,
+            "tenonThicknessMm": 7,
+            "tenonWidthMm": 77,
+            "shoulderMm": 6,
+            "haunchMm": 12,
+            "drawbore": false
+          },
+          "glue": "pva",
+          "notes": [
+            "lineup variant table-tapered: apron mortised over the legs"
+          ],
+          "makerCadType": "mortise-tenon"
+        },
+        {
+          "id": "j-apron-front-leg-fr",
+          "type": "haunched-tenon",
+          "parts": [
+            {
+              "part": "apron-front",
+              "role": "male"
+            },
+            {
+              "part": "leg-fr",
+              "role": "female"
+            }
+          ],
+          "params": {
+            "tenonLengthMm": 19,
+            "tenonThicknessMm": 7,
+            "tenonWidthMm": 77,
+            "shoulderMm": 6,
+            "haunchMm": 12,
+            "drawbore": false
+          },
+          "glue": "pva",
+          "notes": [
+            "lineup variant table-tapered: apron mortised over the legs"
+          ],
+          "makerCadType": "mortise-tenon"
+        },
+        {
+          "id": "j-apron-right-leg-fr",
+          "type": "haunched-tenon",
+          "parts": [
+            {
+              "part": "apron-right",
+              "role": "male"
+            },
+            {
+              "part": "leg-fr",
+              "role": "female"
+            }
+          ],
+          "params": {
+            "tenonLengthMm": 19,
+            "tenonThicknessMm": 7,
+            "tenonWidthMm": 77,
+            "shoulderMm": 6,
+            "haunchMm": 12,
+            "drawbore": false
+          },
+          "glue": "pva",
+          "notes": [
+            "lineup variant table-tapered: apron mortised over the legs"
+          ],
+          "makerCadType": "mortise-tenon"
+        },
+        {
+          "id": "j-apron-back-leg-bl",
+          "type": "haunched-tenon",
+          "parts": [
+            {
+              "part": "apron-back",
+              "role": "male"
+            },
+            {
+              "part": "leg-bl",
+              "role": "female"
+            }
+          ],
+          "params": {
+            "tenonLengthMm": 19,
+            "tenonThicknessMm": 7,
+            "tenonWidthMm": 77,
+            "shoulderMm": 6,
+            "haunchMm": 12,
+            "drawbore": false
+          },
+          "glue": "pva",
+          "notes": [
+            "lineup variant table-tapered: apron mortised over the legs"
+          ],
+          "makerCadType": "mortise-tenon"
+        },
+        {
+          "id": "j-apron-left-leg-bl",
+          "type": "haunched-tenon",
+          "parts": [
+            {
+              "part": "apron-left",
+              "role": "male"
+            },
+            {
+              "part": "leg-bl",
+              "role": "female"
+            }
+          ],
+          "params": {
+            "tenonLengthMm": 19,
+            "tenonThicknessMm": 7,
+            "tenonWidthMm": 77,
+            "shoulderMm": 6,
+            "haunchMm": 12,
+            "drawbore": false
+          },
+          "glue": "pva",
+          "notes": [
+            "lineup variant table-tapered: apron mortised over the legs"
+          ],
+          "makerCadType": "mortise-tenon"
+        },
+        {
+          "id": "j-apron-back-leg-br",
+          "type": "haunched-tenon",
+          "parts": [
+            {
+              "part": "apron-back",
+              "role": "male"
+            },
+            {
+              "part": "leg-br",
+              "role": "female"
+            }
+          ],
+          "params": {
+            "tenonLengthMm": 19,
+            "tenonThicknessMm": 7,
+            "tenonWidthMm": 77,
+            "shoulderMm": 6,
+            "haunchMm": 12,
+            "drawbore": false
+          },
+          "glue": "pva",
+          "notes": [
+            "lineup variant table-tapered: apron mortised over the legs"
+          ],
+          "makerCadType": "mortise-tenon"
+        },
+        {
+          "id": "j-apron-right-leg-br",
+          "type": "haunched-tenon",
+          "parts": [
+            {
+              "part": "apron-right",
+              "role": "male"
+            },
+            {
+              "part": "leg-br",
+              "role": "female"
+            }
+          ],
+          "params": {
+            "tenonLengthMm": 19,
+            "tenonThicknessMm": 7,
+            "tenonWidthMm": 77,
+            "shoulderMm": 6,
+            "haunchMm": 12,
+            "drawbore": false
+          },
+          "glue": "pva",
+          "notes": [
+            "lineup variant table-tapered: apron mortised over the legs"
+          ],
+          "makerCadType": "mortise-tenon"
+        },
+        {
+          "id": "j-apron-front-inlay-apron-front",
+          "type": "glue",
+          "parts": [
+            {
+              "part": "apron-front-inlay",
+              "role": "male"
+            },
+            {
+              "part": "apron-front",
+              "role": "female"
+            }
+          ],
+          "glue": "epoxy",
+          "notes": [
+            "let into a routed pocket / groove its own depth"
+          ],
+          "makerCadType": "glue"
+        },
+        {
+          "id": "j-apron-back-inlay-apron-back",
+          "type": "glue",
+          "parts": [
+            {
+              "part": "apron-back-inlay",
+              "role": "male"
+            },
+            {
+              "part": "apron-back",
+              "role": "female"
+            }
+          ],
+          "glue": "epoxy",
+          "notes": [
+            "let into a routed pocket / groove its own depth"
+          ],
+          "makerCadType": "glue"
+        },
+        {
+          "id": "j-apron-left-inlay-apron-left",
+          "type": "glue",
+          "parts": [
+            {
+              "part": "apron-left-inlay",
+              "role": "male"
+            },
+            {
+              "part": "apron-left",
+              "role": "female"
+            }
+          ],
+          "glue": "epoxy",
+          "notes": [
+            "let into a routed pocket / groove its own depth"
+          ],
+          "makerCadType": "glue"
+        },
+        {
+          "id": "j-apron-right-inlay-apron-right",
+          "type": "glue",
+          "parts": [
+            {
+              "part": "apron-right-inlay",
+              "role": "male"
+            },
+            {
+              "part": "apron-right",
+              "role": "female"
+            }
+          ],
+          "glue": "epoxy",
+          "notes": [
+            "let into a routed pocket / groove its own depth"
+          ],
+          "makerCadType": "glue"
+        }
+      ],
+      "cutList": [
+        {
+          "id": "cl-top",
+          "parts": [
+            "top"
+          ],
+          "qty": 1,
+          "name": "Top (wood core)",
+          "slot": "wood-primary",
+          "stock": "lumber",
+          "grain": "length",
+          "finished": {
+            "lengthMm": 2432,
+            "widthMm": 1061,
+            "thicknessMm": 51
+          },
+          "precision": "derived",
+          "rough": {
+            "lengthMm": 2457,
+            "widthMm": 1067,
+            "thicknessMm": 57.15,
+            "nominal": "9/4"
+          },
+          "boardFeet": 63.49
+        },
+        {
+          "id": "cl-top-band",
+          "parts": [
+            "top-band"
+          ],
+          "qty": 1,
+          "name": "Top metal edge band",
+          "slot": "metal-solid",
+          "stock": "metal-bar",
+          "grain": "none",
+          "finished": {
+            "lengthMm": 2438,
+            "widthMm": 1067,
+            "thicknessMm": 51
+          },
+          "precision": "derived"
+        },
+        {
+          "id": "cl-leg",
+          "parts": [
+            "leg-fl",
+            "leg-fr",
+            "leg-bl",
+            "leg-br"
+          ],
+          "qty": 4,
+          "name": "Leg front + Leg back ×4",
+          "slot": "metal-solid",
+          "stock": "metal-bar",
+          "grain": "none",
+          "finished": {
+            "lengthMm": 711,
+            "widthMm": 32,
+            "thicknessMm": 32
+          },
+          "precision": "derived"
+        },
+        {
+          "id": "cl-apron",
+          "parts": [
+            "apron-front",
+            "apron-back"
+          ],
+          "qty": 2,
+          "name": "Apron front + Apron back ×2",
+          "slot": "wood-primary",
+          "stock": "lumber",
+          "grain": "length",
+          "finished": {
+            "lengthMm": 2312,
+            "widthMm": 89,
+            "thicknessMm": 22
+          },
+          "precision": "derived",
+          "rough": {
+            "lengthMm": 2337,
+            "widthMm": 95,
+            "thicknessMm": 31.75,
+            "nominal": "5/4"
+          },
+          "boardFeet": 5.97,
+          "shoulderLengthMm": 2274,
+          "tenonAllowanceMm": 38,
+          "notes": "cut length 2312 = 2274 between shoulders + 38 mm of tenons",
+          "pockets": [
+            {
+              "part": "apron-front",
+              "inlay": "apron-front-inlay",
+              "face": "+z",
+              "depth": 3,
+              "shape": "rect",
+              "width": 2224,
+              "height": 12
+            },
+            {
+              "part": "apron-back",
+              "inlay": "apron-back-inlay",
+              "face": "-z",
+              "depth": 3,
+              "shape": "rect",
+              "width": 2224,
+              "height": 12
+            }
+          ]
+        },
+        {
+          "id": "cl-apron-2",
+          "parts": [
+            "apron-left",
+            "apron-right"
+          ],
+          "qty": 2,
+          "name": "Apron ×2",
+          "slot": "wood-primary",
+          "stock": "lumber",
+          "grain": "length",
+          "finished": {
+            "lengthMm": 941,
+            "widthMm": 89,
+            "thicknessMm": 22
+          },
+          "precision": "derived",
+          "rough": {
+            "lengthMm": 966,
+            "widthMm": 95,
+            "thicknessMm": 31.75,
+            "nominal": "5/4"
+          },
+          "boardFeet": 2.47,
+          "shoulderLengthMm": 903,
+          "tenonAllowanceMm": 38,
+          "notes": "cut length 941 = 903 between shoulders + 38 mm of tenons",
+          "pockets": [
+            {
+              "part": "apron-left",
+              "inlay": "apron-left-inlay",
+              "face": "-x",
+              "depth": 3,
+              "shape": "rect",
+              "width": 853,
+              "height": 12
+            },
+            {
+              "part": "apron-right",
+              "inlay": "apron-right-inlay",
+              "face": "+x",
+              "depth": 3,
+              "shape": "rect",
+              "width": 853,
+              "height": 12
+            }
+          ]
+        },
+        {
+          "id": "cl-apron-front-inlay",
+          "parts": [
+            "apron-front-inlay",
+            "apron-back-inlay"
+          ],
+          "qty": 2,
+          "name": "Apron front metal inlay + Apron back metal inlay ×2",
+          "slot": "metal-solid",
+          "stock": "metal-bar",
+          "grain": "none",
+          "finished": {
+            "lengthMm": 2224,
+            "widthMm": 12,
+            "thicknessMm": 3
+          },
+          "precision": "derived"
+        },
+        {
+          "id": "cl-apron-left-inlay",
+          "parts": [
+            "apron-left-inlay",
+            "apron-right-inlay"
+          ],
+          "qty": 2,
+          "name": "Apron metal inlay ×2",
+          "slot": "metal-solid",
+          "stock": "metal-bar",
+          "grain": "none",
+          "finished": {
+            "lengthMm": 853,
+            "widthMm": 12,
+            "thicknessMm": 3
+          },
+          "precision": "derived"
+        }
+      ],
+      "bom": [
+        {
+          "id": "bom-wood-primary",
+          "kind": "lumber",
+          "slot": "wood-primary",
+          "catalogId": "wood:walnut.flat",
+          "description": "Black walnut FAS, 5/4 + 9/4 (net 71.93 bf + 30 %)",
+          "quantity": 93.5,
+          "unit": "bf",
+          "wastePct": 30,
+          "fromCutList": [
+            "cl-top",
+            "cl-apron",
+            "cl-apron-2"
+          ]
+        },
+        {
+          "id": "bom-metal-solid",
+          "kind": "metal",
+          "slot": "metal-solid",
+          "catalogId": "metal:shop.copper-bar.copper-brown",
+          "description": "Copper, brown patina, bar stock (net 11.44 m + 10 %)",
+          "quantity": 12.58,
+          "unit": "m",
+          "wastePct": 10,
+          "fromCutList": [
+            "cl-top-band",
+            "cl-leg",
+            "cl-apron-front-inlay",
+            "cl-apron-left-inlay"
+          ]
+        },
+        {
+          "id": "bom-kit-tabletop-fasteners",
+          "kind": "hardware",
+          "kitId": "tabletop-fasteners",
+          "description": "Tabletop fasteners",
+          "quantity": 1,
+          "unit": "kit"
+        },
+        {
+          "id": "bom-finish",
+          "kind": "finish",
+          "description": "hardwax-oil, 3 coats over 6.98 m² (≈ 10 m²/l per coat)",
+          "quantity": 2.09,
+          "unit": "l",
+          "notes": [
+            "all wood surfaces incl. hidden faces (balanced finish)"
+          ]
+        },
+        {
+          "id": "bom-epoxy",
+          "kind": "consumable",
+          "description": "Flexible two-part epoxy (stone / metal bonding)",
+          "quantity": 0.5,
+          "unit": "kg"
+        }
+      ],
+      "derivedFrom": "live-c-table-oak-stone-v1",
+      "status": "current"
+    },
+    "renders": [
+      {
+        "id": "render-v1",
+        "url": "/uploads/studio/lineup/rb1-table-metal-throughout-ref-10-mvetyqpf.jpg",
+        "revisionId": "live-c-table-oak-stone-v1",
+        "promptHash": "sha256:2dd3db91d9f3151163f8b5e670aef18c07783b34473e0d609554841f4c1b1c98",
+        "contractVersion": "tcf-prompt-1",
+        "view": "three-quarter view",
+        "generator": "imagine",
+        "status": "stale",
+        "notes": [
+          "The design changed since this image was rendered (prompt projection differs)."
+        ]
+      }
+    ],
+    "promptContract": {
+      "version": "tcf-prompt-1",
+      "canonicalization": "tcf-canonical-json-1",
+      "hash": "sha256",
+      "inputs": [
+        "piece.category",
+        "piece.title (carries variant, form, seat, special construction)",
+        "overall (rounded to 10 mm)",
+        "@tcf.slots → @tcf.catalog (kind,name,cut,finish,fume,color,colorHex,grade)",
+        "@tcf.features (type, accent.kind/level/treatment/surface, slot)",
+        "@tcf.design.origin.answers.style"
+      ],
+      "template": "src/lib/prompts.ts renderPrompt(promptInputs(file), view): the text is rendered from the design (construction, features, excludes, rails, seat, pulls); the hash covers the tcf-prompt-1 projection"
+    }
+  }
+}

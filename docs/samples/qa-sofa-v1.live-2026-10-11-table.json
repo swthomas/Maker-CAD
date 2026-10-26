@@ -1,0 +1,316 @@
+{
+  "version": "tcf-cad-neutral-0.1",
+  "source": {
+    "sessionId": "qa-sofa",
+    "conceptId": "c-table-oak-stone",
+    "versionId": "v1",
+    "image": "/concepts/c-table-oak-stone.jpg",
+    "answers": {
+      "piece": "dining_table",
+      "form": "straight",
+      "size": "eight_seat_96",
+      "style": "industrial",
+      "material_mode": "multi",
+      "wood": "hard_maple",
+      "cushion_thickness": "medium",
+      "cover": "leather",
+      "leather_color": "cognac",
+      "special_construction": "none",
+      "room_light": "daylight_studio",
+      "fume": "no_fume",
+      "stain": "clear_only",
+      "wood_finish": "hardwax_natural",
+      "cushion_core": "foam_down",
+      "leather_grade": "full_grain_semi",
+      "secondary": "stone",
+      "placement": "top_surface",
+      "stone_family": "marble",
+      "stone": "antique_wood",
+      "hardware_metal": "steel_black",
+      "stone_finish": "honed",
+      "bookmatch": "none",
+      "backlight": "no_light",
+      "hardware_finish": "hand_rubbed"
+    }
+  },
+  "units": "mm",
+  "piece": "dining_table",
+  "overall": {
+    "width": 2438,
+    "depth": 1067,
+    "height": 762,
+    "sizeOption": "eight_seat_96",
+    "sizeSource": "size_option",
+    "form": "straight",
+    "style": "industrial"
+  },
+  "parts": [
+    {
+      "id": "leg-fl",
+      "name": "Legs",
+      "label": "Front left leg",
+      "kind": "box",
+      "size": {
+        "width": 38,
+        "height": 724,
+        "depth": 38
+      },
+      "position": {
+        "x": -1162,
+        "y": 362,
+        "z": 476.5
+      },
+      "material": {
+        "kind": "metal",
+        "id": "steel_black",
+        "label": "Blackened steel"
+      }
+    },
+    {
+      "id": "leg-fr",
+      "name": "Legs",
+      "label": "Front right leg",
+      "kind": "box",
+      "size": {
+        "width": 38,
+        "height": 724,
+        "depth": 38
+      },
+      "position": {
+        "x": 1162,
+        "y": 362,
+        "z": 476.5
+      },
+      "material": {
+        "kind": "metal",
+        "id": "steel_black",
+        "label": "Blackened steel"
+      }
+    },
+    {
+      "id": "leg-rl",
+      "name": "Legs",
+      "label": "Rear left leg",
+      "kind": "box",
+      "size": {
+        "width": 38,
+        "height": 724,
+        "depth": 38
+      },
+      "position": {
+        "x": -1162,
+        "y": 362,
+        "z": -476.5
+      },
+      "material": {
+        "kind": "metal",
+        "id": "steel_black",
+        "label": "Blackened steel"
+      }
+    },
+    {
+      "id": "leg-rr",
+      "name": "Legs",
+      "label": "Rear right leg",
+      "kind": "box",
+      "size": {
+        "width": 38,
+        "height": 724,
+        "depth": 38
+      },
+      "position": {
+        "x": 1162,
+        "y": 362,
+        "z": -476.5
+      },
+      "material": {
+        "kind": "metal",
+        "id": "steel_black",
+        "label": "Blackened steel"
+      }
+    },
+    {
+      "id": "apron-front",
+      "name": "Apron",
+      "label": "Front apron rail",
+      "kind": "box",
+      "size": {
+        "width": 2286,
+        "height": 89,
+        "depth": 19
+      },
+      "position": {
+        "x": 0,
+        "y": 679.5,
+        "z": 476.5
+      },
+      "material": {
+        "kind": "wood",
+        "id": "hard_maple",
+        "label": "Hard maple",
+        "finish": "Hardwax oil, natural (matte–satin)"
+      }
+    },
+    {
+      "id": "apron-back",
+      "name": "Apron",
+      "label": "Back apron rail",
+      "kind": "box",
+      "size": {
+        "width": 2286,
+        "height": 89,
+        "depth": 19
+      },
+      "position": {
+        "x": 0,
+        "y": 679.5,
+        "z": -476.5
+      },
+      "material": {
+        "kind": "wood",
+        "id": "hard_maple",
+        "label": "Hard maple",
+        "finish": "Hardwax oil, natural (matte–satin)"
+      }
+    },
+    {
+      "id": "apron-left",
+      "name": "Apron",
+      "label": "Left apron rail",
+      "kind": "box",
+      "size": {
+        "width": 19,
+        "height": 89,
+        "depth": 915
+      },
+      "position": {
+        "x": -1162,
+        "y": 679.5,
+        "z": 0
+      },
+      "material": {
+        "kind": "wood",
+        "id": "hard_maple",
+        "label": "Hard maple",
+        "finish": "Hardwax oil, natural (matte–satin)"
+      }
+    },
+    {
+      "id": "apron-right",
+      "name": "Apron",
+      "label": "Right apron rail",
+      "kind": "box",
+      "size": {
+        "width": 19,
+        "height": 89,
+        "depth": 915
+      },
+      "position": {
+        "x": 1162,
+        "y": 679.5,
+        "z": 0
+      },
+      "material": {
+        "kind": "wood",
+        "id": "hard_maple",
+        "label": "Hard maple",
+        "finish": "Hardwax oil, natural (matte–satin)"
+      }
+    },
+    {
+      "id": "top",
+      "name": "Top",
+      "label": "Top",
+      "kind": "box",
+      "size": {
+        "width": 2438,
+        "height": 38,
+        "depth": 1067
+      },
+      "position": {
+        "x": 0,
+        "y": 743,
+        "z": 0
+      },
+      "material": {
+        "kind": "stone",
+        "id": "antique_wood",
+        "label": "Antique Wood marble"
+      }
+    },
+    {
+      "id": "stretcher",
+      "name": "Frame",
+      "label": "Left end stretcher",
+      "kind": "box",
+      "size": {
+        "width": 23,
+        "height": 51,
+        "depth": 915
+      },
+      "position": {
+        "x": -1162,
+        "y": 152.5,
+        "z": 0
+      },
+      "material": {
+        "kind": "wood",
+        "id": "hard_maple",
+        "label": "Hard maple",
+        "finish": "Hardwax oil, natural (matte–satin)"
+      }
+    },
+    {
+      "id": "stretcher-2",
+      "name": "Frame",
+      "label": "Right end stretcher",
+      "kind": "box",
+      "size": {
+        "width": 23,
+        "height": 51,
+        "depth": 915
+      },
+      "position": {
+        "x": 1162,
+        "y": 152.5,
+        "z": 0
+      },
+      "material": {
+        "kind": "wood",
+        "id": "hard_maple",
+        "label": "Hard maple",
+        "finish": "Hardwax oil, natural (matte–satin)"
+      }
+    },
+    {
+      "id": "stretcher-long",
+      "name": "Frame",
+      "label": "Long stretcher",
+      "kind": "box",
+      "size": {
+        "width": 2301,
+        "height": 51,
+        "depth": 23
+      },
+      "position": {
+        "x": 0,
+        "y": 152.5,
+        "z": 0
+      },
+      "material": {
+        "kind": "wood",
+        "id": "hard_maple",
+        "label": "Hard maple",
+        "finish": "Hardwax oil, natural (matte–satin)"
+      }
+    }
+  ],
+  "notes": [
+    {
+      "source": "export",
+      "text": "Estimated from the interview answers and size option, not measured from the render. Check every dimension before cutting."
+    }
+  ],
+  "estimated": true,
+  "createdAt": "2026-10-12T04:34:26.734Z"
+}

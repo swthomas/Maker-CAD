@@ -1,0 +1,86 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8" />
+<title>Maker CAD · perf baseline</title>
+<style>
+  html, body { margin: 0; height: 100%; background: #14171b; color: #d8f0d0; font: 12px/1.4 ui-monospace, monospace; }
+  #host { position: absolute; inset: 0; }
+  canvas { position: absolute; inset: 0; display: block; }
+  #hud { position: absolute; left: 8px; top: 8px; z-index: 2; white-space: pre-wrap; background: rgba(0,0,0,.72); padding: 6px 8px; border: 1px solid #3c5a3c; border-radius: 4px; max-width: calc(100% - 32px); }
+  #hud a { color: #ffe08a; }
+</style>
+</head>
+<body>
+<div id="host"></div>
+<pre id="hud" data-testid="perf-hud">starting…</pre>
+<script type="module">
+// Bare baseline (no Maker CAD code): the same WebGLRenderer settings as the 3D view (antialias, opaque, sRGB output,
+// ACES, pixel ratio min(dpr, 2)), one spinning physical-material cube under a RoomEnvironment PMREM.
+// ?mode=webgl (default) | 2d (a canvas-2D square, no WebGL) | none (only a rAF counter, nothing drawn)
+// What Maker CAD adds, one knob at a time (to find which one costs 10×): ?lights=6 (directional lights; the app's lite
+// view has 5 + a hemisphere) · ?lobes=1 (a non-metal look with clearcoat + sheen, like oak / linen) · ?count=40 (meshes) ·
+// ?aa=0 (no MSAA) · ?scale=0.5 (render scale). The app's default view ≈ ?lights=6&lobes=1&count=40
+// ?size=full (default, the window) | <px> (a square canvas of that many CSS px, e.g. 300) · ?dpr=1 forces pixel ratio 1
+import * as THREE from 'three';
+import { RoomEnvironment } from 'three/examples/jsm/environments/RoomEnvironment.js';
+const q = new URLSearchParams(location.search);
+const mode = q.get('mode') ?? 'webgl', size = q.get('size') ?? 'full', dpr = q.get('dpr') ? +q.get('dpr') : Math.min(window.devicePixelRatio || 1, 2);
+const host = document.getElementById('host'), hud = document.getElementById('hud');
+if (size !== 'full') Object.assign(host.style, { inset: 'auto', left: '50%', top: '50%', width: `${+size}px`, height: `${+size}px`, transform: 'translate(-50%, -50%)' });
+const W = () => Math.max(1, host.clientWidth), H = () => Math.max(1, host.clientHeight);
+let draw = () => {}, info = '';
+if (mode === 'webgl') {
+  const canvas = document.createElement('canvas'); host.appendChild(canvas);
+  const renderer = new THREE.WebGLRenderer({ canvas, antialias: q.get('aa') !== '0', alpha: false });
+  renderer.setPixelRatio(dpr * (q.get('scale') ? +q.get('scale') : 1)); renderer.setClearColor(0x14171b, 1); renderer.outputColorSpace = THREE.SRGBColorSpace;
+  renderer.toneMapping = THREE.ACESFilmicToneMapping; renderer.toneMappingExposure = 1;
+  const gl = renderer.getContext(), ext = gl.getExtension('WEBGL_debug_renderer_info');
+  info = `${renderer.capabilities.isWebGL2 ? 'WebGL2' : 'WebGL1'} · ${ext ? gl.getParameter(ext.UNMASKED_RENDERER_WEBGL) : gl.getParameter(gl.RENDERER)}`;
+  const scene = new THREE.Scene(), cam = new THREE.PerspectiveCamera(40, 1, 1, 100);
+  cam.position.set(3, 2.2, 4); cam.lookAt(0, 0, 0);
+  const pm = new THREE.PMREMGenerator(renderer); scene.environment = pm.fromScene(new RoomEnvironment(), 0.04).texture; scene.environmentIntensity = 0.55;
+  const mat = q.get('lobes') === '1'
+    ? new THREE.MeshPhysicalMaterial({ color: 0xb08a63, metalness: 0, roughness: 0.55, clearcoat: 0.3, clearcoatRoughness: 0.3, sheen: 0.5, sheenRoughness: 0.6, sheenColor: 0xffffff })
+    : new THREE.MeshPhysicalMaterial({ color: 0xfacbb6, metalness: 1, roughness: 0.27 });
+  const cube = new THREE.Group(), n = Math.max(1, +(q.get('count') ?? 1)), k = Math.ceil(Math.cbrt(n));
+  for (let i = 0; i < n; i++) { const m = new THREE.Mesh(new THREE.BoxGeometry(1.4 / k, 1.4 / k, 1.4 / k), mat); if (n > 1) m.position.set(((i % k) - (k - 1) / 2) * 1.6 / k, ((Math.floor(i / k) % k) - (k - 1) / 2) * 1.6 / k, (Math.floor(i / k / k) - (k - 1) / 2) * 1.6 / k); cube.add(m); }
+  scene.add(cube);
+  const nl = Math.max(1, +(q.get('lights') ?? 1));
+  for (let i = 0; i < nl; i++) { const l = new THREE.DirectionalLight(0xffffff, 1.6 / nl); l.position.set(Math.cos(i * 2.4), 1 - (i % 3) * 0.7, Math.sin(i * 2.4)); scene.add(l); }
+  if (nl > 1) scene.add(new THREE.HemisphereLight(0xf4f0e6, 0x8a8378, 0.5));
+  info += ` · lights ${nl} · ${q.get('lobes') === '1' ? 'clearcoat + sheen' : 'metal'} · meshes ${n} · MSAA ${q.get('aa') === '0' ? 'off' : 'on'}`;
+  const resize = () => { renderer.setSize(W(), H(), false); canvas.style.width = `${W()}px`; canvas.style.height = `${H()}px`; cam.aspect = W() / H(); cam.updateProjectionMatrix(); };
+  new ResizeObserver(resize).observe(host); resize();
+  draw = (t) => { cube.rotation.set(t * 0.0007, t * 0.001, 0); renderer.render(scene, cam); };
+} else if (mode === '2d') {
+  const canvas = document.createElement('canvas'); host.appendChild(canvas); const g = canvas.getContext('2d');
+  info = 'canvas 2D (no WebGL)';
+  draw = (t) => { canvas.width = W() * dpr; canvas.height = H() * dpr; canvas.style.width = `${W()}px`; canvas.style.height = `${H()}px`; g.fillStyle = '#14171b'; g.fillRect(0, 0, canvas.width, canvas.height); g.save(); g.translate(canvas.width / 2, canvas.height / 2); g.rotate(t * 0.001); g.fillStyle = '#fa9a70'; g.fillRect(-80 * dpr, -80 * dpr, 160 * dpr, 160 * dpr); g.restore(); };
+} else info = 'no drawing (rAF only)';
+// the same counters as Maker CAD's ?debug=view overlay: fps, frame JS, rAF gap, long tasks, long animation frames
+const st = { n: 0, t0: 0, js: 0, gap: 0, gapMax: 0, last: 0, long: 0, longMax: 0, loaf: 0, loafMax: 0, layout: 0 };
+try { new PerformanceObserver((l) => { for (const e of l.getEntries()) { st.long++; st.longMax = Math.max(st.longMax, e.duration); } }).observe({ type: 'longtask' }); } catch {}
+try { new PerformanceObserver((l) => { for (const e of l.getEntries()) { st.loaf++; st.loafMax = Math.max(st.loafMax, e.duration); const end = e.startTime + e.duration; st.layout += end - (e.styleAndLayoutStart || end); } }).observe({ type: 'long-animation-frame' }); } catch {}
+let shown = 'measuring…';
+const frame = (t) => {
+  requestAnimationFrame(frame);
+  const a = performance.now();
+  if (st.last) { const g = a - st.last; st.gap += g; st.gapMax = Math.max(st.gapMax, g); }
+  st.last = a;
+  draw(t);
+  st.js += performance.now() - a; st.n++;
+  if (!st.t0) st.t0 = a;
+  if (a - st.t0 >= 1000) {
+    const n = st.n;
+    shown = `fps ${(n * 1000 / (a - st.t0)).toFixed(1)} · draw ${(st.js / n).toFixed(1)} ms · rAF gap avg ${(st.gap / n).toFixed(0)} / max ${st.gapMax.toFixed(0)} ms · long tasks ${st.long}/s (max ${st.longMax.toFixed(0)} ms) · LoAF ${st.loaf}/s (max ${st.loafMax.toFixed(0)} ms, after style+layout ${st.layout.toFixed(0)} ms)`;
+    Object.assign(st, { n: 0, t0: a, js: 0, gap: 0, gapMax: 0, long: 0, longMax: 0, loaf: 0, loafMax: 0, layout: 0 });
+    hud.textContent = `perf baseline · mode ${mode} · size ${size === 'full' ? `${W()}×${H()}` : `${size}px`} · pixel ratio ${dpr}\n${info}\n${shown}\n`;
+    hud.insertAdjacentHTML('beforeend', ['webgl', '2d', 'none'].map((m) => `<a href="?mode=${m}&size=${size}">${m}</a>`).join(' · ') + ' | ' + ['full', '300'].map((z) => `<a href="?mode=${mode}&size=${z}">size ${z}</a>`).join(' · '));
+    console.log(`[perf-baseline] ${mode} ${size} ${shown}`);
+  }
+};
+requestAnimationFrame(frame);
+</script>
+</body>
+</html>

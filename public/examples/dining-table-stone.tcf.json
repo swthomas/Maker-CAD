@@ -1,0 +1,2751 @@
+{
+  "format": "maker-cad.import",
+  "formatVersion": "1.0",
+  "units": "mm",
+  "axes": "x-right,y-up,z-front",
+  "piece": {
+    "id": "tcf-dining-table-oak-stone",
+    "title": "Dining table — quartersawn oak, ThinSlabz stone inset top",
+    "category": "table",
+    "source": {
+      "app": "tcf-design-studio",
+      "url": "https://thomascustomfurniture.com/studio",
+      "sessionId": "example-session",
+      "version": "table-r2",
+      "exportedAt": "2026-10-17T22:55:00-06:00"
+    },
+    "brief": "Seats-6 dining table in quartersawn white oak, light fume. 38 mm top with a 100 mm mitred oak border around an 8 mm ThinSlabz Calacatta Gold field set flush. 70 mm legs, 102 × 38 aprons.",
+    "imageUrls": [
+      "https://thomascustomfurniture.com/concepts/c-table-oak-stone.jpg"
+    ],
+    "estimated": true,
+    "notes": [
+      "Hand-built tcf.design 2.0 example (docs/examples)."
+    ]
+  },
+  "overall": {
+    "width": 1830,
+    "height": 762,
+    "depth": 915
+  },
+  "materials": [
+    {
+      "id": "wood-primary",
+      "name": "Quartersawn white oak",
+      "kind": "wood",
+      "species": "Quercus alba",
+      "finish": "light fume, hardwax oil, satin",
+      "color": "#a8885a"
+    },
+    {
+      "id": "substrate",
+      "name": "Baltic birch plywood 2 × 15 mm",
+      "kind": "wood",
+      "species": "Betula pendula",
+      "finish": "unfinished",
+      "color": "#d8c39a"
+    },
+    {
+      "id": "stone-top",
+      "name": "ThinSlabz Calacatta Gold 8 mm",
+      "kind": "stone",
+      "finish": "honed",
+      "color": "#f3ebdd"
+    }
+  ],
+  "parameters": {
+    "width": {
+      "value": 1830,
+      "unit": "mm",
+      "min": 1220,
+      "max": 2440,
+      "label": "Length"
+    },
+    "depth": {
+      "value": 915,
+      "unit": "mm",
+      "min": 762,
+      "max": 1118,
+      "label": "Width"
+    },
+    "height": {
+      "value": 762,
+      "unit": "mm",
+      "min": 711,
+      "max": 787,
+      "label": "Height"
+    },
+    "topThickness": {
+      "value": 38,
+      "unit": "mm",
+      "min": 25,
+      "max": 51,
+      "label": "Top thickness"
+    },
+    "border": {
+      "value": 100,
+      "unit": "mm",
+      "min": 76,
+      "max": 152,
+      "label": "Wood border around the stone"
+    },
+    "stoneThickness": {
+      "value": 8,
+      "unit": "mm",
+      "min": 8,
+      "max": 8,
+      "label": "Stone (ThinSlabz)"
+    },
+    "stoneReveal": {
+      "value": 1.5,
+      "unit": "mm",
+      "min": 0,
+      "max": 3,
+      "label": "Stone reveal"
+    },
+    "legSection": {
+      "value": 70,
+      "unit": "mm",
+      "min": 64,
+      "max": 89,
+      "label": "Leg section"
+    },
+    "legInset": {
+      "value": 50,
+      "unit": "mm",
+      "min": 25,
+      "max": 100,
+      "label": "Leg inset from top edge"
+    },
+    "railHeight": {
+      "value": 102,
+      "unit": "mm",
+      "min": 76,
+      "max": 127,
+      "label": "Apron height"
+    },
+    "railThickness": {
+      "value": 38,
+      "unit": "mm",
+      "min": 19,
+      "max": 44,
+      "label": "Apron thickness"
+    },
+    "railSetback": {
+      "value": 10,
+      "unit": "mm",
+      "min": 0,
+      "max": 16,
+      "label": "Apron setback from leg face"
+    },
+    "kneeClearance": {
+      "expression": "height - topThickness - railHeight",
+      "unit": "mm",
+      "label": "Floor to apron underside",
+      "description": "Derived; ≥ 610 mm recommended"
+    }
+  },
+  "parts": [
+    {
+      "id": "leg-fl",
+      "name": "Leg front-left",
+      "group": "Legs",
+      "kind": "box",
+      "dimensions": {
+        "width": 70,
+        "height": 724,
+        "depth": 70
+      },
+      "transform": {
+        "position": {
+          "x": -830.0,
+          "y": 362.0,
+          "z": 372.5
+        },
+        "rotation": {
+          "x": 0,
+          "y": 0,
+          "z": 0
+        }
+      },
+      "materialId": "wood-primary",
+      "grain": "y",
+      "edges": [
+        {
+          "type": "chamfer",
+          "size": 3,
+          "edges": "bottom"
+        },
+        {
+          "type": "roundover",
+          "radius": 2,
+          "edges": [
+            "front-left",
+            "front-right",
+            "back-left",
+            "back-right"
+          ]
+        }
+      ],
+      "bind": {
+        "dimensions.width": "legSection",
+        "dimensions.depth": "legSection",
+        "dimensions.height": "height - topThickness",
+        "transform.position.x": "-(width / 2 - legInset - legSection / 2)",
+        "transform.position.y": "(height - topThickness) / 2",
+        "transform.position.z": "(depth / 2 - legInset - legSection / 2)"
+      },
+      "joinery": [
+        {
+          "type": "mortise-tenon",
+          "with": "apron-front",
+          "role": "female",
+          "params": {
+            "tenonLengthMm": 45,
+            "tenonThicknessMm": 12,
+            "tenonWidthMm": 76,
+            "shoulderMm": 6,
+            "haunchMm": 12,
+            "mitredTenonEnds": true,
+            "drawbore": true,
+            "pegDiaMm": 10
+          },
+          "notes": "tcf joint j-apron-front-leg-fl"
+        },
+        {
+          "type": "mortise-tenon",
+          "with": "apron-left",
+          "role": "female",
+          "params": {
+            "tenonLengthMm": 45,
+            "tenonThicknessMm": 12,
+            "tenonWidthMm": 76,
+            "shoulderMm": 6,
+            "haunchMm": 12,
+            "mitredTenonEnds": true,
+            "drawbore": true,
+            "pegDiaMm": 10
+          },
+          "notes": "tcf joint j-apron-left-leg-fl"
+        }
+      ]
+    },
+    {
+      "id": "leg-fr",
+      "name": "Leg front-right",
+      "group": "Legs",
+      "kind": "box",
+      "dimensions": {
+        "width": 70,
+        "height": 724,
+        "depth": 70
+      },
+      "transform": {
+        "position": {
+          "x": 830.0,
+          "y": 362.0,
+          "z": 372.5
+        },
+        "rotation": {
+          "x": 0,
+          "y": 0,
+          "z": 0
+        }
+      },
+      "materialId": "wood-primary",
+      "grain": "y",
+      "edges": [
+        {
+          "type": "chamfer",
+          "size": 3,
+          "edges": "bottom"
+        },
+        {
+          "type": "roundover",
+          "radius": 2,
+          "edges": [
+            "front-left",
+            "front-right",
+            "back-left",
+            "back-right"
+          ]
+        }
+      ],
+      "bind": {
+        "dimensions.width": "legSection",
+        "dimensions.depth": "legSection",
+        "dimensions.height": "height - topThickness",
+        "transform.position.x": "(width / 2 - legInset - legSection / 2)",
+        "transform.position.y": "(height - topThickness) / 2",
+        "transform.position.z": "(depth / 2 - legInset - legSection / 2)"
+      },
+      "joinery": [
+        {
+          "type": "mortise-tenon",
+          "with": "apron-front",
+          "role": "female",
+          "params": {
+            "tenonLengthMm": 45,
+            "tenonThicknessMm": 12,
+            "tenonWidthMm": 76,
+            "shoulderMm": 6,
+            "haunchMm": 12,
+            "mitredTenonEnds": true,
+            "drawbore": true,
+            "pegDiaMm": 10
+          },
+          "notes": "tcf joint j-apron-front-leg-fr"
+        },
+        {
+          "type": "mortise-tenon",
+          "with": "apron-right",
+          "role": "female",
+          "params": {
+            "tenonLengthMm": 45,
+            "tenonThicknessMm": 12,
+            "tenonWidthMm": 76,
+            "shoulderMm": 6,
+            "haunchMm": 12,
+            "mitredTenonEnds": true,
+            "drawbore": true,
+            "pegDiaMm": 10
+          },
+          "notes": "tcf joint j-apron-right-leg-fr"
+        }
+      ]
+    },
+    {
+      "id": "leg-bl",
+      "name": "Leg back-left",
+      "group": "Legs",
+      "kind": "box",
+      "dimensions": {
+        "width": 70,
+        "height": 724,
+        "depth": 70
+      },
+      "transform": {
+        "position": {
+          "x": -830.0,
+          "y": 362.0,
+          "z": -372.5
+        },
+        "rotation": {
+          "x": 0,
+          "y": 0,
+          "z": 0
+        }
+      },
+      "materialId": "wood-primary",
+      "grain": "y",
+      "edges": [
+        {
+          "type": "chamfer",
+          "size": 3,
+          "edges": "bottom"
+        },
+        {
+          "type": "roundover",
+          "radius": 2,
+          "edges": [
+            "front-left",
+            "front-right",
+            "back-left",
+            "back-right"
+          ]
+        }
+      ],
+      "bind": {
+        "dimensions.width": "legSection",
+        "dimensions.depth": "legSection",
+        "dimensions.height": "height - topThickness",
+        "transform.position.x": "-(width / 2 - legInset - legSection / 2)",
+        "transform.position.y": "(height - topThickness) / 2",
+        "transform.position.z": "-(depth / 2 - legInset - legSection / 2)"
+      },
+      "joinery": [
+        {
+          "type": "mortise-tenon",
+          "with": "apron-back",
+          "role": "female",
+          "params": {
+            "tenonLengthMm": 45,
+            "tenonThicknessMm": 12,
+            "tenonWidthMm": 76,
+            "shoulderMm": 6,
+            "haunchMm": 12,
+            "mitredTenonEnds": true,
+            "drawbore": true,
+            "pegDiaMm": 10
+          },
+          "notes": "tcf joint j-apron-back-leg-bl"
+        },
+        {
+          "type": "mortise-tenon",
+          "with": "apron-left",
+          "role": "female",
+          "params": {
+            "tenonLengthMm": 45,
+            "tenonThicknessMm": 12,
+            "tenonWidthMm": 76,
+            "shoulderMm": 6,
+            "haunchMm": 12,
+            "mitredTenonEnds": true,
+            "drawbore": true,
+            "pegDiaMm": 10
+          },
+          "notes": "tcf joint j-apron-left-leg-bl"
+        }
+      ]
+    },
+    {
+      "id": "leg-br",
+      "name": "Leg back-right",
+      "group": "Legs",
+      "kind": "box",
+      "dimensions": {
+        "width": 70,
+        "height": 724,
+        "depth": 70
+      },
+      "transform": {
+        "position": {
+          "x": 830.0,
+          "y": 362.0,
+          "z": -372.5
+        },
+        "rotation": {
+          "x": 0,
+          "y": 0,
+          "z": 0
+        }
+      },
+      "materialId": "wood-primary",
+      "grain": "y",
+      "edges": [
+        {
+          "type": "chamfer",
+          "size": 3,
+          "edges": "bottom"
+        },
+        {
+          "type": "roundover",
+          "radius": 2,
+          "edges": [
+            "front-left",
+            "front-right",
+            "back-left",
+            "back-right"
+          ]
+        }
+      ],
+      "bind": {
+        "dimensions.width": "legSection",
+        "dimensions.depth": "legSection",
+        "dimensions.height": "height - topThickness",
+        "transform.position.x": "(width / 2 - legInset - legSection / 2)",
+        "transform.position.y": "(height - topThickness) / 2",
+        "transform.position.z": "-(depth / 2 - legInset - legSection / 2)"
+      },
+      "joinery": [
+        {
+          "type": "mortise-tenon",
+          "with": "apron-back",
+          "role": "female",
+          "params": {
+            "tenonLengthMm": 45,
+            "tenonThicknessMm": 12,
+            "tenonWidthMm": 76,
+            "shoulderMm": 6,
+            "haunchMm": 12,
+            "mitredTenonEnds": true,
+            "drawbore": true,
+            "pegDiaMm": 10
+          },
+          "notes": "tcf joint j-apron-back-leg-br"
+        },
+        {
+          "type": "mortise-tenon",
+          "with": "apron-right",
+          "role": "female",
+          "params": {
+            "tenonLengthMm": 45,
+            "tenonThicknessMm": 12,
+            "tenonWidthMm": 76,
+            "shoulderMm": 6,
+            "haunchMm": 12,
+            "mitredTenonEnds": true,
+            "drawbore": true,
+            "pegDiaMm": 10
+          },
+          "notes": "tcf joint j-apron-right-leg-br"
+        }
+      ]
+    },
+    {
+      "id": "apron-front",
+      "name": "Apron front",
+      "group": "Aprons",
+      "kind": "box",
+      "dimensions": {
+        "width": 1590.0,
+        "height": 102,
+        "depth": 38
+      },
+      "transform": {
+        "position": {
+          "x": 0,
+          "y": 673.0,
+          "z": 378.5
+        },
+        "rotation": {
+          "x": 0,
+          "y": 0,
+          "z": 0
+        }
+      },
+      "materialId": "wood-primary",
+      "grain": "x",
+      "edges": [
+        {
+          "type": "break",
+          "size": 1,
+          "edges": "bottom"
+        }
+      ],
+      "bind": {
+        "dimensions.height": "railHeight",
+        "transform.position.y": "height - topThickness - railHeight / 2",
+        "dimensions.width": "width - 2 * legInset - 2 * legSection",
+        "dimensions.depth": "railThickness",
+        "transform.position.z": "(depth / 2 - legInset - railSetback - railThickness / 2)"
+      },
+      "joinery": [
+        {
+          "type": "mortise-tenon",
+          "with": "leg-fl",
+          "role": "male",
+          "params": {
+            "tenonLengthMm": 45,
+            "tenonThicknessMm": 12,
+            "tenonWidthMm": 76,
+            "shoulderMm": 6,
+            "haunchMm": 12,
+            "mitredTenonEnds": true,
+            "drawbore": true,
+            "pegDiaMm": 10
+          },
+          "notes": "tcf joint j-apron-front-leg-fl"
+        },
+        {
+          "type": "mortise-tenon",
+          "with": "leg-fr",
+          "role": "male",
+          "params": {
+            "tenonLengthMm": 45,
+            "tenonThicknessMm": 12,
+            "tenonWidthMm": 76,
+            "shoulderMm": 6,
+            "haunchMm": 12,
+            "mitredTenonEnds": true,
+            "drawbore": true,
+            "pegDiaMm": 10
+          },
+          "notes": "tcf joint j-apron-front-leg-fr"
+        },
+        {
+          "type": "screw",
+          "with": "top-frame",
+          "role": "male",
+          "count": 10,
+          "notes": "tcf joint j-top-aprons"
+        }
+      ]
+    },
+    {
+      "id": "apron-back",
+      "name": "Apron back",
+      "group": "Aprons",
+      "kind": "box",
+      "dimensions": {
+        "width": 1590.0,
+        "height": 102,
+        "depth": 38
+      },
+      "transform": {
+        "position": {
+          "x": 0,
+          "y": 673.0,
+          "z": -378.5
+        },
+        "rotation": {
+          "x": 0,
+          "y": 0,
+          "z": 0
+        }
+      },
+      "materialId": "wood-primary",
+      "grain": "x",
+      "edges": [
+        {
+          "type": "break",
+          "size": 1,
+          "edges": "bottom"
+        }
+      ],
+      "bind": {
+        "dimensions.height": "railHeight",
+        "transform.position.y": "height - topThickness - railHeight / 2",
+        "dimensions.width": "width - 2 * legInset - 2 * legSection",
+        "dimensions.depth": "railThickness",
+        "transform.position.z": "-(depth / 2 - legInset - railSetback - railThickness / 2)"
+      },
+      "joinery": [
+        {
+          "type": "mortise-tenon",
+          "with": "leg-bl",
+          "role": "male",
+          "params": {
+            "tenonLengthMm": 45,
+            "tenonThicknessMm": 12,
+            "tenonWidthMm": 76,
+            "shoulderMm": 6,
+            "haunchMm": 12,
+            "mitredTenonEnds": true,
+            "drawbore": true,
+            "pegDiaMm": 10
+          },
+          "notes": "tcf joint j-apron-back-leg-bl"
+        },
+        {
+          "type": "mortise-tenon",
+          "with": "leg-br",
+          "role": "male",
+          "params": {
+            "tenonLengthMm": 45,
+            "tenonThicknessMm": 12,
+            "tenonWidthMm": 76,
+            "shoulderMm": 6,
+            "haunchMm": 12,
+            "mitredTenonEnds": true,
+            "drawbore": true,
+            "pegDiaMm": 10
+          },
+          "notes": "tcf joint j-apron-back-leg-br"
+        }
+      ]
+    },
+    {
+      "id": "apron-left",
+      "name": "Apron end L",
+      "group": "Aprons",
+      "kind": "box",
+      "dimensions": {
+        "width": 38,
+        "height": 102,
+        "depth": 675.0
+      },
+      "transform": {
+        "position": {
+          "x": -836.0,
+          "y": 673.0,
+          "z": 0
+        },
+        "rotation": {
+          "x": 0,
+          "y": 0,
+          "z": 0
+        }
+      },
+      "materialId": "wood-primary",
+      "grain": "z",
+      "edges": [
+        {
+          "type": "break",
+          "size": 1,
+          "edges": "bottom"
+        }
+      ],
+      "bind": {
+        "dimensions.height": "railHeight",
+        "transform.position.y": "height - topThickness - railHeight / 2",
+        "dimensions.width": "railThickness",
+        "dimensions.depth": "depth - 2 * legInset - 2 * legSection",
+        "transform.position.x": "-(width / 2 - legInset - railSetback - railThickness / 2)"
+      },
+      "joinery": [
+        {
+          "type": "mortise-tenon",
+          "with": "leg-fl",
+          "role": "male",
+          "params": {
+            "tenonLengthMm": 45,
+            "tenonThicknessMm": 12,
+            "tenonWidthMm": 76,
+            "shoulderMm": 6,
+            "haunchMm": 12,
+            "mitredTenonEnds": true,
+            "drawbore": true,
+            "pegDiaMm": 10
+          },
+          "notes": "tcf joint j-apron-left-leg-fl"
+        },
+        {
+          "type": "mortise-tenon",
+          "with": "leg-bl",
+          "role": "male",
+          "params": {
+            "tenonLengthMm": 45,
+            "tenonThicknessMm": 12,
+            "tenonWidthMm": 76,
+            "shoulderMm": 6,
+            "haunchMm": 12,
+            "mitredTenonEnds": true,
+            "drawbore": true,
+            "pegDiaMm": 10
+          },
+          "notes": "tcf joint j-apron-left-leg-bl"
+        }
+      ]
+    },
+    {
+      "id": "apron-right",
+      "name": "Apron end R",
+      "group": "Aprons",
+      "kind": "box",
+      "dimensions": {
+        "width": 38,
+        "height": 102,
+        "depth": 675.0
+      },
+      "transform": {
+        "position": {
+          "x": 836.0,
+          "y": 673.0,
+          "z": 0
+        },
+        "rotation": {
+          "x": 0,
+          "y": 0,
+          "z": 0
+        }
+      },
+      "materialId": "wood-primary",
+      "grain": "z",
+      "edges": [
+        {
+          "type": "break",
+          "size": 1,
+          "edges": "bottom"
+        }
+      ],
+      "bind": {
+        "dimensions.height": "railHeight",
+        "transform.position.y": "height - topThickness - railHeight / 2",
+        "dimensions.width": "railThickness",
+        "dimensions.depth": "depth - 2 * legInset - 2 * legSection",
+        "transform.position.x": "(width / 2 - legInset - railSetback - railThickness / 2)"
+      },
+      "joinery": [
+        {
+          "type": "mortise-tenon",
+          "with": "leg-fr",
+          "role": "male",
+          "params": {
+            "tenonLengthMm": 45,
+            "tenonThicknessMm": 12,
+            "tenonWidthMm": 76,
+            "shoulderMm": 6,
+            "haunchMm": 12,
+            "mitredTenonEnds": true,
+            "drawbore": true,
+            "pegDiaMm": 10
+          },
+          "notes": "tcf joint j-apron-right-leg-fr"
+        },
+        {
+          "type": "mortise-tenon",
+          "with": "leg-br",
+          "role": "male",
+          "params": {
+            "tenonLengthMm": 45,
+            "tenonThicknessMm": 12,
+            "tenonWidthMm": 76,
+            "shoulderMm": 6,
+            "haunchMm": 12,
+            "mitredTenonEnds": true,
+            "drawbore": true,
+            "pegDiaMm": 10
+          },
+          "notes": "tcf joint j-apron-right-leg-br"
+        }
+      ]
+    },
+    {
+      "id": "top-frame",
+      "name": "Top border frame (mitred, holds stone field)",
+      "group": "Top",
+      "kind": "extrusion",
+      "dimensions": {
+        "depth": 38
+      },
+      "profile": {
+        "outer": [
+          [
+            -915.0,
+            -451.5
+          ],
+          [
+            -914.885,
+            -452.671
+          ],
+          [
+            -914.543,
+            -453.796
+          ],
+          [
+            -913.989,
+            -454.833
+          ],
+          [
+            -913.243,
+            -455.743
+          ],
+          [
+            -912.333,
+            -456.489
+          ],
+          [
+            -911.296,
+            -457.043
+          ],
+          [
+            -910.171,
+            -457.385
+          ],
+          [
+            -909.0,
+            -457.5
+          ],
+          [
+            909.0,
+            -457.5
+          ],
+          [
+            910.171,
+            -457.385
+          ],
+          [
+            911.296,
+            -457.043
+          ],
+          [
+            912.333,
+            -456.489
+          ],
+          [
+            913.243,
+            -455.743
+          ],
+          [
+            913.989,
+            -454.833
+          ],
+          [
+            914.543,
+            -453.796
+          ],
+          [
+            914.885,
+            -452.671
+          ],
+          [
+            915.0,
+            -451.5
+          ],
+          [
+            915.0,
+            451.5
+          ],
+          [
+            914.885,
+            452.671
+          ],
+          [
+            914.543,
+            453.796
+          ],
+          [
+            913.989,
+            454.833
+          ],
+          [
+            913.243,
+            455.743
+          ],
+          [
+            912.333,
+            456.489
+          ],
+          [
+            911.296,
+            457.043
+          ],
+          [
+            910.171,
+            457.385
+          ],
+          [
+            909.0,
+            457.5
+          ],
+          [
+            -909.0,
+            457.5
+          ],
+          [
+            -910.171,
+            457.385
+          ],
+          [
+            -911.296,
+            457.043
+          ],
+          [
+            -912.333,
+            456.489
+          ],
+          [
+            -913.243,
+            455.743
+          ],
+          [
+            -913.989,
+            454.833
+          ],
+          [
+            -914.543,
+            453.796
+          ],
+          [
+            -914.885,
+            452.671
+          ],
+          [
+            -915.0,
+            451.5
+          ]
+        ],
+        "holes": [
+          [
+            [
+              -815.0,
+              -357.5
+            ],
+            [
+              815.0,
+              -357.5
+            ],
+            [
+              815.0,
+              357.5
+            ],
+            [
+              -815.0,
+              357.5
+            ]
+          ]
+        ]
+      },
+      "transform": {
+        "position": {
+          "x": 0,
+          "y": 743.0,
+          "z": 0
+        },
+        "rotation": {
+          "x": 90,
+          "y": 0,
+          "z": 0
+        }
+      },
+      "materialId": "wood-primary",
+      "grain": "x",
+      "edges": [
+        {
+          "type": "roundover",
+          "radius": 3,
+          "edges": [
+            "top-front",
+            "top-back",
+            "top-left",
+            "top-right"
+          ]
+        },
+        {
+          "type": "chamfer",
+          "size": 2,
+          "edges": "bottom"
+        }
+      ],
+      "bind": {
+        "dimensions.depth": "topThickness",
+        "transform.position.y": "height - topThickness / 2"
+      },
+      "notes": [
+        "Built as 4 mitred, splined border pieces with an 8 × 12 mm rabbet carrying the substrate; modelled as one extrusion with the opening as a hole.",
+        "Profile is not parametric in 1.0 (width/depth/border edits need a re-export) — see changes requested."
+      ],
+      "joinery": [
+        {
+          "type": "screw",
+          "with": "apron-front",
+          "role": "female",
+          "count": 10,
+          "notes": "tcf joint j-top-aprons"
+        },
+        {
+          "type": "rabbet",
+          "with": "top-substrate",
+          "role": "female",
+          "params": {
+            "rabbetWidthMm": 12,
+            "rabbetDepthMm": 8
+          },
+          "notes": "tcf joint j-frame-substrate"
+        }
+      ]
+    },
+    {
+      "id": "top-substrate",
+      "name": "Stone substrate panel",
+      "group": "Top",
+      "kind": "box",
+      "dimensions": {
+        "width": 1630.0,
+        "height": 30,
+        "depth": 715.0
+      },
+      "transform": {
+        "position": {
+          "x": 0,
+          "y": 739.0,
+          "z": 0
+        },
+        "rotation": {
+          "x": 0,
+          "y": 0,
+          "z": 0
+        }
+      },
+      "materialId": "substrate",
+      "bind": {
+        "dimensions.width": "width - 2 * border",
+        "dimensions.depth": "depth - 2 * border",
+        "dimensions.height": "topThickness - stoneThickness",
+        "transform.position.y": "height - topThickness + (topThickness - stoneThickness) / 2"
+      },
+      "notes": [
+        "2 × 15 mm Baltic birch laminated; sits in the frame rabbet, bottom flush with the frame underside."
+      ],
+      "joinery": [
+        {
+          "type": "rabbet",
+          "with": "top-frame",
+          "role": "male",
+          "params": {
+            "rabbetWidthMm": 12,
+            "rabbetDepthMm": 8
+          },
+          "notes": "tcf joint j-frame-substrate"
+        },
+        {
+          "type": "glue",
+          "with": "stone-field",
+          "role": "both",
+          "notes": "tcf joint j-stone-substrate"
+        }
+      ]
+    },
+    {
+      "id": "stone-field",
+      "name": "Stone inlay field (ThinSlabz)",
+      "group": "Top",
+      "kind": "box",
+      "dimensions": {
+        "width": 1627.0,
+        "height": 8,
+        "depth": 712.0
+      },
+      "transform": {
+        "position": {
+          "x": 0,
+          "y": 758.0,
+          "z": 0
+        },
+        "rotation": {
+          "x": 0,
+          "y": 0,
+          "z": 0
+        }
+      },
+      "materialId": "stone-top",
+      "edges": [
+        {
+          "type": "break",
+          "size": 0.5,
+          "edges": "top"
+        }
+      ],
+      "bind": {
+        "dimensions.width": "width - 2 * border - 2 * stoneReveal",
+        "dimensions.depth": "depth - 2 * border - 2 * stoneReveal",
+        "dimensions.height": "stoneThickness",
+        "transform.position.y": "height - stoneThickness / 2"
+      },
+      "notes": [
+        "Top flush with the frame; 1.5 mm reveal all round, filled with colour-matched epoxy."
+      ],
+      "joinery": [
+        {
+          "type": "glue",
+          "with": "top-substrate",
+          "role": "both",
+          "notes": "tcf joint j-stone-substrate"
+        }
+      ]
+    }
+  ],
+  "constraints": [
+    {
+      "type": "symmetric",
+      "parts": [
+        "leg-fl",
+        "leg-fr",
+        "leg-bl",
+        "leg-br",
+        "apron-left",
+        "apron-right"
+      ],
+      "text": "symmetric (r-sym-x)"
+    },
+    {
+      "type": "symmetric",
+      "parts": [
+        "leg-fl",
+        "leg-bl",
+        "leg-fr",
+        "leg-br",
+        "apron-front",
+        "apron-back"
+      ],
+      "text": "symmetric (r-sym-z)"
+    },
+    {
+      "type": "symmetric",
+      "parts": [
+        "leg-fl",
+        "leg-fr"
+      ],
+      "text": "mirror (r-mirror-front)"
+    },
+    {
+      "type": "on-top-of",
+      "parts": [
+        "top-frame",
+        "leg-fl",
+        "leg-fr",
+        "leg-bl",
+        "leg-br",
+        "apron-front",
+        "apron-back",
+        "apron-left",
+        "apron-right"
+      ],
+      "text": "rests-on (r-top-on-base)"
+    },
+    {
+      "type": "flush",
+      "parts": [
+        "leg-fl",
+        "apron-front",
+        "apron-back",
+        "apron-left",
+        "apron-right"
+      ],
+      "text": "flush (r-aprons-flush-legs)"
+    },
+    {
+      "type": "distance",
+      "parts": [
+        "apron-front",
+        "leg-fl"
+      ],
+      "value": 10,
+      "text": "inset-by (r-apron-setback)"
+    },
+    {
+      "type": "distance",
+      "parts": [
+        "leg-fl",
+        "top-frame"
+      ],
+      "value": 50,
+      "text": "inset-by (r-legs-inset)"
+    },
+    {
+      "type": "flush",
+      "parts": [
+        "stone-field",
+        "top-frame"
+      ],
+      "text": "flush (r-stone-flush)"
+    },
+    {
+      "type": "on-top-of",
+      "parts": [
+        "stone-field",
+        "top-substrate"
+      ],
+      "text": "rests-on (r-stone-on-substrate)"
+    },
+    {
+      "type": "text",
+      "parts": [
+        "stone-field",
+        "top-frame"
+      ],
+      "text": "frames (r-frame-frames-stone): recess = stone thickness, reveal all round"
+    },
+    {
+      "type": "centered",
+      "parts": [
+        "stone-field",
+        "top-frame"
+      ],
+      "text": "centered (r-stone-centered)"
+    }
+  ],
+  "tcf": {
+    "format": "tcf.design",
+    "formatVersion": "2.0.0",
+    "units": "mm",
+    "precision": "estimated",
+    "design": {
+      "id": "tcf-dining-table-oak-stone",
+      "status": "proposed",
+      "revision": {
+        "id": "table-r2",
+        "parent": "table-r1",
+        "createdAt": "2026-10-17T22:50:00-06:00",
+        "author": {
+          "kind": "customer"
+        },
+        "summary": "Customer fixed the length to 72 in for the dining room.",
+        "customerNotes": [
+          "\"Our room fits exactly 6 feet.\""
+        ],
+        "changes": [
+          {
+            "path": "parameters.width.value",
+            "from": 1829,
+            "to": 1830,
+            "note": "72 in → rounded to 1830 mm"
+          }
+        ]
+      },
+      "history": [
+        {
+          "id": "table-r1",
+          "parent": null,
+          "createdAt": "2026-10-17T22:15:00-06:00",
+          "author": {
+            "kind": "system",
+            "name": "tcf design studio"
+          },
+          "summary": "Initial design: oak, stone accent (top inset), seats 6."
+        }
+      ],
+      "origin": {
+        "app": "tcf-design-studio",
+        "sessionId": "example-session",
+        "conceptId": "c-table-oak-stone",
+        "versionId": "v1",
+        "answers": {
+          "piece": "dining_table",
+          "style": "modern_farmhouse",
+          "material": "qs_white_oak",
+          "accent": "stone",
+          "stone": "calacatta_gold",
+          "stone_level": "accent",
+          "size": "seats6"
+        }
+      }
+    },
+    "migration": {
+      "from": "tcf-cad-neutral-0.1",
+      "tool": "hand migration (Phase 1A example)",
+      "at": "2026-10-17T22:15:00-06:00",
+      "notes": [
+        "neutral parts[].material → materialId (slot ids)",
+        "neutral notes/warnings → piece.notes",
+        "top split into top-frame + top-substrate + stone-field by feature stone-top-inset",
+        "aprons resized 89×22 → 102×38 by feature stone-top-inset (drives railHeight / railThickness)"
+      ]
+    },
+    "notes": [
+      "Hand-built Phase 1A example: numbers worked by hand (scripts/design-json/build-examples.py is the worksheet), checked by check-design-json.mjs."
+    ],
+    "provenance": {
+      "defaults": {
+        "precision": "derived",
+        "source": "rule"
+      },
+      "entries": {
+        "overall": {
+          "precision": "estimated",
+          "source": "size-table",
+          "ref": "SIZE_OPTION_IN.table.seats6"
+        },
+        "parameters.width": {
+          "precision": "precise",
+          "source": "customer",
+          "ref": "history table-r2",
+          "toleranceMm": 2
+        },
+        "parameters.depth": {
+          "precision": "estimated",
+          "source": "size-table",
+          "ref": "SIZE_OPTION_IN.table.seats6"
+        },
+        "parameters.height": {
+          "precision": "estimated",
+          "source": "size-table",
+          "ref": "PIECE_DEFAULT_IN.table"
+        },
+        "parameters.topThickness": {
+          "precision": "derived",
+          "source": "rule",
+          "ref": "accent-rules.LIMITS.stoneTopMinMm"
+        },
+        "parameters.stoneThickness": {
+          "precision": "precise",
+          "source": "rule",
+          "ref": "data/materials-launch.json stone.thickMm"
+        },
+        "parameters.railHeight": {
+          "precision": "derived",
+          "source": "rule",
+          "ref": "accent-rules.LIMITS.stoneRailMm"
+        },
+        "parameters.railThickness": {
+          "precision": "derived",
+          "source": "rule",
+          "ref": "accent-rules.LIMITS.stoneRailThickMm"
+        },
+        "parameters.legSection": {
+          "precision": "estimated",
+          "source": "brief",
+          "ref": "answers.style=modern-farmhouse"
+        },
+        "parameters.border": {
+          "precision": "estimated",
+          "source": "default"
+        },
+        "parts[stone-field]": {
+          "precision": "derived",
+          "source": "rule",
+          "ref": "feature:stone-top-inset"
+        },
+        "parts[top-substrate]": {
+          "precision": "derived",
+          "source": "rule",
+          "ref": "feature:stone-top-inset"
+        },
+        "parts[apron-*]": {
+          "precision": "derived",
+          "source": "rule",
+          "ref": "feature:stone-top-inset"
+        },
+        "@tcf.manufacturing.cutList": {
+          "precision": "derived",
+          "source": "rule",
+          "ref": "allowances"
+        },
+        "@tcf.manufacturing.cutList[cl-stone]": {
+          "precision": "estimated",
+          "source": "rule",
+          "note": "vendor cuts to template; confirm after dry fit",
+          "toleranceMm": 1
+        }
+      }
+    },
+    "catalog": {
+      "wood:qs-white-oak": {
+        "kind": "wood",
+        "name": "Quartersawn white oak",
+        "speciesId": "qs_white_oak",
+        "species": "Quercus alba",
+        "grade": "FAS",
+        "cut": "quarter",
+        "finish": {
+          "system": "hardwax-oil",
+          "sheen": "satin"
+        },
+        "fume": "light",
+        "stain": null,
+        "color": "#a8885a"
+      },
+      "wood:baltic-birch-15": {
+        "kind": "wood",
+        "name": "Baltic birch plywood 15 mm",
+        "speciesId": "baltic-birch",
+        "species": "Betula pendula",
+        "grade": "plywood",
+        "cut": "any",
+        "finish": {
+          "system": "none"
+        },
+        "sheetGood": true,
+        "color": "#d8c39a"
+      },
+      "stone:thinslabz.stone-calacatta-gold": {
+        "kind": "stone",
+        "name": "Calacatta Gold Marble",
+        "vendor": "thinslabz",
+        "productId": "stone-calacatta-gold",
+        "thickMm": 8,
+        "finish": "honed",
+        "tier": "launch",
+        "bookmatch": false,
+        "color": "#F3EBDD"
+      },
+      "stone:thinslabz.stone-carrara": {
+        "kind": "stone",
+        "name": "Carrara Marble",
+        "vendor": "thinslabz",
+        "productId": "stone-carrara",
+        "thickMm": 8,
+        "finish": "honed",
+        "tier": "launch",
+        "color": "#EDE9E2"
+      },
+      "stone:thinslabz.stone-nero": {
+        "kind": "stone",
+        "name": "Nero Marquina",
+        "vendor": "thinslabz",
+        "productId": "stone-nero",
+        "thickMm": 8,
+        "finish": "honed",
+        "tier": "launch",
+        "color": "#121212"
+      },
+      "stone:thinslabz.stone-antique-wood": {
+        "kind": "stone",
+        "name": "Antique Wood Marble",
+        "vendor": "thinslabz",
+        "productId": "stone-antique-wood",
+        "thickMm": 8,
+        "finish": "honed",
+        "tier": "launch",
+        "color": "#A07850"
+      }
+    },
+    "slots": {
+      "wood-primary": {
+        "catalogId": "wood:qs-white-oak",
+        "label": "Primary wood",
+        "usage": "legs, aprons, border",
+        "customerSelectable": true
+      },
+      "substrate": {
+        "catalogId": "wood:baltic-birch-15",
+        "label": "Stone substrate",
+        "usage": "hidden",
+        "customerSelectable": false
+      },
+      "stone-top": {
+        "catalogId": "stone:thinslabz.stone-calacatta-gold",
+        "label": "Stone inlay",
+        "usage": "top field",
+        "customerSelectable": true,
+        "alternates": [
+          "stone:thinslabz.stone-carrara",
+          "stone:thinslabz.stone-nero",
+          "stone:thinslabz.stone-antique-wood"
+        ]
+      }
+    },
+    "hardware": {
+      "tabletop-fasteners": {
+        "name": "Tabletop fastener kit",
+        "vendor": "shop",
+        "qty": 1,
+        "parts": [
+          "top-frame",
+          "apron-front",
+          "apron-back",
+          "apron-left",
+          "apron-right"
+        ],
+        "items": [
+          {
+            "name": "Figure-8 desktop fastener, black oxide",
+            "qty": 10
+          },
+          {
+            "name": "#10 x 3/4\" flat-head screw",
+            "qty": 20
+          }
+        ]
+      }
+    },
+    "profiles": {
+      "top-frame-rect": {
+        "label": "Top border, 6 mm corner radius",
+        "outer": [
+          [
+            -915.0,
+            -457.5
+          ],
+          [
+            915.0,
+            -457.5
+          ],
+          [
+            915.0,
+            457.5
+          ],
+          [
+            -915.0,
+            457.5
+          ]
+        ],
+        "radii": [
+          6,
+          6,
+          6,
+          6
+        ],
+        "holes": [
+          [
+            [
+              -815.0,
+              -357.5
+            ],
+            [
+              815.0,
+              -357.5
+            ],
+            [
+              815.0,
+              357.5
+            ],
+            [
+              -815.0,
+              357.5
+            ]
+          ]
+        ],
+        "exact": {
+          "outer": {
+            "start": [
+              -909.0,
+              -457.5
+            ],
+            "segments": [
+              {
+                "line": [
+                  909.0,
+                  -457.5
+                ]
+              },
+              {
+                "arc": {
+                  "to": [
+                    915.0,
+                    -451.5
+                  ],
+                  "center": [
+                    909.0,
+                    -451.5
+                  ]
+                }
+              },
+              {
+                "line": [
+                  915.0,
+                  451.5
+                ]
+              },
+              {
+                "arc": {
+                  "to": [
+                    909.0,
+                    457.5
+                  ],
+                  "center": [
+                    909.0,
+                    451.5
+                  ]
+                }
+              },
+              {
+                "line": [
+                  -909.0,
+                  457.5
+                ]
+              },
+              {
+                "arc": {
+                  "to": [
+                    -915.0,
+                    451.5
+                  ],
+                  "center": [
+                    -909.0,
+                    451.5
+                  ]
+                }
+              },
+              {
+                "line": [
+                  -915.0,
+                  -451.5
+                ]
+              },
+              {
+                "arc": {
+                  "to": [
+                    -909.0,
+                    -457.5
+                  ],
+                  "center": [
+                    -909.0,
+                    -451.5
+                  ]
+                }
+              }
+            ]
+          },
+          "holes": [
+            {
+              "start": [
+                -815.0,
+                -357.5
+              ],
+              "segments": [
+                {
+                  "line": [
+                    815.0,
+                    -357.5
+                  ]
+                },
+                {
+                  "line": [
+                    815.0,
+                    357.5
+                  ]
+                },
+                {
+                  "line": [
+                    -815.0,
+                    357.5
+                  ]
+                },
+                {
+                  "line": [
+                    -815.0,
+                    -357.5
+                  ]
+                }
+              ]
+            }
+          ]
+        },
+        "notes": [
+          "Local XY = plan view (x = length, y = depth toward the front after the +90° X rotation)."
+        ]
+      }
+    },
+    "assemblies": [
+      {
+        "id": "table",
+        "name": "Dining table",
+        "parent": null
+      },
+      {
+        "id": "base",
+        "name": "Base (legs + aprons)",
+        "parent": "table",
+        "glueUp": 1
+      },
+      {
+        "id": "base-ends",
+        "name": "End frames",
+        "parent": "base",
+        "glueUp": 1
+      },
+      {
+        "id": "top",
+        "name": "Top",
+        "parent": "table",
+        "glueUp": 2
+      },
+      {
+        "id": "stone-inlay",
+        "name": "Stone inlay (substrate + field)",
+        "parent": "top",
+        "role": "inlay",
+        "glueUp": 3
+      }
+    ],
+    "parts": {
+      "leg-fl": {
+        "role": "leg",
+        "assembly": "base-ends",
+        "slot": "wood-primary",
+        "grain": {
+          "axis": "y",
+          "figure": "rift/quartered on all four faces (rift-sawn leg stock)"
+        },
+        "precision": "derived"
+      },
+      "leg-fr": {
+        "role": "leg",
+        "assembly": "base-ends",
+        "slot": "wood-primary",
+        "grain": {
+          "axis": "y"
+        },
+        "mirrorOf": "leg-fl",
+        "precision": "derived"
+      },
+      "leg-bl": {
+        "role": "leg",
+        "assembly": "base-ends",
+        "slot": "wood-primary",
+        "grain": {
+          "axis": "y"
+        },
+        "precision": "derived"
+      },
+      "leg-br": {
+        "role": "leg",
+        "assembly": "base-ends",
+        "slot": "wood-primary",
+        "grain": {
+          "axis": "y"
+        },
+        "mirrorOf": "leg-bl",
+        "precision": "derived"
+      },
+      "apron-front": {
+        "role": "apron",
+        "assembly": "base",
+        "slot": "wood-primary",
+        "grain": {
+          "axis": "x"
+        },
+        "featureOwned": "stone-top-inset",
+        "precision": "derived"
+      },
+      "apron-back": {
+        "role": "apron",
+        "assembly": "base",
+        "slot": "wood-primary",
+        "grain": {
+          "axis": "x"
+        },
+        "mirrorOf": "apron-front",
+        "featureOwned": "stone-top-inset",
+        "precision": "derived"
+      },
+      "apron-left": {
+        "role": "apron",
+        "assembly": "base-ends",
+        "slot": "wood-primary",
+        "grain": {
+          "axis": "z"
+        },
+        "featureOwned": "stone-top-inset",
+        "precision": "derived"
+      },
+      "apron-right": {
+        "role": "apron",
+        "assembly": "base-ends",
+        "slot": "wood-primary",
+        "grain": {
+          "axis": "z"
+        },
+        "mirrorOf": "apron-left",
+        "featureOwned": "stone-top-inset",
+        "precision": "derived"
+      },
+      "top-frame": {
+        "role": "top-frame",
+        "assembly": "top",
+        "slot": "wood-primary",
+        "grain": {
+          "axis": "x",
+          "figure": "ray fleck, grain runs along each border piece"
+        },
+        "fabricatedAs": [
+          {
+            "cutListId": "cl-border-long",
+            "qty": 2
+          },
+          {
+            "cutListId": "cl-border-end",
+            "qty": 2
+          }
+        ],
+        "featureOwned": "stone-top-inset",
+        "faces": {
+          "top": "show face",
+          "bottom": "fastener face"
+        },
+        "profileId": "top-frame-rect",
+        "process": [
+          "mitre",
+          "spline",
+          "router-rabbet"
+        ],
+        "hardwareKit": "tabletop-fasteners",
+        "precision": "derived"
+      },
+      "top-substrate": {
+        "role": "substrate",
+        "assembly": "stone-inlay",
+        "slot": "substrate",
+        "grain": {
+          "axis": "none"
+        },
+        "fabricatedAs": [
+          {
+            "cutListId": "cl-substrate",
+            "qty": 2,
+            "note": "2 x 15 mm laminated"
+          }
+        ],
+        "featureOwned": "stone-top-inset",
+        "precision": "derived"
+      },
+      "stone-field": {
+        "role": "inlay-field",
+        "assembly": "stone-inlay",
+        "slot": "stone-top",
+        "grain": {
+          "axis": "none"
+        },
+        "featureOwned": "stone-top-inset",
+        "precision": "derived"
+      }
+    },
+    "parameters": {
+      "width": {
+        "default": 1830,
+        "step": 5,
+        "group": "Overall",
+        "editableBy": [
+          "customer",
+          "designer",
+          "maker"
+        ]
+      },
+      "depth": {
+        "default": 915,
+        "step": 5,
+        "group": "Overall",
+        "editableBy": [
+          "customer",
+          "designer",
+          "maker"
+        ]
+      },
+      "height": {
+        "default": 762,
+        "step": 5,
+        "group": "Overall",
+        "editableBy": [
+          "designer",
+          "maker"
+        ]
+      },
+      "topThickness": {
+        "default": 38,
+        "step": 1,
+        "group": "Top",
+        "editableBy": [
+          "maker"
+        ],
+        "ownedBy": "feature:stone-top-inset"
+      },
+      "border": {
+        "default": 100,
+        "step": 1,
+        "group": "Top",
+        "editableBy": [
+          "designer",
+          "maker"
+        ],
+        "ownedBy": "feature:stone-top-inset"
+      },
+      "stoneThickness": {
+        "default": 8,
+        "step": 1,
+        "group": "Top",
+        "editableBy": [
+          "maker"
+        ],
+        "ownedBy": "feature:stone-top-inset"
+      },
+      "stoneReveal": {
+        "default": 1.5,
+        "step": 0.5,
+        "group": "Top",
+        "editableBy": [
+          "maker"
+        ],
+        "ownedBy": "feature:stone-top-inset"
+      },
+      "legSection": {
+        "default": 70,
+        "step": 1,
+        "group": "Base",
+        "editableBy": [
+          "designer",
+          "maker"
+        ],
+        "options": [
+          64,
+          70,
+          76,
+          89
+        ]
+      },
+      "legInset": {
+        "default": 50,
+        "step": 1,
+        "group": "Base",
+        "editableBy": [
+          "designer",
+          "maker"
+        ]
+      },
+      "railHeight": {
+        "default": 102,
+        "step": 1,
+        "group": "Base",
+        "editableBy": [
+          "maker"
+        ],
+        "ownedBy": "feature:stone-top-inset"
+      },
+      "railThickness": {
+        "default": 38,
+        "step": 1,
+        "group": "Base",
+        "editableBy": [
+          "maker"
+        ],
+        "ownedBy": "feature:stone-top-inset"
+      },
+      "railSetback": {
+        "default": 10,
+        "step": 1,
+        "group": "Base",
+        "editableBy": [
+          "maker"
+        ]
+      }
+    },
+    "relations": [
+      {
+        "id": "r-sym-x",
+        "type": "symmetric",
+        "plane": "yz",
+        "parts": [
+          "leg-fl",
+          "leg-fr",
+          "leg-bl",
+          "leg-br",
+          "apron-left",
+          "apron-right"
+        ]
+      },
+      {
+        "id": "r-sym-z",
+        "type": "symmetric",
+        "plane": "xy",
+        "parts": [
+          "leg-fl",
+          "leg-bl",
+          "leg-fr",
+          "leg-br",
+          "apron-front",
+          "apron-back"
+        ]
+      },
+      {
+        "id": "r-mirror-front",
+        "type": "mirror",
+        "plane": "yz",
+        "parts": [
+          "leg-fl",
+          "leg-fr"
+        ]
+      },
+      {
+        "id": "r-top-on-base",
+        "type": "rests-on",
+        "parts": [
+          "top-frame",
+          "leg-fl",
+          "leg-fr",
+          "leg-bl",
+          "leg-br",
+          "apron-front",
+          "apron-back",
+          "apron-left",
+          "apron-right"
+        ]
+      },
+      {
+        "id": "r-aprons-flush-legs",
+        "type": "flush",
+        "face": "top",
+        "parts": [
+          "leg-fl",
+          "apron-front",
+          "apron-back",
+          "apron-left",
+          "apron-right"
+        ]
+      },
+      {
+        "id": "r-apron-setback",
+        "type": "inset-by",
+        "faces": [
+          "front"
+        ],
+        "parts": [
+          "apron-front",
+          "leg-fl"
+        ],
+        "param": "railSetback",
+        "unit": "mm"
+      },
+      {
+        "id": "r-legs-inset",
+        "type": "inset-by",
+        "faces": [
+          "left",
+          "front"
+        ],
+        "parts": [
+          "leg-fl",
+          "top-frame"
+        ],
+        "param": "legInset",
+        "unit": "mm"
+      },
+      {
+        "id": "r-stone-flush",
+        "type": "flush",
+        "face": "top",
+        "parts": [
+          "stone-field",
+          "top-frame"
+        ]
+      },
+      {
+        "id": "r-stone-on-substrate",
+        "type": "rests-on",
+        "parts": [
+          "stone-field",
+          "top-substrate"
+        ]
+      },
+      {
+        "id": "r-frame-frames-stone",
+        "type": "frames",
+        "parts": [
+          "stone-field",
+          "top-frame"
+        ],
+        "param": "stoneThickness",
+        "reveal": "stoneReveal",
+        "unit": "mm",
+        "text": "recess = stone thickness, reveal all round"
+      },
+      {
+        "id": "r-stone-centered",
+        "type": "centered",
+        "axes": [
+          "x",
+          "z"
+        ],
+        "parts": [
+          "stone-field",
+          "top-frame"
+        ]
+      }
+    ],
+    "features": [
+      {
+        "id": "stone-top-inset",
+        "type": "stone-top-inset",
+        "slot": "stone-top",
+        "accent": {
+          "kind": "stone",
+          "level": "accent",
+          "treatment": "top_inset",
+          "surface": "top",
+          "rulesRef": "ACCENT_RULES.table.stone.accent[0]"
+        },
+        "label": "Stone top inset (accent)",
+        "enabled": true,
+        "parts": [
+          "top-frame",
+          "top-substrate",
+          "stone-field",
+          "apron-front",
+          "apron-back",
+          "apron-left",
+          "apron-right"
+        ],
+        "creates": [
+          "top-substrate",
+          "stone-field"
+        ],
+        "drives": {
+          "topThickness": {
+            "value": 38,
+            "offValue": 32,
+            "reason": "LIMITS.stoneTopMinMm: a top carrying stone is >= 38 mm"
+          },
+          "stoneThickness": {
+            "value": 8,
+            "reason": "ThinSlabz panel thickness"
+          },
+          "stoneReveal": {
+            "value": 1.5,
+            "reason": "epoxy-filled reveal"
+          },
+          "border": {
+            "value": 100,
+            "reason": "wood border all round (top_inset)"
+          },
+          "railHeight": {
+            "value": 102,
+            "offValue": 89,
+            "reason": "LIMITS.stoneRailMm: 4 in rails on stone-bearing pieces"
+          },
+          "railThickness": {
+            "value": 38,
+            "offValue": 22,
+            "reason": "LIMITS.stoneRailThickMm: 1.5 in, never thicker than the leg"
+          }
+        },
+        "owns": [
+          "topThickness",
+          "stoneThickness",
+          "stoneReveal",
+          "border",
+          "railHeight",
+          "railThickness",
+          "top-substrate",
+          "stone-field"
+        ],
+        "rules": [
+          {
+            "ref": "accent-rules.LIMITS.stoneTopMinMm",
+            "requires": "topThickness >= 38",
+            "satisfied": true
+          },
+          {
+            "ref": "accent-rules.LIMITS.stoneFieldMinMm",
+            "requires": "short side of field >= 152",
+            "satisfied": true
+          },
+          {
+            "ref": "data/materials-launch.json stone.thickMm",
+            "requires": "stoneThickness == 8",
+            "satisfied": true
+          },
+          {
+            "ref": "accent-rules.LIMITS.stoneRailMm",
+            "requires": "railHeight >= 102",
+            "satisfied": true
+          },
+          {
+            "ref": "accent-rules.LIMITS.stoneRailThickMm",
+            "requires": "railThickness >= 38 and <= legSection",
+            "satisfied": true
+          }
+        ],
+        "notes": [
+          "Accent level for a table = top_inset only: legs and aprons stay oak, aprons built to stone-rail size. Off: top 32, aprons 89 x 22, substrate + stone parts removed (top-frame becomes a solid top)."
+        ]
+      }
+    ],
+    "manufacturing": {
+      "allowances": {
+        "lengthMm": 25,
+        "widthMm": 6,
+        "thicknessRule": "next nominal quarter with ≥ 4.8 mm to mill"
+      },
+      "joints": [
+        {
+          "id": "j-apron-front-leg-fl",
+          "type": "haunched-tenon",
+          "parts": [
+            {
+              "part": "apron-front",
+              "role": "male"
+            },
+            {
+              "part": "leg-fl",
+              "role": "female"
+            }
+          ],
+          "params": {
+            "tenonLengthMm": 45,
+            "tenonThicknessMm": 12,
+            "tenonWidthMm": 76,
+            "shoulderMm": 6,
+            "haunchMm": 12,
+            "mitredTenonEnds": true,
+            "drawbore": true,
+            "pegDiaMm": 10
+          },
+          "glue": "pva",
+          "makerCadType": "mortise-tenon"
+        },
+        {
+          "id": "j-apron-front-leg-fr",
+          "type": "haunched-tenon",
+          "parts": [
+            {
+              "part": "apron-front",
+              "role": "male"
+            },
+            {
+              "part": "leg-fr",
+              "role": "female"
+            }
+          ],
+          "params": {
+            "tenonLengthMm": 45,
+            "tenonThicknessMm": 12,
+            "tenonWidthMm": 76,
+            "shoulderMm": 6,
+            "haunchMm": 12,
+            "mitredTenonEnds": true,
+            "drawbore": true,
+            "pegDiaMm": 10
+          },
+          "glue": "pva",
+          "makerCadType": "mortise-tenon"
+        },
+        {
+          "id": "j-apron-back-leg-bl",
+          "type": "haunched-tenon",
+          "parts": [
+            {
+              "part": "apron-back",
+              "role": "male"
+            },
+            {
+              "part": "leg-bl",
+              "role": "female"
+            }
+          ],
+          "params": {
+            "tenonLengthMm": 45,
+            "tenonThicknessMm": 12,
+            "tenonWidthMm": 76,
+            "shoulderMm": 6,
+            "haunchMm": 12,
+            "mitredTenonEnds": true,
+            "drawbore": true,
+            "pegDiaMm": 10
+          },
+          "glue": "pva",
+          "makerCadType": "mortise-tenon"
+        },
+        {
+          "id": "j-apron-back-leg-br",
+          "type": "haunched-tenon",
+          "parts": [
+            {
+              "part": "apron-back",
+              "role": "male"
+            },
+            {
+              "part": "leg-br",
+              "role": "female"
+            }
+          ],
+          "params": {
+            "tenonLengthMm": 45,
+            "tenonThicknessMm": 12,
+            "tenonWidthMm": 76,
+            "shoulderMm": 6,
+            "haunchMm": 12,
+            "mitredTenonEnds": true,
+            "drawbore": true,
+            "pegDiaMm": 10
+          },
+          "glue": "pva",
+          "makerCadType": "mortise-tenon"
+        },
+        {
+          "id": "j-apron-left-leg-fl",
+          "type": "haunched-tenon",
+          "parts": [
+            {
+              "part": "apron-left",
+              "role": "male"
+            },
+            {
+              "part": "leg-fl",
+              "role": "female"
+            }
+          ],
+          "params": {
+            "tenonLengthMm": 45,
+            "tenonThicknessMm": 12,
+            "tenonWidthMm": 76,
+            "shoulderMm": 6,
+            "haunchMm": 12,
+            "mitredTenonEnds": true,
+            "drawbore": true,
+            "pegDiaMm": 10
+          },
+          "glue": "pva",
+          "makerCadType": "mortise-tenon"
+        },
+        {
+          "id": "j-apron-left-leg-bl",
+          "type": "haunched-tenon",
+          "parts": [
+            {
+              "part": "apron-left",
+              "role": "male"
+            },
+            {
+              "part": "leg-bl",
+              "role": "female"
+            }
+          ],
+          "params": {
+            "tenonLengthMm": 45,
+            "tenonThicknessMm": 12,
+            "tenonWidthMm": 76,
+            "shoulderMm": 6,
+            "haunchMm": 12,
+            "mitredTenonEnds": true,
+            "drawbore": true,
+            "pegDiaMm": 10
+          },
+          "glue": "pva",
+          "makerCadType": "mortise-tenon"
+        },
+        {
+          "id": "j-apron-right-leg-fr",
+          "type": "haunched-tenon",
+          "parts": [
+            {
+              "part": "apron-right",
+              "role": "male"
+            },
+            {
+              "part": "leg-fr",
+              "role": "female"
+            }
+          ],
+          "params": {
+            "tenonLengthMm": 45,
+            "tenonThicknessMm": 12,
+            "tenonWidthMm": 76,
+            "shoulderMm": 6,
+            "haunchMm": 12,
+            "mitredTenonEnds": true,
+            "drawbore": true,
+            "pegDiaMm": 10
+          },
+          "glue": "pva",
+          "makerCadType": "mortise-tenon"
+        },
+        {
+          "id": "j-apron-right-leg-br",
+          "type": "haunched-tenon",
+          "parts": [
+            {
+              "part": "apron-right",
+              "role": "male"
+            },
+            {
+              "part": "leg-br",
+              "role": "female"
+            }
+          ],
+          "params": {
+            "tenonLengthMm": 45,
+            "tenonThicknessMm": 12,
+            "tenonWidthMm": 76,
+            "shoulderMm": 6,
+            "haunchMm": 12,
+            "mitredTenonEnds": true,
+            "drawbore": true,
+            "pegDiaMm": 10
+          },
+          "glue": "pva",
+          "makerCadType": "mortise-tenon"
+        },
+        {
+          "id": "j-top-aprons",
+          "type": "metal-fastener",
+          "count": 10,
+          "parts": [
+            {
+              "part": "top-frame",
+              "role": "female"
+            },
+            {
+              "part": "apron-front",
+              "role": "male"
+            }
+          ],
+          "fastener": {
+            "kitId": "tabletop-fasteners",
+            "spec": "figure-8 desktop fastener + #10 × 3/4\" screws",
+            "qty": 10
+          },
+          "glue": "none",
+          "notes": [
+            "3 per long apron, 2 per end apron; allows seasonal movement of the border."
+          ],
+          "makerCadType": "screw"
+        },
+        {
+          "id": "j-frame-substrate",
+          "type": "rabbet",
+          "parts": [
+            {
+              "part": "top-substrate",
+              "role": "male"
+            },
+            {
+              "part": "top-frame",
+              "role": "female"
+            }
+          ],
+          "params": {
+            "rabbetWidthMm": 12,
+            "rabbetDepthMm": 8
+          },
+          "glue": "polyurethane",
+          "makerCadType": "rabbet"
+        },
+        {
+          "id": "j-stone-substrate",
+          "type": "glue",
+          "parts": [
+            {
+              "part": "stone-field",
+              "role": "both"
+            },
+            {
+              "part": "top-substrate",
+              "role": "both"
+            }
+          ],
+          "glue": "epoxy",
+          "notes": [
+            "Full-spread structural epoxy per ThinSlabz install guide."
+          ],
+          "makerCadType": "glue"
+        }
+      ],
+      "cutList": [
+        {
+          "id": "cl-legs",
+          "parts": [
+            "leg-fl",
+            "leg-fr",
+            "leg-bl",
+            "leg-br"
+          ],
+          "qty": 4,
+          "name": "Legs",
+          "slot": "wood-primary",
+          "stock": "lumber",
+          "grain": "length",
+          "finished": {
+            "lengthMm": 724,
+            "widthMm": 70,
+            "thicknessMm": 70
+          },
+          "rough": {
+            "lengthMm": 749,
+            "widthMm": 76,
+            "thicknessMm": 76.2,
+            "nominal": "12/4"
+          },
+          "boardFeet": 7.35,
+          "precision": "derived",
+          "notes": "12/4 rift stock, or 2 × 6/4 laminated with mitred veneer faces."
+        },
+        {
+          "id": "cl-aprons-long",
+          "parts": [
+            "apron-front",
+            "apron-back"
+          ],
+          "qty": 2,
+          "name": "Long aprons (incl. 2 × 45 mm tenons)",
+          "slot": "wood-primary",
+          "stock": "lumber",
+          "grain": "length",
+          "finished": {
+            "lengthMm": 1680.0,
+            "widthMm": 102,
+            "thicknessMm": 38
+          },
+          "rough": {
+            "lengthMm": 1705.0,
+            "widthMm": 108,
+            "thicknessMm": 50.8,
+            "nominal": "8/4"
+          },
+          "boardFeet": 7.93,
+          "precision": "derived"
+        },
+        {
+          "id": "cl-aprons-end",
+          "parts": [
+            "apron-left",
+            "apron-right"
+          ],
+          "qty": 2,
+          "name": "End aprons (incl. 2 × 45 mm tenons)",
+          "slot": "wood-primary",
+          "stock": "lumber",
+          "grain": "length",
+          "finished": {
+            "lengthMm": 765.0,
+            "widthMm": 102,
+            "thicknessMm": 38
+          },
+          "rough": {
+            "lengthMm": 790.0,
+            "widthMm": 108,
+            "thicknessMm": 50.8,
+            "nominal": "8/4"
+          },
+          "boardFeet": 3.67,
+          "precision": "derived"
+        },
+        {
+          "id": "cl-border-long",
+          "parts": [
+            "top-frame"
+          ],
+          "qty": 2,
+          "name": "Border, long sides (mitred)",
+          "slot": "wood-primary",
+          "stock": "lumber",
+          "grain": "length",
+          "finished": {
+            "lengthMm": 1830,
+            "widthMm": 100,
+            "thicknessMm": 38
+          },
+          "rough": {
+            "lengthMm": 1855,
+            "widthMm": 106,
+            "thicknessMm": 50.8,
+            "nominal": "8/4"
+          },
+          "boardFeet": 8.47,
+          "precision": "derived"
+        },
+        {
+          "id": "cl-border-end",
+          "parts": [
+            "top-frame"
+          ],
+          "qty": 2,
+          "name": "Border, ends (mitred)",
+          "slot": "wood-primary",
+          "stock": "lumber",
+          "grain": "length",
+          "finished": {
+            "lengthMm": 915,
+            "widthMm": 100,
+            "thicknessMm": 38
+          },
+          "rough": {
+            "lengthMm": 940,
+            "widthMm": 106,
+            "thicknessMm": 50.8,
+            "nominal": "8/4"
+          },
+          "boardFeet": 4.29,
+          "precision": "derived"
+        },
+        {
+          "id": "cl-substrate",
+          "parts": [
+            "top-substrate"
+          ],
+          "qty": 2,
+          "name": "Substrate layers 15 mm Baltic birch",
+          "slot": "substrate",
+          "stock": "sheet",
+          "grain": "none",
+          "finished": {
+            "lengthMm": 1630.0,
+            "widthMm": 715.0,
+            "thicknessMm": 15
+          },
+          "sheetAreaM2": 2.331
+        },
+        {
+          "id": "cl-stone",
+          "parts": [
+            "stone-field"
+          ],
+          "qty": 1,
+          "name": "ThinSlabz field (cut to size by vendor)",
+          "slot": "stone-top",
+          "stock": "slab",
+          "grain": "none",
+          "finished": {
+            "lengthMm": 1627.0,
+            "widthMm": 712.0,
+            "thicknessMm": 8
+          },
+          "slabAreaM2": 1.158,
+          "notes": "Order 1 piece ≥ 1627 × 712 mm; vein runs along the length."
+        }
+      ],
+      "bom": [
+        {
+          "id": "bom-oak",
+          "kind": "lumber",
+          "slot": "wood-primary",
+          "catalogId": "wood:qs-white-oak",
+          "description": "Quartersawn white oak FAS, 8/4 + 12/4 (net + 30 %)",
+          "quantity": 41.2,
+          "unit": "bf",
+          "wastePct": 30,
+          "fromCutList": [
+            "cl-legs",
+            "cl-aprons-long",
+            "cl-aprons-end",
+            "cl-border-long",
+            "cl-border-end"
+          ]
+        },
+        {
+          "id": "bom-ply",
+          "kind": "sheet",
+          "slot": "substrate",
+          "catalogId": "wood:baltic-birch-15",
+          "description": "15 mm Baltic birch, 2 layers",
+          "quantity": 2.331,
+          "unit": "m2",
+          "fromCutList": [
+            "cl-substrate"
+          ]
+        },
+        {
+          "id": "bom-stone",
+          "kind": "slab",
+          "slot": "stone-top",
+          "catalogId": "stone:thinslabz.stone-calacatta-gold",
+          "description": "ThinSlabz Calacatta Gold, 8 mm, honed",
+          "quantity": 1.158,
+          "unit": "m2",
+          "fromCutList": [
+            "cl-stone"
+          ]
+        },
+        {
+          "id": "bom-fasteners",
+          "kind": "hardware",
+          "kitId": "tabletop-fasteners",
+          "description": "Tabletop fastener kit",
+          "quantity": 1,
+          "unit": "kit"
+        },
+        {
+          "id": "bom-epoxy",
+          "kind": "consumable",
+          "description": "Structural epoxy + colour-matched reveal fill",
+          "quantity": 0.5,
+          "unit": "l"
+        },
+        {
+          "id": "bom-splines",
+          "kind": "consumable",
+          "description": "Oak mitre splines 6 mm",
+          "quantity": 4,
+          "unit": "ea"
+        },
+        {
+          "id": "bom-finish",
+          "kind": "finish",
+          "slot": "wood-primary",
+          "description": "Light fume + hardwax oil, satin",
+          "quantity": 0.5,
+          "unit": "l"
+        }
+      ],
+      "derivedFrom": "table-r2"
+    },
+    "renders": [
+      {
+        "id": "concept-hero",
+        "url": "/concepts/c-table-oak-stone.jpg",
+        "revisionId": null,
+        "promptHash": null,
+        "status": "legacy",
+        "view": "three-quarter",
+        "notes": [
+          "Concept image from before the design JSON; reference only."
+        ]
+      },
+      {
+        "id": "r1-front34",
+        "url": "/renders/tcf-dining-table-oak-stone/table-r1-front34.jpg",
+        "revisionId": "table-r1",
+        "promptHash": null,
+        "contractVersion": "tcf-prompt-1",
+        "status": "stale",
+        "view": "front-three-quarter",
+        "notes": [
+          "Placeholder (not generated). Stale: made from r1; r2 changed width. Hash omitted because r1 is not stored in full."
+        ]
+      }
+    ],
+    "promptContract": {
+      "version": "tcf-prompt-1",
+      "canonicalization": "tcf-canonical-json-1",
+      "hash": "sha256",
+      "inputs": [
+        "piece.category",
+        "piece.title",
+        "overall (rounded to 10 mm)",
+        "@tcf.slots → @tcf.catalog (kind,name,cut,finish,fume,color,grade)",
+        "@tcf.features (type, accent.kind/level/treatment/surface, slot)",
+        "@tcf.design.origin.answers.style"
+      ],
+      "template": "src/lib/prompts (Phase 1B): renderPrompt(projection, view)"
+    }
+  }
+}

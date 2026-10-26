@@ -1,0 +1,13 @@
+M50g-synctrims-off|src/extrudeView.ts|s/if \(!this.trims.length\) return;/return;/
+M51g-synctrims-inverted|src/extrudeView.ts|s/const g = inside \? t.full : t.trim;/const g = inside ? t.trim : t.full;/
+M52g-synctrims-margin0|src/extrudeView.ts|s/t.covers.some\(\(c\) => c.inBox\(e, 1\)\)/t.covers.some((c) => c.inBox(e, 0))/
+M53g-inner-trim-off|src/extrudeView.ts|s/if \(!r.faces.some\(Boolean\)\) return '';/return '';/
+M54g-inner-covers-empty|src/extrudeView.ts|s/trimCovers.set\(p.id, r.covers\);/trimCovers.set(p.id, []);/
+M55g-inlay-covers-unset|src/extrudeView.ts|s/if \(f\?\.some\(Boolean\) && h\) trimCovers.set\(p.id, \[boxCover\(h\)\]\);//
+M56g-region-ignored|src/buriedEdges.ts|s/q.every\(\(w\) => ins\(w\)\) && \(!reg \|\| reg\(/q.every((w) => ins(w)) \&\& (true || reg(/
+M57g-union-always|src/innerParts.ts|s/if \(!by\) return null; used.add\(by\); continue;/if (!by) continue; used.add(by); continue;/
+M58g-union-thin-skip|src/innerParts.ts|s/if \(!near.some\(\(s\) => s.closed\(w\)\)\) return null; \}/}/
+M59g-buriedface-off0|src/innerParts.ts|s/off = 2 \* BURIED_EPS_MM\): \{ faces/off = 0): { faces/
+M60g-buriedface-corners-only|src/buriedEdges.ts|s/containsQuad: \(q\) => q.every\(\(w\) => ins\(w\)\) &&/containsQuad: (q) => q.slice(0, 1).every((w) => ins(w)) \&\&/
+M61g-keepburied-default|src/extrudeView.ts|s/keepBuriedEdges = false;/keepBuriedEdges = true;/
+M62g-inner-trim-transparent-cover|src/extrudeView.ts|s/parts.filter\(\(p\) => !inlays.has\(p.id\) && hostOpaque\(p\)\).map\(\(p\) => solidOf\(p\)\)/parts.filter((p) => !inlays.has(p.id)).map((p) => solidOf(p))/

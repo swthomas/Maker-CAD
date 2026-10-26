@@ -1,0 +1,24 @@
+# loads: base {"serviceFoot":400,"serviceBack":280,"abuseFoot":1000} → 300 lb {"serviceFoot":544,"serviceBack":381,"abuseFoot":1334}
+## pins
+{"joint":"G1","id":"g1","d":12,"gap":12.4,"Fs":1844.8,"Fa":4523.9,"bendS":203.5,"bendA":498.9,"bearA":59.4,"shearA":40,"bearLim":150,"ok":true}
+{"joint":"G2","id":"g2","d":10,"gap":12.4,"Fs":691,"Fa":1694.4,"bendS":131.7,"bendA":322.9,"bearA":26.7,"shearA":21.6,"bearLim":100,"ok":true}
+{"joint":"N","id":"n","d":16,"gap":12.4,"Fs":2350.4,"Fa":5763.8,"bendS":109.4,"bendA":268.3,"bearA":56.7,"shearA":28.7,"bearLim":150,"ok":true}
+{"joint":"J","id":"j","d":10,"gap":3,"Fs":2350.4,"Fa":5763.8,"bendS":224.1,"bendA":549.5,"bearA":90.8,"shearA":73.4,"bearLim":100,"ok":true}
+{"joint":"E1","id":"e1","d":12,"gap":3,"Fs":3735.6,"Fa":9160.5,"bendS":206.1,"bendA":505.4,"bearA":120.2,"shearA":81,"bearLim":150,"ok":true}
+{"joint":"V","id":"v","d":16,"gap":12.4,"Fs":3607,"Fa":8845,"bendS":167.9,"bendA":411.8,"bearA":87.1,"shearA":44,"bearLim":150,"ok":true}
+{"joint":"F","id":"f","d":10,"gap":3,"Fs":691,"Fa":1694.4,"bendS":65.9,"bendA":161.5,"bearA":26.7,"shearA":21.6,"bearLim":100,"ok":true}
+{"joint":"Q","id":"q","d":16,"gap":12.4,"Fs":3848.2,"Fa":9436.5,"bendS":179.1,"bendA":439.3,"bearA":92.9,"shearA":46.9,"bearLim":150,"ok":true}
+{"joint":"W","id":"w","d":12,"gap":3,"Fs":3607,"Fa":8845,"bendS":199,"bendA":488,"bearA":116.1,"shearA":78.2,"bearLim":150,"ok":true}
+{"joint":"K","id":"k","d":10,"gap":3,"Fs":1954.7,"Fa":1954.7,"bendS":186.4,"bendA":186.4,"bearA":30.8,"shearA":24.9,"bearLim":100,"ok":true}
+{"joint":"P","id":"p","d":12,"gap":0,"Fs":1954.7,"Fa":1954.7,"bendS":73.2,"bendA":73.2,"bearA":25.7,"shearA":17.3,"bearLim":150,"ok":true}
+## lock {"t":7.949999999999989,"R":120,"Ts":357.7,"Fs":2980.6,"Ta":877.1,"Fa":7308.9,"buckling":57,"springTipN":10.6}
+fosService {"toothBearing":4.67,"toothShear":9.4,"toothBend":8.2,"pawlCompression":10.67,"pinShear":26.56,"pinBend":5.78,"pinBearing":6.67,"tipHertz":3.21,"railEmbed":3.71}
+fosAbuse {"toothBearing":1.9,"toothShear":3.83,"toothBend":3.34,"pawlCompression":4.35,"pinShear":10.83,"pinBend":2.36,"pinBearing":2.72,"tipHertz":2.05,"railEmbed":1.51}
+rev 7: sector + pawl are .313" A36 (Fy 250) in the model itself; pins derated to McMaster 140 ksi (yield 869 MPa).
+## member forces (max over travel, both sides summed; per-side = half)
+{"drive":11528,"R":3389,"fold":17690,"backLink":3909,"pin N":11528,"pin J":11528,"pin F":3389,"pin G2":3389,"pin V":17690,"pin W":17690,"pin Q":18873,"pin E1":18321,"pin G1":9048,"pin K":3909,"pin P":3909} shaft torque max 1231.4
+drive per side 5764 N; net stress 82.5 MPa; Euler buckling SF 5.64
+R per side 1694 N; net stress 24.3 MPa; Euler buckling SF 8.52
+fold per side 8845 N; net stress 126.6 MPa; Euler buckling SF 2.83
+backLink per side 1955 N; net stress 28 MPa; Euler buckling SF 5.26
+chair mass kg 51.4 return torque upright 10.3

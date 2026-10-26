@@ -1,0 +1,472 @@
+{
+  "version": "tcf-cad-neutral-0.1",
+  "source": {
+    "sessionId": "qa-sofa",
+    "conceptId": "live-c-diningchair-steambent-walnut-1",
+    "versionId": "v1",
+    "image": "/uploads/studio/lineup/live-c-diningchair-steambent-walnut-1.jpg",
+    "answers": {
+      "piece": "chair",
+      "form": "curved",
+      "size": "accent_low",
+      "style": "mountain",
+      "material_mode": "single_wood",
+      "wood": "hickory",
+      "single_material": "hardwood",
+      "cushion_thickness": "medium",
+      "cover": "leather",
+      "leather_color": "cognac",
+      "special_construction": "none",
+      "room_light": "daylight_studio",
+      "fume": "no_fume",
+      "stain": "clear_only",
+      "wood_finish": "hardwax_natural",
+      "cushion_core": "foam_down",
+      "leather_grade": "full_grain_semi"
+    }
+  },
+  "units": "mm",
+  "piece": "chair",
+  "overall": {
+    "width": 559,
+    "depth": 610,
+    "height": 762,
+    "seatHeight": 419,
+    "sizeOption": "accent_low",
+    "sizeSource": "size_option",
+    "form": "curved",
+    "style": "mountain"
+  },
+  "parts": [
+    {
+      "id": "leg-fl",
+      "name": "Legs",
+      "label": "Front left leg",
+      "kind": "cylinder",
+      "size": {
+        "width": 57,
+        "height": 300,
+        "depth": 57
+      },
+      "position": {
+        "x": -251,
+        "y": 150,
+        "z": 276.5
+      },
+      "material": {
+        "kind": "wood",
+        "id": "hickory",
+        "label": "Hickory",
+        "finish": "Hardwax oil, natural (matte–satin)"
+      }
+    },
+    {
+      "id": "leg-fr",
+      "name": "Legs",
+      "label": "Front right leg",
+      "kind": "cylinder",
+      "size": {
+        "width": 57,
+        "height": 300,
+        "depth": 57
+      },
+      "position": {
+        "x": 251,
+        "y": 150,
+        "z": 276.5
+      },
+      "material": {
+        "kind": "wood",
+        "id": "hickory",
+        "label": "Hickory",
+        "finish": "Hardwax oil, natural (matte–satin)"
+      }
+    },
+    {
+      "id": "leg-rl",
+      "name": "Legs",
+      "label": "Rear left leg",
+      "kind": "cylinder",
+      "size": {
+        "width": 57,
+        "height": 300,
+        "depth": 57
+      },
+      "position": {
+        "x": -251,
+        "y": 150,
+        "z": -276.5
+      },
+      "material": {
+        "kind": "wood",
+        "id": "hickory",
+        "label": "Hickory",
+        "finish": "Hardwax oil, natural (matte–satin)"
+      }
+    },
+    {
+      "id": "leg-rr",
+      "name": "Legs",
+      "label": "Rear right leg",
+      "kind": "cylinder",
+      "size": {
+        "width": 57,
+        "height": 300,
+        "depth": 57
+      },
+      "position": {
+        "x": 251,
+        "y": 150,
+        "z": -276.5
+      },
+      "material": {
+        "kind": "wood",
+        "id": "hickory",
+        "label": "Hickory",
+        "finish": "Hardwax oil, natural (matte–satin)"
+      }
+    },
+    {
+      "id": "frame-front",
+      "name": "Frame",
+      "label": "Front frame rail",
+      "kind": "box",
+      "size": {
+        "width": 445,
+        "height": 76,
+        "depth": 34
+      },
+      "position": {
+        "x": 0,
+        "y": 262,
+        "z": 276.5
+      },
+      "material": {
+        "kind": "wood",
+        "id": "hickory",
+        "label": "Hickory",
+        "finish": "Hardwax oil, natural (matte–satin)"
+      }
+    },
+    {
+      "id": "frame-back",
+      "name": "Frame",
+      "label": "Back frame rail",
+      "kind": "box",
+      "size": {
+        "width": 445,
+        "height": 76,
+        "depth": 34
+      },
+      "position": {
+        "x": 0,
+        "y": 262,
+        "z": -276.5
+      },
+      "material": {
+        "kind": "wood",
+        "id": "hickory",
+        "label": "Hickory",
+        "finish": "Hardwax oil, natural (matte–satin)"
+      }
+    },
+    {
+      "id": "frame-left",
+      "name": "Frame",
+      "label": "Left frame rail",
+      "kind": "box",
+      "size": {
+        "width": 34,
+        "height": 76,
+        "depth": 496
+      },
+      "position": {
+        "x": -251,
+        "y": 262,
+        "z": 0
+      },
+      "material": {
+        "kind": "wood",
+        "id": "hickory",
+        "label": "Hickory",
+        "finish": "Hardwax oil, natural (matte–satin)"
+      }
+    },
+    {
+      "id": "frame-right",
+      "name": "Frame",
+      "label": "Right frame rail",
+      "kind": "box",
+      "size": {
+        "width": 34,
+        "height": 76,
+        "depth": 496
+      },
+      "position": {
+        "x": 251,
+        "y": 262,
+        "z": 0
+      },
+      "material": {
+        "kind": "wood",
+        "id": "hickory",
+        "label": "Hickory",
+        "finish": "Hardwax oil, natural (matte–satin)"
+      }
+    },
+    {
+      "id": "stretcher",
+      "name": "Frame",
+      "label": "Left stretcher",
+      "kind": "box",
+      "size": {
+        "width": 34,
+        "height": 32,
+        "depth": 496
+      },
+      "position": {
+        "x": -251,
+        "y": 168,
+        "z": 0
+      },
+      "material": {
+        "kind": "wood",
+        "id": "hickory",
+        "label": "Hickory",
+        "finish": "Hardwax oil, natural (matte–satin)"
+      }
+    },
+    {
+      "id": "stretcher-2",
+      "name": "Frame",
+      "label": "Right stretcher",
+      "kind": "box",
+      "size": {
+        "width": 34,
+        "height": 32,
+        "depth": 496
+      },
+      "position": {
+        "x": 251,
+        "y": 168,
+        "z": 0
+      },
+      "material": {
+        "kind": "wood",
+        "id": "hickory",
+        "label": "Hickory",
+        "finish": "Hardwax oil, natural (matte–satin)"
+      }
+    },
+    {
+      "id": "seat-board",
+      "name": "Seat",
+      "label": "Seat",
+      "kind": "box",
+      "size": {
+        "width": 559,
+        "height": 44,
+        "depth": 610
+      },
+      "position": {
+        "x": 0,
+        "y": 322,
+        "z": 0
+      },
+      "material": {
+        "kind": "wood",
+        "id": "hickory",
+        "label": "Hickory",
+        "finish": "Hardwax oil, natural (matte–satin)"
+      }
+    },
+    {
+      "id": "seat-cushion",
+      "name": "Seat",
+      "label": "Seat cushion",
+      "kind": "box",
+      "size": {
+        "width": 533,
+        "height": 75,
+        "depth": 540
+      },
+      "position": {
+        "x": 0,
+        "y": 381.5,
+        "z": 22
+      },
+      "material": {
+        "kind": "leather",
+        "id": "full_grain_semi",
+        "label": "Cognac leather",
+        "color": "cognac"
+      }
+    },
+    {
+      "id": "back-post",
+      "name": "Back",
+      "label": "Left back post",
+      "kind": "cylinder",
+      "size": {
+        "width": 57,
+        "height": 418,
+        "depth": 57
+      },
+      "position": {
+        "x": -251,
+        "y": 553,
+        "z": -276.5
+      },
+      "material": {
+        "kind": "wood",
+        "id": "hickory",
+        "label": "Hickory",
+        "finish": "Hardwax oil, natural (matte–satin)"
+      }
+    },
+    {
+      "id": "back-post-2",
+      "name": "Back",
+      "label": "Right back post",
+      "kind": "cylinder",
+      "size": {
+        "width": 57,
+        "height": 418,
+        "depth": 57
+      },
+      "position": {
+        "x": 251,
+        "y": 553,
+        "z": -276.5
+      },
+      "material": {
+        "kind": "wood",
+        "id": "hickory",
+        "label": "Hickory",
+        "finish": "Hardwax oil, natural (matte–satin)"
+      }
+    },
+    {
+      "id": "crest-rail",
+      "name": "Back",
+      "label": "Crest rail (curved in render)",
+      "kind": "box",
+      "size": {
+        "width": 445,
+        "height": 102,
+        "depth": 40
+      },
+      "position": {
+        "x": 0,
+        "y": 711,
+        "z": -276.5
+      },
+      "material": {
+        "kind": "wood",
+        "id": "hickory",
+        "label": "Hickory",
+        "finish": "Hardwax oil, natural (matte–satin)"
+      }
+    },
+    {
+      "id": "back-lower-rail",
+      "name": "Back",
+      "label": "Lower back rail",
+      "kind": "box",
+      "size": {
+        "width": 445,
+        "height": 51,
+        "depth": 40
+      },
+      "position": {
+        "x": 0,
+        "y": 444.5,
+        "z": -276.5
+      },
+      "material": {
+        "kind": "wood",
+        "id": "hickory",
+        "label": "Hickory",
+        "finish": "Hardwax oil, natural (matte–satin)"
+      }
+    },
+    {
+      "id": "back-slat",
+      "name": "Back",
+      "label": "Back slat 1",
+      "kind": "box",
+      "size": {
+        "width": 63.6,
+        "height": 190,
+        "depth": 16
+      },
+      "position": {
+        "x": -127.1,
+        "y": 565,
+        "z": -276.5
+      },
+      "material": {
+        "kind": "wood",
+        "id": "hickory",
+        "label": "Hickory",
+        "finish": "Hardwax oil, natural (matte–satin)"
+      }
+    },
+    {
+      "id": "back-slat-2",
+      "name": "Back",
+      "label": "Back slat 2",
+      "kind": "box",
+      "size": {
+        "width": 63.6,
+        "height": 190,
+        "depth": 16
+      },
+      "position": {
+        "x": 0,
+        "y": 565,
+        "z": -276.5
+      },
+      "material": {
+        "kind": "wood",
+        "id": "hickory",
+        "label": "Hickory",
+        "finish": "Hardwax oil, natural (matte–satin)"
+      }
+    },
+    {
+      "id": "back-slat-3",
+      "name": "Back",
+      "label": "Back slat 3",
+      "kind": "box",
+      "size": {
+        "width": 63.6,
+        "height": 190,
+        "depth": 16
+      },
+      "position": {
+        "x": 127.1,
+        "y": 565,
+        "z": -276.5
+      },
+      "material": {
+        "kind": "wood",
+        "id": "hickory",
+        "label": "Hickory",
+        "finish": "Hardwax oil, natural (matte–satin)"
+      }
+    }
+  ],
+  "notes": [
+    {
+      "source": "export",
+      "text": "Form is curved in the render; curves are approximated with straight boxes."
+    },
+    {
+      "source": "export",
+      "text": "Estimated from the interview answers and size option, not measured from the render. Check every dimension before cutting."
+    }
+  ],
+  "estimated": true,
+  "createdAt": "2026-10-12T04:10:01.375Z"
+}

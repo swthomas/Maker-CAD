@@ -1,0 +1,50 @@
+{
+  "name": "maker-cad",
+  "private": true,
+  "version": "0.0.0",
+  "type": "module",
+  "scripts": {
+    "dev": "vite",
+    "build": "tsc && vite build",
+    "preview": "vite preview",
+    "check": "tsx scripts/check-recliner.ts && tsx tools/write-design-notes.mts && npm run export:samples && npm test",
+    "export:samples": "tsx scripts/export-samples.ts",
+    "test": "tsx scripts/test-sketch.ts && tsx scripts/test-sketch2.ts && tsx scripts/validate-exports.ts && tsx scripts/test-cad.ts && tsx scripts/test-import.ts && node scripts/ui-smoke.mjs && node scripts/ui-import.mjs && node scripts/ui-sketch.mjs && tsx scripts/test-kernel.ts && tsx scripts/ui-solid.mts && tsx scripts/test-view.ts && tsx scripts/test-assembly.ts && tsx scripts/ui-assembly.mts && tsx scripts/ui-regress-p3.mts && tsx scripts/test-inspect.ts && tsx scripts/ui-inspect.mts && tsx scripts/test-drawing.ts && tsx scripts/ui-drawing.mts && tsx scripts/test-sheetmetal.ts && tsx scripts/ui-sheetmetal.mts && tsx scripts/test-phase7.ts && tsx scripts/ui-phase7.mts && tsx scripts/test-photoreal.ts && tsx scripts/ui-photoreal.mts && tsx scripts/test-design-json.ts && tsx scripts/test-tcf-design.ts && tsx scripts/test-profile-shape.ts && tsx scripts/test-shape-kinds.ts && tsx scripts/test-tcf-1b-items.ts && tsx scripts/test-tcf-states-recess.ts && tsx scripts/test-metal-vendor.ts && tsx scripts/test-import-looks.ts && tsx scripts/copper-sanity.mts && tsx scripts/oak-sanity.mts && tsx scripts/wood-sanity.mts && tsx scripts/looks-preview.mts && tsx scripts/test-tex-worker.mts && tsx scripts/ui-design-json.mts && tsx scripts/test-cutlist-live.mts && tsx scripts/test-deltae.mts && tsx scripts/test-param-exact.ts && tsx scripts/test-bom-lines.ts && tsx scripts/test-wrapped-edges.ts && tsx scripts/test-bench-r5.ts && tsx scripts/test-exact-bbox.mts && tsx scripts/test-clip-planes.mts && tsx scripts/test-buried-edges.mts && tsx scripts/test-gl-view.mts && tsx scripts/test-gl-swiftshader.mts && tsx scripts/test-inhole-guards.ts && tsx scripts/test-shell-sleeve.mts && tsx scripts/test-trim-guards.mts && tsx scripts/test-step-inlay.mts && tsx scripts/test-eye-inside.mts && tsx scripts/dim-audit.mts",
+    "render": "tsx tools/render-recliner.mts all && tsx tools/draw-linkage-side.mts && tsx tools/draw-mechanism-plate.mts && tsx tools/plot-dxf.mts",
+    "export:fab": "tsx scripts/export-fab.ts && tsx scripts/fab-preview.ts",
+    "check:paneled": "tsx scripts/check-paneled.ts && tsx tools/write-paneled-notes.mts && node scripts/ui-paneled.mjs",
+    "render:paneled": "tsx tools/render-paneled.mts stills && tsx tools/render-paneled.mts orbit",
+    "spike:brep": "tsx spikes/brep/spike-node.mts",
+    "spike:brep:web": "vite -c spikes/brep/web/vite.config.ts --port 5190",
+    "check:protected": "sh scripts/check-protected.sh",
+    "snap": "tsx scripts/snap.mts",
+    "dump": "tsx scripts/dump.mts",
+    "dim:audit": "tsx scripts/dim-audit.mts --qa"
+  },
+  "devDependencies": {
+    "@napi-rs/canvas": "^1.0.11",
+    "@salusoft89/planegcs": "^1.3.0",
+    "@types/node": "^20.19.43",
+    "@types/three": "^0.186.0",
+    "dxf-parser": "^1.1.2",
+    "esbuild": "^0.28.2",
+    "fake-indexeddb": "^6.2.5",
+    "gl": "^9.0.0-rc.10",
+    "jsdom": "^24.1.3",
+    "occt-import-js": "^0.0.23",
+    "replicad": "^1.1.0",
+    "replicad-opencascadejs": "^1.1.0",
+    "tsx": "^4.23.15",
+    "typescript": "~6.0.2",
+    "vite": "^8.3.0"
+  },
+  "dependencies": {
+    "ajv": "^8.20.0",
+    "fflate": "^0.8.3",
+    "manifold-3d": "^3.5.4",
+    "three": "^0.186.1"
+  },
+  "allowScripts": {
+    "gl@9.0.0-rc.10": true
+  }
+}

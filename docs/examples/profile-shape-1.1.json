@@ -1,0 +1,125 @@
+{
+  "format": "maker-cad.import",
+  "formatVersion": "1.1",
+  "units": "mm",
+  "piece": {
+    "id": "bordered-top-sample",
+    "title": "Bordered top (profile.shape sample)"
+  },
+  "parameters": {
+    "width": {
+      "value": 1830,
+      "min": 1220,
+      "max": 2440
+    },
+    "depth": {
+      "value": 915,
+      "min": 762,
+      "max": 1118
+    },
+    "border": {
+      "value": 100,
+      "min": 76,
+      "max": 152
+    },
+    "cornerRadius": {
+      "value": 6,
+      "min": 0,
+      "max": 50
+    },
+    "topThickness": {
+      "value": 38
+    }
+  },
+  "parts": [
+    {
+      "id": "top-frame",
+      "name": "Top border",
+      "kind": "extrusion",
+      "dimensions": {
+        "depth": 38
+      },
+      "profile": {
+        "shape": {
+          "kind": "rounded-rect",
+          "width": 1830,
+          "height": 915,
+          "radius": 6,
+          "holes": [
+            {
+              "kind": "rect",
+              "width": 1630,
+              "height": 715
+            }
+          ]
+        },
+        "outer": [
+          [-915, -451.5],
+          [-914.885, -452.671],
+          [-914.543, -453.796],
+          [-913.989, -454.833],
+          [-913.243, -455.743],
+          [-912.333, -456.489],
+          [-911.296, -457.043],
+          [-910.171, -457.385],
+          [-909, -457.5],
+          [909, -457.5],
+          [910.171, -457.385],
+          [911.296, -457.043],
+          [912.333, -456.489],
+          [913.243, -455.743],
+          [913.989, -454.833],
+          [914.543, -453.796],
+          [914.885, -452.671],
+          [915, -451.5],
+          [915, 451.5],
+          [914.885, 452.671],
+          [914.543, 453.796],
+          [913.989, 454.833],
+          [913.243, 455.743],
+          [912.333, 456.489],
+          [911.296, 457.043],
+          [910.171, 457.385],
+          [909, 457.5],
+          [-909, 457.5],
+          [-910.171, 457.385],
+          [-911.296, 457.043],
+          [-912.333, 456.489],
+          [-913.243, 455.743],
+          [-913.989, 454.833],
+          [-914.543, 453.796],
+          [-914.885, 452.671],
+          [-915, 451.5]
+        ],
+        "holes": [
+          [
+            [-815, -357.5],
+            [815, -357.5],
+            [815, 357.5],
+            [-815, 357.5]
+          ]
+        ]
+      },
+      "transform": {
+        "position": {
+          "x": 0,
+          "y": 743,
+          "z": 0
+        },
+        "rotation": {
+          "x": 90,
+          "y": 0,
+          "z": 0
+        }
+      },
+      "bind": {
+        "profile.shape.width": "width",
+        "profile.shape.height": "depth",
+        "profile.shape.radius": "cornerRadius",
+        "profile.shape.holes.0.width": "width - 2 * border",
+        "profile.shape.holes.0.height": "depth - 2 * border",
+        "dimensions.depth": "topThickness"
+      }
+    }
+  ]
+}

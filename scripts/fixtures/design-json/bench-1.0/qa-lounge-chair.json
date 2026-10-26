@@ -1,0 +1,313 @@
+{
+  "format": "maker-cad.import",
+  "formatVersion": "1.0",
+  "units": "mm",
+  "axes": "x-right,y-up,z-front",
+  "piece": {
+    "id": "qa-lounge-chair-v1",
+    "title": "Claro or figured lounge chair · Sculptural modern",
+    "category": "chair",
+    "source": {
+      "app": "tcf-design-studio",
+      "url": "http://localhost:3000/exports/cad/qa-lounge-chair.json",
+      "sessionId": "qa-lounge-chair",
+      "version": "v1",
+      "exportedAt": "2026-10-12T05:00:00.000Z"
+    },
+    "brief": "Piece: lounge chair · Style: sculptural modern, slab organic · Wood: claro or figured · Accents: carved panel, copper bronze · Setting: quiet heirloom · Room: study · Scale: standard · Special construction: none",
+    "imageUrls": [
+      "http://localhost:3000/concepts/c-coffee-walnut-copper.jpg"
+    ],
+    "estimated": true,
+    "notes": [
+      "Estimated from the interview answers and size option, not measured from the render. Check every dimension before cutting.",
+      "Exported by TCF Design Studio (tcf-cad-neutral-0.1 → maker-cad.import 1.0)."
+    ]
+  },
+  "overall": {
+    "width": 965,
+    "height": 864,
+    "depth": 914
+  },
+  "materials": [
+    {
+      "id": "wood-claro-or-figured",
+      "name": "Claro or figured",
+      "kind": "wood",
+      "species": "Claro / figured walnut (Juglans hindsii)",
+      "color": "#6a4128"
+    },
+    {
+      "id": "upholstery-leather",
+      "name": "Leather",
+      "kind": "upholstery",
+      "finish": "Leather",
+      "color": "#8a5a36"
+    }
+  ],
+  "parameters": {
+    "width": {
+      "value": 965,
+      "unit": "mm",
+      "label": "Overall width",
+      "description": "Estimated from the size option"
+    },
+    "depth": {
+      "value": 914,
+      "unit": "mm",
+      "label": "Overall depth"
+    },
+    "height": {
+      "value": 864,
+      "unit": "mm",
+      "label": "Overall height"
+    },
+    "seatHeight": {
+      "value": 432,
+      "unit": "mm",
+      "label": "Seat height",
+      "description": "Floor to the top of the seat"
+    },
+    "legSection": {
+      "value": 51,
+      "unit": "mm",
+      "label": "Leg section",
+      "description": "Square side or round diameter"
+    },
+    "cushionThickness": {
+      "value": 100,
+      "unit": "mm",
+      "label": "Cushion thickness"
+    }
+  },
+  "parts": [
+    {
+      "id": "leg-fl",
+      "name": "Front left leg",
+      "group": "Legs",
+      "kind": "box",
+      "dimensions": {
+        "width": 51,
+        "height": 102,
+        "depth": 51
+      },
+      "transform": {
+        "position": {
+          "x": -432,
+          "y": 51,
+          "z": 406.5
+        }
+      },
+      "materialId": "wood-claro-or-figured",
+      "grain": "y",
+      "bind": {
+        "dimensions.width": "legSection",
+        "dimensions.depth": "legSection"
+      },
+      "estimated": true,
+      "editable": [
+        "dimensions.width"
+      ]
+    },
+    {
+      "id": "leg-fr",
+      "name": "Front right leg",
+      "group": "Legs",
+      "kind": "box",
+      "dimensions": {
+        "width": 51,
+        "height": 102,
+        "depth": 51
+      },
+      "transform": {
+        "position": {
+          "x": 432,
+          "y": 51,
+          "z": 406.5
+        }
+      },
+      "materialId": "wood-claro-or-figured",
+      "grain": "y",
+      "bind": {
+        "dimensions.width": "legSection",
+        "dimensions.depth": "legSection"
+      },
+      "estimated": true,
+      "editable": [
+        "dimensions.width"
+      ]
+    },
+    {
+      "id": "leg-rl",
+      "name": "Rear left leg",
+      "group": "Legs",
+      "kind": "box",
+      "dimensions": {
+        "width": 51,
+        "height": 102,
+        "depth": 51
+      },
+      "transform": {
+        "position": {
+          "x": -432,
+          "y": 51,
+          "z": -406.5
+        }
+      },
+      "materialId": "wood-claro-or-figured",
+      "grain": "y",
+      "bind": {
+        "dimensions.width": "legSection",
+        "dimensions.depth": "legSection"
+      },
+      "estimated": true,
+      "editable": [
+        "dimensions.width"
+      ]
+    },
+    {
+      "id": "leg-rr",
+      "name": "Rear right leg",
+      "group": "Legs",
+      "kind": "box",
+      "dimensions": {
+        "width": 51,
+        "height": 102,
+        "depth": 51
+      },
+      "transform": {
+        "position": {
+          "x": 432,
+          "y": 51,
+          "z": -406.5
+        }
+      },
+      "materialId": "wood-claro-or-figured",
+      "grain": "y",
+      "bind": {
+        "dimensions.width": "legSection",
+        "dimensions.depth": "legSection"
+      },
+      "estimated": true,
+      "editable": [
+        "dimensions.width"
+      ]
+    },
+    {
+      "id": "frame-deck",
+      "name": "Seat deck frame",
+      "group": "Frame",
+      "kind": "box",
+      "dimensions": {
+        "width": 711,
+        "height": 230,
+        "depth": 914
+      },
+      "transform": {
+        "position": {
+          "x": 0,
+          "y": 217,
+          "z": 0
+        }
+      },
+      "materialId": "wood-claro-or-figured",
+      "estimated": true
+    },
+    {
+      "id": "arm",
+      "name": "Left arm",
+      "group": "Arms",
+      "kind": "box",
+      "dimensions": {
+        "width": 127,
+        "height": 533,
+        "depth": 914
+      },
+      "transform": {
+        "position": {
+          "x": -419,
+          "y": 368.5,
+          "z": 0
+        }
+      },
+      "materialId": "upholstery-leather",
+      "estimated": true
+    },
+    {
+      "id": "arm-2",
+      "name": "Right arm",
+      "group": "Arms",
+      "kind": "box",
+      "dimensions": {
+        "width": 127,
+        "height": 533,
+        "depth": 914
+      },
+      "transform": {
+        "position": {
+          "x": 419,
+          "y": 368.5,
+          "z": 0
+        }
+      },
+      "materialId": "upholstery-leather",
+      "estimated": true
+    },
+    {
+      "id": "back",
+      "name": "Back",
+      "group": "Back",
+      "kind": "box",
+      "dimensions": {
+        "width": 711,
+        "height": 532,
+        "depth": 203
+      },
+      "transform": {
+        "position": {
+          "x": 0,
+          "y": 598,
+          "z": -355.5
+        }
+      },
+      "materialId": "upholstery-leather",
+      "estimated": true
+    },
+    {
+      "id": "seat-cushion",
+      "name": "Seat cushion",
+      "group": "Seat",
+      "kind": "box",
+      "dimensions": {
+        "width": 711,
+        "height": 100,
+        "depth": 711
+      },
+      "transform": {
+        "position": {
+          "x": 0,
+          "y": 382,
+          "z": 101.5
+        }
+      },
+      "materialId": "upholstery-leather",
+      "bind": {
+        "dimensions.height": "cushionThickness",
+        "transform.position.y": "seatHeight - cushionThickness / 2"
+      },
+      "estimated": true
+    }
+  ],
+  "constraints": [
+    {
+      "type": "symmetric",
+      "parts": [
+        "leg-fl",
+        "leg-fr",
+        "leg-rl",
+        "leg-rr"
+      ],
+      "text": "Legs are symmetric about the centre lines (x = 0, z = 0)."
+    }
+  ]
+}

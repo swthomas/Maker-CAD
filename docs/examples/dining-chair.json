@@ -1,0 +1,156 @@
+{
+  "format": "maker-cad.import",
+  "formatVersion": "1.0",
+  "units": "mm",
+  "axes": "x-right,y-up,z-front",
+  "piece": {
+    "id": "example-dining-chair",
+    "title": "Walnut dining chair",
+    "category": "chair",
+    "source": { "app": "tcf-site", "url": "http://localhost:3000/exports/cad/example-dining-chair-v1.json", "sessionId": "example", "version": "v1", "exportedAt": "2026-10-11T22:00:00Z" },
+    "brief": "Armless dining chair in black walnut. Four square legs, raked back legs, a solid seat with a soft roundover, and a back splat with a hand-hold.",
+    "imageUrls": ["/uploads/examples/dining-chair.jpg"],
+    "estimated": true,
+    "notes": ["Dimensions estimated from the brief. Check them before cutting."]
+  },
+  "overall": { "width": 460, "height": 900, "depth": 480 },
+  "materials": [
+    { "id": "walnut", "name": "Black walnut", "kind": "wood", "species": "Juglans nigra", "finish": "Hardwax oil, satin", "color": "#5c3a24" }
+  ],
+  "parameters": {
+    "seatHeight": { "value": 450, "unit": "mm", "min": 400, "max": 480, "label": "Seat height", "description": "Floor to the top of the seat" },
+    "seatThickness": { "value": 22, "unit": "mm", "label": "Seat thickness" },
+    "legSection": { "value": 38, "unit": "mm", "label": "Leg section" },
+    "legTop": { "expression": "seatHeight - seatThickness", "unit": "mm", "label": "Top of the legs" },
+    "apronHeight": { "value": 80, "unit": "mm" }
+  },
+  "parts": [
+    {
+      "id": "leg-fl", "name": "Front left leg", "group": "Legs", "kind": "box",
+      "dimensions": { "width": 38, "height": 428, "depth": 38 },
+      "transform": { "position": { "x": -211, "y": 214, "z": 201 }, "rotation": { "x": 0, "y": 0, "z": 0 } },
+      "materialId": "walnut", "grain": "y",
+      "edges": [{ "edges": ["front-left", "front-right", "back-left", "back-right"], "type": "roundover", "radius": 3, "profile": "roundover-3" }],
+      "joinery": [
+        { "type": "mortise-tenon", "with": "apron-front", "role": "female", "params": { "mortiseDepth": 25, "mortiseWidth": 10, "mortiseHeight": 60 } },
+        { "type": "mortise-tenon", "with": "apron-left", "role": "female", "params": { "mortiseDepth": 25, "mortiseWidth": 10, "mortiseHeight": 60 } }
+      ],
+      "bind": { "dimensions.height": "legTop", "transform.position.y": "legTop / 2", "dimensions.width": "legSection", "dimensions.depth": "legSection" },
+      "estimated": true, "editable": ["dimensions.height"]
+    },
+    {
+      "id": "leg-fr", "name": "Front right leg", "group": "Legs", "kind": "box",
+      "dimensions": { "width": 38, "height": 428, "depth": 38 },
+      "transform": { "position": { "x": 211, "y": 214, "z": 201 } },
+      "materialId": "walnut", "grain": "y",
+      "edges": [{ "edges": ["front-left", "front-right", "back-left", "back-right"], "type": "roundover", "radius": 3 }],
+      "joinery": [
+        { "type": "mortise-tenon", "with": "apron-front", "role": "female", "params": { "mortiseDepth": 25 } },
+        { "type": "mortise-tenon", "with": "apron-right", "role": "female", "params": { "mortiseDepth": 25 } }
+      ],
+      "bind": { "dimensions.height": "legTop", "transform.position.y": "legTop / 2", "dimensions.width": "legSection", "dimensions.depth": "legSection" },
+      "estimated": true
+    },
+    {
+      "id": "leg-rl", "name": "Rear left leg", "group": "Legs", "kind": "box",
+      "dimensions": { "width": 38, "height": 900, "depth": 38 },
+      "transform": { "position": { "x": -211, "y": 448.3, "z": -201 }, "rotation": { "x": -5, "y": 0, "z": 0 } },
+      "materialId": "walnut", "grain": "y",
+      "joinery": [
+        { "type": "mortise-tenon", "with": "apron-back", "role": "female", "params": { "mortiseDepth": 25 } },
+        { "type": "mortise-tenon", "with": "apron-left", "role": "female", "params": { "mortiseDepth": 25 } },
+        { "type": "mortise-tenon", "with": "crest-rail", "role": "female", "params": { "mortiseDepth": 20 } }
+      ],
+      "estimated": true, "notes": ["Raked 5° back; cut from 8/4 stock on a pattern."]
+    },
+    {
+      "id": "leg-rr", "name": "Rear right leg", "group": "Legs", "kind": "box",
+      "dimensions": { "width": 38, "height": 900, "depth": 38 },
+      "transform": { "position": { "x": 211, "y": 448.3, "z": -201 }, "rotation": { "x": -5, "y": 0, "z": 0 } },
+      "materialId": "walnut", "grain": "y",
+      "joinery": [
+        { "type": "mortise-tenon", "with": "apron-back", "role": "female" },
+        { "type": "mortise-tenon", "with": "apron-right", "role": "female" },
+        { "type": "mortise-tenon", "with": "crest-rail", "role": "female" }
+      ],
+      "estimated": true
+    },
+    {
+      "id": "apron-front", "name": "Front apron", "group": "Frame", "kind": "box",
+      "dimensions": { "width": 384, "height": 80, "depth": 20 },
+      "transform": { "position": { "x": 0, "y": 388, "z": 210 } },
+      "materialId": "walnut", "grain": "x",
+      "edges": [{ "edges": "bottom-front", "type": "chamfer", "size": 2 }],
+      "joinery": [{ "type": "mortise-tenon", "with": "leg-fl", "role": "male", "params": { "tenonLength": 25, "tenonThickness": 10 } }, { "type": "mortise-tenon", "with": "leg-fr", "role": "male", "params": { "tenonLength": 25, "tenonThickness": 10 } }],
+      "bind": { "transform.position.y": "legTop - apronHeight / 2", "dimensions.height": "apronHeight" },
+      "estimated": true
+    },
+    {
+      "id": "apron-back", "name": "Back apron", "group": "Frame", "kind": "box",
+      "dimensions": { "width": 384, "height": 80, "depth": 20 },
+      "transform": { "position": { "x": 0, "y": 388, "z": -210 } },
+      "materialId": "walnut", "grain": "x",
+      "joinery": [{ "type": "mortise-tenon", "with": "leg-rl", "role": "male" }, { "type": "mortise-tenon", "with": "leg-rr", "role": "male" }],
+      "bind": { "transform.position.y": "legTop - apronHeight / 2", "dimensions.height": "apronHeight" },
+      "estimated": true
+    },
+    {
+      "id": "apron-left", "name": "Left apron", "group": "Frame", "kind": "box",
+      "dimensions": { "width": 20, "height": 80, "depth": 364 },
+      "transform": { "position": { "x": -220, "y": 388, "z": 0 } },
+      "materialId": "walnut", "grain": "z",
+      "joinery": [{ "type": "mortise-tenon", "with": "leg-fl", "role": "male" }, { "type": "mortise-tenon", "with": "leg-rl", "role": "male" }],
+      "bind": { "transform.position.y": "legTop - apronHeight / 2", "dimensions.height": "apronHeight" },
+      "estimated": true
+    },
+    {
+      "id": "apron-right", "name": "Right apron", "group": "Frame", "kind": "box",
+      "dimensions": { "width": 20, "height": 80, "depth": 364 },
+      "transform": { "position": { "x": 220, "y": 388, "z": 0 } },
+      "materialId": "walnut", "grain": "z",
+      "joinery": [{ "type": "mortise-tenon", "with": "leg-fr", "role": "male" }, { "type": "mortise-tenon", "with": "leg-rr", "role": "male" }],
+      "bind": { "transform.position.y": "legTop - apronHeight / 2", "dimensions.height": "apronHeight" },
+      "estimated": true
+    },
+    {
+      "id": "seat", "name": "Seat", "group": "Seat", "kind": "box",
+      "dimensions": { "width": 460, "height": 22, "depth": 440 },
+      "transform": { "position": { "x": 0, "y": 439, "z": 0 } },
+      "materialId": "walnut", "grain": "z",
+      "edges": [{ "edges": "top", "type": "roundover", "radius": 6, "profile": "roundover-6" }],
+      "joinery": [{ "type": "screw", "with": "apron-front", "count": 2, "params": { "size": "#8", "length": 32, "fixing": "figure-8 fasteners" } }, { "type": "screw", "with": "apron-back", "count": 2, "params": { "size": "#8", "length": 32 } }],
+      "bind": { "dimensions.height": "seatThickness", "transform.position.y": "seatHeight - seatThickness / 2" },
+      "estimated": true, "editable": ["dimensions.width", "dimensions.depth"]
+    },
+    {
+      "id": "crest-rail", "name": "Crest rail", "group": "Back", "kind": "box",
+      "dimensions": { "width": 384, "height": 70, "depth": 22 },
+      "transform": { "position": { "x": 0, "y": 850, "z": -236.1 }, "rotation": { "x": -5, "y": 0, "z": 0 } },
+      "materialId": "walnut", "grain": "x",
+      "edges": [{ "edges": "top", "type": "roundover", "radius": 8 }],
+      "joinery": [{ "type": "mortise-tenon", "with": "leg-rl", "role": "male", "params": { "tenonLength": 20 } }, { "type": "mortise-tenon", "with": "leg-rr", "role": "male", "params": { "tenonLength": 20 } }],
+      "estimated": true
+    },
+    {
+      "id": "back-splat", "name": "Back splat", "group": "Back", "kind": "extrusion",
+      "dimensions": { "depth": 16 },
+      "profile": {
+        "outer": [[-90, -165], [90, -165], [110, 120], [100, 150], [70, 165], [-70, 165], [-100, 150], [-110, 120]],
+        "holes": [
+          [[-45, 95], [45, 95], [52, 110], [45, 125], [-45, 125], [-52, 110]],
+          { "cx": 0, "cy": -60, "diameter": 30 }
+        ]
+      },
+      "transform": { "position": { "x": 0, "y": 650, "z": -218.6 }, "rotation": { "x": -5, "y": 0, "z": 0 } },
+      "materialId": "walnut", "grain": "y",
+      "edges": [{ "edges": "all", "type": "break", "size": 1 }],
+      "joinery": [{ "type": "dowel", "with": "crest-rail", "count": 2, "params": { "diameter": 8, "length": 30 } }, { "type": "dowel", "with": "seat", "count": 2, "params": { "diameter": 8, "length": 30 } }],
+      "estimated": true, "notes": ["Hand-hold slot near the top and one Ø30 accent hole."]
+    }
+  ],
+  "constraints": [
+    { "type": "on-top-of", "parts": ["seat", "leg-fl", "leg-fr"], "text": "Seat rests on the front legs (top of leg = underside of seat)" },
+    { "type": "symmetric", "parts": ["leg-fl", "leg-fr"], "text": "Mirror about X = 0" },
+    { "type": "text", "text": "Rear legs rake 5° back; crest rail and splat follow the rake." }
+  ]
+}
