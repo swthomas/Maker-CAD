@@ -1,7 +1,8 @@
 /** Plots media/sample-sketch.dxf as parsed by dxf-parser (not from the in-memory sketch), with dimensions → media/review-dxf-preview.png */
 import { spawnSync } from 'node:child_process';
-import { readFileSync, writeFileSync } from 'node:fs';
-import { dirname, resolve } from 'node:path';
+import { mkdtempSync, readFileSync, writeFileSync } from 'node:fs';
+import { tmpdir } from 'node:os';
+import { dirname, join, resolve } from 'node:path';
 import { fileURLToPath } from 'node:url';
 import DxfParser from 'dxf-parser';
 
@@ -78,8 +79,9 @@ svg += `<rect x="0" y="0" width="${W}" height="70" fill="#0b0d10" opacity="0.9"/
 <text x="${W / 2}" y="30" text-anchor="middle" fill="#f0e2c4" font-size="20">media/sample-sketch.dxf — parsed with dxf-parser, plotted from the parsed entities</text>
 <text x="${W / 2}" y="56" text-anchor="middle" fill="#aeb8c4" font-size="15">$ACADVER ${dxf.header['$ACADVER']} · $INSUNITS ${dxf.header['$INSUNITS']} (mm) · ${Object.entries(counts).map(([k, v]) => `${k} ${v}`).join(' · ')} · grid 10 mm</text>
 </svg>`;
-writeFileSync('/tmp/dxf-preview.svg', svg);
+const tmpSvg = join(mkdtempSync(join(tmpdir(), 'dxf-prev-')), 'dxf-preview.svg');
+writeFileSync(tmpSvg, svg);
 const out = `${media}/review-dxf-preview.png`;
-const r = spawnSync('ffmpeg', ['-y', '-loglevel', 'error', '-i', '/tmp/dxf-preview.svg', '-frames:v', '1', out]);
+const r = spawnSync('ffmpeg', ['-y', '-loglevel', 'error', '-i', tmpSvg, '-frames:v', '1', out]);
 if (r.status !== 0) throw new Error(String(r.stderr));
 console.log(`dxf preview: ${out} · ${JSON.stringify(counts)}`);

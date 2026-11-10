@@ -9,7 +9,8 @@
  * export (scripts/fixtures/design-json/bench-r5/qa-rb1-r5.tcf.json, copied from /workspace/qa/b5/json).
  */
 import { readFileSync, writeFileSync } from 'node:fs';
-import { dirname, resolve } from 'node:path';
+import { openTempDir } from './lib/sanityOut';
+import { dirname, resolve, join } from 'node:path';
 import { fileURLToPath } from 'node:url';
 import * as THREE from 'three';
 import { initCSGNode } from '../src/csgNode';
@@ -92,7 +93,7 @@ const strips = structuredClone(src) as Obj;
     ok(!!arc && arc.size === O.length / 2 && near(rMin, R, 0.05) && near(rMax, R + T, 0.05) && near(capMax, R + T - T / 2, 0.05) && near(capMin, R, 0.05) && near(botMax, R + T, 0.05) && m.length >= 4 && m.every(([, j, v]) => near(j, v)),
       `${p.id}: R ${rMin.toFixed(2)} / ${rMax.toFixed(2)} (JSON ${R} / ${R + T}); caps reach R ${capMin.toFixed(2)}…${capMax.toFixed(2)} (outer arc eased ${T / 2}, inner arc flush; bottom cap to ${botMax.toFixed(2)}); roundover ${m.map(([f, , v]) => `${f.replace(/edge roundover | \(cap z.\)/g, '')} ${v.toFixed(2)}`).join(', ')}`);
   }
-  const f = '/tmp/maker-cad-qa-rb1-strips.tcf.json'; writeFileSync(f, JSON.stringify(strips, null, 1));
+  const f = join(openTempDir('maker-cad-wrap-').dir, 'qa-rb1-strips.tcf.json'); writeFileSync(f, JSON.stringify(strips, null, 1));
   const a = await auditFile(f, 'qa-rb1 strips + corners');
   const mc = a.mm.filter((x) => x.side === 'maker-cad');
   ok(mc.length === 0 && a.checks['4 edge profiles']?.bad === 0 && (a.checks['4 edge profiles visible']?.n ?? 0) >= 8 && a.checks['4 edge profiles visible'].bad === 0, `dim-audit on strips + corners: 0 Maker CAD-side (${mc.slice(0, 2).map((x) => `${x.part} ${x.field}`)}), edge profiles ${a.checks['4 edge profiles']?.n} ok, covered-edge check ${a.checks['4 edge profiles visible']?.n} ok`);

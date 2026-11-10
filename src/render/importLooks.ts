@@ -26,7 +26,9 @@ export const LOOK_RULES: Record<Kind, [RegExp, string][]> = {
     [/calacatta/, 'marble-calacatta'],
     [/nero|marquina|black marble/, 'marble-nero'],
     [/carrara|volakas|statuario|white marble|bianco/, 'marble-carrara'],
-    [/slate|soapstone|quartzite-dark|dark quartzite|basalt|absolute black/, 'slate'],
+    [/slate|soapstone|quartzite[ _.-]?dark|dark quartzite|basalt|absolute black/, 'slate'],
+    // light (or unqualified) quartzite: soft linear grey clouds, not Carrara's wavy veins (dark quartzite is slate, above)
+    [/quartzite(?![ _.-]?dark)/, 'quartzite-light'],
     [/limestone|travertine|antique-wood|teakwood|sandstone/, 'stone-limestone'],
     [/marble|onyx/, 'marble-carrara'],
   ],

@@ -4,9 +4,9 @@
  * filters both to ~4 mm per pixel (one screen pixel on a table top at about 1.7 m, what mipmapping shows), and compares
  * luminance contrast there. Writes docs/images/oak-sanity.png: full-res tile and the 4 mm view, old above, new below.
  */
-import { mkdirSync, writeFileSync } from 'node:fs';
-import { dirname, resolve } from 'node:path';
-import { fileURLToPath } from 'node:url';
+import { writeFileSync } from 'node:fs';
+import { resolve } from 'node:path';
+import { openSanityOut } from './lib/sanityOut';
 import { createCanvas } from '@napi-rs/canvas';
 import { appearanceById, type Appearance } from '../src/render/materials';
 import { textureSet, TILE_M } from '../src/render/threeMaterials';
@@ -53,8 +53,9 @@ g.fillStyle = '#0d0f12'; g.fillRect(0, 0, cv.width, cv.height); g.fillStyle = '#
   g.drawImage(sm, 0, 0, R.w / 2, R.h, 10 + W * scale / 2 + 10, y0, W * scale / 2 - 10, H * scale);
   [R.top, R.side].forEach((L, q) => { const c = createCanvas(R.w, R.h), cg = c.getContext('2d'), d = cg.createImageData(R.w, R.h); d.data.set(L.img); cg.putImageData(d, 0, 0); g.drawImage(c, 0, 0, R.w / 2, R.h, 10 + W * scale + 10 + q * (W * scale / 2 + 5), y0, W * scale / 2 - 5, H * scale); });
 });
-const repo = resolve(dirname(fileURLToPath(import.meta.url)), '..'), out = resolve(repo, 'docs/images/oak-sanity.png');
-mkdirSync(dirname(out), { recursive: true }); writeFileSync(out, cv.toBuffer('image/png'));
+const { outRoot } = openSanityOut('maker-cad-oak-');
+const out = resolve(outRoot, 'oak-sanity.png');
+writeFileSync(out, cv.toBuffer('image/png'));
 const warm = (c: number[]) => c[0] - c[2];
 const sat = (c: number[]) => (c[0] - c[2]) / c[0], Ltop = (c: number[]) => 0.2126 * c[0] + 0.7152 * c[1] + 0.0722 * c[2];
 // lit in the default view: clearly warm (not straw), not washed out, and the grain still visible after tone mapping

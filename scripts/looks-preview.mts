@@ -9,9 +9,9 @@
  * (copper legs: scripts/copper-sanity.mts → docs/images/copper-front-legs.png, copper-leg-angle-*.png)
  * Sheen and the roughness / bump maps are not modelled (flat shading per face); it checks colour, value range and scale.
  */
-import { mkdirSync, writeFileSync } from 'node:fs';
-import { dirname, resolve } from 'node:path';
-import { fileURLToPath } from 'node:url';
+import { writeFileSync } from 'node:fs';
+import { resolve } from 'node:path';
+import { openSanityOut } from './lib/sanityOut';
 import { createCanvas } from '@napi-rs/canvas';
 import { appearanceById, lookForPart, type Appearance } from '../src/render/materials';
 import { textureSet, TEX, TILE_M } from '../src/render/texGen';
@@ -61,6 +61,8 @@ function face(look: string, alongMm: number, acrossMm: number, n: V, mmPx: numbe
   return { W, H, px, mean, rgb: stat.rgb.map((x) => x / nL), cv: Math.sqrt(stat.L.reduce((x, y) => x + (y - mean) ** 2, 0) / nL) / mean };
 }
 type F = ReturnType<typeof face>;
+const { outRoot } = openSanityOut('maker-cad-looks-');
+
 function sheet(file: string, title: string, items: { f: F; label: string; x: number; y: number }[], W: number, H: number) {
   const cv = createCanvas(W, H), g = cv.getContext('2d');
   g.fillStyle = '#0d0f12'; g.fillRect(0, 0, W, H); g.fillStyle = '#cfd8e3'; g.font = '13px sans-serif'; g.fillText(title, 10, 18); g.font = '11px sans-serif';
@@ -68,8 +70,8 @@ function sheet(file: string, title: string, items: { f: F; label: string; x: num
     const c = createCanvas(it.f.W, it.f.H), cg = c.getContext('2d'), id = cg.createImageData(it.f.W, it.f.H); id.data.set(it.f.px); cg.putImageData(id, 0, 0);
     g.drawImage(c, it.x, it.y); g.fillStyle = '#cfd8e3'; g.fillText(it.label, it.x, it.y - 4);
   }
-  const repo = resolve(dirname(fileURLToPath(import.meta.url)), '..'), out = resolve(repo, file);
-  mkdirSync(dirname(out), { recursive: true }); writeFileSync(out, cv.toBuffer('image/png'));
+  const out = resolve(outRoot, file.replace(/^docs\/images\//, ''));
+  writeFileSync(out, cv.toBuffer('image/png'));
   return out;
 }
 const fmt = (f: F) => `sRGB ${f.rgb.map((x) => x.toFixed(2)).join(',')} · grain/vein contrast ${f.cv.toFixed(2)}`;
@@ -94,6 +96,30 @@ console.log(`top (Nero, lit): ${fmt(top)} · apron (oak): ${fmt(apron)} · leg: 
 const L = (c: number[]) => 0.2126 * c[0] + 0.7152 * c[1] + 0.0722 * c[2], warmth = (c: number[]) => (c[0] - c[2]) / c[0];
 check(L(top.rgb) < 0.2 && top.cv > 0.1, `Nero top reads near-black with visible veins (sRGB luminance ${L(top.rgb).toFixed(2)} < 0.2, contrast ${top.cv.toFixed(2)})`);
 check(warmth(apron.rgb) < 0.58 && L(apron.rgb) > 0.38 && apron.cv > 0.05, `oak apron golden tan, not orange (warmth ${warmth(apron.rgb).toFixed(2)} < 0.58, luminance ${L(apron.rgb).toFixed(2)}, grain ${apron.cv.toFixed(2)})`);
+{ // Gauge r45 #14: a wide case back drew ten small cathedrals across, repeating every 0.4 m
+  const { WIDE_TILE_M } = await import('../src/render/materials'), { grainOffset } = await import('../src/render/threeMaterials');
+  const back = lookForPart(oak, { width: 838, height: 1492, depth: 6 }), apronL = lookForPart(oak, { width: 1753, height: 150, depth: 25 });
+  const o1 = grainOffset([838, 1492, 6]), o2 = grainOffset([343, 815, 19]), o3 = grainOffset([838, 1492, 6]);
+  check(back.endsWith('~wide') && apronL === oak && leg.endsWith('~straight') && 838 / (WIDE_TILE_M[1] * 1000) < 2.5 && 1492 / (WIDE_TILE_M[0] * 1000) < 1.5,
+    `wide cathedral panels draw the wide tile (${back}: ${(838 / (WIDE_TILE_M[1] * 1000)).toFixed(1)} boards across an 838 back, was 10.5), narrow parts unchanged (${apronL}, ${leg})`);
+  check(o1[0] === o3[0] && o1[1] === o3[1] && Math.hypot(o1[0] - o2[0], o1[1] - o2[1]) > 0.01, `parts of different sizes start at different grain spots (${o1.map((v) => v.toFixed(3))} vs ${o2.map((v) => v.toFixed(3))})`);
+}
+{ // Gauge r38 #17 / r45: a case's interior had no shading in the default view
+  const { aoBoxes, caseOcclusion } = await import('../src/render/liteAO');
+  const bx = (min: number[], max: number[]) => ({ box: { min, max }, dims: max.map((v, i) => v - min[i]) });
+  const cell = aoBoxes([bx([-419, 241, -215], [419, 1733, -209]), bx([-419, 860, -209], [419, 879, 185]), bx([-419, 1291, -209], [419, 1310, 185]),
+    bx([-453, 259, -177], [-441, 1696, 166]), bx([441, 259, -177], [453, 1696, 166]), bx([-20, 500, 0], [20, 520, 4])]);
+  const mid = caseOcclusion([0, 1085, -209], [0, 0, 1], cell), open = caseOcclusion([0, 1085, -209], [0, 0, 1], cell.slice(0, 1)), front = caseOcclusion([0, 1085, 400], [0, 0, 1], cell);
+  check(cell.length === 5 && mid > 0.3 && mid < 0.8 && open === 0 && front === 0,
+    `case AO: a shelf cell's back is ${(mid * 100).toFixed(0)} % occluded, a lone back panel 0, the front face of the case 0; a 40 mm block is no occluder (${cell.length} boxes)`);
+}
+{ // Gauge r37: end grain (a rail's end) reads darker than the long grain
+  const T = await import('three'), { grainUV } = await import('../src/render/threeMaterials');
+  const endOf = (w: number, h: number, d: number) => { const g = new T.BoxGeometry(w, h, d); grainUV(g); const e = g.getAttribute('endGrain'), n = g.getAttribute('normal'); let ends = 0, longs = 0;
+    for (let i = 0; i < e.count; i++) if (Math.abs(n.getX(i)) > 0.99) ends += e.getX(i); else longs += e.getX(i); return [ends, longs]; };
+  const [re, rl] = endOf(400, 40, 30), [pe] = endOf(300, 300, 20);
+  check(re === 8 && rl === 0 && pe === 0, `end grain: a rail's two end faces carry endGrain (${re}/8 vertices), its long faces none (${rl}), a square panel none (${pe})`);
+}
 // ——— linen cushion (lounge seat): top 860 × 560, front 860 × 120 ———
 const lt = face('fabric-linen', 860, 560, [0, 1, 0], 2), lf = face('fabric-linen', 860, 120, [0, 0, 1], 2), lc = face('fabric-linen', 60, 40, [0, 1, 0], 0.25);
 const lOut = sheet('docs/images/looks-linen.png', 'Linen cushion, CPU lite model (no sheen) — 2 mm/px and a 0.25 mm/px close-up', [

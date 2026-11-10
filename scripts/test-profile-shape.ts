@@ -2,10 +2,11 @@
  * maker-cad.import 1.1: bindable profile.shape {kind: rect | rounded-rect, width, height, radius, holes[]}, strictly
  * additive over 1.0; the makerCad.offFeatureParts block (switch a feature back on after a re-import). Uses a local
  * variant of Bench's older dining-table-stone built in memory (scripts/lib/shapeVariant.ts), and Bench's r5 example at
- * scripts/fixtures/design-json/dining-table-stone.shape.tcf.json (copied from tcf-site, which is only read). Writes the width +20 export to /tmp/maker-cad-shape-w20.json for Bench's checker (run from a /tmp copy).
+ * scripts/fixtures/design-json/dining-table-stone.shape.tcf.json (copied from tcf-site, which is only read). Writes the width +20 export under os.tmpdir()/mkdtemp for Bench's checker.
  */
 import { existsSync, readdirSync, readFileSync, writeFileSync } from 'node:fs';
-import { dirname, resolve } from 'node:path';
+import { openTempDir } from './lib/sanityOut';
+import { dirname, resolve, join } from 'node:path';
 import { fileURLToPath } from 'node:url';
 import Ajv from 'ajv';
 import { initCSGNode } from '../src/csgNode';
@@ -92,7 +93,7 @@ const FIX = 'shapeVariant() (bench-draft dining-table-stone + profile.shape)';
   const xs = [...dxf.matchAll(/\n10\n([-\d.]+)\n/g)].map((m) => +m[1]);
   ok((dxf.match(/\n42\n/g) ?? []).length === 4 && near(Math.max(...xs) - Math.min(...xs), 1850, 0.01), `.exact.dxf follows the shape: 4 true arcs, ${(Math.max(...xs) - Math.min(...xs)).toFixed(1)} mm long`);
   const ed = exp(sd);
-  writeFileSync('/tmp/maker-cad-shape-w20.json', JSON.stringify(ed, null, 2));
+  writeFileSync(join(openTempDir('maker-cad-shape-').dir, 'shape-w20.json'), JSON.stringify(ed, null, 2));
   const t = ed.tcf, lib = t.profiles[t.parts['top-frame'].profileId];
   ok(ed.formatVersion === '1.1' && ed.overall!.width === 1850, `export: 1.1, overall.width ${ed.overall!.width}`);
   ok(near(ext(lib.outer).width, 1850) && near(ext(lib.holes[0]).width, 1650) && lib.exact.outer.segments.filter((s: Obj) => s.arc).length === 4, 'tcf library profile follows (outer, holes, exact arcs)');

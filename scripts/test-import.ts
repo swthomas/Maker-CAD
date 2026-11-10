@@ -43,7 +43,7 @@ for (const [name, f] of [['dining chair', chairEx], ['small table', tableEx]] as
 ok(validateImport({ ...tableEx, formatVersion: 1 }).ok, 'formatVersion 1 (integer) accepted as 1.0');
 {
   const v = validateImport({ ...tableEx, formatVersion: '1.4', futureField: { a: 1 } });
-  ok(v.ok && v.warnings.some((w) => /newer than 1\.2/.test(w.message)) && v.warnings.some((w) => w.path === 'futureField' && /ignored/.test(w.message)), 'minor bump + unknown field: accepted with warnings (forward compatible)');
+  ok(v.ok && v.warnings.some((w) => /newer than 1\.3/.test(w.message)) && v.warnings.some((w) => w.path === 'futureField' && /ignored/.test(w.message)), 'minor bump + unknown field: accepted with warnings (forward compatible)');
 }
 
 // ——— 2. schema validation: bad files, each with a clear message ———

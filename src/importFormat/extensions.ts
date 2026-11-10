@@ -9,6 +9,7 @@
  * machinery is also exercised with a TEST-ONLY map (scripts/fixtures/design-json/test-map.ts).
  */
 import type { ImportFile, PartDef, Pt2 } from './types';
+import { APPEARANCES } from '../render/materials';
 import { PROMPT_CONTRACTS, tcfPromptHash, writeTcf } from './tcfWrite';
 import { PRECISIONS, filletPolygon, outlineDeviation, OUTLINE_TOL_MM, profileExtents, type ParameterMeta, type Provenance, type ExactLoop, type ExactProfile, type ExactSeg, type ExtWriteContext, type PhysicalJoint, type RenderInfo, circleCenter3, type AccentDef, type ConstraintExt, type CutListEntry, type HardwareKit, type MaterialExt, type PartExt, type Recess, type PieceExt, type Precision, type ProfileDef, type VendorRef, SHEET_ONLY_VENDORS, SOLID_METAL_FORMS } from './model';
 
@@ -134,9 +135,14 @@ export const TCF_DESIGN_2: FieldMap = {
     for (const m of file.materials ?? []) {
       const slot = o(slots[m.id]);
       const cid = str(slot.catalogId);
-      if (!cid) continue;
+      // optional visual look hint (slots.<id>.appearance = a Maker look id): a render choice only, never a material /
+      // alloy claim; it wins the name / catalog keyword rules. An unknown id is dropped with a warning (prior behaviour).
+      const hint = str(slot.appearance);
+      const appearance = hint && APPEARANCES.some((a) => a.id === hint) ? hint : undefined;
+      if (hint && !appearance) warn(`tcf.slots.${m.id}.appearance: "${hint}" is not a known look; using the name / catalog rules`);
+      if (!cid) { if (appearance) mats[m.id] = { appearance }; continue; }
       const c = o(catalog[cid]);
-      if (!Object.keys(c).length) { warn(`tcf.slots.${m.id}: catalog entry “${cid}” not found`); continue; }
+      if (!Object.keys(c).length) { warn(`tcf.slots.${m.id}: catalog entry “${cid}” not found`); if (appearance) mats[m.id] = { appearance }; continue; }
       const fin = o(c.finish);
       const kind = str(c.kind);
       const subkind = kind === 'stone' ? 'stone-panel' : kind === 'metal' ? [str(c.alloy), str(c.form)].filter(Boolean).join(' ') || 'metal' : kind === 'wood' ? (c.sheetGood || c.grade === 'plywood' ? 'sheet good' : 'solid wood') : kind;
@@ -163,6 +169,7 @@ export const TCF_DESIGN_2: FieldMap = {
         alternates: Array.isArray(c.aliases) && c.aliases.length ? (c.aliases as Obj[]).filter((x) => str(o(x).vendor)).map((x) => clean({ id: String(x.vendor), name: vendorName(String(x.vendor)), productId: str(x.productId), note: str(x.note) })) : undefined,
         thicknessMm: num(c.thickMm), gauge: num(c.gauge), figure: str(c.cut) && c.cut !== 'any' ? `${c.cut}-sawn` : undefined,
         notes: notes.length ? notes : undefined,
+        appearance,
       });
     }
     if (Object.keys(mats).length) out.piece.materials = mats;
@@ -230,6 +237,22 @@ export const TCF_DESIGN_2: FieldMap = {
       if (str(t.slot) && p.materialId && t.slot !== p.materialId) warn(`tcf.parts.${p.id}: slot “${t.slot}” ≠ materialId “${p.materialId}”`);
       if (e.grain && (t.grain as Obj)?.axis === 'none') delete e.grain.axis;
       if (t.recess !== undefined) { const r = recessList(t.recess, `tcf.parts.${p.id}.recess`, warn); if (r.length) e.recess = r; }
+    }
+    // Gauge r47 #9: tcf.imageFit.lowConfidence lists the image-fit members it could not confirm (member ids: a part's own id,
+    // the pair id of its -l / -r sides, or the host its bodies belong to; "piece-type" is the piece's own, said in its notes)
+    // and tcf.parts[id].lowConfidence marks one part; both become the part's lowConfidence
+    const lc = strs(o(block.imageFit).lowConfidence) ?? [];
+    if (lc.length) out.piece.lowConfidence = lc;
+    // Gauge r49 #9: the image fit also says it in a note, "<member>: the render does not confirm this brief part (…)"
+    // (bsv2: 4 such parts and no imageFit.lowConfidence), so those members are low confidence too
+    const unconfirmed = [...(strs(block.notes) ?? []), ...(((file.piece as { notes?: unknown }).notes as string[] | undefined) ?? [])]
+      .flatMap((n) => { const m = /^\s*(?:image fit:\s*)?([\w.-]+):\s*the render does not confirm\b/i.exec(String(n)); return m ? [m[1]] : []; });
+    for (const m of unconfirmed) if (!lc.includes(m)) lc.push(m);
+    for (const p of file.parts) {
+      const t = o(tparts[p.id]), e0 = out.parts[p.id];
+      const ids = [p.id, e0?.bodyOf, e0?.turnedEndOf, str(t.inlaidIn)].filter((x): x is string => !!x);
+      const m = t.lowConfidence === true ? p.id : str(t.lowConfidence) ?? lc.find((m) => ids.some((id) => id === m || id === `${m}-l` || id === `${m}-r`));
+      if (m) (out.parts[p.id] ??= {}).lowConfidence = m;
     }
     // cut-list host rows: pockets[] {part, inlay, face, depth, shape, width, height}
     ((o(block.manufacturing).cutList as Obj[] | undefined) ?? []).forEach((c, i) => {

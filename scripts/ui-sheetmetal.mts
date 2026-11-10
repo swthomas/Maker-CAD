@@ -2,8 +2,8 @@
  * round-trip and the fabrication zip manifest. */
 import { serializeProject, parseProject } from '../src/project';
 import { execFileSync } from 'node:child_process';
-import { mkdtempSync, writeFileSync } from 'node:fs';
-import { tmpdir } from 'node:os';
+import { writeFileSync } from 'node:fs';
+import { openTempDir } from './lib/sanityOut';
 import { join } from 'node:path';
 import * as esbuild from 'esbuild';
 import { JSDOM } from 'jsdom';
@@ -152,7 +152,7 @@ if (M.recliner?.visible) M.runCommand('recliner');
 click('[data-x="fab"]'); await tick(50);
 dl = downloads.at(-1);
 ok(/fab\.zip$/.test(dl.name ?? ''), `fabrication zip exported (${dl.name}) · ${status().slice(0, 160)}`);
-const dir = mkdtempSync(join(tmpdir(), 'smfab-'));
+const { dir } = openTempDir('smfab-');
 writeFileSync(join(dir, 'f.zip'), Buffer.from(await dl.arrayBuffer()));
 const list = execFileSync('unzip', ['-Z1', join(dir, 'f.zip')]).toString();
 const man = execFileSync('unzip', ['-p', join(dir, 'f.zip'), list.split('\n').find((l) => l.endsWith('manifest.csv'))!]).toString();

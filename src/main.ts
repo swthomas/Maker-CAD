@@ -902,7 +902,7 @@ function appearanceOf(m: MeshInfo): string {
   if (a[m.id]) return a[m.id];
   if (m.kind === 'body' || m.kind === 'instance') { const mat = sk().doc.materials[m.id]; if (mat) return appearanceForDensity(mat); }
   if (m.kind === 'body' && m.id.startsWith('sm:')) return 'steel-powder';
-  if (m.kind === 'part') { const st = sk().state; const p = st.parts?.find((x) => x.id === m.id); if (p) return importPartLook(p, st.piece); } // src/partLook.ts (shared with the dump / audit)
+  if (m.kind === 'part') { const st = sk().state; const p = st.parts?.find((x) => x.id === m.id); if (p) return importPartLook(p, st.piece, st.parts); } // src/partLook.ts (shared with the dump / audit)
   return defaultAppearance(m);
 }
 view3d.setAppearanceResolver(appearanceOf);

@@ -2,9 +2,9 @@
  * render settings + Cycles progress parsing, the job queue (fake Blender), the /__render HTTP endpoints, and — when
  * Blender is installed — a 1-sample smoke render of the paneled recliner. */
 import * as THREE from 'three';
-import { chmodSync, existsSync, mkdirSync, mkdtempSync, readFileSync, writeFileSync } from 'node:fs';
+import { chmodSync, existsSync, mkdirSync, readFileSync, writeFileSync } from 'node:fs';
+import { openTempDir } from './lib/sanityOut';
 import { createServer } from 'node:http';
-import { tmpdir } from 'node:os';
 import { join } from 'node:path';
 import { APPEARANCES, appearanceById, appearanceForPart, appearanceForDensity, checkAppearanceMap, srgbToLinear, APPEARANCE_IDS } from '../src/render/materials';
 import { grainFrame, prepareItem, chairItems, partMatrixOf, itemsBox, type PosedLike } from '../src/render/renderScene';
@@ -66,6 +66,7 @@ const parts = renderParts(posePaneled(0)) as unknown as PosedLike[];
 }
 
 // ——— glTF export ———
+const photoTmp = openTempDir('maker-render-');
 {
   const items = chairItems(parts, (p) => partGeometry(p as never)).map(prepareItem);
   const frames = [0, 0.5, 1].map((t) => new Map((renderParts(posePaneled(LEVER_MAX_DEG * t)) as unknown as PosedLike[]).map((p) => [p.id, partMatrixOf(p)])));
@@ -96,7 +97,7 @@ const parts = renderParts(posePaneled(0)) as unknown as PosedLike[];
   const qi = anim.samplers.find((_s: any, i: number) => anim.channels[i].target.path === 'rotation');
   const Q = accessorData(g, qi.output);
   ok(Q[0] * Q[4] + Q[1] * Q[5] + Q[2] * Q[6] + Q[3] * Q[7] >= 0, 'rotation keys stay on one hemisphere (no flips)');
-  writeFileSync(join(tmpdir(), 'maker-7p-test.glb'), glb);
+  writeFileSync(join(photoTmp.dir, 'maker-7p-test.glb'), glb);
 }
 
 // ——— settings + progress ———
@@ -112,7 +113,7 @@ const parts = renderParts(posePaneled(0)) as unknown as PosedLike[];
 }
 
 // ——— job queue with a fake Blender ———
-const dir = mkdtempSync(join(tmpdir(), 'maker-render-'));
+const dir = photoTmp.dir;
 const fake = join(dir, 'fake-blender.sh');
 writeFileSync(fake, `#!/bin/sh
 out=""; while [ $# -gt 0 ]; do [ "$1" = "--out" ] && out="$2"; shift; done
@@ -124,7 +125,7 @@ echo '{"seconds": 0.4, "frameSeconds": [0.3], "samples": 4, "width": 64, "height
 echo "MAKER done"
 `);
 chmodSync(fake, 0o755);
-const glb = readFileSync(join(tmpdir(), 'maker-7p-test.glb'));
+const glb = readFileSync(join(photoTmp.dir, 'maker-7p-test.glb'));
 {
   const q = new RenderQueue({ dir: join(dir, 'jobs'), blender: () => fake });
   const a = q.submit(glb, { name: 'still-a', samples: 4 }), b = q.submit(glb, { name: 'boom' });

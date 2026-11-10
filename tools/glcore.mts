@@ -3,10 +3,23 @@
  * so three is used only for geometry + matrices. Supersampled 2×, downscaled by ffmpeg.
  */
 import { spawn, spawnSync } from 'node:child_process';
+import { existsSync } from 'node:fs';
 import { createRequire } from 'node:module';
+import { tmpdir } from 'node:os';
+import { join } from 'node:path';
 import * as THREE from 'three';
 
-const require = createRequire('/tmp/render-deps/package.json');
+/** gl native addon: RENDER_DEPS, else /tmp/render-deps (Gauge/QA), else tmpdir()/render-deps */
+const renderDepsPkg = (() => {
+  const cands = [
+    process.env.RENDER_DEPS && join(process.env.RENDER_DEPS, 'package.json'),
+    '/tmp/render-deps/package.json',
+    join(tmpdir(), 'render-deps/package.json'),
+  ].filter(Boolean) as string[];
+  const hit = cands.find((p) => existsSync(p));
+  return hit ?? cands[cands.length - 1];
+})();
+const require = createRequire(renderDepsPkg);
 const createGL = require('gl') as (w: number, h: number, o?: object) => WebGLRenderingContext & { getExtension(n: string): unknown; destroy?: () => void };
 
 export type Mat = 'oak' | 'dark' | 'steel' | 'pad' | 'leather' | 'plain' | 'stl';

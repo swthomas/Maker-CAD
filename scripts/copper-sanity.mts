@@ -7,9 +7,9 @@
  * linear (0.955, 0.64, 0.54), light-grey softbox studio ×1.0). Writes docs/images/copper-sanity.png (@napi-rs/canvas) and asserts
  * the right panel has a real highlight, reads bright (median luminance) and salmon-pink (R > G > B, R − B in range).
  */
-import { mkdirSync, writeFileSync } from 'node:fs';
-import { dirname, resolve } from 'node:path';
-import { fileURLToPath } from 'node:url';
+import { writeFileSync } from 'node:fs';
+import { resolve } from 'node:path';
+import { openSanityOut } from './lib/sanityOut';
 import { createCanvas } from '@napi-rs/canvas';
 import { appearanceById } from '../src/render/materials';
 import { neutralTone, bevelRadius, LITE_ENV_INTENSITY, LITE_LIGHTS, METAL_LITE_ENV, METAL_STUDIO, metalEnvYaw, metalStudioRadiance } from '../src/render/liteLights';
@@ -124,14 +124,13 @@ function render(o: { rough: number; envK: number; spec: boolean; bevel: number; 
 const W = 220, H = 420, ANGLES = [-20, 0, 20];
 const before = render({ rough: 0.25, envK: 1.35, spec: true, bevel: R, studio: oldStudio, color: '#f2a07a' }, W, H);
 const views = ANGLES.map((yawDeg) => render({ rough: copper.roughness, aniso: copper.anisotropy, envK: METAL_LITE_ENV, spec: true, bevel: R, studio: metalStudioRadiance, yawDeg }, W, H));
-const repo = resolve(dirname(fileURLToPath(import.meta.url)), '..');
-mkdirSync(resolve(repo, 'docs/images'), { recursive: true });
+const { outRoot } = openSanityOut('maker-cad-copper-');
 const panel = (r: { px: Uint8ClampedArray }, label: string, file: string) => {
   const c = createCanvas(W + 20, H + 40), g = c.getContext('2d');
   g.fillStyle = '#0d0f12'; g.fillRect(0, 0, c.width, c.height);
   const id = g.createImageData(W, H); id.data.set(r.px); g.putImageData(id, 10, 30);
   g.fillStyle = '#cfd8e3'; g.font = '12px sans-serif'; g.fillText(label, 10, 20);
-  const out = resolve(repo, file); writeFileSync(out, c.toBuffer('image/png')); return out;
+  const out = resolve(outRoot, file.replace(/^docs\/images\//, '')); writeFileSync(out, c.toBuffer('image/png')); return out;
 };
 const files = views.map((v, i) => panel(v, `copper, square 32 mm leg, yaw ${ANGLES[i] > 0 ? '+' : ''}${ANGLES[i]}°`, `docs/images/copper-leg-angle-${i + 1}.png`));
 // combined sheet: before | the three angles
@@ -141,7 +140,7 @@ for (const [i, r] of [before, ...views].entries()) { const id = g.createImageDat
 g.fillStyle = '#cfd8e3'; g.font = '12px sans-serif';
 g.fillText('before (dark studio, #f2a07a)', 12, 20);
 ANGLES.forEach((a, i) => g.fillText(`now, yaw ${a > 0 ? '+' : ''}${a}° (${copper.color}, r ${copper.roughness})`, 12 + (i + 1) * (W + 10), 20));
-const sheet = resolve(repo, 'docs/images/copper-sanity.png'); writeFileSync(sheet, cv.toBuffer('image/png'));
+const sheet = resolve(outRoot, 'copper-sanity.png'); writeFileSync(sheet, cv.toBuffer('image/png'));
 // the lounge's two front legs (32 × 274 × 32 at x ±466.5, z 441) from the default framing (frameParts: the bounding
 // sphere fitted in the ~360 × 470 px pane, along PARTS_VIEW_DIR), each rendered as a crop of that view (same eye,
 // narrow field aimed at the leg = same view rays)
@@ -156,7 +155,7 @@ LEGS = [{ c: [0, 0, 0], h: half }];
   g2.fillStyle = '#0d0f12'; g2.fillRect(0, 0, c.width, c.height);
   pair.forEach((r, i) => { const id = g2.createImageData(W, H); id.data.set(r.px); g2.putImageData(id, 10 + i * (W + 10), 30); });
   g2.fillStyle = '#cfd8e3'; g2.font = '12px sans-serif'; g2.fillText('front-left leg (default view)', 12, 20); g2.fillText('front-right leg (default view)', W + 22, 20);
-  writeFileSync(resolve(repo, 'docs/images/copper-front-legs.png'), c.toBuffer('image/png'));
+  writeFileSync(resolve(outRoot, 'copper-front-legs.png'), c.toBuffer('image/png'));
 }
 const med = (l: number[]) => { const s = [...l].sort((a, b) => a - b); return s.length ? s[s.length >> 1] : 0; };
 const pct = (l: number[], q: number) => { const s = [...l].sort((a, b) => a - b); return s.length ? s[Math.min(s.length - 1, Math.floor(s.length * q))] : 0; };
@@ -198,5 +197,5 @@ const ALONG_MIN = 1.02, alongOk = alongMin >= ALONG_MIN;
 allOk &&= alongOk;
 console.log(`${alongOk ? 'ok  ' : 'FAIL'} light-to-dark run along each front leg (default framing): top vs bottom quarter of a face ×${pair.map((r) => r.along.toFixed(2)).join(' / ×')} (≥ ×${ALONG_MIN})`);
 console.log(`${sweepOk ? 'ok  ' : 'FAIL'} any yaw: dimmest side face ${Math.min(...sweep).toFixed(2)} (yaws −135…180: ${sweep.map((l) => l.toFixed(2)).join(' ')})`);
-console.log(`sheet → ${sheet} · front legs → ${resolve(repo, 'docs/images/copper-front-legs.png')}`);
+console.log(`sheet → ${sheet} · front legs → ${resolve(outRoot, 'copper-front-legs.png')}`);
 if (!allOk) process.exit(1);

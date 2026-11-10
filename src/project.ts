@@ -26,6 +26,8 @@ import { defaultInspect, type InspectSettings } from './types';
 export const PROJECT_FORMAT = 'maker-cad-project';
 export const PROJECT_VERSION = 8;
 export const AUTOSAVE_KEY = 'maker-cad.autosave.v1';
+/** '1' when the autosaved document had no unsaved changes (just imported, opened or saved), else '' */
+export const AUTOSAVE_CLEAN_KEY = `${AUTOSAVE_KEY}.clean`;
 
 export interface ProjectSettings {
   units: Units;

@@ -87,11 +87,45 @@ function fractureStrength(v: NonNullable<Appearance['vein']>, x: number, y: numb
   const net = lineAt(F.N, [0.5], w * 0.35) * 0.16 * Math.min(1, Math.max(0, (fl.S(y, x) - 0.35) / 0.3));
   return Math.min(1, Math.max(main, cross, net) * v.amount);
 }
+/** Calacatta drifts: broad soft grey clouds along the main fracture veins (the same level lines, `drift.widthMm` wide,
+ * a lumpy edge from a mid-scale noise), strongest where the vein is (D), patchy along its length (S) */
+export function driftStrength(v: NonNullable<Appearance['vein']>, x: number, y: number, tile: [number, number], fl: ReturnType<typeof veinFields>): number {
+  const dr = v.drift!, F = (fracF ??= fractureFields()), span = Math.max(tile[0], tile[1]) * 1000, e = 1 / 256;
+  const c = F.M(x, y), g = Math.hypot(F.M(x + e, y) - F.M(x - e, y), F.M(x, y + e) - F.M(x, y - e)) / (2 * e) || 1e-3;
+  const lump = 0.55 + 0.9 * fl.P(x * 2 % 1, y * 2 % 1), w = (dr.widthMm / span) * lump;
+  let best = 0;
+  for (const L of [0.5, 0.41]) { const d = Math.abs(c - L) / g; best = Math.max(best, Math.exp(-((d / w) ** 2))); }
+  const along = Math.min(1, Math.max(0, (fl.S(x, y) - (dr.start ?? 0.45)) / 0.2));
+  const t = Math.min(1, Math.max(0, (best - 0.3) / 0.4)), core = t * t * (3 - 2 * t);
+  return Math.min(1, core * along * dr.amount);
+}
+/** Calacatta's second vein family (gold): fine lines of the crossing field and the fine network, in stretches */
+export function accentStrength(v: NonNullable<Appearance['vein']>, x: number, y: number, tile: [number, number], fl: ReturnType<typeof veinFields>): number {
+  const ac = v.accent!, F = (fracF ??= fractureFields()), span = Math.max(tile[0], tile[1]) * 1000, e = 1 / 256, w = Math.max(0.4, ac.widthMm) / span;
+  const lineAt = (f: (a: number, b: number) => number, levels: number[], width: number) => {
+    const c = f(x, y), g = Math.hypot(f(x + e, y) - f(x - e, y), f(x, y + e) - f(x, y - e)) / (2 * e) || 1e-3;
+    let best = 0; for (const L of levels) { const d = Math.abs(c - L) / g; best = Math.max(best, Math.exp(-((d / width) ** 2))); } return best;
+  };
+  const show = Math.min(1, Math.max(0, (fl.D(y, x) - 0.35) / 0.2));
+  return Math.min(1, Math.max(lineAt(F.X, [0.51], w * (0.6 + 0.8 * fl.S(y, x))), lineAt(F.N, [0.5], w * 0.8) * 0.7) * show * ac.amount);
+}
 export function veinStrength(v: NonNullable<Appearance['vein']>, x: number, y: number, tile: [number, number], fl = veinFields()): number {
   if (v.style === 'fracture') return fractureStrength(v, x, y, tile, fl);
   const span = Math.max(tile[0], tile[1]) * 1000, w = Math.max(0.4, v.widthMm) / span; // core half-width, tile units
   const n = Math.max(1, Math.round(v.count ?? 2)); // main veins per tile
   const { F, S, D, B2, P } = fl;
+  if (v.style === 'cloud') {
+    // light quartzite: wide soft Gaussian clouds (no core) along nearly straight level lines, their strength and width
+    // drifting along their length; and fine straight lines of a denser family (2n + 1 per tile), each showing only in
+    // stretches (P), so their spacing reads irregular. All periodic (integer shears, as below)
+    const g = y + x / n + F(x, y) * v.warp, f = g * n, d = Math.abs(f - Math.round(f)) / n, sw = 0.35 + 1.6 * S(x, y) ** 1.5;
+    const fade = Math.min(1, Math.max(0, (D(x, y) - 0.15) / 0.35)), wt = Math.max(2.5, 0.12 * v.widthMm) / span; // ≥ one texel of the 512 px tile
+    const cloud = Math.exp(-((d / (w * sw)) ** 2)) * (0.3 + 0.7 * fade);
+    const m = 2 * n + 1, f2 = (y + x / m + F(x, y) * v.warp * 1.3 + 0.04 * B2(x, y)) * m, d2 = Math.abs(f2 - Math.round(f2)) / m;
+    const show = Math.min(1, Math.max(0, (P(x + 0.31, y) - 0.42) / 0.16)) * (v.branches ?? 0.5);
+    const line = Math.exp(-((d2 / (wt * (0.6 + 0.8 * S(y, x)))) ** 2)) * 0.6 * show;
+    return Math.min(1, Math.max(cloud * 0.55, line) * v.amount);
+  }
   const vein = (sField: number, k: number, width: number) => {
     const f = sField * k, d = Math.abs(f - Math.round(f)) / k; // distance to the nearest level line (tile units, ≈)
     return Math.exp(-((d / width) ** 2)) + 0.2 * Math.exp(-((d / (width * 5)) ** 2)); // core + halo
@@ -111,6 +145,7 @@ export function textureSet(a: Appearance, w = TEX.w, h = TEX.h): TexSet {
   // per-texture constants and cached fields, hoisted out of the pixel loop
   const WL = a.wood ? srgb(a.wood.light) : base, WD = a.wood ? srgb(a.wood.dark) : base;
   const VF = a.vein ? veinFields() : null, VC = a.vein ? srgb(a.vein.color) : base;
+  const DC = a.vein?.drift ? srgb(a.vein.drift.color) : base, AC = a.vein?.accent ? srgb(a.vein.accent.color) : base;
   const cloudF = a.vein ? field('stone-cloud', 128, (p, q) => fbm(p, q, 3, 3, 4, 3)) : null, hazeF = a.vein ? field('stone-haze', 128, (p, q) => fbm(p, q, 7, 7, 3, 4)) : null;
   const rowN = Math.round((tile[1] * 1000) / 0.6);
   const slubF = a.kind === 'fabric' ? field(`fabric-slub-${rowN}`, 512, (p, q) => fbm(p, q, 6, rowN / 4, 2, 42)) : null;
@@ -120,6 +155,10 @@ export function textureSet(a: Appearance, w = TEX.w, h = TEX.h): TexSet {
     let c = base, r = a.roughness, b = 0.5;
     if (a.kind === 'wood' && a.wood) {
       const wd = a.wood, L = WL, D = WD;
+      // a larger tile (materials.WIDE_TILE_M) keeps the fine detail (pores, late-wood breakup) at its size in mm: the
+      // noise periods scale with the tile (Gauge r47 E: at the tile-relative periods they grew 3–5× into a blotchy
+      // patchwork on the rb1 top)
+      const ru = Math.max(1, Math.round(tile[0] / TILE_M.wood[0])), rv = Math.max(1, Math.round(tile[1] / TILE_M.wood[1]));
       const vmm = y * tile[1] * 1000, umm = x * tile[0] * 1000;
       const wob = (fbm(x, y, 3, 2, 3, 7) - 0.5) * (6 * wd.figure + 0.6);
       const cath = wd.quartersawn ? 0 : 6 * Math.sin((x * 2 * Math.PI)) * (fbm(x, y, 2, 1, 2, 9) + 0.3); // gentle arches on flat-sawn faces
@@ -128,13 +167,22 @@ export function textureSet(a: Appearance, w = TEX.w, h = TEX.h): TexSet {
         // plain-sawn: the board face cuts the log's tapering growth cones a little off the pith, so rings form nested
         // arches (cathedrals) along the board; one board per tile across (≈ glued-up boards on a wide top)
         const W = tile[1] * 1000, vc = 0.5 + (fbm(x, 0.5, 2, 1, 2, 17) - 0.5) * 0.16, d = 5;
-        const arch = (0.5 + 0.5 * Math.sin(2 * Math.PI * x) * 0.8 + 0.1 * Math.sin(4 * Math.PI * x + 1.1)) ** 1.4 * 34 * wd.cathedral;
+        const arch = (0.5 + 0.5 * Math.sin(2 * Math.PI * x) * 0.8 + 0.1 * Math.sin(4 * Math.PI * x + 1.1)) ** 1.4 * 34 * wd.cathedral * Math.max(1, W / 80); // a wider board (materials.WIDE_TILE_M) draws a taller arch
         ring = Math.sqrt(d * d + ((y - vc) * W) ** 2) * 1.6 + arch + wob * 0.6;
       }
       const f = ((ring / wd.ringMm) % 1 + 1) % 1;
       let late = Math.max(0, Math.min(1, (f - 0.55) / 0.4)) ** 1.6;
-      late *= 0.55 + 0.45 * fbm(x, y, 1, 8, 2, 11);
-      c = mixc(L, D, late);
+      late *= 0.55 + 0.45 * fbm(x, y, ru, 8 * rv, 2, 11);
+      const st = wd.streaks ?? 0;
+      c = mixc(L, D, late * (1 - 0.5 * st));
+      if (st > 0) {
+        // walnut figure: long soft colour streaks with the grain, following the wavy grain (wob); the dark / light swing
+        // is balanced so the face's mean stays at lookMeanLinear's mix (tintAppearance aims that mean at the slot hex)
+        const sfx = Math.max(1, Math.round((tile[0] * 1000) / 120)), sfy = Math.max(1, Math.round((tile[1] * 1000) / 10));
+        const sg = (fbm(x, y + (wob * 0.5) / (tile[1] * 1000), sfx, sfy, 3, 51) - 0.5) * 3.2 * st;
+        c = sg > 0 ? mixc(c, D, Math.min(1, sg) * 0.55) : mixc(c, L, Math.min(1, -sg) * 0.55);
+        c = mixc(c, D, 0.03 * st); // the softer ring lines skew most texels lighter: keep the face's median where it was
+      }
       if (wd.bands) {
         // growth bands across the rings: darker (dense late wood) and lighter zones a few rings wide
         const bm = wd.bandMm ?? 12;
@@ -143,7 +191,7 @@ export function textureSet(a: Appearance, w = TEX.w, h = TEX.h): TexSet {
           : (fbm(x, y, 1, Math.max(1, Math.round((tile[1] * 1000) / bm)), 2, 41) - 0.5) * 2.4 * wd.bands; // straight stripes along the grain
         c = g > 0 ? mixc(c, D, Math.min(1, g) * 0.6) : mixc(c, L, Math.min(1, -g) * 0.45);
       }
-      const pore = Math.max(0, Math.min(1, (fbm(x, y, 28, 96, 2, 13) - 0.58) / 0.14)) * wd.pores;
+      const pore = Math.max(0, Math.min(1, (fbm(x, y, 28 * ru, 96 * rv, 2, 13) - 0.58) / 0.14)) * wd.pores;
       c = mixc(c, D, pore * 0.45);
       r = a.roughness - 0.04 + late * 0.1;
       b = 0.5 - pore * 0.35 - late * 0.1;
@@ -169,7 +217,9 @@ export function textureSet(a: Appearance, w = TEX.w, h = TEX.h): TexSet {
         const cloud = cloudF!(x, y), haze = hazeF!(x, y);
         c = mixc(base, alt, Math.min(1, Math.max(0, (cloud - 0.4) / 0.35)) * 0.8 + (haze - 0.5) * 0.15);
         const vs = veinStrength(a.vein, x, y, tile, VF!);
+        if (a.vein.drift) c = mixc(c, DC, driftStrength(a.vein, x, y, tile, VF!));
         c = mixc(c, VC, vs);
+        if (a.vein.accent) c = mixc(c, AC, accentStrength(a.vein, x, y, tile, VF!) * (1 - vs));
         r = a.roughness + (cloud - 0.5) * 0.03 + vs * 0.04; // veins a touch less polished
         b = 0.5 - vs * 0.04;
       } else {

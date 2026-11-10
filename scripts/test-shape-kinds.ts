@@ -4,6 +4,7 @@
  * exact profile + .exact.dxf, versioning (1.2 written only when a 1.2 kind is used), and the error messages.
  */
 import { readFileSync, writeFileSync } from 'node:fs';
+import { openTempDir } from './lib/sanityOut';
 import { dirname, join, resolve } from 'node:path';
 import { fileURLToPath } from 'node:url';
 import Ajv from 'ajv';
@@ -12,8 +13,6 @@ import { readImport, toImportFile, validateImport, profileExtents, type ImportFi
 import { shapeExact, shapeHolePolygons, shapePolygon, ringSegments, ARC_SEGMENTS, flushInlayNudge, flushInlays } from '../src/importFormat/shape';
 import { outlineDeviation, OUTLINE_TOL_MM } from '../src/importFormat/model';
 import { CHORD_TOL_MM } from '../src/tess';
-import { mkdtempSync } from 'node:fs';
-import { tmpdir } from 'node:os';
 import { partsFromImported } from '../src/fab/fromParts';
 import { emptyDocument } from '../src/project';
 import { SketchDoc } from '../src/sketchDoc';
@@ -49,7 +48,7 @@ const sample = {
 };
 // written to a temp dir (the committed docs/examples/profile-shape-1.2.json is not rewritten by the test run); the
 // committed example must still match what the generator produces
-const out = join(mkdtempSync(join(tmpdir(), 'maker-cad-shape-')), 'profile-shape-1.2.json');
+const out = join(openTempDir('maker-cad-shape-').dir, 'profile-shape-1.2.json');
 writeFileSync(out, JSON.stringify(sample, null, 2) + '\n');
 // regenerate the committed example deliberately (not on every test run): tsx scripts/test-shape-kinds.ts --write-example
 if (process.argv.includes('--write-example')) writeFileSync(resolve(repo, 'docs/examples/profile-shape-1.2.json'), JSON.stringify(sample, null, 2) + '\n');

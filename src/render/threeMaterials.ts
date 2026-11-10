@@ -7,6 +7,7 @@
 import * as THREE from 'three';
 import { appearanceById, srgbToLinear, type Appearance } from './materials';
 import { grainFrame } from './renderScene';
+import { END_GRAIN_ASPECT } from './liteAO';
 import { markPhase } from '../mainThread';
 
 import { fbm, TEX, textureSet, TILE_M, veinStrength, type TexSet } from './texGen';
@@ -121,13 +122,13 @@ function placeholderSet(a: Appearance): TexSet {
   for (let k = 0; k < n; k += 4) { color.set([c[0], c[1], c[2], 255], k); rough.set([r, r, r, 255], k); bump[k + 3] = 255; }
   return { color, rough, bump, w: 4, h: 4 };
 }
-function dataTex(px: Uint8Array, w: number, h: number, srgbSpace: boolean, rep: [number, number]): THREE.DataTexture {
+function dataTex(px: Uint8Array, w: number, h: number, srgbSpace: boolean, rep: [number, number], aniso = 8): THREE.DataTexture {
   const t = new THREE.DataTexture(px, w, h, THREE.RGBAFormat);
   t.colorSpace = srgbSpace ? THREE.SRGBColorSpace : THREE.NoColorSpace;
   t.wrapS = t.wrapT = THREE.RepeatWrapping;
   t.repeat.set(1 / rep[0], 1 / rep[1]);
   t.channel = 1; // the grain UV set (attribute "uv1"), see grainUV()
-  t.magFilter = THREE.LinearFilter; t.minFilter = THREE.LinearMipmapLinearFilter; t.generateMipmaps = true; t.anisotropy = 8;
+  t.magFilter = THREE.LinearFilter; t.minFilter = THREE.LinearMipmapLinearFilter; t.generateMipmaps = true; t.anisotropy = aniso;
   t.needsUpdate = true;
   return t;
 }
@@ -138,7 +139,9 @@ export function physicalMaterial(id: string): THREE.MeshPhysicalMaterial {
   const tile = a.tileM ?? TILE_M[a.kind] ?? [0.2, 0.2];
   // square tiles (leather, fabric, stone, marble) get square textures so the grain isn't stretched; 256² keeps a build ≈ 0.2 s
   // marble and fabric get 512² (thin veins on a 1.6 m tile; 0.6 mm threads on a 12 cm tile); other square tiles 256²
-  const [tw, th] = tile[0] === tile[1] ? (a.vein || a.kind === 'fabric' ? [512, 512] : [256, 256]) : [TEX.w, TEX.h];
+  // wide cathedral panels (materials.WIDE_TILE_M): 1536 × 768 over 1.2 × 0.42 m, the default wood tile's mm per texel
+  // (at 768 × 384 the 2.2 mm rings were 2 texels apart and drew a moiré: Gauge r47 E)
+  const [tw, th] = tile[0] === tile[1] ? (a.vein || a.kind === 'fabric' ? [512, 512] : [256, 256]) : a.wood && a.tileM ? [1536, 768] : [TEX.w, TEX.h];
   const wk = a.metallic >= 0.5 && !a.color2 && !a.anisotropy ? null : texWorkers(); // plain metals keep no maps (brushed ones a hairline roughness map)
   const tx = wk ? placeholderSet(a) : textureSet(a, tw, th);
   const m = new THREE.MeshPhysicalMaterial({
@@ -195,21 +198,34 @@ export function physicalMaterial(id: string): THREE.MeshPhysicalMaterial {
 /** Linear base colour of an appearance (tests: the 3D view and Cycles use the same number). */
 export const baseLinear = (id: string) => srgbToLinear(appearanceById(id).color);
 
+/** a deterministic grain-tile start (metres along, across) for a part of this size (mm); 0, 0 for a zero size */
+export function grainOffset(size: number[]): [number, number] {
+  let h = 2166136261;
+  for (const v of size) { h ^= Math.round(v * 10); h = Math.imul(h, 16777619) >>> 0; }
+  if (!size.some((v) => v > 0)) return [0, 0];
+  return [((h & 0xffff) / 0x10000) * 1.2, ((h >>> 16) / 0x10000) * 0.42];
+}
 /** Second UV set ("uv1") in metres, box-projected in the part's grain frame, so textures run along the long axis
  * without touching the geometry (poses keep updating the mesh transform). */
 export function grainUV(g: THREE.BufferGeometry): void {
-  if (g.getAttribute('uv1')) return;
-  const { R } = grainFrame(g);
+  if (g.getAttribute('uv1') && g.getAttribute('endGrain')) return;
+  const { R, extent } = grainFrame(g), grainy = extent[0] >= END_GRAIN_ASPECT * extent[1];
   const pos = g.getAttribute('position'), nor = g.getAttribute('normal');
-  const uv = new Float32Array(pos.count * 2);
+  const uv = new Float32Array(pos.count * 2), end = new Float32Array(pos.count);
   const p = new THREE.Vector3(), n = new THREE.Vector3(), nm = new THREE.Matrix3().setFromMatrix4(R);
+  // parts of different sizes start at different places in the grain tile (a hash of the size, metres), so the back,
+  // sides and shelves of a case don't all show the same cathedral at the same spot (Gauge r45 #14)
+  g.computeBoundingBox(); const sz = g.boundingBox!.getSize(new THREE.Vector3()), off = grainOffset([sz.x, sz.y, sz.z]);
   for (let i = 0; i < pos.count; i++) {
     p.fromBufferAttribute(pos, i).applyMatrix4(R);
     if (nor) n.fromBufferAttribute(nor, i).applyMatrix3(nm); else n.set(0, 0, 1);
     const ax = Math.abs(n.x), ay = Math.abs(n.y), az = Math.abs(n.z);
     const [u, v] = az >= ax && az >= ay ? [p.x, p.y] : ay >= ax ? [p.x, p.z] : [p.y, p.z];
-    uv[i * 2] = u / 1000; uv[i * 2 + 1] = v / 1000;
+    uv[i * 2] = u / 1000 + off[0]; uv[i * 2 + 1] = v / 1000 + off[1];
+    // across the grain (a rounded edge blends in over its last 20°): the wood hook darkens it (liteAO END_GRAIN)
+    end[i] = grainy ? THREE.MathUtils.smoothstep(ax, 0.82, 0.97) : 0;
   }
+  g.setAttribute('endGrain', new THREE.BufferAttribute(end, 1));
   g.setAttribute('uv1', new THREE.BufferAttribute(uv, 2));
   // the same grain-aligned coordinates on channel 0: three builds the anisotropy tangent frame from vUv (channel 0),
   // so brushed metal follows the part's long axis on every face (the box's own uvs turn per face)

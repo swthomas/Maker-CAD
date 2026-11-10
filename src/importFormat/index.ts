@@ -223,7 +223,7 @@ export function toImportFile(parts: PartDef[], piece: PieceState | null | undefi
   const ptw = piece?.ext?.passthrough, writesDormant = !!(ptw && EXTENSION_MAPS.find((m) => m.id === ptw.map)?.writesDormant);
   if (opts.withExtensions !== false && !writesDormant && stash && Object.values(stash).some((l) => l.length)) (file as { makerCad?: unknown }).makerCad = { version: 1, offFeatureParts: Object.fromEntries(Object.entries(stash).map(([k, l]) => [k, structuredClone(l).map((p) => { delete p.ext; return p; })])) };
   // the lowest minor that carries what's in the file: 1.0 plain, 1.1 rect/rounded-rect shapes or makerCad, 1.2 ring/arc/top-rounded
-  const minor = Math.max(0, (file as { makerCad?: unknown }).makerCad ? 1 : 0, ...file.parts.map((p) => (p.kind === 'extrusion' && p.profile.shape ? shapeMinor(p.profile.shape) : 0)));
+  const minor = Math.max(0, (file as { makerCad?: unknown }).makerCad ? 1 : 0, ...file.parts.map((p) => (p.kind === 'extrusion' && p.profile.loft ? 3 : p.kind === 'extrusion' && p.profile.shape ? shapeMinor(p.profile.shape) : 0)));
   file.formatVersion = `${IMPORT_MAJOR}.${minor}`;
   // the source's extension block goes back out through its map's writer (unknown map / no writer → dropped)
   const pt = piece?.ext?.passthrough;

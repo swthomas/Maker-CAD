@@ -44,13 +44,17 @@ const CHAIR = resolve(repo, 'scripts/fixtures/design-json/bench-r5/dining-chair.
   ok(au.mm.length === 0 && (au.checks['8e cut length = shoulder + tenons']?.n ?? 0) >= 6 && au.checks['8d row dims = parts'].bad === 0 && au.checks['8a Σqty = parts'].bad === 0, `dim-audit: 8a (tenon ends have no row), 8d (part = shoulder length) and 8e (${au.checks['8e cut length = shoulder + tenons']?.n} rows: cut = shoulder + tenons) all pass; ${au.mm.length} mismatches`);
   // 8e catches an inconsistent row (JSON-side)
   const bad = JSON.parse(readFileSync(CHAIR, 'utf8')); bad.tcf.manufacturing.cutList.find((c: { id: string }) => c.id === 'cl-slat').tenonAllowanceMm = 20;
-  const f = '/tmp/maker-cad-chair-bad-allowance.tcf.json'; (await import('node:fs')).writeFileSync(f, JSON.stringify(bad));
+  const { writeFileSync: wfs } = await import('node:fs');
+  const { join } = await import('node:path');
+  const { openTempDir } = await import('./lib/sanityOut');
+  const dir = openTempDir('maker-cad-bench-').dir;
+  const f = join(dir, 'chair-bad-allowance.tcf.json'); wfs(f, JSON.stringify(bad));
   const au2 = await auditFile(f, 'bad allowance');
   ok(au2.mm.some((m) => m.part === 'cl-slat' && m.side === 'json' && /shoulder 294 \+ tenons 20/.test(m.json)), `8e flags lengthMm ≠ shoulder + allowance on cl-slat (JSON-side): ${au2.mm.filter((m) => m.part === 'cl-slat').map((m) => `${m.json} vs ${m.mc}`)}`);
   // a row without shoulderLengthMm: the part plus its drawn tenons
   const ws = JSON.parse(readFileSync(CHAIR, 'utf8'));
   for (const c of ws.tcf.manufacturing.cutList) { delete c.shoulderLengthMm; delete c.tenonAllowanceMm; }
-  const f2 = '/tmp/maker-cad-chair-no-shoulder.tcf.json'; (await import('node:fs')).writeFileSync(f2, JSON.stringify(ws));
+  const f2 = join(dir, 'chair-no-shoulder.tcf.json'); wfs(f2, JSON.stringify(ws));
   const au3 = await auditFile(f2, 'no shoulder');
   ok(au3.mm.some((m) => m.field === 'L × W × T' && /rail-front/.test(m.part)), `without shoulderLengthMm the tenon-inclusive rows show as 8d JSON-side (${au3.mm.filter((m) => m.field === 'L × W × T').length} rows)`);
 }

@@ -10,7 +10,7 @@ import { readImport } from '../src/importFormat';
 import type { MaterialDef } from '../src/importFormat/types';
 import type { MaterialExt } from '../src/importFormat/model';
 import { appearanceForImport, fallbackLook, pickImportLook } from '../src/render/importLooks';
-import { APPEARANCES, appearanceById, srgbToLinear } from '../src/render/materials';
+import { APPEARANCES, appearanceById, lookMeanLinear, srgbToLinear } from '../src/render/materials';
 import { textureSet, veinStrength } from '../src/render/threeMaterials';
 import { veinFields } from '../src/render/texGen';
 import { metalEnvBoost } from '../src/render/liteLights';
@@ -37,6 +37,9 @@ const cases: [string, [MaterialDef, MaterialExt], string][] = [
   ['Nero Marquina', mat('stone', 'Nero Marquina marble (ThinSlabz 8 mm)', 'stone:thinslabz.stone-nero'), 'marble-nero'],
   ['slate', mat('stone', 'Honed slate', 'stone:slate.honed'), 'slate'],
   ['dark quartzite', mat('stone', 'Dark quartzite (ThinSlabz 8 mm)', 'stone:thinslabz.stone-quartzite-dark'), 'slate'],
+  ['light quartzite (Gauge r36 #13: was Carrara)', mat('stone', 'Light quartzite (ThinSlabz 8 mm)', 'stone:thinslabz.stone-quartzite-light', { color: '#cacbc6' }), 'quartzite-light'],
+  ['quartzite_light slot id', mat('stone', 'Stone', 'stone:quartzite_light'), 'quartzite-light'],
+  ['quartzite_dark slot id', mat('stone', 'Stone', 'stone:quartzite_dark', { color: '#3b3c3f' }), 'slate'],
   ['copper (Vivid Copper)', mat('metal', 'Copper sheet', 'metal:vivid-copper.cu-raw.copper-bright', {}, { vendor: { id: 'vivid-copper', productId: 'cu-raw' } }), 'copper'],
   ['copper bar', mat('metal', 'Copper, bright (solid)', 'metal:shop.copper-bar.copper-bright'), 'copper'],
   ['verdigris', mat('metal', 'Verdigris / aged copper', 'metal:vivid-copper.cu-verde'), 'copper-verdigris'],
@@ -69,6 +72,26 @@ ok(['leather-saddle-tan', 'leather-cognac', 'leather-black'].every((id) => (appe
 const cal = appearanceById('marble-calacatta');
 let veined = 0; for (let j = 0; j < 128; j++) for (let i = 0; i < 128; i++) if (veinStrength(cal.vein!, i / 128, j / 128, cal.tileM!) > 0.35) veined++;
 ok(veined / 128 / 128 > 0.015 && veined / 128 / 128 < 0.25, `Calacatta: a few bold veins cover ${(veined / 1.28 / 128).toFixed(1)} % of the tile (not a flat strip, not a mess)`);
+// light quartzite: soft linear clouds — most of the tile lightly clouded, nothing as dark as a Carrara vein core, and
+// the cloud lines straight (their direction varies little across the tile)
+{
+  const q = appearanceById('quartzite-light'), N = 256, fl = veinFields();
+  const V = new Float32Array(N * N);
+  for (let j = 0; j < N; j++) for (let i = 0; i < N; i++) V[j * N + i] = veinStrength(q.vein!, i / N, j / N, q.tileM!, fl);
+  const soft = V.filter((v) => v > 0.1).length / N / N, hard = V.filter((v) => v > 0.6).length / N / N;
+  // coherence of the whole tile's structure tensor: 1 = every cloud runs one way, a wavy (Carrara) figure much lower
+  let xx = 0, yy = 0, xy = 0;
+  for (let j = 0; j < N; j++) for (let i = 0; i < N; i++) {
+    const gx = V[j * N + ((i + 1) % N)] - V[j * N + ((i + N - 1) % N)], gy = V[((j + 1) % N) * N + i] - V[((j + N - 1) % N) * N + i];
+    xx += gx * gx; yy += gy * gy; xy += gx * gy;
+  }
+  const coh = Math.sqrt((xx - yy) ** 2 + 4 * xy * xy) / (xx + yy);
+  const car = appearanceById('marble-carrara'); let cx = 0, cy = 0, cxy = 0; const W = new Float32Array(N * N);
+  for (let j = 0; j < N; j++) for (let i = 0; i < N; i++) W[j * N + i] = veinStrength(car.vein!, i / N, j / N, car.tileM!, fl);
+  for (let j = 0; j < N; j++) for (let i = 0; i < N; i++) { const gx = W[j * N + ((i + 1) % N)] - W[j * N + ((i + N - 1) % N)], gy = W[((j + 1) % N) * N + i] - W[((j + N - 1) % N) * N + i]; cx += gx * gx; cy += gy * gy; cxy += gx * gy; }
+  const cohC = Math.sqrt((cx - cy) ** 2 + 4 * cxy * cxy) / (cx + cy);
+  ok(soft > 0.12 && hard < 0.02 && coh > 0.8 && coh > cohC + 0.1, `light quartzite: soft clouds over ${(100 * soft).toFixed(0)} % of the tile, hard vein cores ${(100 * hard).toFixed(1)} %, linear (coherence ${coh.toFixed(2)} vs Carrara ${cohC.toFixed(2)})`);
+}
 const tx = textureSet(cal, 128, 128); let lo = 255, hi = 0; for (let k = 0; k < tx.color.length; k += 4) { const l = (tx.color[k] + tx.color[k + 1] + tx.color[k + 2]) / 3; lo = Math.min(lo, l); hi = Math.max(hi, l); }
 ok(hi - lo > 80, `Calacatta texture contrast ${Math.round(hi - lo)} (white field, darker veins)`);
 // Nero Marquina: sparse thin fracture veins — little coverage, and locally straight (structure-tensor coherence of the
@@ -138,12 +161,25 @@ ok(slots.size > 5 && [...slots.values()].every((id) => id !== 'clay'), `all ${sl
     const Fa = ha.map((v, i) => v * fa[i]), Fb = hb.map((v, i) => v * fb[i]);
     ok(Math.max(...Fa, ...Fb) <= 0.95 + 1e-9 && fs.every((v) => v === L.METAL_DARK_LIFT), `metal F0 lift: aged copper #7d4a2a ×${fa.map((v) => v.toFixed(2)).join('/')}, bright #c97a40 ×${fb.map((v) => v.toFixed(2)).join('/')} (F0 ≤ 0.95), blackened steel ×${L.METAL_DARK_LIFT} (Gauge r11: dark cool metals one neutral factor)`);
     ok(L.metalF0Lift(appearanceById('steel-brushed')).every((v) => v === 1), 'bright (brushed) steel is not lifted');
+    ok(L.metalWarmDesat('#6c402b') === L.METAL_WARM_DESAT && L.metalWarmDesat('#7d4a2a') === L.METAL_WARM_DESAT && L.metalWarmDesat('#c97a40') === 0 && L.metalWarmDesat('#b87333') === 0, `dark copper finishes' F0 pulled ${L.METAL_WARM_DESAT * 100}% towards grey (Gauge r45 #12: copper_brown drew too orange), bright copper untouched`);
     ok(Math.abs(L.metalHexGain(aged) - L.metalHexGain(bright)) < 1e-9 && L.METAL_GAIN_LEAN === 0, `common hex gain ×${L.metalHexGain(aged).toFixed(2)} for patina and bright copper (relative brightness kept)`);
     ok(Fb[0] / Fa[0] > 1.8 && Fb[1] / Fa[1] > 1.8, `bright copper's F0 stays ≥ 1.8× patina's (red ${(Fb[0] / Fa[0]).toFixed(2)}×, green ${(Fb[1] / Fa[1]).toFixed(2)}×; the hexes ${(hb[0] / ha[0]).toFixed(2)}× / ${(hb[1] / ha[1]).toFixed(2)}×)`);
     const hueOf = (c: number[]) => { const [r, g, b] = c, mx = Math.max(r, g, b), mn = Math.min(r, g, b); return (((g - b) / (mx - mn)) * 60 + 360) % 360; };
     ok(Math.abs(hueOf(Fa) - hueOf(ha)) < 6 && Math.abs(hueOf(Fb) - hueOf(hb)) < 6, `F0 hue (linear) stays near the hex: patina ${hueOf(Fa).toFixed(1)}° (hex ${hueOf(ha).toFixed(1)}°), bright ${hueOf(Fb).toFixed(1)}° (hex ${hueOf(hb).toFixed(1)}°)`);
     ok(L.metalWarmEnv(aged) === L.METAL_WARM_ENV && L.metalWarmEnv(bright) === L.METAL_WARM_ENV && L.metalWarmEnv(steel) === 1 && L.metalWarmEnv(appearanceById('walnut')) === 1, `warm metals get ×${L.METAL_WARM_ENV} studio (F90 held at ×1/${L.METAL_WARM_ENV}); steel and wood ×1`);
     ok(L.metalParallaxK(96) === 0 && Math.abs(L.metalParallaxK(L.METAL_PARALLAX_MM.to) - L.METAL_PARALLAX_MAX) < 1e-12 && L.metalParallaxK(500) > 0 && L.metalParallaxK(500) < 1 && L.metalPartRadius(96) === 96 * L.METAL_PART_SPHERE, `small parts (a 96 mm pull) project reflections from their own centre on a ${L.METAL_PART_SPHERE}× sphere (identical parts alike, a gradient on each); ≥ ${L.METAL_PARALLAX_MM.to} mm ${L.METAL_PARALLAX_MAX * 100}% from the model's studio sphere`);
+    // dark woods (Gauge r36 #13): the tone map's toe partly undone in the default view; oak and near-black untouched
+    {
+      const lit = (id: string, k = [1, 1, 1]) => { const m = lookMeanLinear(appearanceById(id)); return L.neutralTone(m.map((v, i) => v * k[i] * 1.29) as [number, number, number]); };
+      const enc = (c: number[]) => c.map((x) => Math.round(255 * (x <= 0.0031308 ? 12.92 * x : 1.055 * Math.max(0, x) ** (1 / 2.4) - 0.055)));
+      const wal = 'walnut~tint=#784c2e', kw = L.woodToeLift(lookMeanLinear(appearanceById(wal))), ko = L.woodToeLift(lookMeanLinear(appearanceById('white-oak-flat~tint=#b0875e')));
+      const [b0, b1] = [enc(lit(wal)), enc(lit(wal, kw))], blueOf = (c: number[]) => c[2] / c[0];
+      ok(kw[2] > kw[1] && kw[1] > kw[0] && kw[0] >= 1 && ko.every((v) => v === 1) && blueOf(b1) > blueOf(b0) + 0.08, `dark wood toe lift: walnut #784c2e ×${kw.map((v) => v.toFixed(2)).join('/')} (lit face ${b0} → ${b1}, hex 120,76,46), white oak ×1`);
+      const kb = L.woodToeLift(lookMeanLinear(appearanceById('walnut~tint=#1f1b19')));
+      ok(Math.max(...kb) < 1.8, `near-black wood lifted less (×${kb.map((v) => v.toFixed(2)).join('/')}: WOOD_TOE_YK)`);
+      const gq = L.stoneLiteGain(lookMeanLinear(appearanceById('quartzite-light~tint=#cacbc6'))), gn = L.stoneLiteGain(lookMeanLinear(appearanceById('marble-nero~tint=#1f1f22')));
+      ok(gq > 1.1 && gn === 1 && Math.max(...lookMeanLinear(appearanceById('marble-calacatta~tint=#efebe3'))) * L.stoneLiteGain(lookMeanLinear(appearanceById('marble-calacatta~tint=#efebe3'))) <= L.STONE_ALBEDO_MAX + 1e-9, `light stone gain ×${gq.toFixed(2)} (light quartzite), Nero ×${gn}, albedo held ≤ ${L.STONE_ALBEDO_MAX}`);
+    }
     // the toe inverse: grey in, grey out (no hue), and full share brings a tone-mapped colour back to its scene value
     const g = L.neutralToeInverse([0.3, 0.3, 0.3]); ok(Math.abs(g[0] - g[1]) < 1e-12 && Math.abs(g[1] - g[2]) < 1e-12, 'neutralToeInverse keeps a grey grey');
   }
@@ -227,6 +263,34 @@ ok(slots.size > 5 && [...slots.values()].every((id) => id !== 'clay'), `all ${sl
   const perMmU = du / (200 / 128), perMmV = dv / (50 / 32), ratio = perMmU / perMmV;
   ok(ratio > 0.5 && ratio < 2, `patina is isotropic in mm (gradient along / across ${ratio.toFixed(2)}; 5 × 5 drew 4:1 streaks that read as grain)`);
   ok(hi - lo < 40, `patina contrast ${(hi - lo).toFixed(1)} grey levels (< 40)`);
+}
+// tcf.design 2: optional slots.<id>.appearance look hint (visual only, no alloy claim)
+{
+  const src = JSON.parse(readFileSync(resolve(repo, 'scripts/fixtures/design-json/gauge-r9/qa-rb1-steel.tcf.json'), 'utf8'));
+  const look = (j: unknown) => { const r = readImport(JSON.stringify(j)); const out: Record<string, string> = {}; for (const m of r.piece?.materials ?? []) out[m.id] = pickImportLook(m, r.piece?.ext?.materials?.[m.id]).id + ' / ' + pickImportLook(m, r.piece?.ext?.materials?.[m.id]).why; return { r, out }; };
+  const base = look(src);
+  ok(base.out['metal-solid'].startsWith('steel-blackened /') && !('appearance' in (base.r.piece?.ext?.materials?.['metal-solid'] ?? {})), `no hint: name rule as before (${base.out['metal-solid']})`);
+  const hinted = structuredClone(src); hinted.tcf.slots['metal-solid'].appearance = 'steel-brushed';
+  const h = look(hinted);
+  ok(h.out['metal-solid'] === 'steel-brushed / source appearance hint', `hint beats name "Blackened steel" and copper catalog (${h.out['metal-solid']})`);
+  ok(h.out['wood-primary'] === base.out['wood-primary'], 'hint on one slot leaves the other slot unchanged');
+  const bad = structuredClone(src); bad.tcf.slots['metal-solid'].appearance = 'no-such-look';
+  const b = look(bad);
+  ok(JSON.stringify(b.out) === JSON.stringify(base.out) && !('appearance' in (b.r.piece?.ext?.materials?.['metal-solid'] ?? {})), 'unknown hint: same looks as no hint, hint dropped');
+  ok((b.r.warnings ?? []).some((w) => /metal-solid\.appearance: "no-such-look" is not a known look/.test(w)) && !(base.r.warnings ?? []).some((w) => /appearance/.test(w)), 'unknown hint warns; no warning without a hint');
+  const nocat = structuredClone(src); delete nocat.tcf.slots['metal-solid'].catalogId; nocat.tcf.slots['metal-solid'].appearance = 'steel-brushed';
+  ok(look(nocat).out['metal-solid'] === 'steel-brushed / source appearance hint', 'hint applies to a slot without a catalog id');
+  // broken catalogue (Gauge r93): a dangling catalogId or a null catalog entry must not drop a valid hint
+  for (const [label, edit] of [['dangling catalogId', (j: any) => { j.tcf.slots['metal-solid'].catalogId = 'metal:missing'; }], ['null catalog entry', (j: any) => { j.tcf.catalog[j.tcf.slots['metal-solid'].catalogId] = null; }]] as [string, (j: any) => void][]) {
+    const nh = structuredClone(src); edit(nh); const n = look(nh);
+    ok(n.out['metal-solid'] === base.out['metal-solid'] && (n.r.warnings ?? []).some((w) => /catalog entry .* not found/.test(w)), `${label}, no hint: same look as before (${n.out['metal-solid']}) and catalog warning`);
+    const vh = structuredClone(nh); vh.tcf.slots['metal-solid'].appearance = 'steel-brushed';
+    ok(look(vh).out['metal-solid'] === 'steel-brushed / source appearance hint', `${label}: valid hint still wins`);
+    const uh = structuredClone(nh); uh.tcf.slots['metal-solid'].appearance = 'no-such-look'; const u = look(uh);
+    ok(u.out['metal-solid'] === n.out['metal-solid'] && (u.r.warnings ?? []).some((w) => /not a known look/.test(w)), `${label}, unknown hint: falls back like no hint, warns`);
+  }
+  // other formats: maker-cad.import examples carry no ext.appearance (the hint is read for tcf.design 2 slots only)
+  for (const f of ['small-table.json', 'dining-chair.json']) { const r = readImport(readFileSync(resolve(repo, 'docs/examples', f), 'utf8')); ok(r.ok && Object.values(r.piece?.ext?.materials ?? {}).every((x) => !('appearance' in x)), `${f}: no appearance hint introduced`); }
 }
 console.log(`\nimport-looks: ${passes} passed, ${fails} failed`);
 if (fails) process.exit(1);

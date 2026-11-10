@@ -7,6 +7,34 @@ import { sortedDims } from './shape';
 
 export const escHtml = (s: string) => s.replace(/[&<>"]/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' })[c]!);
 
+/** A note that must not sit in a list below the fold: the generator's LOW CONFIDENCE (Gauge r40 #16), a STRUCTURAL WARNING
+ * (Gauge r47 #9), or a note it marked as a warning ("⚠ …", "WARNING: …", "CAUTION: …"). */
+export const isDesignWarning = (n: string) => /\blow[\s-]+confidence\b/i.test(n) || /^\s*(?:image fit:\s*)?(?:⚠|warning\b|caution\b|structural warning\b)/i.test(n);
+/** A note the generator flagged for a person to check, highlighted in the list (Gauge r47 #9): PIECE TYPE, SIZE, CONFLICT,
+ * and WOOD TONE (Gauge r49 #9: "Wood tone: the render is darker … — confirm a toned finish or a species change"). */
+export const isDesignFlag = (n: string) => /^\s*(?:image fit:\s*)?(?:piece type|size|conflict|wood tone)\b\s*[:(]/i.test(n);
+/** The note without the generator's "Image fit: " echo prefix: tcf-site writes each image-fit note twice, once bare and once
+ * prefixed (Gauge r47 #9), so this is the key notes are deduplicated on. */
+export const noteKey = (n: string) => n.replace(/^\s*(?:image fit:\s*)+/i, '').trim();
+/** each note once, where it first appears, worded as its shortest copy (the bare note, not its "Image fit: " echo) */
+const uniq = (xs: (string | undefined)[]) => {
+  const by = new Map<string, string>();
+  for (const x of xs) if (x?.trim()) { const k = noteKey(x), was = by.get(k); if (was === undefined || x.trim().length < was.length) by.set(k, x.trim()); }
+  return [...by.values()];
+};
+/** The piece's design notes for the panel: piece.notes and the design block's own notes (tcf.notes → ext.notes, which
+ * were read but never shown before — Gauge r40), each once (an "Image fit: " copy of a note is the same note), in that
+ * order. `warnings` go in the banner and are not repeated in `notes` (Gauge r47 #9: LOW CONFIDENCE was shown three times);
+ * a warning that is only a part of a longer one is said once, in the longer one. */
+export function designNotes(piece: { meta: { notes?: string[] }; ext?: { notes?: string[] } } | null | undefined): { notes: string[]; warnings: string[] } {
+  const all = uniq([...(piece?.meta.notes ?? []), ...(piece?.ext?.notes ?? [])]);
+  const w = all.filter(isDesignWarning), k = w.map(noteKey);
+  const warnings = w.filter((_, i) => !k.some((m, j) => j !== i && m.length > k[i].length && m.includes(k[i])));
+  return { notes: all.filter((n) => !isDesignWarning(n)), warnings };
+}
+/** A part's notes: the part's own (part.notes) and the design block's (tcf.parts[id].notes → ext.notes), each once. */
+export const partNotes = (p: { notes?: string[]; ext?: { notes?: string[] } }) => uniq([...(p.notes ?? []), ...(p.ext?.notes ?? [])]);
+
 export function vendorText(v: VendorRef): string {
   return [v.name ?? v.id, v.productId, v.sku ? `SKU ${v.sku}` : ''].filter(Boolean).join(' · ');
 }
@@ -80,6 +108,7 @@ export function partExtRows(p: PartDef & { ext?: PartExt }, piece?: { ext?: Piec
   const cut = e.cut ? [`${e.cut.qty}× ${e.cut.label}${f ? ` · ${resized ? `${next[0]} × ${next[1]} × ${next[2]}` : was}` : ''}${e.cut.stock ? ` · ${e.cut.stock}` : ''}`, ...(edited ? [resized ? `resized · current: the imported row said ${was}; Export design JSON writes the new size` : `stale: this edit can't be carried into the row (imported ${was}); Export design JSON marks the cut list stale`] : [])] : [];
   const asm = e.assembly ? pe?.assemblies?.find((a) => a.id === e.assembly)?.name ?? e.assembly : undefined;
   return [
+    ['Confidence', e.lowConfidence ? [`LOW CONFIDENCE: the image fit could not confirm this member${e.lowConfidence !== p.id ? ` (${e.lowConfidence})` : ''} — check its size and place before cutting`] : []],
     ['Role', e.role || asm || e.mirrorOf ? [[e.role, asm && `in ${asm}`, e.mirrorOf && `mirror of ${e.mirrorOf}`].filter(Boolean).join(' · ')] : []],
     ['Precision', prec ? [`${e.provenance?.[''] && e.provenance[''].precision === prec ? provenanceText(e.provenance['']) : prec}${fields.length ? ` · ${fields.join(', ')}` : ''}`] : fields],
     ['Provenance', [

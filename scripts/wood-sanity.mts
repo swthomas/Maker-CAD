@@ -5,9 +5,9 @@
  * WOOD_LITE_ENV, ACES) as a top and a front apron seen from the default framing, and reports colour, warmth and grain
  * contrast. Writes docs/images/wood-sanity.png (per look: texture · 4 mm view · lit top · lit apron).
  */
-import { mkdirSync, writeFileSync } from 'node:fs';
-import { dirname, resolve } from 'node:path';
-import { fileURLToPath } from 'node:url';
+import { writeFileSync } from 'node:fs';
+import { resolve } from 'node:path';
+import { openSanityOut } from './lib/sanityOut';
 import { createCanvas } from '@napi-rs/canvas';
 import { APPEARANCES, type Appearance } from '../src/render/materials';
 import { textureSet, TILE_M } from '../src/render/threeMaterials';
@@ -61,7 +61,8 @@ rows.forEach(({ a, r }, n) => {
   put(img(r.px, false), r.w, r.h, 1, r.w / 2); put(img(r.top.out, true), r.w, r.h, 2, r.w / 2); put(img(r.side.out, true), r.w, r.h, 3, r.w / 2);
 });
 void S;
-const repo = resolve(dirname(fileURLToPath(import.meta.url)), '..'), out = resolve(repo, 'docs/images/wood-sanity.png');
-mkdirSync(dirname(out), { recursive: true }); writeFileSync(out, cv.toBuffer('image/png'));
+const { outRoot } = openSanityOut('maker-cad-wood-');
+const out = resolve(outRoot, 'wood-sanity.png');
+writeFileSync(out, cv.toBuffer('image/png'));
 console.log(`${fails ? 'FAIL' : 'ok  '} wood looks under default lighting: ${rows.length - fails}/${rows.length} → ${out}`);
 if (fails) process.exit(1);

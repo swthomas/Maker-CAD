@@ -1,18 +1,19 @@
 /**
  * Phase 1B round trip (manual tool, read-only on its inputs): for each Bench tcf.design file given (or the default list:
  * tcf-site docs/examples + the /workspace/exports/phase1 exports), import it, export it unedited, with width +20 and
- * depth −20, and with each feature off → re-import → back on. Writes the exports to OUT (default /tmp/mc1b) for Bench's
- * checker (run from a /tmp copy). Prints one line per step.
+ * depth −20, and with each feature off → re-import → back on. Writes the exports to OUT (default mkdtemp under tmpdir) for Bench's
+ * checker (run from a tmpdir copy). Prints one line per step.
  */
-import { existsSync, readFileSync, readdirSync, writeFileSync, mkdirSync } from 'node:fs';
-import { basename } from 'node:path';
+import { existsSync, readFileSync, readdirSync, writeFileSync, mkdirSync, mkdtempSync } from 'node:fs';
+import { tmpdir } from 'node:os';
+import { basename, join } from 'node:path';
 import { initCSGNode } from '../src/csgNode';
 import { readImport, toImportFile, validateImport } from '../src/importFormat';
 import { emptyDocument } from '../src/project';
 import { SketchDoc } from '../src/sketchDoc';
 
 await initCSGNode();
-const OUT = process.env.OUT ?? '/tmp/mc1b';
+const OUT = process.env.OUT ?? mkdtempSync(join(tmpdir(), 'mc1b-'));
 mkdirSync(OUT, { recursive: true });
 const NOW = '2026-10-18T00:30:00-06:00';
 type Obj = Record<string, any>; // eslint-disable-line @typescript-eslint/no-explicit-any

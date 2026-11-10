@@ -9,8 +9,9 @@
  *   renderpoll — no render-job polling of /__render
  *   observer  — no ResizeObserver on the 3D view (window resize only)
  *   contact   — no soft contact shadow under imported parts (default view with looks)
+ *   caseao    — no case shading (analytic box occlusion) on wood looks in the default view
  */
-export const PERF_FLAGS = ['view', 'viewcube', 'overlay', 'sketch', 'autosave', 'renderpoll', 'observer', 'contact'] as const;
+export const PERF_FLAGS = ['view', 'viewcube', 'overlay', 'sketch', 'autosave', 'renderpoll', 'observer', 'contact', 'caseao'] as const;
 export type PerfFlag = (typeof PERF_FLAGS)[number];
 let off: Set<string> | null = null;
 export function perfOff(f: PerfFlag): boolean {

@@ -1,6 +1,6 @@
 # `maker-cad.import` — format for handing a piece to Maker CAD
 
-**Format:** `maker-cad.import` · **Current version:** `1.0` · **Schema:** [`import-format.schema.json`](./import-format.schema.json)
+**Format:** `maker-cad.import` · **Current version:** `1.3` · **Schema:** [`import-format.schema.json`](./import-format.schema.json)
 
 Thomas Custom Furniture hands a piece a customer likes over to Maker CAD as editable parametric parts. The site opens `http://127.0.0.1:5173/?import=<absolute url>` (or posts a message / drops a file). This document is the contract. Maker CAD also still accepts the site's interim `tcf-cad-neutral-0.x` export through a built-in adapter; the adapter is a stop-gap. New exports should match this format exactly.
 
@@ -25,7 +25,8 @@ The same frame is used by the three.js view and the recliner, so a tabletop at `
 - Reserved kinds, enums and field meanings that would change how an existing file is interpreted require a major bump.
 - **1.1** (2026-10-17) is strictly additive: `part.profile.shape` (below) and the optional top-level `makerCad` block. Every 1.0 file is a valid 1.1 file (all 926 saved Bench exports pass the 1.1 schema). Maker CAD writes `"1.1"` only when a file uses one of these, otherwise `"1.0"`. A 1.0 reader ignores both and uses the inline `profile.outer`, so keep writing a full outline next to a shape.
 - **1.2** (2026-10-18) is strictly additive over 1.1: three more `profile.shape` kinds, `ring`, `arc` and `top-rounded`, and their two new numbers `thickness` and `rise` (bindable). Every 1.0 / 1.1 file is a valid 1.2 file. Maker CAD writes the lowest version a file needs: `"1.2"` only when one of the new kinds is used, `"1.1"` for rect / rounded-rect shapes or a `makerCad` block, else `"1.0"`. A 1.1 reader warns about the unknown kind and uses the inline `profile.outer`; a 1.0 reader just uses `profile.outer`.
-- Schema: `docs/import-format.schema.json` (`definitions.profileShape`, `definitions.part.properties.profile.properties.shape`, `definitions.part.properties.bind.propertyNames`, top-level `properties.makerCad`).
+- **1.3** (2026-11-01) is strictly additive over 1.2: `part.profile.loft` (a **lofted extrusion**: the outline at `+depth/2`, so one part can taper or change section along its length — a tapered leg as one solid, below). Every 1.0–1.2 file is a valid 1.3 file. Maker CAD writes `"1.3"` only when a part has a `loft`. A 1.0–1.2 reader ignores `profile.loft` (unknown fields under `profile` are not even warned about) and draws a straight prism of `profile.outer`, so put the section that should stand in for the part there (for a leg: the top / stock section).
+- Schema: `docs/import-format.schema.json` (`definitions.part.properties.profile.properties.loft`, `definitions.profileShape`, `definitions.part.properties.profile.properties.shape`, `definitions.part.properties.bind.propertyNames`, top-level `properties.makerCad`).
 
 ## Top level
 
@@ -66,7 +67,7 @@ The same frame is used by the three.js view and the recliner, so a tabletop at `
 | `kind` | yes | `wood` / `metal` / `stone` / `upholstery` / `other`. |
 | `species` | | Wood species (scientific or common). |
 | `finish` | | Finish description. |
-| `color` | | `#RRGGBB` hex. Used for the 3D view colour when present. |
+| `color` | | `#RRGGBB` hex. Used for the 3D view colour when present. For wood, the reference photo wins when it and this colour disagree (docs/photoreal.md, colour targets). |
 
 ### `parameters{}`
 
@@ -102,7 +103,7 @@ Every part:
 
 - **box** — `{ width, height, depth }` (local X, Y, Z extents). Origin at the box centre.
 - **cylinder** — `{ diameter, length, axis? }` with `axis` `x` / `y` / `z` (default `y`). Origin at the cylinder centre.
-- **extrusion** — `{ depth }` plus a `profile`: `{ outer: [[x,y],…], holes?: (polyline | {cx,cy,diameter})[] }`. The profile is in the part's local XY, about the origin; it is extruded along local Z from `−depth/2` to `+depth/2`. Outer must be a closed polygon (≥ 3 vertices); holes must lie fully inside it.
+- **extrusion** — `{ depth }` plus a `profile`: `{ outer: [[x,y],…], holes?: (polyline | {cx,cy,diameter})[] }`. The profile is in the part's local XY, about the origin; it is extruded along local Z from `−depth/2` to `+depth/2`. Outer must be a closed polygon (≥ 3 vertices); holes must lie fully inside it. 1.3: an extrusion may add `profile.loft` (below).
 
 ### Transform
 
@@ -171,6 +172,17 @@ All in the profile's local XY (mm), about `(cx, cy)` (default 0, 0); every numbe
 - Errors: missing / non-positive fields, `rise` out of range, a band too thick. An unknown kind (from a newer writer) is a warning and the inline outline is used.
 - Sample that validates (schema + importer, 0 warnings): `docs/examples/profile-shape-1.2.json` (a round top edge band, an arched rail, an arched back panel, each with bindings).
 
+### `profile.loft` (1.3): lofted / tapered extrusions
+
+`profile.loft: { outer: [[x,y],…] }` is the part's section at local `z = +depth/2`; `profile.outer` is then the section at `z = −depth/2` (in 1.0–1.2 it was the section all the way along). Point *i* of `outer` is joined to point *i* of `loft.outer` by a straight line, so the sides are ruled surfaces and the ends are flat caps. The result is **one closed solid**: a tapered, splayed or chamfered-to-the-foot leg with no seam between face slabs and no separate foot cap.
+
+- Same number of points, same order and the same winding as `profile.outer` (≥ 3). Use the same polygon type at both ends: a square leg is 4 points at each end; a round taper is the same N-gon at two diameters (at least 48 points; Maker CAD smooths normals across facets under 30°, so it reads round, while a square leg keeps crisp arrises).
+- No `profile.holes` and no `profile.shape` on a lofted part (errors); `edges` are stored and listed but not cut on a loft.
+- Orientation is the part's `transform`, as for any extrusion. For a vertical leg, `rotation: {x: 90}` turns local `+z` down, so `profile.outer` is the top of the leg and `loft.outer` its foot; add a few degrees on `x` / `z` for splay.
+- Bounding box, overall size and cut-list stock come from both sections (a 45 → 28 mm leg 700 long is 700 × 45 × 45 stock). STL / STEP / the viewport carry the true taper; the flat fabrication profile (DXF) is `profile.outer` with a note that the part is lofted.
+- Errors: `…profile.loft.outer: has 3 points; it must have the same count (and order) as profile.outer (4)`, `…winds the other way round from profile.outer (a twisted loft) …`, `…profile.holes: a lofted extrusion (profile.loft) has no holes in 1.3`, `…profile.shape: a lofted extrusion (profile.loft) takes the inline outlines, not profile.shape`. Declaring `"formatVersion"` below 1.3 with a loft warns (`is a 1.3 field; set "formatVersion": "1.3" …`).
+- Sample that validates (schema + importer, 0 warnings): `docs/examples/tapered-legs-1.3.json` (a side table on four splayed square tapered legs and a round taper), generated and checked by `scripts/test-loft.ts`.
+
 ### `makerCad` (1.1, written by Maker CAD)
 
 `{version: 1, offFeatureParts: {<featureId>: [part…]}}`: the parts of a feature (accent) that is switched off in this file, so the feature can be switched back on after a re-import. Only Maker CAD writes it; other producers may ignore or drop it. Without it, switching such a feature on says which parts are missing instead of silently doing nothing.
@@ -183,7 +195,7 @@ Validation is JSON Schema ([`import-format.schema.json`](./import-format.schema.
 |---|---|---|
 | `format` ≠ `maker-cad.import` | error | `format: missing — not a maker-cad.import file …` / `… expected "maker-cad.import"` |
 | Major version ≠ 1 | error | `formatVersion: 2.0 is a different major version — this Maker CAD reads 1.x` |
-| Minor version > current | warning | `formatVersion: 1.4 is newer than 1.0; fields this version doesn't know are ignored` |
+| Minor version > current | warning | `formatVersion: 1.4 is newer than 1.3; fields this version doesn't know are ignored` |
 | Unknown field | warning | `futureField: unknown field (ignored)` |
 | `units` ≠ `mm` | error | `units: must be "mm"` |
 | Empty / missing `parts` | error | `parts: needs at least 1 item(s)` |
@@ -195,6 +207,7 @@ Validation is JSON Schema ([`import-format.schema.json`](./import-format.schema.
 | Both rotation and quaternion | warning | `…transform: both rotation and quaternion given — the quaternion wins` |
 | Extrusion hole outside outer | error | `…profile.holes[k]: is not fully inside profile.outer` |
 | Zero-area profile | error | `…profile.outer: has zero area` |
+| Loft section (1.3) not matching `profile.outer` | error | `…profile.loft.outer: has 3 points; it must have the same count (and order) as profile.outer (4)` |
 | Parameter cycle / unknown name | error | `parameters: parameter cycle through "a"` / `… unknown parameter "tableHieght"` |
 | Bind on a non-numeric path | error | `…bind.materialId: can't be bound (allowed: dimensions.*, …)` |
 | Bound dimension ≤ 0 | error | `…bind: a bound dimension evaluates to ≤ 0` |
@@ -248,6 +261,7 @@ Any extra **top-level object** (or an extra key on a part or material) is an *ex
 | `manufacturing.joints[]` | physical joints (type, `makerCadType`, parts with role/face, tenon params, fastener `kitId`, glue). They take precedence over the per-part 1.0 `joinery`, which is only the fallback. | Inspector *Joinery*; fabrication notes |
 | `profiles{id}.exact` (`line`, `arc`, `arc3`, circle holes) | exact profile (arc3 → arc through the via point) | Inspector *Outline*. The fabrication export adds `<stem>.exact.dxf` (true arcs as polyline bulges) beside the standard polyline DXF. |
 | `slots{materialId}.catalogId` → `catalog{…}` | material vendor (`thinslabz`; metal: `vivid-copper` = default for a **copper sheet** entry or a copper entry with no `form`; `hn-deco-metal` / `hn-deco` = accepted alternate, also via `aliases[]`; a copper `form` of bar / rod / tube, or any non-copper metal, defaults to `generic` = any supplier; Vivid Copper / HN Deco named for bar or rod stock gives a warning), `productId`, thickness, gauge, grade, cut, finish, fume, tier, bookmatch, slot alternates | Materials list (vendor line), inspector *Supplier*; fabrication `manifest.csv` notes “stock · supplier” per metal part (see **Metal suppliers**) |
+| `slots{materialId}.appearance` (optional string) | a Maker look id from `src/render/materials.ts` `APPEARANCES` (e.g. `steel-brushed`): a **visual render choice only**, never a material, alloy or finish claim. It wins the name / catalog keyword rules; the slot's JSON `color` still tints it. Missing → unchanged behaviour; an unknown id is ignored with a warning (`tcf.slots.<id>.appearance: "…" is not a known look`). Works with or without `catalogId` | 3D view / photoreal look of that slot (resolver reason “source appearance hint”) |
 | `profiles{id}` (`outer`, `radii`, `holes`, `label`) | profile library. A part with `parts{id}.profileId` gets the library outline with tangent-arc fillets (segments per **Tessellation**: at least 8 per radius). It replaces the inline 1.0 polygon, with a warning if the extents differ by more than 1 mm. | Extrusion mesh, inspector *Profile* |
 | `features[]` (`id`, `label`, `enabled`, `slot`, `parts`, `accent.kind/treatment`, `type`, `creates`, `drives{param:{value\|expression, offValue, reason}}`, `rules[]`) | accents | *Accents* section: one checkbox per accent. Turning one off removes its `creates` parts and applies each `offValue`. While an accent is on, the parameters it drives are read-only (◆). Toggling is one undo step. |
 | `parts{id}` (`role`, `assembly`, `mirrorOf`, `process`, `finish`, `grain`, `hardwareKit`, `fabricatedAs`, `notes`) | part ext | Inspector rows |
@@ -314,6 +328,7 @@ Extrusions (1.0 `kind: "extrusion"`) render as solid meshes with their holes and
 
 - Dining chair (parameters, bindings, extrusion splat, edges, joinery, constraints): [`examples/dining-chair.json`](./examples/dining-chair.json)
 - Small side table (top on legs, notched shelf extrusion, locked hardware): [`examples/small-table.json`](./examples/small-table.json)
+- Side table on tapered legs, each leg one lofted extrusion (1.3 `profile.loft`): [`examples/tapered-legs-1.3.json`](./examples/tapered-legs-1.3.json)
 - Stone-top table with five extrusions (rounded frame with a stone pocket, arched aprons, stretcher with a hole), pure 1.0: [`../public/examples/stone-table-extrusion.json`](../public/examples/stone-table-extrusion.json). Open it at `http://127.0.0.1:5173/?import=/examples/stone-table-extrusion.json`
 - Bench `tcf.design` 2.0 draft examples (served copies): `http://127.0.0.1:5173/?import=/examples/dining-table-stone.tcf.json`, `…/dining-chair.tcf.json`
 - Live TCF sample (adapted): [`samples/qa-sofa-v1.json`](./samples/qa-sofa-v1.json)
@@ -322,7 +337,7 @@ Extrusions (1.0 `kind: "extrusion"`) render as solid meshes with their holes and
 
 1. `?import=<url>` — fetch (CORS), then fall back through the Vite proxy `GET /__import?url=…` (loopback hosts only).
 2. Import button / drag-and-drop of a `.json` file.
-3. `postMessage({ type: 'maker-cad.import', payload })` from an opener/parent, origin-allowlisted to `http://localhost:3000` and `http://127.0.0.1:3000`. `payload` may be the JSON object, a JSON string, or `{ url }`. Maker CAD replies `{ type: 'maker-cad.import.result', ok, parts, title, errors, warnings, requestId }` and announces readiness with `{ type: 'maker-cad.ready', format: 'maker-cad.import', formatVersion: '1.2' }` (the newest version this Maker CAD reads).
+3. `postMessage({ type: 'maker-cad.import', payload })` from an opener/parent, origin-allowlisted to `http://localhost:3000` and `http://127.0.0.1:3000`. `payload` may be the JSON object, a JSON string, or `{ url }`. Maker CAD replies `{ type: 'maker-cad.import.result', ok, parts, title, errors, warnings, requestId }` and announces readiness with `{ type: 'maker-cad.ready', format: 'maker-cad.import', formatVersion: '1.3' }` (the newest version this Maker CAD reads).
 
 Importing replaces the document as **one undo step**, after a confirm if there are unsaved changes. Sketch solids keep working alongside imported parts; both go into Save / STL / STEP / Fabrication.
 
@@ -332,6 +347,7 @@ Importing replaces the document as **one undo step**, after a confirm if there a
 - Constraints are descriptive, not solved (this includes `tcf.relations`).
 - Profile vertices can't be bound to parameters (an extrusion's outline is fixed; only its depth/transform bind).
 - `kind: "mesh"` is reserved.
+- A loft (1.3) is ruled between two sections: no intermediate sections, no holes, no curved (e.g. entasis) or twisted sides. A leg that needs a curved profile along its length is still several parts in 1.x.
 - Curved parts from TCF are approximated as boxes/cylinders (the interim export already notes this).
 
 ## Tessellation

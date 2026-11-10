@@ -87,12 +87,65 @@ const hexLin = (h: string): [number, number, number] => [1, 3, 5].map((i) => lin
  */
 export const METAL_DARK_Y = 0.1;
 export const METAL_DARK_LIFT = 1.8;
+/**
+ * Warm metals' F0 is pulled this far towards its own luminance (hue and brightness held). The default view still drew
+ * every copper finish more orange and saturated than its slot hex, the studio's coloured reflections compounding the
+ * crushed blue the toe inverse only partly restores (Gauge r45 #12: copper_brown #6c402b drew #733b17, ΔE00 5.3;
+ * #7d4a2a drew #935223). Dark finishes only (metalWarmDesat). Corrects the render to the JSON colour only: no patina, no new hex.
+ */
+export const METAL_WARM_DESAT = 0.3;
+/** full for dark (patina) finishes, hex luminance ≤ Y0; none from Y1 up: bright copper #c97a40 / #b87333 drew within
+ * 3–4.5 ΔE00 and desaturating it greyed it (4.7–5.5) */
+export const METAL_DESAT_Y0 = 0.1;
+export const METAL_DESAT_Y1 = 0.18;
+export function metalWarmDesat(hex: string): number {
+  return METAL_WARM_DESAT * Math.max(0, Math.min(1, (METAL_DESAT_Y1 - lumHex(hex)) / (METAL_DESAT_Y1 - METAL_DESAT_Y0)));
+}
 export function metalF0Lift(look: { id: string; color: string; color2?: string; metallic: number }): [number, number, number] {
   if (look.metallic >= 0.5 && !WARM_METALS.has(look.id.split('~')[0]) && lumHex(look.color) < METAL_DARK_Y) return [METAL_DARK_LIFT, METAL_DARK_LIFT, METAL_DARK_LIFT];
   if (look.metallic < 0.5 || !WARM_METALS.has(look.id.split('~')[0])) return [1, 1, 1];
   const H = hexLin(look.color), g = metalHexGain(look), F = neutralToeInverse(H.map((v) => v * g) as [number, number, number], LITE_EXPOSURE, METAL_TOE_SHARE).map((v) => v / (METAL_STUDIO_E * METAL_WARM_ENV));
-  const top = Math.max(...F), k = top > METAL_F0_MAX ? METAL_F0_MAX / top : 1;
-  return F.map((v, i) => Math.max(1, (v * k) / Math.max(1e-4, H[i]))) as [number, number, number];
+  const y = 0.2126 * F[0] + 0.7152 * F[1] + 0.0722 * F[2], d = 1 - metalWarmDesat(look.color), G = F.map((v) => y + (v - y) * d);
+  const top = Math.max(...G), k = top > METAL_F0_MAX ? METAL_F0_MAX / top : 1;
+  return G.map((v, i) => Math.max(1, (v * k) / Math.max(1e-4, H[i]))) as [number, number, number];
+}
+/**
+ * Dark woods in the default view: the tone map's toe subtracts the darkest channel (blue) almost whole from a dark
+ * colour, so a walnut slot drew 4–7 ΔE00 darker and redder than its hex (#784c2e lit faces #734219, shaded #653912;
+ * Gauge r36 #13, r44). Their albedo is lifted per channel by WOOD_TOE_SHARE of the toe's inverse at a typical lit face
+ * (WOOD_TOE_E), weighted by darkness: full under WOOD_TOE_Y0 luminance, none above WOOD_TOE_Y1, so oak, maple and the
+ * light woods are unchanged (near-black ones mostly: WOOD_TOE_YK). Default view only (like metalF0Lift); the realistic view and the Blender looks keep the
+ * tinted albedo.
+ */
+export const WOOD_TOE_SHARE = 0.6;
+export const WOOD_TOE_E = 1.15;
+export const WOOD_TOE_Y0 = 0.1;
+export const WOOD_TOE_Y1 = 0.2;
+/** near-black (ebonised) woods fade back out below this luminance: their channels are all in the toe, so undoing it
+ * greyed #1f1b19 to #2f2a26 (lit faces were already within 3 ΔE00) */
+export const WOOD_TOE_YK = 0.03;
+export function woodToeLift(mean: [number, number, number]): [number, number, number] {
+  const Y = 0.2126 * mean[0] + 0.7152 * mean[1] + 0.0722 * mean[2];
+  const w = Math.max(0, Math.min(1, (WOOD_TOE_Y1 - Y) / (WOOD_TOE_Y1 - WOOD_TOE_Y0), Y / WOOD_TOE_YK));
+  if (w <= 0) return [1, 1, 1];
+  const e = WOOD_TOE_E * LITE_EXPOSURE, F = neutralToeInverse(mean.map((v) => v * e) as [number, number, number], 1, WOOD_TOE_SHARE * w);
+  return F.map((v, i) => Math.max(1, v / e / Math.max(1e-4, mean[i]))) as [number, number, number];
+}
+/**
+ * Light veined stones (marble, quartzite) in the default view: their tops face the dim room ceiling, at STONE_LITE_ENV,
+ * and drew ≈ 6 L* under the slot hex (light quartzite #cacbc6 at L 75.5 vs the photo's 81.6: Gauge r36 #13, r44). Their
+ * albedo is scaled by STONE_LITE_GAIN, fully above STONE_GAIN_Y1 luminance, none under STONE_GAIN_Y0 (Nero, slate keep
+ * theirs), the top channel held at STONE_ALBEDO_MAX. Default view only.
+ */
+export const STONE_LITE_GAIN = 1.18;
+export const STONE_GAIN_Y0 = 0.3;
+export const STONE_GAIN_Y1 = 0.45;
+export const STONE_ALBEDO_MAX = 0.92;
+export function stoneLiteGain(mean: [number, number, number]): number {
+  const Y = 0.2126 * mean[0] + 0.7152 * mean[1] + 0.0722 * mean[2];
+  const w = Math.max(0, Math.min(1, (Y - STONE_GAIN_Y0) / (STONE_GAIN_Y1 - STONE_GAIN_Y0)));
+  const g = 1 + (STONE_LITE_GAIN - 1) * w, top = Math.max(...mean);
+  return Math.max(1, Math.min(g, STONE_ALBEDO_MAX / Math.max(1e-4, top)));
 }
 /** wood looks in the default view see the room environment at this fraction of LITE_ENV_INTENSITY (their own envMap):
  * the bright room washed oiled woods towards straw; less ambient keeps them warm and deep without darkening the

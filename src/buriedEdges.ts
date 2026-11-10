@@ -72,12 +72,14 @@ export function solidOf(p0: PartDef, eps = BURIED_EPS_MM): Solid | null {
     inside = (q) => Math.abs(along(q)) < L / 2 - eps && rad(q) < r - eps;
   } else if (p.kind === 'extrusion' && p.profile?.outer?.length) {
     const outer = p.profile.outer.map(([x, y]) => ({ x, y })), holes = (p.profile.holes ?? []).map((h) => (Array.isArray(h) ? h.map(([x, y]) => ({ x, y })) : circlePts(h.cx, h.cy, h.diameter / 2, 64)));
-    const D = p.dimensions.depth;
-    lb = new THREE.Box3(); for (const o of outer) lb.expandByPoint(new THREE.Vector3(o.x, o.y, 0)); lb.min.z = -D / 2; lb.max.z = D / 2;
-    inside = (q) => { if (Math.abs(q.z) >= D / 2 - eps) return false; const pt = { x: q.x, y: q.y }; if (!inPoly(pt, outer) || distPoly(pt, outer) < eps) return false; return !holes.some((h) => inPoly(pt, h) || distPoly(pt, h) < eps); };
+    const D = p.dimensions.depth, loft = p.profile.loft?.outer?.length === outer.length ? p.profile.loft.outer.map(([x, y]) => ({ x, y })) : null;
+    // 1.3 loft: the section at height z is point-wise between outer (−D/2) and loft.outer (+D/2)
+    const section = (z: number) => (loft ? outer.map((o, i) => { const t = (z + D / 2) / D; return { x: o.x + (loft[i].x - o.x) * t, y: o.y + (loft[i].y - o.y) * t }; }) : outer);
+    lb = new THREE.Box3(); for (const o of [...outer, ...(loft ?? [])]) lb.expandByPoint(new THREE.Vector3(o.x, o.y, 0)); lb.min.z = -D / 2; lb.max.z = D / 2;
+    inside = (q) => { if (Math.abs(q.z) >= D / 2 - eps) return false; const pt = { x: q.x, y: q.y }, sec = section(q.z); if (!inPoly(pt, sec) || distPoly(pt, sec) < eps) return false; return !holes.some((h) => inPoly(pt, h) || distPoly(pt, h) < eps); };
     // the quad's projection on the profile plane, its corners already inside: inside the region when no profile edge
     // (outer or hole) meets its outline and no profile vertex lies inside it (a hole wholly inside the quad)
-    region = (Q) => [outer, ...holes].every((poly) => poly.every((a, i) => { const b = poly[(i + 1) % poly.length]; return !inConvex(a, Q) && Q.every((c, j) => !segsMeet(a, b, c, Q[(j + 1) % Q.length])); }));
+    region = (Q) => [outer, ...(loft ? [loft] : []), ...holes].every((poly) => poly.every((a, i) => { const b = poly[(i + 1) % poly.length]; return !inConvex(a, Q) && Q.every((c, j) => !segsMeet(a, b, c, Q[(j + 1) % Q.length])); }));
   } else return null;
   const box = lb.clone().applyMatrix4(m), test = inside, reg = region;
   const ins = (w: THREE.Vector3) => box.containsPoint(w) && test(l.copy(w).applyMatrix4(inv));

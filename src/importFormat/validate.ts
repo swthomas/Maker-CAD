@@ -169,6 +169,17 @@ export function validateImport(data: unknown): ValidationResult {
         if (dev > OUTLINE_TOL_MM) warnings.push({ path: `${at}.profile.outer`, message: `differs from profile.shape by up to ${Number.isFinite(dev) ? dev.toFixed(2) : '∞'} mm (tolerance ${OUTLINE_TOL_MM} mm; ${inl.length} vs ${gen.length} points); the shape wins in 1.1+ — 1.0 readers see the inline outline` });
       }
     }
+    if (p.kind === 'extrusion' && p.profile.loft !== undefined) {
+      const L = p.profile.loft as { outer?: unknown }, lo = L?.outer, at2 = `${at}.profile.loft`;
+      const okPts = Array.isArray(lo) && lo.every((q) => Array.isArray(q) && q.length === 2 && q.every((v) => typeof v === 'number' && Number.isFinite(v)));
+      if (!okPts) errors.push({ path: `${at2}.outer`, message: 'must be an array of [x, y] number pairs' });
+      else if ((lo as Pt2[]).length !== p.profile.outer.length) errors.push({ path: `${at2}.outer`, message: `has ${(lo as Pt2[]).length} points; it must have the same count (and order) as profile.outer (${p.profile.outer.length})` });
+      else if (Math.abs(area(lo as Pt2[])) < 1e-6) errors.push({ path: `${at2}.outer`, message: 'has zero area' });
+      else if (Math.sign(area(lo as Pt2[])) !== Math.sign(area(p.profile.outer))) errors.push({ path: `${at2}.outer`, message: 'winds the other way round from profile.outer (a twisted loft); list its points in the same order' });
+      if ((p.profile.holes ?? []).length) errors.push({ path: `${at}.profile.holes`, message: 'a lofted extrusion (profile.loft) has no holes in 1.3' });
+      if (p.profile.shape) errors.push({ path: `${at}.profile.shape`, message: 'a lofted extrusion (profile.loft) takes the inline outlines, not profile.shape' });
+      if (mm[1] < 3) warnings.push({ path: at2, message: 'is a 1.3 field; set "formatVersion": "1.3" (older readers draw a straight prism of profile.outer)' });
+    }
     if (p.kind === 'extrusion') {
       const outer = p.profile.outer;
       if (Math.abs(area(outer)) < 1e-6) errors.push({ path: `${at}.profile.outer`, message: 'has zero area' });

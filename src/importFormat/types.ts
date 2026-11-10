@@ -6,8 +6,9 @@ import type { PartExt, PieceExt } from './model';
 
 export const IMPORT_FORMAT = 'maker-cad.import';
 export const IMPORT_MAJOR = 1;
-/** 1.1 added `profile.shape` (bindable rect / rounded-rect outlines) and the optional `makerCad` block. */
-export const IMPORT_MINOR = 2;
+/** 1.1 added `profile.shape` (bindable rect / rounded-rect outlines) and the optional `makerCad` block; 1.2 the ring,
+ * arc and top-rounded shape kinds; 1.3 `profile.loft` (a lofted / tapered extrusion: one solid tapered leg). */
+export const IMPORT_MINOR = 3;
 export const IMPORT_VERSION = `${IMPORT_MAJOR}.${IMPORT_MINOR}`;
 
 export interface V3 { x: number; y: number; z: number }
@@ -62,7 +63,10 @@ export interface CylinderPart extends PartBase { kind: 'cylinder'; dimensions: C
  * thickness), top-rounded (rect with an arched top: rise). Unknown kinds load with the inline outline (warning). */
 export type ShapeKind = 'rect' | 'rounded-rect' | 'ring' | 'arc' | 'top-rounded';
 export interface ProfileShape { kind: ShapeKind; width: number; height?: number; radius?: number; thickness?: number; rise?: number; cx?: number; cy?: number }
-export interface ExtrusionProfile { outer: Pt2[]; holes?: HoleDef[]; shape?: ProfileShape & { holes?: ProfileShape[] } }
+/** 1.3: the section at +depth/2 of a lofted extrusion (`outer` is the one at −depth/2); same point count and order as
+ * `outer`, point i joined to point i by a straight side. No holes or shape with a loft. 1.2 readers draw a prism of `outer`. */
+export interface LoftDef { outer: Pt2[] }
+export interface ExtrusionProfile { outer: Pt2[]; holes?: HoleDef[]; shape?: ProfileShape & { holes?: ProfileShape[] }; loft?: LoftDef }
 export interface ExtrusionPart extends PartBase { kind: 'extrusion'; dimensions: ExtDims; profile: ExtrusionProfile }
 export type PartDef = BoxPart | CylinderPart | ExtrusionPart;
 

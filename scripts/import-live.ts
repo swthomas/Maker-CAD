@@ -5,8 +5,9 @@
  */
 import * as esbuild from 'esbuild';
 import { JSDOM } from 'jsdom';
-import { readFileSync, writeFileSync } from 'node:fs';
-import { dirname, resolve } from 'node:path';
+import { mkdtempSync, readFileSync, writeFileSync } from 'node:fs';
+import { tmpdir } from 'node:os';
+import { dirname, join, resolve } from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { partsBox } from '../src/parts3d';
 import type { PartDef } from '../src/importFormat/types';
@@ -52,5 +53,5 @@ const result = {
   errors: [...d.querySelectorAll('[data-testid="import-errors"] li')].map((li) => li.textContent),
 };
 console.log(JSON.stringify(result, null, 2));
-writeFileSync('/tmp/import-live.json', JSON.stringify(result, null, 2));
+writeFileSync(join(mkdtempSync(join(tmpdir(), 'import-live-')), 'import-live.json'), JSON.stringify(result, null, 2));
 process.exit(parts.length ? 0 : 1);

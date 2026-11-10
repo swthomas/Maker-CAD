@@ -66,6 +66,8 @@ export function partsFromImported(state: DocumentState): { parts: FabPart[]; war
   }
   for (const p of parts) {
     if (p.kind !== 'extrusion') continue;
+    // a 1.3 loft (tapered leg) has no single flat outline: its 2D profile here is the −depth/2 section; the taper is in the STEP / STL
+    if (p.profile.loft) warnings.push(`${p.name || p.id}: lofted (tapered) extrusion — the flat profile is its profile.outer section; the taper itself is in the 3D export`);
     const m = matOf(p);
     const material = fabMaterialId(m);
     const info = materialInfo(material);

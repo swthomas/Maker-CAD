@@ -18,8 +18,8 @@ import { addComponent, addInstance, updateInstance } from '../src/assembly/ops';
 import { emptyAssembly } from '../src/assembly/types';
 import { serializeProject, parseProject } from '../src/project';
 import { execFileSync } from 'node:child_process';
-import { mkdtempSync, writeFileSync } from 'node:fs';
-import { tmpdir } from 'node:os';
+import { writeFileSync } from 'node:fs';
+import { openTempDir } from './lib/sanityOut';
 import { join } from 'node:path';
 
 const repo = process.cwd();
@@ -248,7 +248,7 @@ ok(svgText().includes('2 / 2') || svgText().includes('2/2'), 'sheet numbering 2 
 }
 
 // ——— export ———
-const dir = mkdtempSync(join(tmpdir(), 'dwg-'));
+const { dir } = openTempDir('dwg-');
 await dclick('pdf'); await ready();
 let dl = downloads.at(-1);
 const pdf = Buffer.from(await dl.arrayBuffer());

@@ -2,8 +2,8 @@
  * auto layout + scale, linear / radial / angle dimensions, notes, hole callouts, BOM table, title block, and the
  * PDF (checked with poppler) and DXF writers. Real kernel, no browser. */
 import { execFileSync } from 'node:child_process';
-import { mkdtempSync, writeFileSync } from 'node:fs';
-import { tmpdir } from 'node:os';
+import { writeFileSync } from 'node:fs';
+import { openTempDir } from './lib/sanityOut';
 import { join } from 'node:path';
 import { loadKernelNode } from '../src/kernelNode';
 import { evaluateTimeline } from '../src/kernel/evaluate';
@@ -112,7 +112,7 @@ ok('A3 landscape page size', ap.w === 420 && ap.h === 297);
 const svg = pageToSVG(page);
 ok('SVG: viewBox in mm, dashed hidden lines, title text', svg.includes('viewBox="0 0 431.8 279.4"') && /class="l-hidden"[^>]*stroke-dasharray/.test(svg) && svg.includes('THOMAS CUSTOM FURNITURE CO.'));
 const pdf = pagesToPDF([page, ap], { title: 'Plate' });
-const dir = mkdtempSync(join(tmpdir(), 'dwg-'));
+const { dir } = openTempDir('dwg-');
 writeFileSync(join(dir, 'd.pdf'), pdf);
 const info = execFileSync('pdfinfo', [join(dir, 'd.pdf')]).toString();
 ok('PDF opens in poppler: 2 pages, Tabloid then A3 landscape', /Pages:\s+2/.test(info) && /Page size:\s+1224 x 792 pts/.test(info), info.split('\n').filter((l) => /Pages|size/.test(l)).join(' / '));

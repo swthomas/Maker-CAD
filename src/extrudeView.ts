@@ -27,12 +27,14 @@ import { OutputPass } from 'three/addons/postprocessing/OutputPass.js';
 import { makeGrid, sceneClip } from './sceneClip';
 import { INLAY_OFFSET, INNER_OFFSET, buriedBoxFaces, innerBoxParts } from './innerParts';
 import { dropBuried, solidOf, type Solid as EdgeSolid } from './buriedEdges';
-import { bevelRadius, isSoftwareRenderer, LITE_ENV_INTENSITY, METAL_LITE_ENV, metalEnvYaw, metalF0Lift, metalParallaxK, METAL_PARALLAX_MAX, metalPartRadius, metalStudioSphere, metalWarmEnv, STONE_LITE_ENV, WOOD_LITE_ENV } from './render/liteLights';
+import { bevelRadius, isSoftwareRenderer, LITE_ENV_INTENSITY, METAL_LITE_ENV, metalEnvYaw, metalF0Lift, metalParallaxK, METAL_PARALLAX_MAX, metalPartRadius, metalStudioSphere, metalWarmEnv, STONE_LITE_ENV, WOOD_LITE_ENV, stoneLiteGain, woodToeLift } from './render/liteLights';
 export { bevelRadius, METAL_LITE_ENV } from './render/liteLights';
 import { contactShadow } from './render/contactShadow';
 import { RealisticRig, type DisplayMode } from './render/realisticView';
+import { aoUniforms, AO_K, setAoBoxes, setGapBoxes, withCaseAO } from './render/liteAO';
+import { applyExtrudeViewAo } from './render/gapAoSelect';
 import { grainUV, onTexturesReady, physicalMaterial, texturesPending, textureStatus } from './render/threeMaterials';
-import { appearanceById, appearanceForPart, DEFAULT_APPEARANCE, lookForPart } from './render/materials';
+import { appearanceById, appearanceForPart, DEFAULT_APPEARANCE, lookForPart, lookMeanLinear } from './render/materials';
 import type { RenderItem } from './render/renderScene';
 
 /** What a mesh in the 3D view is, for its appearance (material picker) and the photoreal export. */
@@ -631,7 +633,6 @@ export class ExtrudeView {
     this.inlayFaces = new Map(); this.innerFaces = new Map();
     for (const p of parts) {
       const gk0 = pocketed.has(p.id) ? `${geometryKey(p)}#rec${JSON.stringify(p.ext!.recess!.map((r) => [r.face, r.depth, r.outline]))}` : geometryKey(p);
-      const gk = hasDrawnEdges(p) && csgReady() ? `${gk0}#edges${JSON.stringify(p.edges)}` : gk0;
       let mat: THREE.Material, look: string | undefined;
       if (flat) mat = this.flatMaterial(materialOf(p, piece), p.materialId ?? '');
       else { look = this.resolver({ kind: 'part', id: p.id, name: p.id }); this.partLook.set(p.id, look); look = lookForPart(look, p.kind === 'box' ? p.dimensions : undefined); mat = physicalMaterial(look); }
@@ -640,6 +641,8 @@ export class ExtrudeView {
       // a part's declared edge profiles (edges[]) are drawn exactly (CSG, parts3d.viewGeometry); the generic looks round-over
       // only where the JSON declares none, and only within the dimensional tolerance unless ?bevel=look (LOOK_BEVELS)
       const bev = !flat && p.kind === 'box' && !pocketed.has(p.id) && !hasDrawnEdges(p) ? lookBevel(bevelRadius(p.dimensions, look ? appearanceById(look).kind : undefined)) : 0;
+      const edgeKey = JSON.stringify(p.edges);
+      const gk = hasDrawnEdges(p) && csgReady() ? `${gk0}#edges${edgeKey}` : gk0;
       // the faces a biased inlay draws (+x −x +y −y +z −z, 1 = drawn), when some are buried; a rounded inlay draws all
       const trim = bev ? '' : inlays.has(p.id) ? trimOf(p) : inner.has(p.id) ? innerTrimOf(p) : '';
       if (trim) (inlays.has(p.id) ? this.inlayFaces : this.innerFaces).set(p.id, trim);
@@ -650,6 +653,7 @@ export class ExtrudeView {
       const gkey = bev ? `${gkT}#bev` : gkT;
       if (!this.partGeo.has(gkey)) {
         // box parts with looks: a small rounded edge (bevelRadius) so edges catch the light; edge lines stay the sharp box's
+        // hinted pulls: draw the packet's declared roundover only (1.5 mm); no radius boost (Gauge r99)
         const box = viewGeometry(p, { pockets: pocketed.has(p.id), edges: csgReady() }), seg = bev > 8 ? 6 : BEVEL_SEGMENTS, base = bev && p.kind === 'box' ? new RoundedBoxGeometry(p.dimensions.width, p.dimensions.height, p.dimensions.depth, seg, bev) : box;
         if (!flat) grainUV(base);
         if (!flat) { base.computeBoundingBox(); const sz = base.boundingBox!.getSize(new THREE.Vector3()); const md = Math.max(sz.x, sz.y, sz.z), ce = base.boundingBox!.getCenter(new THREE.Vector3()), kr = [ce.x, ce.y, ce.z, metalParallaxK(md), metalPartRadius(md)], n = base.getAttribute('position').count, a = new Float32Array(n * 3), b = new Float32Array(n * 2); for (let i = 0; i < n; i++) { a.set(kr.slice(0, 3), 3 * i); b.set(kr.slice(3), 2 * i); } base.setAttribute('cuC', new THREE.Float32BufferAttribute(a, 3)); base.setAttribute('cuK', new THREE.Float32BufferAttribute(b, 2)); }
@@ -705,6 +709,11 @@ export class ExtrudeView {
       this.partsRoot.add(lines);
     }
     this.buildContactShadow(parts);
+    // the default view's case shading: the opaque box parts' boxes occlude the wood looks (render/liteAO)
+    {
+      // case + gap AO — applyExtrudeViewAo owns build + both setters (Gauge r111)
+      applyExtrudeViewAo(parts, { inlays, hostOpaque, flat }, { setAoBoxes, setGapBoxes });
+    }
   }
   /** Imported-part looks on (default) / off (flat colours); also `?looks=flat`. */
   setImportLooks(on: boolean): void { if (this.looksOn === on) return; this.looksOn = on; this.partsKey = ''; if (this.partsLast) this.setParts(this.partsLast.parts, this.partsLast.piece, [...this.partSel]); }
@@ -840,6 +849,15 @@ export class ExtrudeView {
         // override a material's envMapIntensity); same program, so no recompile
         const want = this.liteOn && env ? env : null;
         if (p.envMap !== want) { p.envMap = want; p.envMapIntensity = want ? LITE_ENV_INTENSITY * (ap.vein ? STONE_LITE_ENV : WOOD_LITE_ENV) : 1; }
+        // dark woods: albedo lifted against the tone map's toe (liteLights.woodToeLift), default view only
+        // light veined stones: albedo scaled up (liteLights.stoneLiteGain), default view only
+        if (ap.kind === 'wood') withCaseAO(p); // shading inside a case (render/liteAO; aoK is 0 outside the default view)
+        if (ap.kind === 'wood' || ap.kind === 'stone') {
+          const base = (p.userData.colorBase as THREE.Color | undefined) ?? (p.userData.colorBase = p.color.clone());
+          const g = ap.kind === 'stone' && want ? stoneLiteGain(lookMeanLinear(ap)) : 1;
+          const lift = !want ? [1, 1, 1] : ap.kind === 'wood' ? woodToeLift(lookMeanLinear(ap)) : [g, g, g];
+          p.color.copy(base).multiply(new THREE.Color(lift[0], lift[1], lift[2]));
+        }
         return;
       }
       if (!p.isMeshStandardMaterial || p.metalness < 0.5 || p.userData.flatMetal) return;
@@ -856,6 +874,7 @@ export class ExtrudeView {
       const f = this.cuF90.get(p); if (f) f.value = want ? 1 / warm : 1;
     };
     for (const root of [this.partsRoot, this.selRoot]) root.traverse((o) => { const m = (o as THREE.Mesh).material; if (m) (Array.isArray(m) ? m : [m]).forEach(apply); });
+    aoUniforms.aoK.value = this.liteOn && env && !perfOff('caseao') ? AO_K : 0;
     const box = new THREE.Box3().setFromObject(this.partsRoot);
     if (this.liteOn && env && !box.isEmpty()) this.studioSphere.value.set(...metalStudioSphere(box.min.toArray(), box.max.toArray()));
     else this.studioSphere.value.set(0, 0, 0, 0);
@@ -1724,7 +1743,7 @@ export const INSTANCE_MIN = 4;
 export const LITE_RIG_SCALE = 0.65;
 /** Same shape → same key → one shared geometry (position / rotation live on the mesh matrix). */
 export function geometryKey(p: PartDef): string {
-  return p.kind === 'extrusion' ? `e|${p.dimensions.depth}|${JSON.stringify(p.profile.outer)}|${JSON.stringify(p.profile.holes ?? [])}` : `${p.kind}|${JSON.stringify(p.dimensions)}`;
+  return p.kind === 'extrusion' ? `e|${p.dimensions.depth}|${JSON.stringify(p.profile.outer)}|${JSON.stringify(p.profile.holes ?? [])}${p.profile.loft ? `|${JSON.stringify(p.profile.loft.outer)}` : ''}` : `${p.kind}|${JSON.stringify(p.dimensions)}`;
 }
 
 function makeSolidMesh(s: Solid): THREE.Mesh {

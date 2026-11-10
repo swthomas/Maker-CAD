@@ -14,6 +14,7 @@ export const PART_SEGMENTS = 48;
 import { arcSegments, CHORD_TOL_MM, displayArcSegments } from './tess';
 import { exactLoopArcs, tessellateExact } from './importFormat/model';
 import { knownShape, shapeExact } from './importFormat/shape';
+import { toCreasedNormals } from 'three/examples/jsm/utils/BufferGeometryUtils.js';
 export { arcSegments, CHORD_TOL_MM };
 /** cylinder segment count: `segments` or more, enough for the chord tolerance */
 export const cylSegments = (diameter: number, segments = PART_SEGMENTS) => arcSegments(diameter / 2, Math.PI * 2, segments);
@@ -49,6 +50,27 @@ export function displayPart<T extends PartDef>(p: T): T {
   if (outer.length < 3 || holes.some((h) => h.length < 3)) return p;
   return { ...p, profile: { ...p.profile, outer, holes: holes.length ? holes : p.profile.holes } } as T;
 }
+/** 1.3 lofted extrusion: `profile.loft.outer` is the section at +depth/2 (profile.outer sits at −depth/2), vertex i
+ * joined to vertex i by straight (ruled) side faces — a tapered leg in one solid, no face seam and no foot-cap ledge. */
+export function loftOf(p: PartDef): [number, number][] | null {
+  if (p.kind !== 'extrusion') return null;
+  const l = (p.profile as { loft?: { outer?: [number, number][] } }).loft?.outer;
+  return Array.isArray(l) && l.length === p.profile.outer.length && l.length >= 3 && !(p.profile.holes ?? []).length ? l : null;
+}
+const area2 = (pts: [number, number][]) => pts.reduce((a, [x0, y0], i) => { const [x1, y1] = pts[(i + 1) % pts.length]; return a + x0 * y1 - x1 * y0; }, 0);
+/** watertight indexed loft mesh (local frame): bottom section at −d/2, top at +d/2, ruled sides, earcut caps */
+export function loftMesh(p: Extract<PartDef, { kind: 'extrusion' }>): { positions: Float32Array; indices: Uint32Array } | null {
+  const top0 = loftOf(p); if (!top0) return null;
+  const flip = area2(p.profile.outer) < 0, bot = flip ? [...p.profile.outer].reverse() : p.profile.outer, top = flip ? [...top0].reverse() : top0;
+  const n = bot.length, d = p.dimensions.depth, positions = new Float32Array(n * 6), idx: number[] = [];
+  bot.forEach(([x, y], i) => positions.set([x, y, -d / 2], i * 3));
+  top.forEach(([x, y], i) => positions.set([x, y, d / 2], (n + i) * 3));
+  const tri = (pts: [number, number][]) => THREE.ShapeUtils.triangulateShape(pts.map(([x, y]) => new THREE.Vector2(x, y)), []);
+  for (const [a, b, c] of tri(bot)) idx.push(a, c, b); // faces −z
+  for (const [a, b, c] of tri(top)) idx.push(n + a, n + b, n + c); // faces +z
+  for (let i = 0; i < n; i++) { const j = (i + 1) % n; idx.push(i, j, n + j, i, n + j, n + i); }
+  return { positions, indices: new Uint32Array(idx) };
+}
 /** Extrusion profile loops (local XY), holes as polygons (circles → `segments`-gons). */
 export function profileLoops(p: Extract<PartDef, { kind: 'extrusion' }>, segments = PART_SEGMENTS): { outer: Pt[]; holes: Pt[][] } {
   const outer = ccw(p.profile.outer.map(([x, y]) => ({ x, y })));
@@ -66,6 +88,15 @@ export function localGeometry(p: PartDef, segments = PART_SEGMENTS): THREE.Buffe
     if (p.dimensions.axis === 'z') g.rotateX(Math.PI / 2);
     return g;
   }
+  const lm = loftMesh(p);
+  if (lm) {
+    // flat side faces and caps, smooth across facets under 30° (a 64-gon round taper reads round, a square one crisp)
+    const g = new THREE.BufferGeometry();
+    g.setAttribute('position', new THREE.BufferAttribute(lm.positions, 3));
+    g.setIndex(new THREE.BufferAttribute(lm.indices, 1));
+    const c = toCreasedNormals(g, Math.PI / 6); g.dispose();
+    return c;
+  }
   const shape = new THREE.Shape(p.profile.outer.map(([x, y]) => new THREE.Vector2(x, y)));
   for (const h of p.profile.holes ?? []) {
     if (Array.isArray(h)) shape.holes.push(new THREE.Path(h.map(([x, y]) => new THREE.Vector2(x, y))));
@@ -80,7 +111,7 @@ export function localGeometry(p: PartDef, segments = PART_SEGMENTS): THREE.Buffe
 export function localBox(p: PartDef): { min: [number, number, number]; max: [number, number, number] } {
   if (p.kind === 'box') { const { width: w, height: h, depth: d } = p.dimensions; return { min: [-w / 2, -h / 2, -d / 2], max: [w / 2, h / 2, d / 2] }; }
   if (p.kind === 'cylinder') { const r = p.dimensions.diameter / 2, L = p.dimensions.length / 2, ax = p.dimensions.axis ?? 'y'; const e = [ax === 'x' ? L : r, ax === 'y' ? L : r, ax === 'z' ? L : r]; return { min: [-e[0], -e[1], -e[2]], max: [e[0], e[1], e[2]] }; }
-  const xs = p.profile.outer.map((q) => q[0]), ys = p.profile.outer.map((q) => q[1]);
+  const all = [...p.profile.outer, ...(loftOf(p) ?? [])], xs = all.map((q) => q[0]), ys = all.map((q) => q[1]);
   return { min: [Math.min(...xs), Math.min(...ys), -p.dimensions.depth / 2], max: [Math.max(...xs), Math.max(...ys), p.dimensions.depth / 2] };
 }
 /** cutters for a host's inlay pockets (tcf recess[]), local frame: a box, or a cylinder along `axis` for a ring */
@@ -185,7 +216,7 @@ function worldFace(p: PartDef, v: THREE.Vector3): SideName {
 /** an extrusion's edge spec on its caps (local ±z): which cap(s), and which world sides of that cap's perimeter
  * (null = all of it). Edge names are world faces: “top-front” = the front edge of the face that looks up. */
 export function extrusionEdgeCaps(p: PartDef, e: Edge): { cap: 1 | -1; sides: Set<SideName> | null }[] {
-  if (p.kind !== 'extrusion' || !(edgeSize(e) > 0) || !['roundover', 'fillet', 'chamfer', 'break'].includes(e.type)) return [];
+  if (p.kind !== 'extrusion' || loftOf(p) || !(edgeSize(e) > 0) || !['roundover', 'fillet', 'chamfer', 'break'].includes(e.type)) return [];
   const capFace = { 1: worldFace(p, new THREE.Vector3(0, 0, 1)), [-1]: worldFace(p, new THREE.Vector3(0, 0, -1)) } as Record<1 | -1, SideName>;
   const names = e.edges === undefined || e.edges === 'all' ? null : Array.isArray(e.edges) ? e.edges : [e.edges];
   const out = new Map<1 | -1, Set<SideName> | null>();
@@ -336,6 +367,9 @@ function partMeshIn(p: PartDef, m4: THREE.Matrix4, segments: number, opts: { edg
       const r = p.dimensions.diameter / 2;
       const c = keep(M.Manifold.cylinder(p.dimensions.length, r, r, cylSegments(p.dimensions.diameter, segments), true)); // along Z
       base = p.dimensions.axis === 'z' ? c : keep(c.rotate(p.dimensions.axis === 'x' ? [0, 90, 0] : [-90, 0, 0]));
+    } else if (loftMesh(p)) {
+      const m = loftMesh(p)!;
+      base = keep(new M.Manifold(new M.Mesh({ numProp: 3, vertProperties: m.positions, triVerts: m.indices })));
     } else if (opts.edges && extrusionWithEdges(p, segments)) {
       const m = extrusionWithEdges(p, segments)!;
       base = keep(new M.Manifold(new M.Mesh({ numProp: 3, vertProperties: m.positions, triVerts: m.indices })));
@@ -431,7 +465,8 @@ export function exactPartBox(p: PartDef, world?: THREE.Matrix4): THREE.Box3 {
     for (const s of [-1, 1]) { const c = n.clone().multiplyScalar((s * L) / 2).add(T), e = [0, 1, 2].map((i) => R * Math.sqrt(Math.max(0, 1 - n.getComponent(i) ** 2))); b.expandByPoint(new THREE.Vector3(c.x - e[0], c.y - e[1], c.z - e[2])); b.expandByPoint(new THREE.Vector3(c.x + e[0], c.y + e[1], c.z + e[2])); }
     return b;
   }
-  const d = p.dimensions.depth;
+  const d = p.dimensions.depth, loft = loftOf(p);
+  if (loft) { for (const [x, y] of p.profile.outer) add(x, y, -d / 2); for (const [x, y] of loft) add(x, y, d / 2); return b; }
   for (const [x, y] of p.profile.outer) for (const z of [-d / 2, d / 2]) add(x, y, z);
   if (!p.profile.shape || !knownShape(p.profile.shape)) return b;
   let ex; try { ex = shapeExact(p.profile); } catch { return b; }

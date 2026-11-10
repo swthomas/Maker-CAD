@@ -14,6 +14,11 @@
 - The dock's "Photoreal render" section shows progress (frame, sample, ETA) and then the image or video. **Render queue** opens that section.
 - **Inspect → Display → Shaded / Edges / Realistic** switches the view. Realistic mode uses PBR materials, an HDRI environment, VSM soft shadows, GTAO and ACES tone mapping. **Appearance…** sets one body's material (17 looks); the choice is saved in the project and can be undone.
 
+## Default-view colour targets
+The default (lite) view is measured against two targets: the design JSON's slot colour (`#RRGGBB`, docs/import-format.md) and the reference photo (Gauge's boxes, CIEDE2000).
+- **Wood: the photo wins.** Seth's ruling (2026-11-02): "The photo wins on wood colour." When a wood look's JSON colour and the photo disagree, the render is matched to the photo. A change may move a wood look away from its JSON colour; it may not make any wood box measured against the photo worse.
+- **Stone, metal, fabric and leather:** unchanged by wood work; a wood change must not move them. Copper patina is parked.
+
 ## CLI
 `npx tsx tools/photoreal.mts still <camera> [samples] [W H] [lighting] [fstop]` · `recline [frames] [samples] [W H]` · `turntable …` · `glb` · `dry`.
 This renders the paneled recliner 7-P and copies the result to `media-dev/photoreal/`. Jobs are kept in `media-dev/render-jobs/<id>/` (scene.glb, job.json, status.json, frames, timing.json), and every job is logged in `media-dev/render-jobs/render-log.jsonl`.

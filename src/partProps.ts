@@ -5,7 +5,7 @@
  */
 import type { PartDef, PieceState } from './importFormat/types';
 import type { DocumentState } from './types';
-import { partExtRows, physicalJointLines } from './importFormat/describe';
+import { isDesignWarning, partExtRows, partNotes, physicalJointLines } from './importFormat/describe';
 import type { ExactLoop, PieceExt } from './importFormat/model';
 import { parseAngle, type Units } from './units';
 import { lengthField } from './lengthField';
@@ -162,7 +162,7 @@ export function renderPartProps(el: HTMLElement, state: DocumentState, units: Un
     ['Joinery', physicalJointLines(p.id, piece?.ext) ?? jointText(p)],
     ['Outline', p.kind === 'extrusion' ? [`${p.profile.outer.length}-point outline, ${(p.profile.holes ?? []).length} hole(s)`, ...exactText(p, piece?.ext)] : []],
     ...partExtRows(p, piece),
-    ['Notes', p.notes ?? []],
+    ['Notes', partNotes(p as { notes?: string[]; ext?: { notes?: string[] } })],
   ];
   const dl = document.createElement('dl');
   dl.className = 'props-attrs';
@@ -171,7 +171,7 @@ export function renderPartProps(el: HTMLElement, state: DocumentState, units: Un
     const dt = document.createElement('dt');
     dt.textContent = k;
     dl.appendChild(dt);
-    for (const v of vs) { const dd = document.createElement('dd'); dd.textContent = v; dd.dataset.attr = k.toLowerCase().replace(/\s+/g, '-'); dl.appendChild(dd); }
+    for (const v of vs) { const dd = document.createElement('dd'); dd.textContent = v; dd.dataset.attr = k.toLowerCase().replace(/\s+/g, '-'); if ((k === 'Notes' && isDesignWarning(v)) || k === 'Confidence') dd.className = 'props-note-warn'; dl.appendChild(dd); }
   }
   if (dl.children.length) el.appendChild(dl);
   foot(el, `Enter applies · each edit is one undo step${p.bind ? ' · ƒ = driven by a parameter' : ''}${(p.edges ?? []).length ? ' · edge profiles are drawn on extrusions' : ''}`);

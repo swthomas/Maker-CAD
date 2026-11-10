@@ -8,7 +8,7 @@ import { phase, timedConfirm, yieldToMain } from './mainThread';
 import { readImport, serializeImportFile, toImportFile, type FieldMap, type ImportFile, type ReadResult } from './importFormat';
 import { evaluateParameters } from './importFormat/expr';
 import { accentDriversOf, cutListOf, effectiveParameters, parameterLock, provenanceText } from './importFormat/model';
-import { escHtml, materialExtText, vendorText } from './importFormat/describe';
+import { designNotes, escHtml, isDesignFlag, materialExtText, vendorText } from './importFormat/describe';
 import { overallOf, worldBox } from './importFormat/shape';
 import { overallText } from './dimDump';
 import { IMPORT_VERSION, type PieceState } from './importFormat/types';
@@ -116,6 +116,14 @@ export function installImport(ctx: ImportContext): ImportUI {
     title.className = 'pp-title';
     title.textContent = piece?.meta.title ?? (errors.length ? 'Import failed' : 'Parts');
     head.append(tg, title);
+    // Gauge r49 #9: parts the image fit could not confirm raise the badge too, not only a LOW CONFIDENCE note
+    const lowN = new Set((state.parts ?? []).flatMap((p) => (p.ext?.lowConfidence ? [p.ext.lowConfidence] : []))).size; // members, not their bodies
+    if (piece && (designNotes(piece).warnings.length || lowN)) {
+      const ws = [...designNotes(piece).warnings, ...(lowN ? [`${lowN} low-confidence member${lowN === 1 ? '' : 's'} (the image fit could not confirm ${lowN === 1 ? 'it' : 'them'})`] : [])];
+      const low = lowN > 0 || ws.some((n) => /\blow[\s-]+confidence\b/i.test(n));
+      const b = document.createElement('span'); b.className = 'badge badge-low-confidence'; b.dataset.testid = 'low-confidence-badge';
+      b.textContent = low ? 'LOW CONFIDENCE' : 'WARNING'; b.title = ws.join('\n'); head.appendChild(b);
+    }
     if (errors.length) {
       const x = document.createElement('button');
       x.className = 'pp-toggle';
@@ -157,7 +165,7 @@ export function installImport(ctx: ImportContext): ImportUI {
       b('Dismiss', 'dismiss', 'Forget this import').addEventListener('click', () => { pending = null; render(ctx.sketch().state, true); ctx.hint('Import dismissed — document unchanged', true); });
       s.append(p, row);
     }
-    if (piece) renderPiece(piece, state, section);
+    if (piece) renderPiece(piece, state, section, body);
     if (parts.length) renderTree(state, section);
     if (warnings.length) {
       const d = document.createElement('details');
@@ -170,9 +178,11 @@ export function installImport(ctx: ImportContext): ImportUI {
       d.appendChild(ul);
       body.insertBefore(d, body.firstChild); // top of the panel, above the piece and parts
     }
+    const dw = body.querySelector('[data-testid="design-warning"]');
+    if (dw) body.insertBefore(dw, body.firstChild); // the design's own LOW CONFIDENCE stays first
   };
 
-  const renderPiece = (piece: PieceState, state: DocumentState, section: (c: string, l?: string) => HTMLElement) => {
+  const renderPiece = (piece: PieceState, state: DocumentState, section: (c: string, l?: string) => HTMLElement, body: HTMLElement) => {
     const m = piece.meta;
     const meta = section('pp-meta');
     const bits = [m.category, m.source?.app, m.source?.version, m.source?.exportedAt?.slice(0, 10)].filter(Boolean).join(' · ');
@@ -197,6 +207,36 @@ export function installImport(ctx: ImportContext): ImportUI {
         ctx.hint(`Exported ${name}${rev?.parent && rev.id !== piece.ext?.revision?.id ? ` · new revision ${rev.id} (parent ${rev.parent})` : ''}`, true);
       });
       meta.appendChild(b);
+    }
+    // design notes (piece.notes + the design block's tcf.notes → ext.notes) high in the panel, not below the fold; a
+    // LOW CONFIDENCE / warning note also goes in a banner at the very top (Gauge r40 #16 / ct4: item 7 of 28, unseen)
+    const dn = designNotes(piece);
+    // Gauge r47 #9: the parts the image fit marked low confidence (tcf.imageFit.lowConfidence / tcf.parts[id].lowConfidence,
+    // or its "<member>: the render does not confirm this brief part" note — Gauge r49 #9)
+    const lowParts = (state.parts ?? []).filter((p) => p.ext?.lowConfidence);
+    if (dn.warnings.length || lowParts.length) {
+      const w = document.createElement('div');
+      w.className = 'pp-design-warning'; w.dataset.testid = 'design-warning'; w.setAttribute('role', 'alert');
+      const h = document.createElement('strong'); h.textContent = lowParts.length || dn.warnings.some((n) => /\blow[\s-]+confidence\b/i.test(n)) ? '⚠ Low confidence — check this design before you build it' : '⚠ Check this design before you build it'; w.appendChild(h);
+      for (const n of dn.warnings) { const p = document.createElement('p'); p.textContent = n; w.appendChild(p); }
+      const nm = new Set(lowParts.map((p) => p.ext!.lowConfidence!)).size; // members (a leg and its bodies count once)
+      if (nm) { const p = document.createElement('p'); p.dataset.testid = 'design-warning-lowparts'; p.textContent = `${nm} part${nm === 1 ? '' : 's'} the image fit could not confirm — listed in Design notes; check them before cutting`; w.appendChild(p); }
+      body.insertBefore(w, body.firstChild);
+    }
+    if (dn.notes.length || lowParts.length) {
+      const s = section('pp-notes', `Design notes (${dn.notes.length + (lowParts.length ? 1 : 0)})`);
+      s.dataset.testid = 'design-notes';
+      const ul = document.createElement('ul');
+      if (lowParts.length) {
+        const by = new Map<string, string[]>(); for (const p of lowParts) if (!p.ext?.bodyOf) by.set(p.ext!.lowConfidence!, [...(by.get(p.ext!.lowConfidence!) ?? []), p.id]);
+        const li = document.createElement('li'); li.className = 'pp-note-warn pp-note-lowparts'; li.dataset.testid = 'low-confidence-parts';
+        for (const p of lowParts) if (!by.has(p.ext!.lowConfidence!)) by.set(p.ext!.lowConfidence!, []);
+        li.textContent = `LOW CONFIDENCE parts (the image fit could not confirm them — check before cutting): ${[...by].map(([m, ids]) => (ids.length === 1 && ids[0] === m ? m : ids.length ? `${m} (${ids.join(', ')})` : m)).join(', ')}`;
+        li.title = 'Select them'; li.addEventListener('click', () => ctx.sketch().selectParts(lowParts.map((p) => p.id)));
+        ul.appendChild(li);
+      }
+      for (const n of dn.notes) { const li = document.createElement('li'); li.textContent = n; if (isDesignFlag(n)) li.className = 'pp-note-flag'; ul.appendChild(li); }
+      s.appendChild(ul);
     }
     const hist = [...(piece.ext?.history ?? []), ...(rev ? [rev] : [])];
     if (hist.some((h) => h.customerNotes?.length) || (piece.ext?.history?.length ?? 0) > 0) {
@@ -252,12 +292,6 @@ export function installImport(ctx: ImportContext): ImportUI {
         a.appendChild(img);
         s.appendChild(a);
       }
-    }
-    if (m.notes?.length) {
-      const s = section('pp-notes', 'Notes');
-      const ul = document.createElement('ul');
-      for (const n of m.notes) { const li = document.createElement('li'); li.textContent = n; ul.appendChild(li); }
-      s.appendChild(ul);
     }
     const params = Object.entries(piece.parameters);
     // the unit these fields are drawn in: every one shows AND parses in it (a units switch redraws the panel; a field
@@ -444,11 +478,11 @@ export function installImport(ctx: ImportContext): ImportUI {
       for (const p of ps) {
         const li = document.createElement('li');
         const b = document.createElement('button');
-        b.className = `pp-part kind-${p.kind}${sel.has(p.id) ? ' active' : ''}${p.ext?.accents?.length ? ' has-accent' : ''}`;
+        b.className = `pp-part kind-${p.kind}${sel.has(p.id) ? ' active' : ''}${p.ext?.accents?.length ? ' has-accent' : ''}${p.ext?.lowConfidence ? ' low-confidence' : ''}`;
         b.dataset.part = p.id;
         b.dataset.kind = p.kind;
         b.textContent = `${p.kind === 'extrusion' ? '⬒ ' : ''}${p.name}`;
-        b.title = `${p.kind}${p.kind === 'extrusion' ? ` (${p.profile.outer.length}-point profile × ${p.dimensions.depth} mm)` : ''} · ${p.id}${p.estimated || p.ext?.precision === 'estimated' ? ' · estimated' : p.ext?.precision ? ` · ${p.ext.precision}` : ''}${p.ext?.accents?.length ? ` · accent: ${p.ext.accents.join(', ')}` : ''}`;
+        b.title = `${p.kind}${p.kind === 'extrusion' ? ` (${p.profile.outer.length}-point profile × ${p.dimensions.depth} mm)` : ''} · ${p.id}${p.estimated || p.ext?.precision === 'estimated' ? ' · estimated' : p.ext?.precision ? ` · ${p.ext.precision}` : ''}${p.ext?.accents?.length ? ` · accent: ${p.ext.accents.join(', ')}` : ''}${p.ext?.lowConfidence ? ' · LOW CONFIDENCE (image fit)' : ''}`;
         b.addEventListener('click', (e) => {
           const cur = ctx.sketch().state.selectedPartIds ?? [];
           ctx.sketch().selectParts(e.shiftKey ? (cur.includes(p.id) ? cur.filter((x) => x !== p.id) : [...cur, p.id]) : [p.id]);
@@ -477,6 +511,8 @@ export function installImport(ctx: ImportContext): ImportUI {
     if (opts.confirm !== false && ctx.isDirty()) {
       const ok = timedConfirm(`Replace the current document with “${r.piece.meta.title}” (${r.parts.length} parts)? Your unsaved changes can be brought back with Undo.`);
       if (!ok) {
+        // Gauge r47 H: the address bar must not name a piece the view isn't showing: a declined ?import= drops it now
+        if (opts.baseUrl) dropImportParam();
         pending = { r, source };
         render(ctx.sketch().state, true);
         ctx.hint(`Import of “${r.piece.meta.title}” cancelled — document unchanged · the piece panel offers Replace or Import beside`, true);
@@ -517,6 +553,11 @@ export function installImport(ctx: ImportContext): ImportUI {
     render(ctx.sketch().state, true);
   };
 
+  /** the address bar without ?import= (after a load's import is applied, declined or failed: a reload must neither
+   * re-import over edits nor name a piece the view isn't showing) */
+  const dropImportParam = () => {
+    try { const u = new URL(location.href); if (!u.searchParams.has('import')) return; u.searchParams.delete('import'); history.replaceState(history.state, '', u.href); } catch { /* ignore */ }
+  };
   const importUrl: ImportUI['importUrl'] = async (url) => {
     let abs: string;
     try { abs = new URL(url, location.href).href; } catch { const r = { ok: false, errors: [`(url): “${url}” is not a valid URL`], warnings: [] }; fail(r, url); return { ...r, applied: false }; }
@@ -579,9 +620,7 @@ export function installImport(ctx: ImportContext): ImportUI {
   // ?import=<url> on load (then drop it from the address bar so a reload doesn't re-import over edits).
   const q = new URLSearchParams(location.search).get('import');
   const ready = q
-    ? importUrl(q).then(() => {
-        try { const u = new URL(location.href); u.searchParams.delete('import'); history.replaceState(null, '', u.href); } catch { /* ignore */ }
-      })
+    ? importUrl(q).then(dropImportParam, dropImportParam)
     : Promise.resolve();
 
   return { update: (s) => render(s), importText, importUrl, ready, exportFile: () => toImportFile(ctx.sketch().state.parts ?? [], ctx.sketch().state.piece) };

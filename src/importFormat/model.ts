@@ -192,6 +192,9 @@ export interface PartExt {
   turnedEndSleeve?: string;
   hardwareKit?: string;
   notes?: string[];
+  /** Gauge r47 #9: the image fit could not confirm this member (tcf.imageFit.lowConfidence names it, or its host, or the
+   * pair it is one side of; or tcf.parts[id].lowConfidence) — the value is the member id the source named */
+  lowConfidence?: string;
   /** inlay pockets cut into this part (values as now; `bind` re-evaluated with the parameters) */
   recess?: Recess[];
 }
@@ -224,6 +227,8 @@ export interface RevisionInfo { id?: string; parent?: string | null; status?: st
 export interface PieceExt {
   /** which mapping read it, and its version */
   source: { adapter: string; schema?: string; version?: string };
+  /** tcf.imageFit.lowConfidence as written: the members (and "piece-type") the image fit marked low confidence */
+  lowConfidence?: string[];
   revision?: RevisionInfo;
   /** tcf.design.piece (sofa, dining-table …): the piece type when the 1.0 piece.category is missing or 'other' */
   designPiece?: string;
@@ -353,7 +358,7 @@ export function precisionOf(part: PartDef & { ext?: PartExt }, field?: string, p
 function sortedDimsOf(p: PartDef): number[] {
   if (p.kind === 'box') return [p.dimensions.width, p.dimensions.height, p.dimensions.depth].sort((a, b) => b - a);
   if (p.kind === 'cylinder') return [p.dimensions.diameter, p.dimensions.diameter, p.dimensions.length].sort((a, b) => b - a);
-  const e = profileExtents(p.profile.outer);
+  const e = profileExtents([...p.profile.outer, ...(p.profile.loft?.outer ?? [])]);
   return [e.width, e.height, p.dimensions.depth].sort((a, b) => b - a);
 }
 
@@ -412,7 +417,7 @@ export function cutListOf(parts: (PartDef & { ext?: PartExt })[], ext?: PieceExt
     if (p.locked || p.ext?.tenonEndOf || p.ext?.turnedEndOf || p.ext?.bodyOf) continue; // a drawn tenon end, a leg's turned-down end, a body of a shaped host: another part's stock, no row of its own (Bench's cut list skips them too)
     let dims: number[] | null = null;
     if (p.kind === 'box') dims = [p.dimensions.width, p.dimensions.height, p.dimensions.depth];
-    else if (p.kind === 'extrusion') { const e = profileExtents(p.profile.outer); dims = [e.width, e.height, p.dimensions.depth]; }
+    else if (p.kind === 'extrusion') { const e = profileExtents([...p.profile.outer, ...(p.profile.loft?.outer ?? [])]); dims = [e.width, e.height, p.dimensions.depth]; }
     else dims = [p.dimensions.length, p.dimensions.diameter, p.dimensions.diameter];
     const [l, w, t] = [...dims].sort((a, b) => b - a);
     // rows group by size, material and joinery set (two equal boards cut for different joints are separate rows)

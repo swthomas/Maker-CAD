@@ -180,7 +180,7 @@ export function shapeMinor(s: ProfileShape & { holes?: ProfileShape[] }): number
 export function sortedDims(p: PartDef): number[] {
   if (p.kind === 'box') return [p.dimensions.width, p.dimensions.height, p.dimensions.depth].sort((a, b) => b - a);
   if (p.kind === 'cylinder') return [p.dimensions.diameter, p.dimensions.diameter, p.dimensions.length].sort((a, b) => b - a);
-  const xs = p.profile.outer.map((q) => q[0]), ys = p.profile.outer.map((q) => q[1]);
+  const all = [...p.profile.outer, ...(p.profile.loft?.outer ?? [])], xs = all.map((q) => q[0]), ys = all.map((q) => q[1]);
   return [Math.max(...xs) - Math.min(...xs), Math.max(...ys) - Math.min(...ys), p.dimensions.depth].sort((a, b) => b - a);
 }
 
@@ -195,6 +195,7 @@ function rotationOf(p: PartDef): number[][] {
 export function worldBox(p: PartDef): { min: [number, number, number]; max: [number, number, number] } {
   const pts: [number, number, number][] = [];
   if (p.kind === 'box') { const { width: w, height: h, depth: d } = p.dimensions; for (const a of [-w / 2, w / 2]) for (const b of [-h / 2, h / 2]) for (const c of [-d / 2, d / 2]) pts.push([a, b, c]); }
+  else if (p.kind === 'extrusion' && p.profile.loft) { for (const [a, b] of p.profile.outer) pts.push([a, b, -p.dimensions.depth / 2]); for (const [a, b] of p.profile.loft.outer) pts.push([a, b, p.dimensions.depth / 2]); } // 1.3 loft
   else if (p.kind === 'extrusion') for (const [a, b] of p.profile.outer) for (const c of [-p.dimensions.depth / 2, p.dimensions.depth / 2]) pts.push([a, b, c]);
   else { const { diameter: D, length: L, axis = 'y' } = p.dimensions; for (const a of [-D / 2, D / 2]) for (const b of [-D / 2, D / 2]) for (const c of [-L / 2, L / 2]) pts.push(axis === 'x' ? [c, a, b] : axis === 'y' ? [a, c, b] : [a, b, c]); }
   const M = rotationOf(p);

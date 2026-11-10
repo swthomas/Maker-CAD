@@ -444,6 +444,14 @@ button.tool.export:hover {
 .pp-warnings { border: 1px solid #b8862b; background: rgba(184, 134, 43, 0.12); border-radius: 4px; padding: 4px 8px; margin: 0 0 8px; }
 .pp-warnings summary { cursor: pointer; color: #e0b050; font-weight: 600; }
 .pp-warnings li { color: var(--text, inherit); margin: 2px 0; }
+.pp-design-warning { background: rgba(150, 40, 20, 0.30); border: 1px solid #d0602a; border-left: 4px solid #ff7a3a; border-radius: 6px; padding: 6px 8px; margin: 0 0 8px; color: #ffe2d2; }
+.pp-design-warning strong { display: block; color: #ffb08a; margin-bottom: 2px; }
+.pp-design-warning p { margin: 2px 0; }
+.pp-notes li.pp-note-warn, .props-attrs dd.props-note-warn { color: #ffb08a; font-weight: 600; }
+.pp-notes li.pp-note-flag { color: #ffd88a; font-weight: 600; border-left: 3px solid #e0a030; padding-left: 5px; }
+.pp-notes li.pp-note-lowparts { cursor: pointer; }
+.pp-part.low-confidence::after { content: ' ⚠'; color: #ff9a6a; }
+.badge-low-confidence { background: #b8461e; color: #fff; font-weight: 700; margin-left: 6px; }
 .badge { display: inline-block; padding: 1px 6px; border-radius: 9px; background: #2a3038; color: #cfd8e3; font-size: 10.5px; }
 .badge-estimated { background: #5a4313; color: #ffd98a; }
 .badge-locked { background: #4a2a2a; color: #ffc4c4; }

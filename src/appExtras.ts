@@ -6,7 +6,7 @@ import { docSummary } from './docSummary';
 import { perfOff } from './perfFlags';
 import { csgReady } from './csg';
 import { fabPackageForEditor } from './fab';
-import { AUTOSAVE_KEY, emptyDocument, parseProject, serializeProject, storage, tabStorage, type ProjectSettings } from './project';
+import { AUTOSAVE_CLEAN_KEY, AUTOSAVE_KEY, emptyDocument, parseProject, serializeProject, storage, tabStorage, type ProjectSettings } from './project';
 import type { PosedPart } from './recliner';
 import { bodiesFor } from './sceneBodies';
 import type { SketchCanvas } from './sketchCanvas';
@@ -60,8 +60,10 @@ export function installExtras(ctx: ExtrasContext): Extras {
   // fresh tab reads (last write wins on a fresh load). Nothing listens for another tab's writes.
   const saveNow = () => {
     if (restoring) return;
-    const text = serializeProject(ctx.sketch().state, ctx.getSettings());
-    for (const st of [tabStorage(), storage()]) { if (st) try { st.setItem(AUTOSAVE_KEY, text); } catch { /* quota */ } }
+    const text = serializeProject(ctx.sketch().state, ctx.getSettings()), clean = isDirty() ? '' : '1';
+    // with it, whether it had unsaved changes: a restored document that had none (just imported, opened or saved) is
+    // clean, so a ?import= on the next load replaces it without asking (Gauge r47 H: the view and the URL agree)
+    for (const st of [tabStorage(), storage()]) { if (st) try { st.setItem(AUTOSAVE_KEY, text); st.setItem(AUTOSAVE_CLEAN_KEY, clean); } catch { /* quota */ } }
   };
   const changed = () => {
     if (restoring || perfOff('autosave')) return;
@@ -69,14 +71,14 @@ export function installExtras(ctx: ExtrasContext): Extras {
     timer = window.setTimeout(saveNow, 400);
   };
 
-  const load = (text: string, undoable: boolean, label: string): boolean => {
+  const load = (text: string, undoable: boolean, label: string, clean = undoable): boolean => {
     try {
       const { doc, settings, migratedFrom } = parseProject(text);
       restoring = true;
       ctx.applySettings(settings);
       ctx.sketch().setDocument(doc, undoable);
       restoring = false;
-      if (undoable) markClean();
+      if (clean) markClean();
       saveNow();
       ctx.hint(`${label} · ${docSummary(doc)}${migratedFrom ? ` · upgraded from project v${migratedFrom}` : ''}${undoable ? ' · Undo reverts' : ''}`, true);
       return true;
@@ -90,7 +92,8 @@ export function installExtras(ctx: ExtrasContext): Extras {
   // Restore the autosave from the last session.
   const own = tabStorage()?.getItem(AUTOSAVE_KEY);
   const saved = own ?? storage()?.getItem(AUTOSAVE_KEY);
-  if (saved) load(saved, false, own ? 'Restored autosave (this tab) · New starts an empty project' : 'Restored autosave from your last session · New starts an empty project');
+  const savedClean = (own != null ? tabStorage() : storage())?.getItem(AUTOSAVE_CLEAN_KEY) === '1';
+  if (saved) load(saved, false, own ? 'Restored autosave (this tab) · New starts an empty project' : 'Restored autosave from your last session · New starts an empty project', savedClean);
 
   const save = () => {
     const text = serializeProject(ctx.sketch().state, ctx.getSettings());
