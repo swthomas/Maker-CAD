@@ -1,0 +1,5 @@
+# Unscrubbed originals of the two public sample files (contents as of e0f642f /
+# bdbaca6, immediately before b24ec98). check:protected must reject these
+# hashes if they ever reappear in the tree. History is not rewritten.
+77825da2c590e7d52ce4d7b1901e1040146b7b899603c58a2a9f9a5e316dd546  media/import-sample.json
+02c37d1156516f7811007e4075a40a0aada7b60a47a2c0617b3cccbe99bce83f  media/import-live-table.json

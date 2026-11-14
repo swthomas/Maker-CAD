@@ -92,21 +92,61 @@ SwiftShader's CPU rasteriser taken from an installed Chrome / Chromium (as a lib
 ## Tests
 
 ```bash
-npm test                # the whole suite: unit, import, export, jsdom UI and headless-gl view tests (about 4 minutes)
+# The outer npm CLI writes a compile cache before it reads the repo
+# (lib/cli.js → module.enableCompileCache() on its first lines).
+# Disable that, or point the cache at a private dir:
+NODE_DISABLE_COMPILE_CACHE=1 npm test
+# or: NODE_COMPILE_CACHE=/tmp/private-ncc npm test
+npm test                # same suite without the env (the wrapper still disables the cache for its inner run)
 npx tsc --noEmit        # type check
 npm run check:protected # the hash lock below
 sh scripts/audit-upload.sh   # what would go to GitHub: size, secrets, session ids
 npm run snap -- --import <file> --view iso --name foo   # the snap loop
 ```
 
+A relative `TMPDIR` is resolved against the current working directory, so
+`cd` into this repo and `TMPDIR=rel-npm-nodis npm test` would write that
+cache *into the tree*. The wrapper (`scripts/run-npm-test.sh`) then refuses
+the relative path (exit 1), but npm has already written the files: that
+write cannot be stopped from inside the repo. A `package.json` script prefix
+(`NODE_DISABLE_COMPILE_CACHE=1 …`), a repo `.npmrc` (including `node-options`),
+and any preflight in the wrapper all run too late. Proven 2026-11-10
+(America/Denver), Node v24.22.1, npm 11.21.1, `NODE_DISABLE_COMPILE_CACHE`
+and `NODE_COMPILE_CACHE` unset:
+
+- `TMPDIR=rel-ver npm --version` from this repo → `$PWD/rel-ver/node-compile-cache/v24.22.1-x64-*/` (79 files, 81 entries, 2 cache directories). The same command from a non-repo cwd writes 70 files (72 entries). Relative-TMPDIR compile cache is npm's own behaviour before any of our code runs.
+- `TMPDIR=rel-npm-nodis npm test` (even with a script-prefix disable or a repo `.npmrc`) → `$PWD/rel-npm-nodis/node-compile-cache/v24.22.1-x64-*/` (95 files, 97 entries).
+- `NODE_DISABLE_COMPILE_CACHE=1 TMPDIR=rel-dis npm --version` → nothing written.
+
+Only the caller's environment set *before* invoking npm prevents it. This is
+not claimed fixed. Interim: plain `npm test` with an absolute `TMPDIR` still
+adds ~96 entries to `$TMPDIR/node-compile-cache` for the same reason; use
+`NODE_DISABLE_COMPILE_CACHE=1` (or a private `NODE_COMPILE_CACHE`).
+
+The `npm test` wrapper kills a leftover suite group only when it can prove
+the group is this run's: a per-run `MAKER_RUN_NONCE` in the process
+environment (set on spawn) or a watchdog HMAC of the recorded pid and
+`/proc` start time (stat field 22). Cwd and "any env value under the owned
+folder" are not enough. A same-user actor who can read that nonce from
+`/proc/<child>/environ`, or rewrite `/proc/self/environ` through
+`/proc/self/mem`, can still forge ownership. That residual is accepted;
+the wrapper does not try to close it.
+
 **The snap loop**: with `npm run dev` running, open `http://127.0.0.1:5173/?snap=1` in a browser. `npm run snap` then asks that tab for a
 real-GPU snapshot of an imported file at a view / focus / zoom / orbit and saves it in `media-dev/snaps/` (git-ignored; loopback only).
 
 **Protected files**: the Rev 7 recliner sources, `media/` and the fab zips are hash-locked (`docs/hashes/rev7-protected.sha256`,
-343 files; `npm run check:protected`). Two of them, `media/import-sample.json` and `media/import-live-table.json`, had a real customer
+346 files; `npm run check:protected`). Two of them, `media/import-sample.json` and `media/import-live-table.json`, had a real customer
 session id in a `source` path. The public copy on the `upload-clean` branch carries them with that id replaced by `qa-sofa`;
-`docs/hashes/rev7-scrubbed.sha256` pins those two scrubbed files, and `scripts/check-protected.sh` accepts exactly the locked or the
-scrubbed hash for them and nothing else (and refuses a scrubbed copy that still holds a UUID). Every other file must match its lock.
+`docs/hashes/rev7-scrubbed.sha256` pins those two scrubbed files, and `scripts/check-protected.sh` accepts only the
+scrubbed hash for them (and refuses a scrubbed copy that still holds a UUID). The unscrubbed originals are
+sha256-denylisted in `docs/hashes/rev7-denied.sha256` and fail the check if they come back. The same two hashes are also
+pinned as compiled-in constants in `scripts/test-import.ts`, which checks them against the `e0f642f` blobs in git (in
+memory; the originals are never written to disk). That suite needs the `e0f642f` git history, so without it
+`test-import` fails and `npm test` is 63/64, by design. Editing the denylist file alone cannot switch the guard off:
+`scripts/check-protected.sh`, `scripts/test-import.ts`, and `docs/hashes/rev7-denied.sha256` are themselves in the hash
+lock, and a constants+file edit still fails because the pins must match `e0f642f`. The denylist parser normalises CRLF,
+trailing space and `media/./` paths, and fails on a malformed line. Every other file must match its lock.
 
 ## Scripts
 

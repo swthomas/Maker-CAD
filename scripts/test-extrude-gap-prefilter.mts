@@ -2,8 +2,9 @@
  * Expected gap/case boxes are hand-derived from the v11 fixture and frozen here — never recomputed by the code under test.
  * Box compares use sorted-set equality (order-independent). R4 reformat of the call must PASS (no source-string REAL-* rows).
  * I4/I5/I7 via ExtrudeView + aoUniforms; I8/I9 via gapCoverAt hand-derived; I10 via setGapBoxes → gapC[0]; real hostOpaque.
- * I11: hand-derived mid=55 mm box is excluded from woodFaces under the 60 mm rule
- * (a filter literal of 50 with CASE_WOOD_MID_MIN_MM left at 60 must fail that named assert).
+ * I11: mid < 60 mm is excluded from woodFaces, mid ≥ 60 mm is included (constant stays 60).
+ * Hand-derived cases: mid=55 and mid=57 (already present), mid=59.9, mid=59.99, and mid=59.995 exclude,
+ * mid=60 and mid=80 include. Closes `> 57`, `>= 58`, `> 59.9`, `>= 59.995`, and `> 59.99` filter mutants.
  */
 import { createHash } from 'node:crypto';
 import { readFileSync } from 'node:fs';
@@ -712,18 +713,33 @@ expectPass('R3-wrap-gap-ternary-equivalent', () => {
   ok(CASE_WOOD_MID_MIN_MM === 60, `I11 CASE_WOOD_MID_MIN_MM === 60 (got ${CASE_WOOD_MID_MIN_MM})`);
   // Hand-derived dims (not from code output). Sorted mid of [200, 55, 18] is 55 mm,
   // between 50 and 60, so the 60 mm rule excludes this box from woodFaces.
-  // I11b: a literal `>= 50` in the filter with the constant left at 60 includes it
-  // and must fail the named exclude assert below.
+  // I11b: a literal `>= 50` in the filter with the constant left at 60 includes mid=55.
+  // I11d: a literal `> 55` includes mid=57 (55 is still excluded) and must fail the mid=57 assert.
+  // Close the remaining hole: `> 57`, `>= 58`, and `> 59.9` still passed after the mid=57
+  // exclude; after mid=59.99, `>= 59.995` and `> 59.99` still passed in the
+  // (59.99, 60] band (Gauge r125). mid=59.9, 59.99, and 59.995 must be excluded;
+  // mid=60 must be included (`> 57` / `>= 58` include 59.9; `> 59.9` includes
+  // 59.99; `>= 59.995` / `> 59.99` include 59.995).
   const i11Slim = mk('i11-slim-55', undefined, [200, 55, 18], [0, 0, 0]);
+  const i11Mid57 = mk('i11-mid-57', undefined, [200, 57, 18], [0, 100, 0]); // mid=57, 50 < 57 < 60, excluded
+  const i11Mid599 = mk('i11-mid-59.9', undefined, [200, 59.9, 18], [0, 300, 0]); // mid=59.9 < 60, excluded
+  const i11Mid5999 = mk('i11-mid-59.99', undefined, [200, 59.99, 18], [0, 400, 0]); // mid=59.99 < 60, excluded
+  const i11Mid59995 = mk('i11-mid-59.995', undefined, [200, 59.995, 18], [0, 450, 0]); // mid=59.995 < 60, excluded
+  const i11Mid60 = mk('i11-mid-60', undefined, [200, 60, 18], [0, 500, 0]); // mid=60 ≥ 60, included
   const i11Wide = mk('i11-wide-80', undefined, [200, 80, 18], [0, 200, 0]); // mid=80 ≥ 60, included
   let i11WoodIds: string[] = [];
-  buildExtrudeViewAo([i11Slim, i11Wide], baseOpts, {
+  buildExtrudeViewAo([i11Slim, i11Mid57, i11Mid599, i11Mid5999, i11Mid59995, i11Mid60, i11Wide], baseOpts, {
     transformWoodFaces(wf, ctx) {
       i11WoodIds = ctx.boxItems.filter((x) => wf.some((w) => w === x.box)).map((x) => x.id);
       return wf;
     },
   });
   ok(!i11WoodIds.includes('i11-slim-55'), 'I11: hand-derived mid=55 mm box excluded from woodFaces (60 mm rule)');
+  ok(!i11WoodIds.includes('i11-mid-57'), 'I11: hand-derived mid=57 mm box excluded from woodFaces (60 mm rule)');
+  ok(!i11WoodIds.includes('i11-mid-59.9'), 'I11: hand-derived mid=59.9 mm box excluded from woodFaces (60 mm rule)');
+  ok(!i11WoodIds.includes('i11-mid-59.99'), 'I11: hand-derived mid=59.99 mm box excluded from woodFaces (60 mm rule)');
+  ok(!i11WoodIds.includes('i11-mid-59.995'), 'I11: hand-derived mid=59.995 mm box excluded from woodFaces (60 mm rule)');
+  ok(i11WoodIds.includes('i11-mid-60'), 'I11: hand-derived mid=60 mm box included in woodFaces');
   ok(i11WoodIds.includes('i11-wide-80'), 'I11: hand-derived mid=80 mm box included in woodFaces');
 }
 

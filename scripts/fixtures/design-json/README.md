@@ -35,6 +35,8 @@ r18d (Gauge): `bench-1b2/exports/bed-stone-accent` (and its `public/examples` co
 per-session mapping labelled the bed `qa-sofa`; it is now `qa-bed-accent` (`source.sessionId`, `source.url`, design id).
 New r18c fixtures: `gauge-r18c/qa-sofa-r17.tcf.json`, `gauge-r18c/qa-bed-r17.tcf.json` (Gauge's r17 sofa and bed builds).
 
-Left as they are: the two rev7 hash-locked files `media/import-sample.json` and `media/import-live-table.json`. Their
-`source` field names the sample's pre-rename path (with the session UUID). Nothing reads that field or that path (the
-files carry their own parts and bbox), so no copy is kept at the old path: it would put the UUID back in a file name.
+The two rev7 hash-locked files `media/import-sample.json` and `media/import-live-table.json` were scrubbed in
+b24ec98: their `source` fields now name `docs/samples/qa-sofa-v1.json` and
+`docs/samples/qa-sofa-v1.live-2026-10-11-table.json`. They no longer hold a session UUID. Nothing reads that
+field or the old path (the files carry their own parts and bbox), so no copy is kept at the old path: it
+would put the UUID back in a file name. The pre-scrub contents remain in local git history only.

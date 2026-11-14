@@ -10,7 +10,7 @@ export function writeOwnedNpmMarker(ownedDir, token) {
   writeFileSync(join(ownedDir, MAKER_NPM_MARKER), token, { encoding: 'utf8', mode: 0o600 });
 }
 
-/** Same ownership rules as sanityOut.removeOwnedNpmTmp (Gauge r115 W6). */
+/** Single implementation used by the npm-test wrapper and by the canary (code review H2; Gauge r115 W6). */
 export function removeOwnedNpmTmp(opts = {}) {
   const owned = opts.owned ?? process.env.MAKER_NPM_TMP;
   const token = opts.token ?? process.env.MAKER_NPM_TOKEN;

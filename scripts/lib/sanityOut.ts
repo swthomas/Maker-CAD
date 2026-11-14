@@ -5,9 +5,12 @@
  * - npm-test owned folder: only deleted when wrapper marker + token + parent checks all pass (r115 W6).
  * Never uses string-prefix checks on tmpdir() alone as proof of ownership.
  */
-import { mkdtempSync, mkdirSync, realpathSync, rmSync, writeFileSync, readFileSync, existsSync } from 'node:fs';
+import { mkdtempSync, mkdirSync, realpathSync, rmSync } from 'node:fs';
 import { tmpdir } from 'node:os';
-import { join, resolve, basename, dirname } from 'node:path';
+import { join, resolve } from 'node:path';
+
+/** Re-export the wrapper's implementation so other TS callers share one copy (code review H2). */
+export { MAKER_NPM_MARKER, writeOwnedNpmMarker, removeOwnedNpmTmp } from './npmTmp.mjs';
 
 export type OwnedTemp = {
   dir: string;
@@ -21,9 +24,6 @@ export type SanityOut = {
   callerSupplied: boolean;
   cleanupOwned: () => void;
 };
-
-/** Marker file the npm-test wrapper writes inside its mkdtemp (Gauge r115). */
-export const MAKER_NPM_MARKER = '.maker-npm-run';
 
 /** Unique mkdtemp under TMPDIR; cleaned on exit / SIGINT / SIGTERM (exact realpath only). */
 export function openTempDir(prefix: string): OwnedTemp {
@@ -60,49 +60,4 @@ export function openSanityOut(prefix: string): SanityOut {
  */
 export function scrubRunnerCaches(): void {
   /* intentionally empty — see removeOwnedNpmTmp / scripts/run-npm-test.mjs */
-}
-
-export type RemoveOwnedResult = { removed: boolean; reason: string };
-
-/**
- * Delete ONLY a maker-npm-* folder this npm-test wrapper created in this run.
- * Requires: realpath match, basename maker-npm-*, parent === parentTmp realpath, marker token match.
- * Refuses caller-supplied MAKER_NPM_TMP that lacks a matching marker (Gauge r115 W6).
- */
-export function removeOwnedNpmTmp(opts?: {
-  owned?: string;
-  token?: string;
-  parentTmp?: string;
-}): RemoveOwnedResult {
-  const owned = opts?.owned ?? process.env.MAKER_NPM_TMP;
-  const token = opts?.token ?? process.env.MAKER_NPM_TOKEN;
-  const parentTmp = opts?.parentTmp ?? process.env.MAKER_NPM_PARENT_TMP;
-  if (!owned) return { removed: false, reason: 'no-owned' };
-  if (!token) return { removed: false, reason: 'no-token' };
-  if (!parentTmp) return { removed: false, reason: 'no-parent' };
-  try {
-    const real = realpathSync(owned);
-    if (basename(real).startsWith('maker-npm-') === false) {
-      return { removed: false, reason: 'bad-basename' };
-    }
-    const parentReal = realpathSync(parentTmp);
-    if (realpathSync(dirname(real)) !== parentReal) {
-      return { removed: false, reason: 'bad-parent' };
-    }
-    const markerPath = join(real, MAKER_NPM_MARKER);
-    if (!existsSync(markerPath)) return { removed: false, reason: 'no-marker' };
-    const got = readFileSync(markerPath, 'utf8');
-    if (got !== token) return { removed: false, reason: 'token-mismatch' };
-    // Re-check realpath immediately before delete (TOCTOU-ish refuse).
-    if (realpathSync(owned) !== real) return { removed: false, reason: 'realpath-drift' };
-    rmSync(real, { recursive: true, force: true });
-    return { removed: true, reason: 'ok' };
-  } catch {
-    return { removed: false, reason: 'error' };
-  }
-}
-
-/** Write the unguessable run marker the scrubber requires. */
-export function writeOwnedNpmMarker(ownedDir: string, token: string): void {
-  writeFileSync(join(ownedDir, MAKER_NPM_MARKER), token, { encoding: 'utf8', mode: 0o600 });
 }

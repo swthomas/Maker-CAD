@@ -242,5 +242,243 @@ for (const [name, f] of [['table', tableEx], ['chair', chairEx], ['sample', JSON
   upstream.close(); proxy.close();
 }
 
+// Gauge r125: check:protected must reject the unscrubbed originals if they
+// come back, and still pass on the scrubbed copies now in the tree.
+{
+  const { spawnSync } = await import('node:child_process');
+  const { createHash } = await import('node:crypto');
+  const { mkdirSync, mkdtempSync, writeFileSync, rmSync, cpSync, existsSync } = await import('node:fs');
+  const { tmpdir } = await import('node:os');
+  const { join } = await import('node:path');
+  const sha256Git = (rev: string, file: string) => {
+    const r = spawnSync('git', ['show', `${rev}:${file}`], { cwd: repo, encoding: 'buffer' });
+    if (r.status !== 0) return '';
+    return createHash('sha256').update(r.stdout).digest('hex');
+  };
+  const sha256File = (file: string) => createHash('sha256').update(readFileSync(file)).digest('hex');
+  const check = spawnSync('sh', [resolve(repo, 'scripts/check-protected.sh')], { cwd: repo, encoding: 'utf8' });
+  ok(check.status === 0 && /0 of the 2/.test(check.stdout) && /2 are the scrubbed public copies/.test(check.stdout),
+    `check:protected passes on the scrubbed copies (rc=${check.status} out=${(check.stdout ?? '').trim()})`);
+  // Pinned inside the test so editing the hash file cannot skip restore.
+  const DENIED_SAMPLE = '77825da2c590e7d52ce4d7b1901e1040146b7b899603c58a2a9f9a5e316dd546';
+  const DENIED_LIVE = '02c37d1156516f7811007e4075a40a0aada7b60a47a2c0617b3cccbe99bce83f';
+  const EXPECTED_LOCK_FILES = 346;
+  const OFFICIAL_LOCK_ROOT_SHA256 = '9d3bf7ed51f9e538d72c25ea53dd1130c6411e39c7f7035be5d5bf478e59617e';
+  const OFFICIAL_DENY_SHA256 = 'cb048ed4336a6f85fa27cf4ee8e48a6158cccb70e0d3b9c11f683d269d320a33';
+  const guardSrc = read('scripts/check-protected.sh');
+  ok(!existsSync(resolve(repo, 'docs/hashes/rev7-synthetic.flag')),
+    'official tree has no docs/hashes/rev7-synthetic.flag');
+  ok(new RegExp(`EXPECTED_LOCK_FILES=${EXPECTED_LOCK_FILES}\\b`).test(guardSrc)
+    && guardSrc.includes(`OFFICIAL_LOCK_ROOT_SHA256=${OFFICIAL_LOCK_ROOT_SHA256}`)
+    && guardSrc.includes(`OFFICIAL_DENY_SHA256=${OFFICIAL_DENY_SHA256}`),
+    'check-protected.sh compiles in the official lock count, root-list hash and denylist hash');
+  const lockSrc = read('docs/hashes/rev7-protected.sha256');
+  const lockPaths = lockSrc.split(/\n/).filter((ln) => ln.trim() && !ln.startsWith('#')).map((ln) => ln.split(/[ \t]+/, 2)[1] ?? '');
+  const rootHash = createHash('sha256').update(lockPaths.slice().sort((a, b) => a < b ? -1 : a > b ? 1 : 0).join('\n') + '\n').digest('hex');
+  ok(lockPaths.length === EXPECTED_LOCK_FILES && rootHash === OFFICIAL_LOCK_ROOT_SHA256,
+    `official lock lists ${EXPECTED_LOCK_FILES} files and the pinned root list (got ${lockPaths.length}, ${rootHash.slice(0, 16)})`);
+  ok(sha256File(resolve(repo, 'docs/hashes/rev7-denied.sha256')) === OFFICIAL_DENY_SHA256,
+    'official denylist matches the compiled-in hash');
+  ok(/OK \(346 files;/.test(check.stdout ?? ''),
+    'check:protected reports the official 346-file count');
+  const normDenyPath = (p: string) => {
+    let out = p.replace(/\r/g, '');
+    while (out.includes('/./')) out = out.replace(/\/\.\//g, '/');
+    while (out.includes('//')) out = out.replace(/\/\//g, '/');
+    return out.replace(/^\.\//, '');
+  };
+  const parseDeniedList = (src: string): { denied: Map<string, string>; error: string } => {
+    const denied = new Map<string, string>();
+    for (const raw of src.split(/\n/)) {
+      const trimmed = raw.replace(/\r/g, '').replace(/[ \t]+$/, '').trim();
+      if (!trimmed || trimmed.startsWith('#')) continue;
+      const parts = trimmed.split(/[ \t]+/);
+      const hash = parts[0] ?? '';
+      const path = parts[1] ? normDenyPath(parts[1]) : '';
+      if (parts.length !== 2 || !/^[0-9a-f]{64}$/.test(hash) || !path) {
+        return { denied, error: `malformed denylist line: ${raw}` };
+      }
+      const prev = denied.get(path);
+      if (prev && prev !== hash) return { denied, error: `conflicting denylist entries: ${path}` };
+      denied.set(path, hash);
+    }
+    return { denied, error: '' };
+  };
+  const denySrc = read('docs/hashes/rev7-denied.sha256');
+  const parsed = parseDeniedList(denySrc);
+  ok(!parsed.error, `rev7-denied.sha256 parses cleanly (${parsed.error || 'ok'})`);
+  const denied = parsed.denied;
+  const origSample = denied.get('media/import-sample.json') ?? '';
+  const origLive = denied.get('media/import-live-table.json') ?? '';
+  ok(origSample === DENIED_SAMPLE && origLive === DENIED_LIVE,
+    'rev7-denied.sha256 still lists the pinned original hashes');
+  ok(sha256File(resolve(repo, 'media/import-sample.json')) !== DENIED_SAMPLE
+    && sha256File(resolve(repo, 'media/import-live-table.json')) !== DENIED_LIVE,
+    'working-tree sample files are not the denylisted originals');
+  // Detect the commit in this tree's git object store (not by comparing
+  // possibly-edited pin constants to the blob). Hash the e0f642f blobs in
+  // memory only — never write the original sample files to disk (r135 M6).
+  const typ = spawnSync('git', ['cat-file', '-t', 'e0f642f'], { cwd: repo, encoding: 'utf8' });
+  const haveCommit = typ.status === 0 && typ.stdout.trim() === 'commit';
+  if (!haveCommit) {
+    ok(false, 'cannot verify denied originals: e0f642f is not in this tree\'s git history');
+  } else {
+    const gitSample = sha256Git('e0f642f', 'media/import-sample.json');
+    const gitLive = sha256Git('e0f642f', 'media/import-live-table.json');
+    ok(!!gitSample && !!gitLive,
+      `e0f642f blobs are readable (sample=${gitSample.slice(0, 8) || 'missing'} live=${gitLive.slice(0, 8) || 'missing'})`);
+    ok(gitSample === DENIED_SAMPLE && gitLive === DENIED_LIVE,
+      gitSample === DENIED_SAMPLE && gitLive === DENIED_LIVE
+        ? 'pinned hashes match the e0f642f blobs'
+        : 'pinned hashes differ from e0f642f');
+  }
+  // Prove check:protected\'s denylist with synthetic fixtures only (no original bytes).
+  {
+    const tmp = mkdtempSync(join(tmpdir(), 'prot-deny-synth-'));
+    try {
+      mkdirSync(join(tmp, 'scripts'), { recursive: true });
+      mkdirSync(join(tmp, 'docs/hashes'), { recursive: true });
+      mkdirSync(join(tmp, 'media'), { recursive: true });
+      cpSync(resolve(repo, 'scripts/check-protected.sh'), join(tmp, 'scripts/check-protected.sh'));
+      writeFileSync(join(tmp, 'docs/hashes/rev7-synthetic.flag'), 'synthetic fixtures only\n');
+      const synthSample = 'synthetic-denied-sample\n';
+      const synthLive = 'synthetic-denied-live\n';
+      const hSample = createHash('sha256').update(synthSample).digest('hex');
+      const hLive = createHash('sha256').update(synthLive).digest('hex');
+      const hOtherSample = createHash('sha256').update('locked-but-not-used\n').digest('hex');
+      const hOtherLive = createHash('sha256').update('locked-but-not-used-live\n').digest('hex');
+      writeFileSync(join(tmp, 'media/import-sample.json'), synthSample);
+      writeFileSync(join(tmp, 'media/import-live-table.json'), synthLive);
+      writeFileSync(join(tmp, 'docs/hashes/rev7-protected.sha256'),
+        `${hOtherSample}  media/import-sample.json\n${hOtherLive}  media/import-live-table.json\n`);
+      writeFileSync(join(tmp, 'docs/hashes/rev7-denied.sha256'),
+        `${hSample}  media/import-sample.json\n${hLive}  media/import-live-table.json\n`);
+      writeFileSync(join(tmp, 'docs/hashes/rev7-scrubbed.sha256'), '');
+      const restored = spawnSync('sh', [join(tmp, 'scripts/check-protected.sh')], { cwd: tmp, encoding: 'utf8' });
+      const out = `${restored.stdout ?? ''}${restored.stderr ?? ''}`;
+      ok(restored.status !== 0 && /unscrubbed original is denylisted/.test(out)
+        && /import-sample\.json/.test(out) && /import-live-table\.json/.test(out),
+        `check:protected rejects synthetic denylisted files (rc=${restored.status} out=${out.trim().slice(0, 240)})`);
+    } finally {
+      rmSync(tmp, { recursive: true, force: true });
+    }
+  }
+  // r135 M7: denylist input is normalised; malformed lines fail.
+  {
+    const h = 'aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa';
+    const crlf = parseDeniedList(`${h}  media/import-sample.json\r\n`);
+    ok(!crlf.error && crlf.denied.get('media/import-sample.json') === h,
+      'r135 M7: CRLF denylist lines still parse');
+    const trail = parseDeniedList(`${h}  media/import-sample.json   \n`);
+    ok(!trail.error && trail.denied.get('media/import-sample.json') === h,
+      'r135 M7: trailing space on a denylist line is ignored');
+    const dot = parseDeniedList(`${h}  media/./import-sample.json\n`);
+    ok(!dot.error && dot.denied.get('media/import-sample.json') === h,
+      'r135 M7: media/./x.json is normalised to media/x.json');
+    const dup = parseDeniedList(`${h}  media/import-sample.json\n${h}  media/import-sample.json\n`);
+    ok(!dup.error && dup.denied.get('media/import-sample.json') === h,
+      'r135 M7: identical duplicate denylist lines are accepted');
+    const conflict = parseDeniedList(`${h}  media/import-sample.json\n${'b'.repeat(64)}  media/import-sample.json\n`);
+    ok(!!conflict.error && /conflicting/.test(conflict.error),
+      'r135 M7: conflicting duplicate denylist paths fail');
+    const bad = parseDeniedList('not-a-hash  media/import-sample.json\n');
+    ok(!!bad.error && /malformed/.test(bad.error),
+      'r135 M7: a malformed denylist line fails');
+    const tmp = mkdtempSync(join(tmpdir(), 'prot-deny-norm-'));
+    try {
+      mkdirSync(join(tmp, 'scripts'), { recursive: true });
+      mkdirSync(join(tmp, 'docs/hashes'), { recursive: true });
+      mkdirSync(join(tmp, 'media'), { recursive: true });
+      cpSync(resolve(repo, 'scripts/check-protected.sh'), join(tmp, 'scripts/check-protected.sh'));
+      writeFileSync(join(tmp, 'docs/hashes/rev7-synthetic.flag'), 'synthetic fixtures only\n');
+      const body = 'synthetic-denied-sample\n';
+      const hb = createHash('sha256').update(body).digest('hex');
+      const hLock = createHash('sha256').update('locked-unused\n').digest('hex');
+      writeFileSync(join(tmp, 'media/import-sample.json'), body);
+      writeFileSync(join(tmp, 'docs/hashes/rev7-protected.sha256'), `${hLock}  media/import-sample.json\n`);
+      writeFileSync(join(tmp, 'docs/hashes/rev7-denied.sha256'),
+        `${hb}  media/./import-sample.json\r\n${hb}  media/import-sample.json   \r\n`);
+      writeFileSync(join(tmp, 'docs/hashes/rev7-scrubbed.sha256'), '');
+      const run = spawnSync('sh', [join(tmp, 'scripts/check-protected.sh')], { cwd: tmp, encoding: 'utf8' });
+      const out = `${run.stdout ?? ''}${run.stderr ?? ''}`;
+      ok(run.status !== 0 && /unscrubbed original is denylisted/.test(out),
+        `r135 M7: check:protected honours CRLF, trailing space and media/./ paths (rc=${run.status} out=${out.trim().slice(0, 200)})`);
+      writeFileSync(join(tmp, 'docs/hashes/rev7-denied.sha256'), 'not-a-hash  media/import-sample.json\n');
+      const badRun = spawnSync('sh', [join(tmp, 'scripts/check-protected.sh')], { cwd: tmp, encoding: 'utf8' });
+      const badOut = `${badRun.stdout ?? ''}${badRun.stderr ?? ''}`;
+      ok(badRun.status !== 0 && /malformed denylist line/.test(badOut),
+        `r135 M7: check:protected fails a malformed denylist (rc=${badRun.status} out=${badOut.trim().slice(0, 200)})`);
+    } finally {
+      rmSync(tmp, { recursive: true, force: true });
+    }
+  }
+  // r138: official pins catch a short lock, a deleted lock line, and a
+  // denylist edit that also updates the denylist's own lock line. Path
+  // rejects cover ../, Media/, the * marker and absolute paths.
+  {
+    const tmp = mkdtempSync(join(tmpdir(), 'prot-r138-pins-'));
+    try {
+      mkdirSync(join(tmp, 'scripts'), { recursive: true });
+      mkdirSync(join(tmp, 'docs/hashes'), { recursive: true });
+      mkdirSync(join(tmp, 'media'), { recursive: true });
+      cpSync(resolve(repo, 'scripts/check-protected.sh'), join(tmp, 'scripts/check-protected.sh'));
+      const body = 'synthetic-locked\n';
+      const hb = createHash('sha256').update(body).digest('hex');
+      writeFileSync(join(tmp, 'media/import-sample.json'), body);
+      writeFileSync(join(tmp, 'docs/hashes/rev7-protected.sha256'), `${hb}  media/import-sample.json\n`);
+      writeFileSync(join(tmp, 'docs/hashes/rev7-denied.sha256'), '');
+      writeFileSync(join(tmp, 'docs/hashes/rev7-scrubbed.sha256'), '');
+      const shortRun = spawnSync('sh', [join(tmp, 'scripts/check-protected.sh')], { cwd: tmp, encoding: 'utf8' });
+      const shortOut = `${shortRun.stdout ?? ''}${shortRun.stderr ?? ''}`;
+      ok(shortRun.status !== 0 && /lock file count/.test(shortOut),
+        `r138: a 1-file lock without the synthetic flag fails the official count (rc=${shortRun.status} out=${shortOut.trim().slice(0, 200)})`);
+
+      // Official lock path list with one line deleted (no fixture files needed:
+      // the count pin fails first).
+      const officialLock = read('docs/hashes/rev7-protected.sha256');
+      const officialLines = officialLock.split('\n').filter((ln) => ln.trim() && !ln.startsWith('#'));
+      writeFileSync(join(tmp, 'docs/hashes/rev7-protected.sha256'), officialLines.slice(1).join('\n') + '\n');
+      cpSync(resolve(repo, 'docs/hashes/rev7-denied.sha256'), join(tmp, 'docs/hashes/rev7-denied.sha256'));
+      const delRun = spawnSync('sh', [join(tmp, 'scripts/check-protected.sh')], { cwd: tmp, encoding: 'utf8' });
+      const delOut = `${delRun.stdout ?? ''}${delRun.stderr ?? ''}`;
+      ok(delRun.status !== 0 && (/lock file count/.test(delOut) || /root list hash/.test(delOut)),
+        `r138: deleting a lock line fails the official pin (rc=${delRun.status} out=${delOut.trim().slice(0, 200)})`);
+
+      // Edit the denylist and also update its lock line; compiled-in deny hash still fails.
+      writeFileSync(join(tmp, 'docs/hashes/rev7-protected.sha256'), officialLock);
+      writeFileSync(join(tmp, 'docs/hashes/rev7-denied.sha256'), '# edited\n');
+      const newDenyHash = createHash('sha256').update('# edited\n').digest('hex');
+      const patchedLock = officialLock.replace(
+        /^[0-9a-f]{64}  docs\/hashes\/rev7-denied\.sha256$/m,
+        `${newDenyHash}  docs/hashes/rev7-denied.sha256`,
+      );
+      ok(patchedLock !== officialLock, 'r138: denylist lock line was rewritten in the fixture');
+      writeFileSync(join(tmp, 'docs/hashes/rev7-protected.sha256'), patchedLock);
+      const denyEdit = spawnSync('sh', [join(tmp, 'scripts/check-protected.sh')], { cwd: tmp, encoding: 'utf8' });
+      const denyOut = `${denyEdit.stdout ?? ''}${denyEdit.stderr ?? ''}`;
+      ok(denyEdit.status !== 0 && /denylist hash mismatch/.test(denyOut),
+        `r138: editing the denylist plus its lock line still fails (rc=${denyEdit.status} out=${denyOut.trim().slice(0, 200)})`);
+
+      writeFileSync(join(tmp, 'docs/hashes/rev7-synthetic.flag'), 'synthetic fixtures only\n');
+      writeFileSync(join(tmp, 'docs/hashes/rev7-denied.sha256'), '');
+      const badPaths: [string, string, RegExp][] = [
+        [`${hb}  ../media/import-sample.json\n`, '../', /illegal lock path/],
+        [`${hb}  /tmp/import-sample.json\n`, 'absolute', /illegal lock path/],
+        [`${hb} *media/import-sample.json\n`, '* marker', /lock \* marker/],
+        [`${hb}  Media/import-sample.json\n`, 'Media/', /illegal lock path/],
+      ];
+      for (const [line, label, re] of badPaths) {
+        writeFileSync(join(tmp, 'docs/hashes/rev7-protected.sha256'), line);
+        const run = spawnSync('sh', [join(tmp, 'scripts/check-protected.sh')], { cwd: tmp, encoding: 'utf8' });
+        const out = `${run.stdout ?? ''}${run.stderr ?? ''}`;
+        ok(run.status !== 0 && re.test(out),
+          `r138: check:protected rejects ${label} (rc=${run.status} out=${out.trim().slice(0, 180)})`);
+      }
+    } finally {
+      rmSync(tmp, { recursive: true, force: true });
+    }
+  }
+}
+
 console.log(fails ? `test-import: ${fails} FAILED, ${passes} passed` : `test-import: ${passes} checks passed (schema good/bad, TCF adapter, round-trip, transforms, parameters, STL/STEP/occt/fab, proxy)`);
 process.exit(fails ? 1 : 0);

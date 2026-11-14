@@ -59,3 +59,6 @@ render-out/
 renders/
 # Keep the two small tracked demo/orbit videos and HDRIs; everything new above ~5 MB should go to media-dev/
 # (scripts/audit-upload.sh fails on any tracked file over 5 MB).
+
+# literal unexpanded probe cache accidentally tracked from a nightly snapshot
+${PROBE2}/npm-cache/
