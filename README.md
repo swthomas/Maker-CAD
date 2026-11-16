@@ -127,10 +127,18 @@ The `npm test` wrapper kills a leftover suite group only when it can prove
 the group is this run's: a per-run `MAKER_RUN_NONCE` in the process
 environment (set on spawn) or a watchdog HMAC of the recorded pid and
 `/proc` start time (stat field 22). Cwd and "any env value under the owned
-folder" are not enough. A same-user actor who can read that nonce from
-`/proc/<child>/environ`, or rewrite `/proc/self/environ` through
-`/proc/self/mem`, can still forge ownership. That residual is accepted;
-the wrapper does not try to close it.
+folder" are not enough. The nonce is also the HMAC key, and it is held in
+three places a same-user actor can read: the environment of every run
+process (`MAKER_RUN_NONCE` / `MAKER_NPM_TOKEN`, readable from
+`/proc/<pid>/environ`), and the owned folder's marker file
+`<TMPDIR>/maker-npm-*/.maker-npm-run`, which stores it in plain text
+(mode 0600, so only the same uid can read it; it lives until the wrapper
+removes the owned folder at exit). With the key, such an actor can start a
+process carrying `MAKER_RUN_NONCE=<nonce>`, write a forged
+`pid starttime HMAC(nonce, pid:starttime)` record, or rewrite
+`/proc/self/environ` through `/proc/self/mem`, and the wrapper will then
+group-kill that process as its own (Gauge r143 E5 / E6). That residual is
+accepted; the wrapper does not try to close it.
 
 **The snap loop**: with `npm run dev` running, open `http://127.0.0.1:5173/?snap=1` in a browser. `npm run snap` then asks that tab for a
 real-GPU snapshot of an imported file at a view / focus / zoom / orbit and saves it in `media-dev/snaps/` (git-ignored; loopback only).

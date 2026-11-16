@@ -14,6 +14,7 @@ import {
   cpSync, readlinkSync,
 } from 'node:fs';
 import { tmpdir } from 'node:os';
+import { createHmac } from 'node:crypto';
 import { join, dirname } from 'node:path';
 import { spawn, spawnSync } from 'node:child_process';
 import { fileURLToPath, pathToFileURL } from 'node:url';
@@ -727,6 +728,46 @@ const d5Parent = mkdtempSync(join(tmpdir(), 'sig-d5-'));
   try { rmSync(decoyCwd, { recursive: true, force: true }); } catch { /* ignore */ }
 }
 
+
+// Gauge r143 #3 (mutant P1: ownedGroup's HMAC check replaced by `true` survived): a foreign, LIVE group leader (clean
+// env, cwd outside, so neither the child tree nor the nonce claims it) is planted in .maker-step-pgid with its REAL
+// /proc start time, so only the HMAC decides. A bad HMAC and a missing HMAC must leave it alive after wrapper
+// SIGTERM; the control, a valid HMAC(nonce, pid:starttime) keyed with the run's marker token, must reap it (the HMAC
+// path is live). Decoys are started and reaped only by this test.
+const procStart = (pid: number) => { const st = readFileSync(`/proc/${pid}/stat`, 'utf8'); return Number.parseInt(st.slice(st.lastIndexOf(')') + 2).split(' ')[19] ?? '', 10) || 0; };
+async function r143Hmac(label: string, record: (pid: number, start: number, token: string) => string, wantAlive: boolean) {
+  const parent = mkdtempSync(join(tmpdir(), `r143-p1-${label}-`));
+  const proc = spawn('bash', [wrapSh], { env: { ...process.env, TMPDIR: parent, NODE_DISABLE_COMPILE_CACHE: '1', MAKER_NPM_TEST_INNER: join(scriptsDir, 'npm-test-inner-sleep.mjs') }, stdio: ['ignore', 'pipe', 'pipe'] });
+  const exited = new Promise<void>((resolve) => { proc.once('exit', () => resolve()); });
+  let owned = '';
+  for (let i = 0; i < 80 && !owned; i++) {
+    await new Promise((r) => setTimeout(r, 40));
+    const cand = readdirSync(parent).find((e) => e.startsWith('maker-npm-'));
+    if (cand && existsSync(join(parent, cand, MAKER_NPM_MARKER))) owned = join(parent, cand);
+  }
+  ok(!!owned, `r143 P1 ${label}: wrapper created its owned folder`);
+  await new Promise((r) => setTimeout(r, 150));
+  const decoyCwd = mkdtempSync(join(tmpdir(), `r143-p1-${label}-decoy-`));
+  const decoy = spawn('sleep', ['30'], { stdio: 'ignore', cwd: decoyCwd, detached: true, env: { PATH: process.env.PATH ?? '/usr/bin:/bin' } });
+  const decoyExit = new Promise<void>((resolve) => { decoy.once('exit', () => resolve()); });
+  const pid = decoy.pid!, start = procStart(pid);
+  let token = ''; try { token = readFileSync(join(owned, MAKER_NPM_MARKER), 'utf8'); } catch { /* no folder */ }
+  writeFileSync(join(owned, '.maker-step-pgid'), record(pid, start, token));
+  proc.kill('SIGTERM');
+  await Promise.race([exited, new Promise<void>((r) => setTimeout(r, 5000))]);
+  await new Promise((r) => setTimeout(r, 150));
+  let alive = false; try { process.kill(pid, 0); alive = true; } catch { alive = false; }
+  ok(start > 0 && /^[0-9a-f]{64}$/.test(token) && alive === wantAlive,
+    `r143 P1 ${label}: foreign live leader ${pid} (starttime ${start} matches) ${wantAlive ? 'survived' : 'was reaped by'} wrapper SIGTERM (alive=${alive})`);
+  try { process.kill(-pid, 'SIGKILL'); } catch { /* already gone */ }
+  try { process.kill(pid, 'SIGKILL'); } catch { /* already gone */ }
+  await Promise.race([decoyExit, new Promise<void>((r) => setTimeout(r, 1000))]);
+  try { rmSync(decoyCwd, { recursive: true, force: true }); } catch { /* ignore */ }
+}
+const goodHmac = (pid: number, start: number, token: string) => createHmac('sha256', token).update(`${pid}:${start}`).digest('hex');
+await r143Hmac('bad-hmac', (pid, start, token) => `${pid} ${start} ${goodHmac(pid, start, token).replace(/^./, (c) => (c === '0' ? '1' : '0'))}\n`, true);
+await r143Hmac('missing-hmac', (pid, start) => `${pid} ${start}\n`, true);
+await r143Hmac('valid-hmac-control', (pid, start, token) => `${pid} ${start} ${goodHmac(pid, start, token)}\n`, false);
 
 // r138 M1 L1: suite leader exits leaving group members (sleep & exit). The
 // watchdog must reap them on finish(), and the wrapper must still reap them

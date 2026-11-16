@@ -247,7 +247,7 @@ for (const [name, f] of [['table', tableEx], ['chair', chairEx], ['sample', JSON
 {
   const { spawnSync } = await import('node:child_process');
   const { createHash } = await import('node:crypto');
-  const { mkdirSync, mkdtempSync, writeFileSync, rmSync, cpSync, existsSync } = await import('node:fs');
+  const { mkdirSync, mkdtempSync, writeFileSync, rmSync, cpSync, existsSync, symlinkSync } = await import('node:fs');
   const { tmpdir } = await import('node:os');
   const { join } = await import('node:path');
   const sha256Git = (rev: string, file: string) => {
@@ -256,6 +256,20 @@ for (const [name, f] of [['table', tableEx], ['chair', chairEx], ['sample', JSON
     return createHash('sha256').update(r.stdout).digest('hex');
   };
   const sha256File = (file: string) => createHash('sha256').update(readFileSync(file)).digest('hex');
+  // Gauge r143 #1: no flag can switch the official pins off, so synthetic fixtures run a temp copy of the guard with
+  // the fixture's own pins (lock count, sorted lock-path hash, denylist hash) compiled in. The repo's guard is unchanged.
+  const pinGuard = (tmp: string) => {
+    const lockLines = readFileSync(join(tmp, 'docs/hashes/rev7-protected.sha256'), 'utf8').split('\n').map((ln) => ln.replace(/\r/g, '').trim()).filter((ln) => ln && !ln.startsWith('#'));
+    const paths = lockLines.map((ln) => ln.split(/[ \t]+/)[1] ?? '').sort((a, b) => (a < b ? -1 : a > b ? 1 : 0));
+    const root = createHash('sha256').update(paths.join('\n') + '\n').digest('hex');
+    const deny = sha256File(join(tmp, 'docs/hashes/rev7-denied.sha256'));
+    const src = read('scripts/check-protected.sh');
+    const out = src.replace(/^EXPECTED_LOCK_FILES=\d+$/m, `EXPECTED_LOCK_FILES=${paths.length}`)
+      .replace(/^OFFICIAL_LOCK_ROOT_SHA256=[0-9a-f]{64}$/m, `OFFICIAL_LOCK_ROOT_SHA256=${root}`)
+      .replace(/^OFFICIAL_DENY_SHA256=[0-9a-f]{64}$/m, `OFFICIAL_DENY_SHA256=${deny}`);
+    if (out === src && paths.length !== 346) throw new Error('pinGuard: guard constants not found');
+    writeFileSync(join(tmp, 'scripts/check-protected.sh'), out);
+  };
   const check = spawnSync('sh', [resolve(repo, 'scripts/check-protected.sh')], { cwd: repo, encoding: 'utf8' });
   ok(check.status === 0 && /0 of the 2/.test(check.stdout) && /2 are the scrubbed public copies/.test(check.stdout),
     `check:protected passes on the scrubbed copies (rc=${check.status} out=${(check.stdout ?? '').trim()})`);
@@ -340,7 +354,6 @@ for (const [name, f] of [['table', tableEx], ['chair', chairEx], ['sample', JSON
       mkdirSync(join(tmp, 'docs/hashes'), { recursive: true });
       mkdirSync(join(tmp, 'media'), { recursive: true });
       cpSync(resolve(repo, 'scripts/check-protected.sh'), join(tmp, 'scripts/check-protected.sh'));
-      writeFileSync(join(tmp, 'docs/hashes/rev7-synthetic.flag'), 'synthetic fixtures only\n');
       const synthSample = 'synthetic-denied-sample\n';
       const synthLive = 'synthetic-denied-live\n';
       const hSample = createHash('sha256').update(synthSample).digest('hex');
@@ -354,6 +367,7 @@ for (const [name, f] of [['table', tableEx], ['chair', chairEx], ['sample', JSON
       writeFileSync(join(tmp, 'docs/hashes/rev7-denied.sha256'),
         `${hSample}  media/import-sample.json\n${hLive}  media/import-live-table.json\n`);
       writeFileSync(join(tmp, 'docs/hashes/rev7-scrubbed.sha256'), '');
+      pinGuard(tmp);
       const restored = spawnSync('sh', [join(tmp, 'scripts/check-protected.sh')], { cwd: tmp, encoding: 'utf8' });
       const out = `${restored.stdout ?? ''}${restored.stderr ?? ''}`;
       ok(restored.status !== 0 && /unscrubbed original is denylisted/.test(out)
@@ -390,7 +404,6 @@ for (const [name, f] of [['table', tableEx], ['chair', chairEx], ['sample', JSON
       mkdirSync(join(tmp, 'docs/hashes'), { recursive: true });
       mkdirSync(join(tmp, 'media'), { recursive: true });
       cpSync(resolve(repo, 'scripts/check-protected.sh'), join(tmp, 'scripts/check-protected.sh'));
-      writeFileSync(join(tmp, 'docs/hashes/rev7-synthetic.flag'), 'synthetic fixtures only\n');
       const body = 'synthetic-denied-sample\n';
       const hb = createHash('sha256').update(body).digest('hex');
       const hLock = createHash('sha256').update('locked-unused\n').digest('hex');
@@ -399,6 +412,7 @@ for (const [name, f] of [['table', tableEx], ['chair', chairEx], ['sample', JSON
       writeFileSync(join(tmp, 'docs/hashes/rev7-denied.sha256'),
         `${hb}  media/./import-sample.json\r\n${hb}  media/import-sample.json   \r\n`);
       writeFileSync(join(tmp, 'docs/hashes/rev7-scrubbed.sha256'), '');
+      pinGuard(tmp);
       const run = spawnSync('sh', [join(tmp, 'scripts/check-protected.sh')], { cwd: tmp, encoding: 'utf8' });
       const out = `${run.stdout ?? ''}${run.stderr ?? ''}`;
       ok(run.status !== 0 && /unscrubbed original is denylisted/.test(out),
@@ -459,7 +473,6 @@ for (const [name, f] of [['table', tableEx], ['chair', chairEx], ['sample', JSON
       ok(denyEdit.status !== 0 && /denylist hash mismatch/.test(denyOut),
         `r138: editing the denylist plus its lock line still fails (rc=${denyEdit.status} out=${denyOut.trim().slice(0, 200)})`);
 
-      writeFileSync(join(tmp, 'docs/hashes/rev7-synthetic.flag'), 'synthetic fixtures only\n');
       writeFileSync(join(tmp, 'docs/hashes/rev7-denied.sha256'), '');
       const badPaths: [string, string, RegExp][] = [
         [`${hb}  ../media/import-sample.json\n`, '../', /illegal lock path/],
@@ -474,6 +487,56 @@ for (const [name, f] of [['table', tableEx], ['chair', chairEx], ['sample', JSON
         ok(run.status !== 0 && re.test(out),
           `r138: check:protected rejects ${label} (rc=${run.status} out=${out.trim().slice(0, 180)})`);
       }
+    } finally {
+      rmSync(tmp, { recursive: true, force: true });
+    }
+  }
+
+  // Gauge r143 #1: a rev7-synthetic.flag (file, link or directory) fails check:protected; it never switches the pins off.
+  // F1 flag on the official lists; F2 deny file edited plus its lock line; F3 lock lines deleted. Synthetic temp tree:
+  // only the hash lists and the guard are copied (no sample file).
+  {
+    const tmp = mkdtempSync(join(tmpdir(), 'prot-r143-flag-'));
+    try {
+      mkdirSync(join(tmp, 'scripts'), { recursive: true });
+      mkdirSync(join(tmp, 'docs/hashes'), { recursive: true });
+      cpSync(resolve(repo, 'scripts/check-protected.sh'), join(tmp, 'scripts/check-protected.sh'));
+      const officialLock = read('docs/hashes/rev7-protected.sha256');
+      const officialDeny = read('docs/hashes/rev7-denied.sha256');
+      const flagPath = join(tmp, 'docs/hashes/rev7-synthetic.flag');
+      const runIt = () => { const r = spawnSync('sh', [join(tmp, 'scripts/check-protected.sh')], { cwd: tmp, encoding: 'utf8' }); return { rc: r.status, out: `${r.stdout ?? ''}${r.stderr ?? ''}` }; };
+      writeFileSync(join(tmp, 'docs/hashes/rev7-protected.sha256'), officialLock);
+      writeFileSync(join(tmp, 'docs/hashes/rev7-denied.sha256'), officialDeny);
+      writeFileSync(join(tmp, 'docs/hashes/rev7-scrubbed.sha256'), '');
+      writeFileSync(flagPath, 'synthetic fixtures only\n');
+      const f1 = runIt();
+      ok(f1.rc !== 0 && /rev7-synthetic\.flag is present/.test(f1.out), `r143 F1: the flag alone fails check:protected (rc=${f1.rc} out=${f1.out.trim().slice(0, 160)})`);
+      const editedDeny = officialDeny.replace('media/import-sample.json', 'media/import-sample-renamed.json');
+      writeFileSync(join(tmp, 'docs/hashes/rev7-denied.sha256'), editedDeny);
+      const newDeny = createHash('sha256').update(editedDeny).digest('hex');
+      const patched = officialLock.replace(/^[0-9a-f]{64}  docs\/hashes\/rev7-denied\.sha256$/m, `${newDeny}  docs/hashes/rev7-denied.sha256`);
+      writeFileSync(join(tmp, 'docs/hashes/rev7-protected.sha256'), patched);
+      const f2 = runIt();
+      ok(editedDeny !== officialDeny && patched !== officialLock && f2.rc !== 0 && /rev7-synthetic\.flag is present/.test(f2.out),
+        `r143 F2: flag + deny file edited + its lock line updated fails (rc=${f2.rc} out=${f2.out.trim().slice(0, 160)})`);
+      const dropped = officialLock.split('\n').filter((ln) => !/  (docs\/hashes\/rev7-denied\.sha256|media\/import-sample\.json)$/.test(ln)).join('\n');
+      writeFileSync(join(tmp, 'docs/hashes/rev7-protected.sha256'), dropped);
+      writeFileSync(join(tmp, 'docs/hashes/rev7-denied.sha256'), officialDeny);
+      const f3 = runIt();
+      ok(dropped.split('\n').filter((ln) => ln.trim()).length === EXPECTED_LOCK_FILES - 2 && f3.rc !== 0 && /rev7-synthetic\.flag is present/.test(f3.out),
+        `r143 F3: flag + 2 lock lines deleted fails (rc=${f3.rc} out=${f3.out.trim().slice(0, 160)})`);
+      // the same F2 / F3 trees without the flag still fail on the official pins
+      rmSync(flagPath, { force: true });
+      const n3 = runIt();
+      ok(n3.rc !== 0 && /lock file count is 344/.test(n3.out), `r143 N3: without the flag, 2 deleted lock lines fail the count (rc=${n3.rc} out=${n3.out.trim().slice(0, 160)})`);
+      writeFileSync(join(tmp, 'docs/hashes/rev7-protected.sha256'), patched); writeFileSync(join(tmp, 'docs/hashes/rev7-denied.sha256'), editedDeny);
+      const n2 = runIt();
+      ok(n2.rc !== 0 && /denylist hash mismatch/.test(n2.out), `r143 N2: without the flag, deny edit + lock line fails the deny pin (rc=${n2.rc} out=${n2.out.trim().slice(0, 160)})`);
+      // a directory or a dangling symlink at the flag path fails too
+      mkdirSync(flagPath); const d = runIt(); rmSync(flagPath, { recursive: true, force: true });
+      symlinkSync(join(tmp, 'nowhere'), flagPath); const l = runIt(); rmSync(flagPath, { force: true });
+      ok(d.rc !== 0 && /rev7-synthetic\.flag is present/.test(d.out) && l.rc !== 0 && /rev7-synthetic\.flag is present/.test(l.out),
+        `r143: a directory or a dangling symlink at the flag path fails (rc ${d.rc} / ${l.rc})`);
     } finally {
       rmSync(tmp, { recursive: true, force: true });
     }

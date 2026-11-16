@@ -11,9 +11,12 @@
 #   file that differs. The scrubbed copy must also contain no session-id-shaped UUID, so the
 #   exception can't hide a leak.
 #
-# Official pins (file count, lock root-list hash, denylist hash) apply unless
-# docs/hashes/rev7-synthetic.flag is present, so 1–2 file synthetic fixtures
-# still work (Gauge r138). Paths with .., a leading /, a sha256sum * marker,
+# Official pins (file count, lock root-list hash, denylist hash) always apply
+# (Gauge r138). Nothing in the tree can switch them off: the old
+# docs/hashes/rev7-synthetic.flag switch is retired, and a flag (file, link or
+# directory) at that path now FAILS the check (Gauge r143 #1). Synthetic
+# fixtures (scripts/test-import.ts) run a temp copy of this script with their
+# own pins compiled in. Paths with .., a leading /, a sha256sum * marker,
 # or a case-variant root like Media/ are rejected in both the lock and the
 # denylist.
 cd "$(dirname "$0")/.." || exit 2
@@ -25,6 +28,12 @@ EXPECTED_LOCK_FILES=346
 OFFICIAL_LOCK_ROOT_SHA256=9d3bf7ed51f9e538d72c25ea53dd1130c6411e39c7f7035be5d5bf478e59617e
 OFFICIAL_DENY_SHA256=cb048ed4336a6f85fa27cf4ee8e48a6158cccb70e0d3b9c11f683d269d320a33
 bad=0; n=0; locked=0; scrubbed=0
+
+# Gauge r143 #1: the retired synthetic flag must not silently disable the pins.
+if [ -e "$SYNTHETIC_FLAG" ] || [ -L "$SYNTHETIC_FLAG" ]; then
+  echo "FAILED (docs/hashes/rev7-synthetic.flag is present: it no longer switches off the official pins; its presence fails the check)"
+  exit 1
+fi
 
 # Normalise the denylist (strip CR, trailing space, /./ in paths) and fail on
 # any malformed or conflicting-duplicate line (Gauge r135 M7). Reject ..,
@@ -137,25 +146,23 @@ if ! awk "$path_awk"'
 fi
 
 n=$(awk 'END { print NR+0 }' "$lock_norm")
-if [ ! -f "$SYNTHETIC_FLAG" ]; then
-  if [ "$n" -ne "$EXPECTED_LOCK_FILES" ]; then
-    echo "FAILED (lock file count is $n, expected $EXPECTED_LOCK_FILES)"
-    exit 1
-  fi
-  root_hash=$(awk '{ print $2 }' "$lock_norm" | LC_ALL=C sort | sha256sum | cut -d' ' -f1)
-  if [ "$root_hash" != "$OFFICIAL_LOCK_ROOT_SHA256" ]; then
-    echo "FAILED (lock root list hash mismatch)"
-    exit 1
-  fi
-  if [ ! -f "$DENY" ]; then
-    echo "FAILED (denylist is missing)"
-    exit 1
-  fi
-  deny_hash=$(sha256sum "$DENY" | cut -d' ' -f1)
-  if [ "$deny_hash" != "$OFFICIAL_DENY_SHA256" ]; then
-    echo "FAILED (denylist hash mismatch)"
-    exit 1
-  fi
+if [ "$n" -ne "$EXPECTED_LOCK_FILES" ]; then
+  echo "FAILED (lock file count is $n, expected $EXPECTED_LOCK_FILES)"
+  exit 1
+fi
+root_hash=$(awk '{ print $2 }' "$lock_norm" | LC_ALL=C sort | sha256sum | cut -d' ' -f1)
+if [ "$root_hash" != "$OFFICIAL_LOCK_ROOT_SHA256" ]; then
+  echo "FAILED (lock root list hash mismatch)"
+  exit 1
+fi
+if [ ! -f "$DENY" ]; then
+  echo "FAILED (denylist is missing)"
+  exit 1
+fi
+deny_hash=$(sha256sum "$DENY" | cut -d' ' -f1)
+if [ "$deny_hash" != "$OFFICIAL_DENY_SHA256" ]; then
+  echo "FAILED (denylist hash mismatch)"
+  exit 1
 fi
 
 while read -r h f; do
