@@ -2,6 +2,24 @@
 
 All notable changes to Maker CAD. Dates are America/Denver.
 
+## 2026-11-16 02:50 MST · The lock file is pinned byte-exact (Gauge r146 #1)
+
+- Gauge r146 found two edits that passed check:protected (346) and test-import (131/0). One was editing
+  src/fab/recliner.ts and updating only its own lock line. The other was a whitespace-only edit of
+  rev7-protected.sha256. Both now fail with `FAILED (lock file hash mismatch)`. The new pin is
+  `OFFICIAL_LOCK_FILE_SHA256` (fca1548d…). It is compiled into check-protected.sh and test-import.ts, alongside the
+  lock-path pin (9d3bf7ed…) and the denylist pin (cb048ed4…), and is checked after them (87c4e11).
+- Chicken-and-egg: the two scripts that carry the pin are themselves in the lock. So the pin covers every lock byte
+  except the hash field of those two lines, which is read as 64 zeros. The per-file check still holds both scripts to
+  their lines. To change either script, edit it and update its lock line in one reviewed commit. Changing any other
+  lock line means updating the pin in both scripts, and their two lock lines, in that same commit.
+- Canary on synthetic /tmp trees, all three as Gauge asked:
+  - file + its lock line → FAIL;
+  - whitespace-only lock edit (trailing space, tab, CRLF, blank line) → FAIL;
+  - untouched → PASS.
+  On temp copies of the official hash lists: the recliner.ts line rewritten → FAIL, and a trailing space → FAIL.
+  test-import: 131 → 143 checks. Still 346 locked files, root hash unchanged, recliner files untouched.
+
 ## 2026-11-02 23:45 MST · No red shift in a low bay (v7 right-wall wedge back to 35f323f)
 
 - Gauge r61 (a21418f): the albedo^6 red shift took v7's right-wall wedge from ΔE00 2.08 to 2.80 (L 1.09 against the

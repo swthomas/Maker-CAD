@@ -256,6 +256,10 @@ for (const [name, f] of [['table', tableEx], ['chair', chairEx], ['sample', JSON
     return createHash('sha256').update(r.stdout).digest('hex');
   };
   const sha256File = (file: string) => createHash('sha256').update(readFileSync(file)).digest('hex');
+  // Gauge r146 #1: the byte-exact lock-file hash, with the hash fields of the two lines that lock check-protected.sh and
+  // this file read as 64 zeros (the guard's sed does the same). A file can't hold a hash of a list that holds a hash of
+  // that file, so these two self lines stay out of the pin and are held by the per-file check instead.
+  const lockFileSha = (buf: Buffer) => createHash('sha256').update(buf.toString('latin1').replace(/^[0-9a-f]{64}(  scripts\/(check-protected\.sh|test-import\.ts))$/gm, `${'0'.repeat(64)}$1`), 'latin1').digest('hex');
   // Gauge r143 #1: no flag can switch the official pins off, so synthetic fixtures run a temp copy of the guard with
   // the fixture's own pins (lock count, sorted lock-path hash, denylist hash) compiled in. The repo's guard is unchanged.
   const pinGuard = (tmp: string) => {
@@ -263,10 +267,12 @@ for (const [name, f] of [['table', tableEx], ['chair', chairEx], ['sample', JSON
     const paths = lockLines.map((ln) => ln.split(/[ \t]+/)[1] ?? '').sort((a, b) => (a < b ? -1 : a > b ? 1 : 0));
     const root = createHash('sha256').update(paths.join('\n') + '\n').digest('hex');
     const deny = sha256File(join(tmp, 'docs/hashes/rev7-denied.sha256'));
+    const lockFile = lockFileSha(readFileSync(join(tmp, 'docs/hashes/rev7-protected.sha256')));
     const src = read('scripts/check-protected.sh');
     const out = src.replace(/^EXPECTED_LOCK_FILES=\d+$/m, `EXPECTED_LOCK_FILES=${paths.length}`)
       .replace(/^OFFICIAL_LOCK_ROOT_SHA256=[0-9a-f]{64}$/m, `OFFICIAL_LOCK_ROOT_SHA256=${root}`)
-      .replace(/^OFFICIAL_DENY_SHA256=[0-9a-f]{64}$/m, `OFFICIAL_DENY_SHA256=${deny}`);
+      .replace(/^OFFICIAL_DENY_SHA256=[0-9a-f]{64}$/m, `OFFICIAL_DENY_SHA256=${deny}`)
+      .replace(/^OFFICIAL_LOCK_FILE_SHA256=[0-9a-f]{64}$/m, `OFFICIAL_LOCK_FILE_SHA256=${lockFile}`);
     if (out === src && paths.length !== 346) throw new Error('pinGuard: guard constants not found');
     writeFileSync(join(tmp, 'scripts/check-protected.sh'), out);
   };
@@ -279,13 +285,17 @@ for (const [name, f] of [['table', tableEx], ['chair', chairEx], ['sample', JSON
   const EXPECTED_LOCK_FILES = 346;
   const OFFICIAL_LOCK_ROOT_SHA256 = '9d3bf7ed51f9e538d72c25ea53dd1130c6411e39c7f7035be5d5bf478e59617e';
   const OFFICIAL_DENY_SHA256 = 'cb048ed4336a6f85fa27cf4ee8e48a6158cccb70e0d3b9c11f683d269d320a33';
+  const OFFICIAL_LOCK_FILE_SHA256 = 'fca1548df8f7a3c67803a5234a1efe796e5161b37454dbcae43499787e3cdc24';
   const guardSrc = read('scripts/check-protected.sh');
   ok(!existsSync(resolve(repo, 'docs/hashes/rev7-synthetic.flag')),
     'official tree has no docs/hashes/rev7-synthetic.flag');
   ok(new RegExp(`EXPECTED_LOCK_FILES=${EXPECTED_LOCK_FILES}\\b`).test(guardSrc)
     && guardSrc.includes(`OFFICIAL_LOCK_ROOT_SHA256=${OFFICIAL_LOCK_ROOT_SHA256}`)
-    && guardSrc.includes(`OFFICIAL_DENY_SHA256=${OFFICIAL_DENY_SHA256}`),
-    'check-protected.sh compiles in the official lock count, root-list hash and denylist hash');
+    && guardSrc.includes(`OFFICIAL_DENY_SHA256=${OFFICIAL_DENY_SHA256}`)
+    && guardSrc.includes(`OFFICIAL_LOCK_FILE_SHA256=${OFFICIAL_LOCK_FILE_SHA256}`),
+    'check-protected.sh compiles in the official lock count, root-list hash, denylist hash and lock-file hash');
+  ok(lockFileSha(readFileSync(resolve(repo, 'docs/hashes/rev7-protected.sha256'))) === OFFICIAL_LOCK_FILE_SHA256,
+    'r146: the official lock file matches the pinned byte-exact lock-file hash (self lines masked)');
   const lockSrc = read('docs/hashes/rev7-protected.sha256');
   const lockPaths = lockSrc.split(/\n/).filter((ln) => ln.trim() && !ln.startsWith('#')).map((ln) => ln.split(/[ \t]+/, 2)[1] ?? '');
   const rootHash = createHash('sha256').update(lockPaths.slice().sort((a, b) => a < b ? -1 : a > b ? 1 : 0).join('\n') + '\n').digest('hex');
@@ -537,6 +547,67 @@ for (const [name, f] of [['table', tableEx], ['chair', chairEx], ['sample', JSON
       symlinkSync(join(tmp, 'nowhere'), flagPath); const l = runIt(); rmSync(flagPath, { force: true });
       ok(d.rc !== 0 && /rev7-synthetic\.flag is present/.test(d.out) && l.rc !== 0 && /rev7-synthetic\.flag is present/.test(l.out),
         `r143: a directory or a dangling symlink at the flag path fails (rc ${d.rc} / ${l.rc})`);
+    } finally {
+      rmSync(tmp, { recursive: true, force: true });
+    }
+  }
+  // Gauge r146 #1: editing a protected file together with its own lock line, or a whitespace-only lock edit, fails the
+  // lock-file pin; an untouched tree passes. Synthetic temp trees only: made-up file bodies, and the official hash lists
+  // read from the repo (no protected or sample file is copied).
+  {
+    const tmp = mkdtempSync(join(tmpdir(), 'prot-r146-lockpin-'));
+    try {
+      mkdirSync(join(tmp, 'scripts'), { recursive: true });
+      mkdirSync(join(tmp, 'docs/hashes'), { recursive: true });
+      mkdirSync(join(tmp, 'src/fab'), { recursive: true });
+      mkdirSync(join(tmp, 'media'), { recursive: true });
+      const runIt = () => { const r = spawnSync('sh', [join(tmp, 'scripts/check-protected.sh')], { cwd: tmp, encoding: 'utf8' }); return { rc: r.status, out: `${r.stdout ?? ''}${r.stderr ?? ''}`.trim() }; };
+      const h = (b: string) => createHash('sha256').update(b).digest('hex');
+      const fab = 'export const synthetic = 1;\n', med = '{"synthetic":true}\n';
+      writeFileSync(join(tmp, 'src/fab/synthetic.ts'), fab);
+      writeFileSync(join(tmp, 'media/synthetic.json'), med);
+      const lock0 = `${h(fab)}  src/fab/synthetic.ts\n${h(med)}  media/synthetic.json\n`;
+      writeFileSync(join(tmp, 'docs/hashes/rev7-protected.sha256'), lock0);
+      writeFileSync(join(tmp, 'docs/hashes/rev7-denied.sha256'), '');
+      writeFileSync(join(tmp, 'docs/hashes/rev7-scrubbed.sha256'), '');
+      cpSync(resolve(repo, 'scripts/check-protected.sh'), join(tmp, 'scripts/check-protected.sh'));
+      pinGuard(tmp); // the fixture's own pins, the untouched lock included
+      const u = runIt();
+      ok(u.rc === 0 && /OK \(2 files;/.test(u.out), `r146 U: an untouched synthetic tree passes with its pinned lock-file hash (rc=${u.rc} out=${u.out.slice(0, 160)})`);
+      const fab1 = `${fab}// appended\n`;
+      writeFileSync(join(tmp, 'src/fab/synthetic.ts'), fab1);
+      writeFileSync(join(tmp, 'docs/hashes/rev7-protected.sha256'), lock0.replace(h(fab), h(fab1)));
+      const b1 = runIt();
+      ok(b1.rc !== 0 && /lock file hash mismatch/.test(b1.out), `r146 B1: a protected file edited plus its own lock line fails (rc=${b1.rc} out=${b1.out.slice(0, 160)})`);
+      writeFileSync(join(tmp, 'src/fab/synthetic.ts'), fab);
+      for (const [label, lock] of [['trailing space', lock0.replace('\n', ' \n')], ['tab separator', lock0.replace('  src/', '\tsrc/')], ['CRLF', lock0.replace(/\n/g, '\r\n')], ['blank line', `${lock0}\n`]] as const) {
+        writeFileSync(join(tmp, 'docs/hashes/rev7-protected.sha256'), lock);
+        const r = runIt();
+        ok(lock !== lock0 && r.rc !== 0 && /lock file hash mismatch/.test(r.out), `r146 B2: a whitespace-only lock edit (${label}) fails (rc=${r.rc} out=${r.out.slice(0, 160)})`);
+      }
+      writeFileSync(join(tmp, 'docs/hashes/rev7-protected.sha256'), lock0);
+      const back = runIt();
+      ok(back.rc === 0, `r146 U2: restoring the lock bytes passes again (rc=${back.rc})`);
+      // the official pins, on the official lists (temp copies of the two hash lists and the repo's guard; no other file)
+      cpSync(resolve(repo, 'scripts/check-protected.sh'), join(tmp, 'scripts/check-protected.sh'));
+      const officialLock = read('docs/hashes/rev7-protected.sha256');
+      writeFileSync(join(tmp, 'docs/hashes/rev7-denied.sha256'), read('docs/hashes/rev7-denied.sha256'));
+      writeFileSync(join(tmp, 'docs/hashes/rev7-protected.sha256'), officialLock);
+      const o = runIt();
+      ok(o.rc !== 0 && !/lock file hash mismatch|count|root list|denylist hash/.test(o.out) && /^FAILED: /m.test(o.out),
+        `r146 O: the untouched official lock passes every pin (the temp tree then fails only on its missing files: ${o.out.split('\n')[0].slice(0, 80)})`);
+      const recl = officialLock.replace(/^[0-9a-f]{64}(  src\/fab\/recliner\.ts)$/m, `${h('synthetic recliner edit\n')}$1`);
+      writeFileSync(join(tmp, 'docs/hashes/rev7-protected.sha256'), recl);
+      const ob1 = runIt();
+      ok(recl !== officialLock && ob1.rc !== 0 && /lock file hash mismatch/.test(ob1.out), `r146 OB1: the official lock with src/fab/recliner.ts's line rewritten fails the pin (rc=${ob1.rc} out=${ob1.out.slice(0, 120)})`);
+      const ws = officialLock.replace(/\n/, ' \n');
+      writeFileSync(join(tmp, 'docs/hashes/rev7-protected.sha256'), ws);
+      const ob2 = runIt();
+      ok(ws !== officialLock && ob2.rc !== 0 && /lock file hash mismatch/.test(ob2.out), `r146 OB2: one trailing space in the official lock fails the pin (rc=${ob2.rc} out=${ob2.out.slice(0, 120)})`);
+      const self = officialLock.replace(/^[0-9a-f]{64}(  scripts\/test-import\.ts)$/m, `${'f'.repeat(64)}$1`);
+      writeFileSync(join(tmp, 'docs/hashes/rev7-protected.sha256'), self);
+      const os = runIt();
+      ok(self !== officialLock && !/lock file hash mismatch/.test(os.out) && os.rc !== 0, `r146 S: only the two self lines' hash fields are outside the pin (the per-file check holds them; rc=${os.rc})`);
     } finally {
       rmSync(tmp, { recursive: true, force: true });
     }

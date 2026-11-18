@@ -156,6 +156,15 @@ memory; the originals are never written to disk). That suite needs the `e0f642f`
 lock, and a constants+file edit still fails because the pins must match `e0f642f`. The denylist parser normalises CRLF,
 trailing space and `media/./` paths, and fails on a malformed line. Every other file must match its lock.
 
+The lock file itself is pinned too (Gauge r146 #1): `check-protected.sh` and `test-import.ts` both compile in
+`OFFICIAL_LOCK_FILE_SHA256`, the sha256 of `rev7-protected.sha256` byte for byte, so editing a protected file and its own
+lock line together, or a whitespace-only lock edit (trailing space, tab, CRLF, blank line), fails with
+`FAILED (lock file hash mismatch)`. The one exception is the 64-hex hash field of the two lines that lock those two
+scripts: it is read as 64 zeros for the pin. A script that holds a hash of the lock can't also have its own hash inside
+that pinned lock (each edit would change the other). Those two lines are still held by the per-file check. To change
+either script, edit it, update its lock line and commit both in one reviewed commit; the pin stays the same. Changing
+any other lock line means updating the pin in both scripts (and so their own lock lines) in that same commit.
+
 ## Scripts
 
 - `npm run export:fab` regenerates the recliner fab package under `media/` (a hash-locked folder: do not run it casually).

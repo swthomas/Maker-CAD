@@ -11,8 +11,14 @@
 #   file that differs. The scrubbed copy must also contain no session-id-shaped UUID, so the
 #   exception can't hide a leak.
 #
-# Official pins (file count, lock root-list hash, denylist hash) always apply
-# (Gauge r138). Nothing in the tree can switch them off: the old
+# Official pins (file count, lock root-list hash, denylist hash, and since
+# Gauge r146 #1 the byte-exact lock-file hash) always apply (Gauge r138).
+# The lock-file pin covers every byte of rev7-protected.sha256 (hash column,
+# whitespace, line ends) except the hash fields of the two lines that lock
+# this script and scripts/test-import.ts: those two files carry the pin, so
+# their own lock hashes can't be inside it (a file can't contain a hash of
+# itself). Their fields are read as 64 zeros for the pin, and the per-file
+# check below still holds each of the two files to its lock line. Nothing in the tree can switch them off: the old
 # docs/hashes/rev7-synthetic.flag switch is retired, and a flag (file, link or
 # directory) at that path now FAILS the check (Gauge r143 #1). Synthetic
 # fixtures (scripts/test-import.ts) run a temp copy of this script with their
@@ -27,6 +33,7 @@ SYNTHETIC_FLAG=docs/hashes/rev7-synthetic.flag
 EXPECTED_LOCK_FILES=346
 OFFICIAL_LOCK_ROOT_SHA256=9d3bf7ed51f9e538d72c25ea53dd1130c6411e39c7f7035be5d5bf478e59617e
 OFFICIAL_DENY_SHA256=cb048ed4336a6f85fa27cf4ee8e48a6158cccb70e0d3b9c11f683d269d320a33
+OFFICIAL_LOCK_FILE_SHA256=fca1548df8f7a3c67803a5234a1efe796e5161b37454dbcae43499787e3cdc24
 bad=0; n=0; locked=0; scrubbed=0
 
 # Gauge r143 #1: the retired synthetic flag must not silently disable the pins.
@@ -162,6 +169,12 @@ fi
 deny_hash=$(sha256sum "$DENY" | cut -d' ' -f1)
 if [ "$deny_hash" != "$OFFICIAL_DENY_SHA256" ]; then
   echo "FAILED (denylist hash mismatch)"
+  exit 1
+fi
+# Gauge r146 #1: the whole lock file, byte-exact (self lines' hash fields masked; see the header)
+lock_file_hash=$(sed -E 's/^[0-9a-f]{64}(  scripts\/(check-protected\.sh|test-import\.ts))$/0000000000000000000000000000000000000000000000000000000000000000\1/' "$LOCK" | sha256sum | cut -d' ' -f1)
+if [ "$lock_file_hash" != "$OFFICIAL_LOCK_FILE_SHA256" ]; then
+  echo "FAILED (lock file hash mismatch)"
   exit 1
 fi
 
